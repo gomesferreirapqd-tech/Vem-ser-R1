@@ -146,6 +146,7 @@
         youtube: "https://youtube.com/@israel.gferreira"
       },
       links: {
+        anki: "https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M",
         cronograma: "https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx",
         ebook: "https://a.co/d/5kvQS3M",
         notion: "https://forested-forsythia-0cd.notion.site/Notion-do-digite-seu-nome-2158d71781b0808ca8b9d2dc181acde1"
@@ -227,7 +228,35 @@
       </div>
     </section>
 
-    <!-- Destaque Principal: Cronograma de Estudos (Card Hero) -->
+    <!-- Destaque Principal: Playlist do Anki -->
+    <a id="lnkAnki" href="https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M" target="_blank" rel="noopener noreferrer" data-link-key="anki"
+      class="bento-card shimmer-btn block rounded-[26px] p-5 border-cyan-400/45 bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-950/90 shadow-lg shadow-sky-500/15 group">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/30 shrink-0 group-hover:scale-105 transition-transform">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round">
+            <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-sky-400/25 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">Playlist Gratuita ★ YouTube</span>
+          </div>
+          <h2 class="font-display text-lg font-bold text-white leading-snug">
+            Quer aprender a usar o Anki?
+          </h2>
+          <p class="text-xs text-slate-200/95 mt-1 leading-relaxed">
+            Domine o aplicativo de flashcards que os aprovados usam para passar nas provas: ele vence a curva de Ebbinghaus com repetição espaçada para você não esquecer o conteúdo.
+          </p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Cronograma de Estudos -->
     <a id="lnkCronograma" href="https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx" target="_blank" rel="noopener noreferrer" data-link-key="cronograma"
       class="bento-card shimmer-btn block rounded-[26px] p-5 border-sky-400/30 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-slate-900/80 group">
       <div class="flex items-center gap-4">
@@ -333,6 +362,7 @@
       document.getElementById('socTt').href = cfg.socials.tiktok;
       document.getElementById('socYt').href = cfg.socials.youtube;
 
+      document.getElementById('lnkAnki').href = cfg.links.anki;
       document.getElementById('lnkCronograma').href = cfg.links.cronograma;
       document.getElementById('lnkEbook').href = cfg.links.ebook;
       document.getElementById('lnkNotion').href = cfg.links.notion;
