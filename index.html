@@ -674,32 +674,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px 12px;
       padding-bottom: 13px;
       margin-bottom: 15px;
       border-bottom: 1px solid var(--line);
     }
+    .q-meta { display: flex; align-items: baseline; gap: 9px; flex-wrap: nowrap; }
     .q-num {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-weight: 800;
       font-size: 1rem;
       color: var(--blue);
+      white-space: nowrap;
     }
-    .q-right { display: flex; align-items: center; gap: 10px; }
+    .q-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
     .q-code {
       font-size: 0.78rem;
       color: var(--mut2);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .fav-btn {
       border: 1px solid var(--line);
       background: var(--card2);
       color: var(--mut);
       border-radius: 10px;
-      padding: 5px 11px;
+      padding: 6px 11px;
       font-size: 0.8rem;
       font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s ease;
     }
     .fav-btn:hover { border-color: var(--line-strong); color: var(--ink); }
@@ -709,9 +717,13 @@
       background: var(--card2);
       color: var(--mut);
       border-radius: 10px;
-      padding: 5px 11px;
+      padding: 6px 11px;
       font-size: 0.8rem;
       font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: all 0.15s ease;
     }
     .rep-btn:hover { border-color: rgba(240, 96, 93, 0.45); color: var(--bad); background: var(--bad2); }
@@ -1032,24 +1044,34 @@
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         border-top: 1px solid var(--line);
-        padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-        gap: 4px;
+        padding: 9px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
       }
+      nav.bot::-webkit-scrollbar { display: none; }
       nav.bot a {
-        flex: 1;
-        flex-direction: column;
+        flex: 0 0 auto;
+        flex-direction: row;
         justify-content: center;
+        align-items: center;
         text-align: center;
-        padding: 7px 2px;
+        white-space: nowrap;
+        padding: 10px 14px;
         border-radius: 12px;
         font-weight: 600;
         color: var(--mut);
-        font-size: 0.7rem;
-        gap: 2px;
+        font-size: 0.88rem;
+        gap: 6px;
       }
       nav.bot a.on { background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; }
       main { padding: 18px 16px calc(104px + env(safe-area-inset-bottom, 0px)); }
-      .q-card { padding: 18px 16px; }
+      .q-card { padding: 16px 14px; }
+      .q-head { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 12px; }
+      .q-meta { justify-content: space-between; align-items: center; width: 100%; }
+      .q-right { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+      .q-right .fav-btn, .q-right .rep-btn { justify-content: center; padding: 9px 10px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -1099,7 +1121,7 @@ const ICO = {
   bellOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg>'
 };
 
-const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
+const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"},{"id":"t216","n":"Complicações da cirrose"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
 
 /* ================= BANCO DE QUESTÕES (Preview: 10 questões de HIV em Infectologia) ================= */
 const QBANK = window.QBANK || [];
@@ -1230,6 +1252,10 @@ if (!S || !S.areas) S = { areas: [], mk: {}, pl: {}, nid: 1 };
 if (!S.seeded) {
   if (!S.areas.length) S.areas = JSON.parse(JSON.stringify(SEED));
   S.seeded = 1;
+}
+const _hepArea = S.areas.find(a => _normQ(a.name) === 'hepatologia');
+if (_hepArea && !_hepArea.topics.some(t => _normQ(t.n).includes('complicacoes da cirrose'))) {
+  _hepArea.topics.push({ id: 't216', n: 'Complicações da cirrose' });
 }
 sortAlpha();
 const save = () => { sortAlpha(); try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} };
@@ -1562,7 +1588,7 @@ function qCardHtml(q, spec, mat) {
   const ch = QS.answers[q.id] || null;
   const fav = !!QS.favs[q.id];
   const st = QS.strikes[q.id] || {};
-  const optsHtml = Object.entries(q.options).map(([lettr, txt]) => {
+  const optsHtml = Object.entries(q.options).sort((a, b) => a[0].localeCompare(b[0])).map(([lettr, txt]) => {
     let cls = 'q-opt-btn';
     if (st[lettr]) cls += ' struck';
     if (ch) {
@@ -1585,9 +1611,11 @@ function qCardHtml(q, spec, mat) {
 
   return `<article class="q-card">
     <div class="q-head">
-      <span class="q-num">Questão ${q.num}</span>
-      <div class="q-right">
+      <div class="q-meta">
+        <span class="q-num">Questão ${q.num}</span>
         <span class="q-code">#${q.id}</span>
+      </div>
+      <div class="q-right">
         <button class="fav-btn ${fav ? 'on' : ''}" data-a="qfav" data-qid="${q.id}">${fav ? '★ Favorita' : '☆ Favoritar'}</button>
         <button class="rep-btn" data-a="open-report" data-spec="${E(spec ? spec.name : '')}" data-mat="${E(mat ? mat.name : '')}" data-qnum="${q.num}" data-qid="${q.id}" title="Relatar problema nesta questão">⚑ Relatar problema</button>
       </div>
@@ -1955,6 +1983,8 @@ function render() {
   const nav = L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}${x[2]}</a>`).join('');
   $('#nt').innerHTML = nav;
   $('#nb').innerHTML = nav;
+  const activeBot = $('#nb a.on');
+  if (activeBot) activeBot.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
   const modalHtml = STUDY_MODAL ? `<div class="modal-backdrop" data-a="close-study" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
     <div class="modal-card">
       <button class="modal-close" data-a="close-study" aria-label="Fechar">✕</button>
