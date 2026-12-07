@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vem ser R1">
   <meta name="theme-color" id="meta-theme" content="#060911">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -928,7 +930,7 @@
   <div class="hd">
     <a class="brand" href="#painel">
       <div class="brand-logo" aria-hidden="true">
-        <img src="Logo IF com Cartões Sobrepostos e Estrela.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="cardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="letterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#cardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#cardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#letterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#letterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="cardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="letterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#cardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#cardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#letterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#letterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
       </div>
       <div class="brand-txt">
         <b>Vem ser R1</b>
@@ -1598,6 +1600,9 @@ document.addEventListener('keydown', e => {
 });
 
 render();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
