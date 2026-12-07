@@ -38,7 +38,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Fundo animado com luzes neon suaves estilo Bento / Creator Hub */
     .mesh-bg {
       position: fixed;
       inset: 0;
@@ -62,7 +61,6 @@
       mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
     }
 
-    /* Bento Cards */
     .bento-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -71,7 +69,7 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
     .bento-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       background: var(--surface-hover);
       border-color: var(--border-hover);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
@@ -80,7 +78,13 @@
       transform: translateY(-1px) scale(0.99);
     }
 
-    /* Anel gradiente giratório no avatar */
+    .bento-static {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
     .avatar-ring {
       background: conic-gradient(from 0deg, #38BDF8, #818CF8, #C084FC, #34D399, #38BDF8);
       padding: 3px;
@@ -88,7 +92,6 @@
       box-shadow: 0 0 32px rgba(56, 189, 248, 0.28);
     }
 
-    /* Brilho sutil no card principal */
     .shimmer-btn {
       position: relative;
       overflow: hidden;
@@ -124,6 +127,20 @@
     .logo-float {
       animation: floatLogo 4s ease-in-out infinite;
     }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .view-animate {
+      animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-between px-4 py-6 sm:py-10">
@@ -131,209 +148,285 @@
   <div class="grid-pattern"></div>
 
   <!-- =====================================================================
-       CONFIGURAÇÃO RÁPIDA DOS SEUS LINKS (EDITE AQUI QUANDO SUBIR NO GITHUB)
+       CONFIGURAÇÃO RÁPIDA DOS SEUS LINKS E TEXTOS (EDITE AQUI)
        ===================================================================== -->
   <script>
     const BIO_CONFIG = {
       title: "Estude comigo!",
       name: "Israel Ferreira",
       bio: "Menos achismo, mais aprovação.",
-      // Aponta diretamente para o arquivo icon-192.png já presente no seu GitHub:
       logoUrl: "icon-192.png",
       socials: {
         instagram: "https://instagram.com/israel.gferreira",
         tiktok: "https://tiktok.com/@israel.gferreira",
         youtube: "https://youtube.com/@israel.gferreira"
       },
-      links: {
-        anki: "https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M",
-        cronograma: "https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx",
-        ebook: "https://a.co/d/5kvQS3M",
-        notion: "https://forested-forsythia-0cd.notion.site/Notion-do-digite-seu-nome-2158d71781b0808ca8b9d2dc181acde1"
+      items: {
+        anki: {
+          command: "Quer aprender a usar o Anki?",
+          badge: "Playlist Gratuita ★ YouTube",
+          description: "Domine o aplicativo de flashcards que os aprovados usam para passar nas provas: ele vence a curva de Ebbinghaus com repetição espaçada para você não esquecer o conteúdo.",
+          cta: "Ir para a playlist no YouTube",
+          url: "https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M",
+          theme: {
+            cardBg: "from-sky-500/20 via-blue-600/15 to-indigo-950/90 border-cyan-400/40",
+            glow: "bg-sky-500/20",
+            badge: "bg-sky-400/20 text-sky-200 border border-sky-300/25",
+            iconBox: "bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 text-sky-400 shadow-sky-500/30",
+            ctaBtn: "from-sky-400 via-blue-500 to-indigo-500 shadow-sky-500/30 text-white"
+          },
+          iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/></svg>`
+        },
+        cronograma: {
+          command: "Download do meu cronograma de estudos",
+          badge: "Planilha Gratuita 🔥",
+          description: "Copie minha planilha e organize sua rotina para qualquer concurso, prova ou estratégia de estudo que você escolher.",
+          cta: "Baixar cronograma (.xlsx)",
+          url: "https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx",
+          theme: {
+            cardBg: "from-sky-500/20 via-indigo-500/15 to-slate-900/90 border-sky-400/35",
+            glow: "bg-indigo-500/20",
+            badge: "bg-sky-400/20 text-sky-200 border border-sky-300/25",
+            iconBox: "bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-sky-500/25",
+            ctaBtn: "from-sky-400 to-blue-600 shadow-sky-500/30 text-white"
+          },
+          iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`
+        },
+        ebook: {
+          command: "Meu Ebook ensinando a estudar",
+          badge: "E-book · Amazon",
+          description: "Pesquiso metodologias de estudo há mais de 15 anos e já conversei com aprovados dos mais diversos concursos: ITA, PRF, Auditor Fiscal, EFOMM e Juiz de Direito. Fui reunindo e testando tudo o que eles utilizaram para a aprovação e já garanto a você: funciona. Escrevi este e-book contando um pouco de toda essa pesquisa e como aplicar nos seus estudos.",
+          cta: "Ver E-book na Amazon",
+          url: "https://a.co/d/5kvQS3M",
+          theme: {
+            cardBg: "from-amber-500/20 via-orange-500/15 to-slate-900/90 border-amber-400/35",
+            glow: "bg-orange-500/20",
+            badge: "bg-amber-400/20 text-amber-200 border border-amber-300/25",
+            iconBox: "bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-orange-500/25",
+            ctaBtn: "from-amber-400 via-orange-500 to-rose-500 shadow-orange-500/30 text-white"
+          },
+          iconSvg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`
+        },
+        notion: {
+          command: "Template de estudo do Notion",
+          badge: "Template Gratuito · Notion",
+          description: "Centralize suas matérias, revisões, metas e progresso em um único painel organizado. Abra o link e clique em duplicar para usar na sua conta do Notion.",
+          cta: "Duplicar template no Notion",
+          url: "https://forested-forsythia-0cd.notion.site/Notion-do-digite-seu-nome-2158d71781b0808ca8b9d2dc181acde1",
+          theme: {
+            cardBg: "from-purple-500/20 via-fuchsia-500/10 to-slate-900/90 border-purple-400/35",
+            glow: "bg-purple-500/20",
+            badge: "bg-purple-400/20 text-purple-200 border border-purple-300/25",
+            iconBox: "bg-white text-slate-950 font-display font-extrabold text-2xl shadow-purple-500/20",
+            ctaBtn: "from-purple-500 to-indigo-500 shadow-purple-500/30 text-white"
+          },
+          iconSvg: `<span>N</span>`
+        }
       }
     };
   </script>
 
-  <main class="relative z-10 w-full max-w-[460px] mx-auto space-y-4">
+  <main class="relative z-10 w-full max-w-[460px] mx-auto">
 
-    <!-- Top Bar: Botão Interativo "Chame um amigo para estudar" no canto superior direito -->
-    <div class="flex items-center justify-end">
-      <button id="shareBtn" type="button" aria-label="Compartilhe com seus amigos e chame outros para estudar"
-        class="shimmer-btn group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-purple-500/20 hover:from-sky-500/35 hover:to-purple-500/35 border border-sky-400/35 hover:border-sky-300/60 text-xs font-bold text-white shadow-lg shadow-sky-500/10 hover:shadow-sky-500/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-        <span>Chame amigos para estudar</span>
-        <svg class="w-3.5 h-3.5 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>
-        </svg>
-      </button>
+    <!-- ===================================================================
+         PAINEL PRINCIPAL (APENAS OS COMANDOS)
+         =================================================================== -->
+    <div id="homeView" class="space-y-4 view-animate">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-end">
+        <button id="shareBtn" type="button" aria-label="Compartilhe com seus amigos e chame outros para estudar"
+          class="shimmer-btn group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-purple-500/20 hover:from-sky-500/35 hover:to-purple-500/35 border border-sky-400/35 hover:border-sky-300/60 text-xs font-bold text-white shadow-lg shadow-sky-500/10 hover:shadow-sky-500/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+          <span>Chame amigos para estudar</span>
+          <svg class="w-3.5 h-3.5 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hero Profile Card -->
+      <section class="bento-static rounded-[28px] p-6 text-center relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-sky-500/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-44 h-44 rounded-full bg-purple-500/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative inline-block mx-auto mb-3.5">
+          <div class="avatar-ring">
+            <div class="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-[#0F182B] to-[#080D18] flex items-center justify-center p-3">
+              <img id="brandLogoImg" src="icon-192.png" alt="Logo IF - Israel Ferreira" class="w-full h-full object-contain logo-float"
+                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
+              <svg id="logoFallback" style="display:none" class="w-full h-full logo-float" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="#0066FF" stroke="#D8EBFF" stroke-width="5"/></g>
+                <g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="#132138" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="#FFFFFF"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="#FFFFFF"/></g></g>
+                <path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="#1E90FF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <span title="Perfil Verificado" class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-sky-500 border-2 border-[#0D1220] flex items-center justify-center text-white shadow-lg">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
+        </div>
+
+        <h1 id="profileTitle" class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-white">
+          Estude comigo!
+        </h1>
+        <p id="profileBio" class="mt-1.5 text-sm font-semibold text-sky-300 tracking-wide">
+          Menos achismo, mais aprovação.
+        </p>
+
+        <!-- Barra de Redes Sociais -->
+        <div class="mt-5 grid grid-cols-3 gap-2.5">
+          <a id="socIg" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-gradient-to-r hover:from-amber-500/20 hover:via-pink-500/20 hover:to-purple-600/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-slate-200 transition">
+            <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a id="socTt" href="https://tiktok.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs font-bold text-slate-200 transition">
+            <svg class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+            <span>TikTok</span>
+          </a>
+
+          <a id="socYt" href="https://youtube.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
+            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-red-500/15 border border-white/10 hover:border-red-400/40 text-xs font-bold text-slate-200 transition">
+            <svg class="w-4 h-4 text-red-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Lista de Comandos -->
+      <div class="space-y-3">
+        <!-- 1. Anki -->
+        <button type="button" data-open-item="anki"
+          class="bento-card shimmer-btn w-full text-left rounded-[24px] p-4 border-cyan-400/45 bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-950/90 shadow-lg shadow-sky-500/15 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/30 shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/>
+              </svg>
+            </div>
+            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
+              Quer aprender a usar o Anki?
+            </h2>
+            <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <!-- 2. Cronograma -->
+        <button type="button" data-open-item="cronograma"
+          class="bento-card w-full text-left rounded-[24px] p-4 border-sky-400/30 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-slate-900/80 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+              </svg>
+            </div>
+            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
+              Download do meu cronograma de estudos
+            </h2>
+            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <!-- 3. E-book -->
+        <button type="button" data-open-item="ebook"
+          class="bento-card w-full text-left rounded-[24px] p-4 border-amber-400/25 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-slate-900/80 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+            </div>
+            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
+              Meu Ebook ensinando a estudar
+            </h2>
+            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <!-- 4. Notion -->
+        <button type="button" data-open-item="notion"
+          class="bento-card w-full text-left rounded-[24px] p-4 border-purple-400/25 bg-gradient-to-br from-purple-500/15 via-indigo-500/10 to-slate-900/80 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-white text-slate-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg shrink-0 group-hover:scale-105 transition-transform">
+              N
+            </div>
+            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
+              Template de estudo do Notion
+            </h2>
+            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </div>
+          </div>
+        </button>
+      </div>
     </div>
 
-    <!-- Hero Profile Card -->
-    <section class="bento-card rounded-[28px] p-6 text-center relative overflow-hidden">
-      <div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-sky-500/15 blur-2xl pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-20 w-44 h-44 rounded-full bg-purple-500/15 blur-2xl pointer-events-none"></div>
+    <!-- ===================================================================
+         LAYOUT DE DETALHES (ABRE AO CLICAR EM QUALQUER COMANDO)
+         =================================================================== -->
+    <div id="detailView" class="hidden space-y-4">
+      <!-- Barra Superior com Botão Voltar -->
+      <div class="flex items-center justify-between">
+        <button id="backBtn" type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-bold text-slate-200 active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+          <span>Voltar</span>
+        </button>
 
-      <!-- Círculo Central com a Logo IF -->
-      <div class="relative inline-block mx-auto mb-3.5">
-        <div class="avatar-ring">
-          <div class="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-[#0F182B] to-[#080D18] flex items-center justify-center p-3">
-            <img id="brandLogoImg" src="icon-192.png" alt="Logo IF - Israel Ferreira" class="w-full h-full object-contain logo-float"
-              onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
-            <svg id="logoFallback" style="display:none" class="w-full h-full logo-float" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-              <g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="#0066FF" stroke="#D8EBFF" stroke-width="5"/></g>
-              <g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="#132138" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="#FFFFFF"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="#FFFFFF"/></g></g>
-              <path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="#1E90FF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
+        <span class="text-xs font-semibold text-slate-400">@israel.gferreira</span>
+      </div>
+
+      <!-- Card de Explicação + Botão de Ação -->
+      <section id="detailCard" class="bento-static rounded-[28px] p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br">
+        <div id="detailGlow" class="absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-start">
+          <div class="flex items-center justify-between w-full gap-3 mb-5">
+            <div id="detailIcon" class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shrink-0"></div>
+            <span id="detailBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"></span>
+          </div>
+
+          <h2 id="detailTitle" class="font-display text-2xl font-bold text-white leading-tight"></h2>
+
+          <p id="detailDescription" class="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed"></p>
+
+          <!-- Botão Principal (Vai para YouTube / Download / Amazon / Notion) -->
+          <a id="detailCta" href="#" target="_blank" rel="noopener noreferrer"
+            class="shimmer-btn mt-7 w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-2xl bg-gradient-to-r font-display text-sm sm:text-[15px] font-bold shadow-xl hover:brightness-110 active:scale-[0.99] transition">
+            <span id="detailCtaText"></span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
             </svg>
-          </div>
-        </div>
-        <span title="Perfil Verificado" class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-sky-500 border-2 border-[#0D1220] flex items-center justify-center text-white shadow-lg">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-        </span>
-      </div>
+          </a>
 
-      <h1 id="profileTitle" class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-white">
-        Estude comigo!
-      </h1>
-      <p id="profileBio" class="mt-1.5 text-sm font-semibold text-sky-300 tracking-wide">
-        Menos achismo, mais aprovação.
-      </p>
-
-      <!-- Barra de Redes Sociais (Instagram, TikTok, YouTube - todos @israel.gferreira) -->
-      <div class="mt-5 grid grid-cols-3 gap-2.5">
-        <a id="socIg" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-gradient-to-r hover:from-amber-500/20 hover:via-pink-500/20 hover:to-purple-600/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-slate-200 transition">
-          <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-          </svg>
-          <span>Instagram</span>
-        </a>
-
-        <a id="socTt" href="https://tiktok.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs font-bold text-slate-200 transition">
-          <svg class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-          </svg>
-          <span>TikTok</span>
-        </a>
-
-        <a id="socYt" href="https://youtube.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
-          class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-red-500/15 border border-white/10 hover:border-red-400/40 text-xs font-bold text-slate-200 transition">
-          <svg class="w-4 h-4 text-red-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-          </svg>
-          <span>YouTube</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Destaque Principal: Playlist do Anki -->
-    <a id="lnkAnki" href="https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M" target="_blank" rel="noopener noreferrer" data-link-key="anki"
-      class="bento-card shimmer-btn block rounded-[26px] p-5 border-cyan-400/45 bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-950/90 shadow-lg shadow-sky-500/15 group">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/30 shrink-0 group-hover:scale-105 transition-transform">
-          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round">
-            <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/>
-          </svg>
         </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2.5 py-0.5 rounded-md bg-sky-400/25 text-sky-200 text-[10px] font-extrabold uppercase tracking-wider">Playlist Gratuita ★ YouTube</span>
-          </div>
-          <h2 class="font-display text-lg font-bold text-white leading-snug">
-            Quer aprender a usar o Anki?
-          </h2>
-          <p class="text-xs text-slate-200/95 mt-1 leading-relaxed">
-            Domine o aplicativo de flashcards que os aprovados usam para passar nas provas: ele vence a curva de Ebbinghaus com repetição espaçada para você não esquecer o conteúdo.
-          </p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </div>
-      </div>
-    </a>
-
-    <!-- Cronograma de Estudos -->
-    <a id="lnkCronograma" href="https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx" target="_blank" rel="noopener noreferrer" data-link-key="cronograma"
-      class="bento-card shimmer-btn block rounded-[26px] p-5 border-sky-400/30 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-slate-900/80 group">
-      <div class="flex items-center gap-4">
-        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 shrink-0 group-hover:scale-105 transition-transform">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
-          </svg>
-        </div>
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-2 mb-1">
-            <span class="px-2 py-0.5 rounded-md bg-sky-400/20 text-sky-300 text-[10px] font-extrabold uppercase tracking-wider">Planilha Gratuita 🔥</span>
-          </div>
-          <h2 class="font-display text-lg font-bold text-white leading-snug">
-            Download do meu cronograma de estudos
-          </h2>
-          <p class="text-xs text-slate-300/90 mt-1 leading-relaxed">
-            Copie minha planilha e organize sua rotina para qualquer concurso, prova ou estratégia de estudo que você escolher.
-          </p>
-        </div>
-        <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </div>
-      </div>
-    </a>
-
-    <!-- Bento Grid 2 Colunas: Ebook + Template Notion -->
-    <div class="grid grid-cols-2 gap-3.5">
-      <!-- Card E-book "Estude Assim" -->
-      <a id="lnkEbook" href="https://a.co/d/5kvQS3M" target="_blank" rel="noopener noreferrer" data-link-key="ebook"
-        class="bento-card rounded-[24px] p-4 flex flex-col justify-between min-h-[178px] group relative overflow-hidden">
-        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-orange-500/15 blur-xl pointer-events-none"></div>
-        <div class="flex items-start justify-between">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-            </svg>
-          </div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300">Amazon</span>
-        </div>
-
-        <div class="mt-4">
-          <h3 class="font-display text-[15px] font-bold text-white leading-snug">
-            Meu Ebook ensinando a estudar
-          </h3>
-          <p class="text-[11px] text-slate-300/85 mt-1.5 leading-relaxed">
-            Como em 15 anos pesquisei os melhores métodos de estudo com aprovados nos concursos mais difíceis do Brasil.
-          </p>
-          <p class="text-[11px] font-semibold text-amber-300 mt-2 flex items-center gap-1">
-            <span>Acessar guia</span>
-            <span>↗</span>
-          </p>
-        </div>
-      </a>
-
-      <!-- Card Template do Notion -->
-      <a id="lnkNotion" href="https://forested-forsythia-0cd.notion.site/Notion-do-digite-seu-nome-2158d71781b0808ca8b9d2dc181acde1" target="_blank" rel="noopener noreferrer" data-link-key="notion"
-        class="bento-card rounded-[24px] p-4 flex flex-col justify-between min-h-[178px] group relative overflow-hidden">
-        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-purple-500/15 blur-xl pointer-events-none"></div>
-        <div class="flex items-start justify-between">
-          <div class="w-11 h-11 rounded-2xl bg-white text-slate-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg group-hover:scale-105 transition-transform">
-            N
-          </div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-400/15 text-purple-300">Notion</span>
-        </div>
-
-        <div class="mt-4">
-          <h3 class="font-display text-[15px] font-bold text-white leading-snug">
-            Template de estudo do Notion
-          </h3>
-          <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-1 group-hover:text-purple-300 transition-colors">
-            <span>Duplicar painel</span>
-            <span>↗</span>
-          </p>
-        </div>
-      </a>
+      </section>
     </div>
 
   </main>
@@ -349,25 +442,109 @@
   </div>
 
   <script>
-    // Aplica as configurações do objeto BIO_CONFIG
+    const homeView = document.getElementById('homeView');
+    const detailView = document.getElementById('detailView');
+    const detailCard = document.getElementById('detailCard');
+    const detailGlow = document.getElementById('detailGlow');
+    const detailIcon = document.getElementById('detailIcon');
+    const detailBadge = document.getElementById('detailBadge');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDescription = document.getElementById('detailDescription');
+    const detailCta = document.getElementById('detailCta');
+    const detailCtaText = document.getElementById('detailCtaText');
+
+    // Aplica configurações iniciais do perfil e dos comandos
     (function initBio() {
-      const cfg = window.BIO_CONFIG;
-      if (!cfg) return;
+      document.getElementById('profileTitle').textContent = BIO_CONFIG.title;
+      document.getElementById('profileBio').textContent = BIO_CONFIG.bio;
+      document.getElementById('brandLogoImg').src = BIO_CONFIG.logoUrl;
 
-      document.getElementById('profileTitle').textContent = cfg.title;
-      document.getElementById('profileBio').textContent = cfg.bio;
-      document.getElementById('brandLogoImg').src = cfg.logoUrl;
+      document.getElementById('socIg').href = BIO_CONFIG.socials.instagram;
+      document.getElementById('socTt').href = BIO_CONFIG.socials.tiktok;
+      document.getElementById('socYt').href = BIO_CONFIG.socials.youtube;
 
-      document.getElementById('socIg').href = cfg.socials.instagram;
-      document.getElementById('socTt').href = cfg.socials.tiktok;
-      document.getElementById('socYt').href = cfg.socials.youtube;
-
-      document.getElementById('lnkAnki').href = cfg.links.anki;
-      document.getElementById('lnkCronograma').href = cfg.links.cronograma;
-      document.getElementById('lnkEbook').href = cfg.links.ebook;
-      document.getElementById('lnkNotion').href = cfg.links.notion;
+      // Sincroniza os textos dos botões do painel principal com BIO_CONFIG
+      document.querySelectorAll('[data-open-item]').forEach((btn) => {
+        const key = btn.getAttribute('data-open-item');
+        const item = BIO_CONFIG.items[key];
+        if (!item) return;
+        const heading = btn.querySelector('h2');
+        if (heading) heading.textContent = item.command;
+      });
     })();
 
+    function openDetail(key, pushHash = true) {
+      const item = BIO_CONFIG.items[key];
+      if (!item) return;
+
+      detailCard.className = `bento-static rounded-[28px] p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br ${item.theme.cardBg}`;
+      detailGlow.className = `absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl pointer-events-none ${item.theme.glow}`;
+      detailIcon.className = `w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shrink-0 ${item.theme.iconBox}`;
+      detailIcon.innerHTML = item.iconSvg;
+
+      detailBadge.className = `px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${item.theme.badge}`;
+      detailBadge.textContent = item.badge;
+
+      detailTitle.textContent = item.command;
+      detailDescription.textContent = item.description;
+
+      detailCta.href = item.url;
+      detailCta.className = `shimmer-btn mt-7 w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-2xl bg-gradient-to-r font-display text-sm sm:text-[15px] font-bold shadow-xl hover:brightness-110 active:scale-[0.99] transition ${item.theme.ctaBtn}`;
+      detailCtaText.textContent = item.cta;
+
+      homeView.classList.add('hidden');
+      detailView.classList.remove('hidden', 'view-animate');
+      void detailView.offsetWidth;
+      detailView.classList.add('view-animate');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pushHash && window.location.hash !== `#${key}`) {
+        history.pushState({ item: key }, '', `#${key}`);
+      }
+    }
+
+    function closeDetail(pushHash = true) {
+      detailView.classList.add('hidden');
+      homeView.classList.remove('hidden', 'view-animate');
+      void homeView.offsetWidth;
+      homeView.classList.add('view-animate');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pushHash && window.location.hash) {
+        history.pushState({}, '', window.location.pathname + window.location.search);
+      }
+    }
+
+    // Eventos dos cards
+    document.querySelectorAll('[data-open-item]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openDetail(btn.getAttribute('data-open-item'));
+      });
+    });
+
+    // Botão de voltar
+    document.getElementById('backBtn').addEventListener('click', () => closeDetail());
+
+    // Suporte ao botão Voltar do celular/navegador e abertura direta via #anki, #ebook etc.
+    function syncFromHash() {
+      const key = window.location.hash.replace('#', '');
+      if (key && BIO_CONFIG.items[key]) {
+        openDetail(key, false);
+      } else {
+        closeDetail(false);
+      }
+    }
+    window.addEventListener('popstate', syncFromHash);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !detailView.classList.contains('hidden')) {
+        closeDetail();
+      }
+    });
+    if (window.location.hash) syncFromHash();
+
+    // Toast e botão de compartilhar
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -382,9 +559,8 @@
       }, 2800);
     }
 
-    // Botão Compartilhar (usa Web Share API no celular ou copia o link)
     document.getElementById('shareBtn').addEventListener('click', async () => {
-      const url = window.location.href;
+      const url = window.location.origin + window.location.pathname;
       if (navigator.share) {
         try {
           await navigator.share({
