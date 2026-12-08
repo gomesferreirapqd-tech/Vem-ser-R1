@@ -10,17 +10,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1712,7 +1701,86 @@
     }
     .acc-status.saving { background: var(--warn2); color: var(--warn); }
     .acc-status.err { background: var(--bad2); color: var(--bad); }
-    .acc-actions { display: grid; gap: 9px; margin-top: 16px; }
+    .acc-actions { display: grid; gap: 9px; margin-top: 14px; }
+    .acc-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .prof-form { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .prof-form label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--mut); margin-bottom: 5px; }
+    .prof-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; }
+    .prof-seg button { border: 0; background: transparent; color: var(--mut); font-weight: 700; font-size: 0.84rem; padding: 7px 6px; border-radius: 9px; transition: all 0.15s ease; }
+    .prof-seg button.on { background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; box-shadow: var(--shadow-sm); }
+    .greet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 16px 22px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .greet-txt h2 { margin: 0; font-size: clamp(1.18rem, 2.5vw, 1.48rem); font-weight: 800; display: block; color: var(--ink); }
+    .greet-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 155, 255, 0.25);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .greet-sub.empty-spec { cursor: pointer; background: var(--vio-soft); border-color: rgba(139, 108, 255, 0.28); color: var(--vio); }
+    .greet-sub.empty-spec:hover { filter: brightness(1.1); }
+    .greet-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 6px; }
+    .greet-pills .greet-sub { margin-top: 0; }
+    .greet-cd {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: var(--warn2);
+      border: 1px solid rgba(245, 182, 66, 0.3);
+      color: var(--warn);
+      font-size: 0.81rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .greet-cd.done { background: var(--ok2); border-color: rgba(16, 185, 129, 0.3); color: var(--ok); }
+    .greet-edit {
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--mut);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .greet-edit:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+    .prof-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .prof-form input[type="date"] {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+    #accountModal .modal-card { max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    @media (max-width: 720px) {
+      .greet-bar { padding: 14px 16px; flex-wrap: wrap; }
+      .greet-edit { width: 100%; text-align: center; }
+      .acc-actions-row, .prof-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1919,8 +1987,85 @@
     <div class="acc-status" id="accStatus">☁️ Sincronizado na nuvem</div>
     <h2 id="accTitle" style="margin:0 0 4px;font-size:1.3rem">Minha conta</h2>
     <p id="accEmail" style="margin:0;color:var(--mut);font-size:0.88rem"></p>
-    <div class="acc-actions">
-      <button type="button" class="btn p" id="accSyncNow">Sincronizar agora</button>
+    <form class="prof-form" id="profForm">
+      <div>
+        <label>Como prefere ser chamado(a)?</label>
+        <div class="prof-seg" id="profTitleSeg" role="group" aria-label="Tratamento">
+          <button type="button" data-title="Dr.">Dr.</button>
+          <button type="button" data-title="Dra.">Dra.</button>
+          <button type="button" data-title="Dr(a)." class="on">Dr(a).</button>
+        </div>
+      </div>
+      <div>
+        <label>Estilo do avatar</label>
+        <div class="prof-seg" id="profAvatarSeg" role="group" aria-label="Estilo do avatar">
+          <button type="button" data-av="m">Masculino</button>
+          <button type="button" data-av="f">Feminino</button>
+          <button type="button" data-av="n" class="on">Prefiro não informar</button>
+        </div>
+      </div>
+      <div>
+        <label for="profName">Nome no painel</label>
+        <input type="text" id="profName" maxlength="40" placeholder="Ex.: Israel">
+      </div>
+      <div>
+        <label for="profSpec">Especialidade que deseja fazer residência</label>
+        <select id="profSpec">
+          <option value="">Selecione sua especialidade...</option>
+          <option value="Anestesiologia">Anestesiologia</option>
+          <option value="Cardiologia">Cardiologia</option>
+          <option value="Cirurgia Cardiovascular">Cirurgia Cardiovascular</option>
+          <option value="Cirurgia Geral">Cirurgia Geral</option>
+          <option value="Cirurgia Pediátrica">Cirurgia Pediátrica</option>
+          <option value="Cirurgia Plástica">Cirurgia Plástica</option>
+          <option value="Cirurgia Vascular">Cirurgia Vascular</option>
+          <option value="Clínica Médica">Clínica Médica</option>
+          <option value="Dermatologia">Dermatologia</option>
+          <option value="Endocrinologia e Metabologia">Endocrinologia e Metabologia</option>
+          <option value="Gastroenterologia">Gastroenterologia</option>
+          <option value="Ginecologia e Obstetrícia">Ginecologia e Obstetrícia</option>
+          <option value="Hematologia e Hemoterapia">Hematologia e Hemoterapia</option>
+          <option value="Infectologia">Infectologia</option>
+          <option value="Medicina de Emergência">Medicina de Emergência</option>
+          <option value="Medicina de Família e Comunidade">Medicina de Família e Comunidade</option>
+          <option value="Medicina Intensiva">Medicina Intensiva</option>
+          <option value="Medicina Preventiva e Social">Medicina Preventiva e Social</option>
+          <option value="Nefrologia">Nefrologia</option>
+          <option value="Neurocirurgia">Neurocirurgia</option>
+          <option value="Neurologia">Neurologia</option>
+          <option value="Oftalmologia">Oftalmologia</option>
+          <option value="Oncologia Clínica">Oncologia Clínica</option>
+          <option value="Ortopedia e Traumatologia">Ortopedia e Traumatologia</option>
+          <option value="Otorrinolaringologia">Otorrinolaringologia</option>
+          <option value="Patologia">Patologia</option>
+          <option value="Pediatria">Pediatria</option>
+          <option value="Pneumologia">Pneumologia</option>
+          <option value="Psiquiatria">Psiquiatria</option>
+          <option value="Radiologia e Diagnóstico por Imagem">Radiologia e Diagnóstico por Imagem</option>
+          <option value="Reumatologia">Reumatologia</option>
+          <option value="Urologia">Urologia</option>
+          <option value="__custom__">Outra (digitar)...</option>
+        </select>
+      </div>
+      <div id="profSpecCustomWrap" style="display:none">
+        <label for="profSpecCustom">Digite a especialidade</label>
+        <input type="text" id="profSpecCustom" maxlength="50" placeholder="Ex.: Medicina Esportiva">
+      </div>
+      <div>
+        <label for="profInst">Instituição dos sonhos (no crachá)</label>
+        <input type="text" id="profInst" maxlength="45" placeholder="Ex.: HCPA, USP, UNIFESP, SUS-SP"></div>
+      <div class="prof-row">
+        <div>
+          <label for="profExamName">Prova principal</label>
+          <input type="text" id="profExamName" maxlength="30" placeholder="Ex.: AMRIGS, ENARE"></div>
+        <div>
+          <label for="profExamDate">Data da prova</label>
+          <input type="date" id="profExamDate"></div>
+      </div>
+      <button type="submit" class="btn p" id="accSaveProfile" style="width:100%">Salvar perfil</button>
+    </form>
+    <div class="acc-actions-row">
+      <button type="button" class="btn g" id="accSyncNow">Sincronizar agora</button>
       <button type="button" class="btn g" id="accSignOut" style="color:var(--bad);border-color:rgba(240,96,93,0.35)">Sair da conta</button>
     </div>
   </div>
@@ -1966,6 +2111,10 @@ let RF = { q: '', s: 'all', a: 'all' };
 let RES_DONE = {};
 try { RES_DONE = JSON.parse(localStorage.getItem('vemserr1_resumos_v1')) || {}; } catch (e) { RES_DONE = {}; }
 const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
+const DEF_PROFILE = { title: 'Dr(a).', name: '', specialty: '', institution: '', examName: '', examDate: '', avatarStyle: 'n' };
+let PROFILE = Object.assign({}, DEF_PROFILE);
+try { const _p = JSON.parse(localStorage.getItem('vemserr1_profile_v1')); if (_p && typeof _p === 'object') PROFILE = Object.assign({}, DEF_PROFILE, _p); } catch (e) {}
+const saveProfile = () => { try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let REPORT_MODAL = null;
 const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
 
@@ -2345,7 +2494,7 @@ const tgEsp = (id, areaName, topicName) => {
 };
 const row = (id, k) => {
   const t = M[id];
-  return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm">${pill(t.a)}<b>${E(t.n)}</b></div>${tg(id)}${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
+  return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm">${pill(t.a)}<b>${E(t.n)}</b></div>${tgEsp(id, t.a.name, t.n)}${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
 };
 const allT = () => S.areas.flatMap(a => a.topics);
 
@@ -2377,6 +2526,7 @@ const toast = m => {
 };
 
 function avatar(i) {
+  const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
   const X = 100, G = 224, ll = 12 + i * 3.2, hip = G - ll, th = 40 + i * 2.4, top = hip - th, r = 43 - i * 1.7, cy = top - r + 10, tw = 46 + i * 2.3, L = X - tw / 2, R = X + tw / 2, gold = i == 9, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
   const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#F2C14E'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#B8862B'][i];
   const star = (x, y, c) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="${c}"/>`;
@@ -2384,6 +2534,9 @@ function avatar(i) {
   if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + i * 4}" fill="url(#au)"/>`;
   if (gold) for (let k = 0; k < 12; k++) d += `<path d="M100 125 L${100 + Math.cos(k * Math.PI / 6) * 98} ${125 + Math.sin(k * Math.PI / 6) * 98}" stroke="#F5B642" stroke-opacity=".3" stroke-width="8"/>`;
   d += `<ellipse cx="100" cy="${G + 2}" rx="${32 + i * 3.5}" ry="6" fill="rgba(0,0,0,.35)"/>`;
+  if (avStyle === 'f' && i >= 1) {
+    ch += `<path d="M${X - r * 1.1} ${cy - r * 0.25} C${X - r * 1.32} ${cy + r * 0.75} ${X - r * 1.24} ${top + th * 0.55} ${X - r * 0.85} ${top + th * 0.62} L${X + r * 0.85} ${top + th * 0.62} C${X + r * 1.24} ${top + th * 0.55} ${X + r * 1.32} ${cy + r * 0.75} ${X + r * 1.1} ${cy - r * 0.25} Z" fill="${hair}"/>`;
+  }
   if (i >= 8) ch += `<path d="M${L - 4} ${top + 6} Q100 ${top - 8} ${R + 4} ${top + 6} L${R + 28} ${G - 2} Q100 ${G + 10} ${L - 28} ${G - 2}Z" fill="${gold ? '#C8372D' : '#4E32B0'}" stroke="${lin}"/>` + (gold ? `<path d="M${L - 28} ${G - 2} Q100 ${G + 10} ${R + 28} ${G - 2}" stroke="#F5B642" stroke-width="4" fill="none"/>` : '');
   const lw = tw * 0.36;
   [X - lw * 0.62, X + lw * 0.62].forEach(x => { ch += `<rect x="${x - lw / 2}" y="${hip - 4}" width="${lw}" height="${ll + 4}" rx="${lw / 2.4}" fill="${i < 2 ? sk : i == 3 ? '#B79B6B' : P}" stroke="${lin}"/><ellipse cx="${x}" cy="${G - 3}" rx="${lw * 0.68}" ry="5.5" fill="${i < 2 ? '#fff' : i < 4 ? '#E8E8EE' : gold ? '#B8862B' : '#1B2236'}" stroke="${lin}"/>`; });
@@ -2418,11 +2571,21 @@ function avatar(i) {
   ][i];
   ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + prop;
   ch += `<circle cx="${X - r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X + r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X}" cy="${cy}" r="${r}" fill="${sk}" stroke="${lin}" stroke-width="1.5"/>`;
-  ch += i == 0 ? `<path d="M${X} ${cy - r + 1} q-9 -14 4 -17 q11 3 -1 15" fill="none" stroke="${hair}" stroke-width="3.5" stroke-linecap="round"/>` : `<path d="M${X - r} ${cy - 2} C${X - r * 1.05} ${cy - r * 1.3} ${X + r * 1.05} ${cy - r * 1.3} ${X + r} ${cy - 2} C${X + r * 0.7} ${cy - r * 0.5} ${X - r * 0.1} ${cy - r * 0.8} ${X - r} ${cy - 2}Z" fill="${hair}"/>`;
+  if (i == 0) {
+    ch += `<path d="M${X} ${cy - r + 1} q-9 -14 4 -17 q11 3 -1 15" fill="none" stroke="${hair}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (avStyle === 'f') ch += `<ellipse cx="${X + 10}" cy="${cy - r + 2}" rx="7" ry="4" fill="#FF6B9D" transform="rotate(-18 ${X + 10} ${cy - r + 2})"/><ellipse cx="${X + 20}" cy="${cy - r + 6}" rx="7" ry="4" fill="#FF6B9D" transform="rotate(24 ${X + 20} ${cy - r + 6})"/><circle cx="${X + 15}" cy="${cy - r + 4}" r="3" fill="#FFD166"/>`;
+  } else if (avStyle === 'f') {
+    ch += `<path d="M${X - r * 1.06} ${cy + r * 0.08} C${X - r * 1.1} ${cy - r * 1.28} ${X + r * 1.1} ${cy - r * 1.28} ${X + r * 1.06} ${cy + r * 0.08} C${X + r * 0.85} ${cy - r * 0.35} ${X + r * 0.38} ${cy - r * 0.65} ${X + r * 0.12} ${cy - r * 0.78} C${X - r * 0.25} ${cy - r * 0.42} ${X - r * 0.78} ${cy - r * 0.28} ${X - r * 1.06} ${cy + r * 0.08} Z" fill="${hair}"/>`;
+  } else if (avStyle === 'n') {
+    ch += `<path d="M${X - r * 1.04} ${cy + r * 0.14} C${X - r * 1.12} ${cy - r * 1.28} ${X + r * 1.12} ${cy - r * 1.28} ${X + r * 1.04} ${cy + r * 0.14} C${X + r * 0.9} ${cy - r * 0.35} ${X + r * 0.35} ${cy - r * 0.68} ${X} ${cy - r * 0.66} C${X - r * 0.35} ${cy - r * 0.68} ${X - r * 0.9} ${cy - r * 0.35} ${X - r * 1.04} ${cy + r * 0.14} Z" fill="${hair}"/>`;
+  } else {
+    ch += `<path d="M${X - r} ${cy - 2} C${X - r * 1.05} ${cy - r * 1.3} ${X + r * 1.05} ${cy - r * 1.3} ${X + r} ${cy - 2} C${X + r * 0.7} ${cy - r * 0.5} ${X - r * 0.1} ${cy - r * 0.8} ${X - r} ${cy - 2}Z" fill="${hair}"/>`;
+  }
   const ex = r * 0.38, ey = cy + 3;
   if (gold) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/>`;
   [-1, 1].forEach(s => {
     ch += `<ellipse cx="${X + s * ex}" cy="${ey}" rx="${r * 0.13}" ry="${r * 0.17}" fill="#1B2236"/><circle cx="${X + s * ex + r * 0.04}" cy="${ey - r * 0.06}" r="${r * 0.05}" fill="#fff"/><ellipse cx="${X + s * r * 0.64}" cy="${cy + r * 0.33}" rx="${r * 0.13}" ry="${r * 0.08}" fill="#F7A6A6" opacity=".65"/>`;
+    if (avStyle === 'f') ch += `<path d="M${X + s * (ex + r * 0.1)} ${ey - r * 0.08} L${X + s * (ex + r * 0.21)} ${ey - r * 0.16}" stroke="#1B2236" stroke-width="1.8" stroke-linecap="round"/>`;
     if (i >= 2) ch += `<path d="M${X + s * ex - r * 0.15} ${ey - r * 0.26} L${X + s * ex + r * 0.15} ${ey - r * 0.3}" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>`;
   });
   ch += `<path d="M${X - 1.5} ${cy + r * 0.12} q1.5 3 3 0" stroke="rgba(120,60,40,.5)" stroke-width="1.6" fill="none"/>`;
@@ -2446,7 +2609,45 @@ function dash() {
   const L = allT(), C = L.filter(t => mk(t.id).c).length, R = L.filter(t => mk(t.id).r).length, none = !S.areas.length;
   const td = (S.pl[TD] || []).filter(x => M[x]), wd = td.filter(x => mk(x).c).length;
   const xpPct = nx ? pc(P - sg[0], nx[0] - sg[0]) : 100;
-  return `<section class="card hero grid">
+  const pTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
+  const pName = ((PROFILE && PROFILE.name) || '').trim() || (window.VSR_CLOUD && window.VSR_CLOUD.getFallbackName ? window.VSR_CLOUD.getFallbackName() : '');
+  const pSpec = ((PROFILE && PROFILE.specialty) || '').trim();
+  const pInst = ((PROFILE && PROFILE.institution) || '').trim();
+  const pExam = ((PROFILE && PROFILE.examName) || '').trim();
+  const pDate = ((PROFILE && PROFILE.examDate) || '').trim();
+  let cdHtml = '';
+  if (pDate) {
+    const parts = pDate.split('-').map(Number);
+    if (parts.length === 3) {
+      const target = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = Math.round((target - today) / 86400000);
+      const exLabel = pExam ? ' para ' + E(pExam) : ' para a prova';
+      if (diff > 1) cdHtml = `<span class="greet-cd">⏳ Faltam ${diff} dias${exLabel}</span>`;
+      else if (diff === 1) cdHtml = `<span class="greet-cd">⏳ Falta 1 dia${exLabel}</span>`;
+      else if (diff === 0) cdHtml = `<span class="greet-cd done">🎯 Hoje é o dia${pExam ? ' da ' + E(pExam) : ' da prova'}! Boa sorte!</span>`;
+      else cdHtml = `<span class="greet-cd done">✓ ${pExam ? E(pExam) : 'Prova'} realizada</span>`;
+    }
+  }
+  const badgeTxt = pSpec
+    ? `🩺 Residente de ${E(pSpec)}${pInst ? ' · ' + E(pInst) : ''}`
+    : pInst
+      ? `🏥 Meta: ${E(pInst)}`
+      : '';
+  const greetHtml = `<section class="greet-bar">
+    <div class="greet-txt">
+      <h2>Olá, ${E(pTitle)}${pName ? ' ' + E(pName) : ''}</h2>
+      <div class="greet-pills">
+        ${badgeTxt
+          ? `<span class="greet-sub">${badgeTxt}</span>`
+          : `<button type="button" class="greet-sub empty-spec" data-a="open-account">🩺 Escolher especialidade da residência ›</button>`}
+        ${cdHtml}
+      </div>
+    </div>
+    <button type="button" class="greet-edit" data-a="open-account">Editar perfil</button>
+  </section>`;
+  return `${greetHtml}<section class="card hero grid">
     <div class="av-col">
       <div class="av">${avatar(si)}</div>
       <a class="av-ach-btn" href="#conquistas">${ICO.trophy} Ver conquistas</a>
@@ -3394,12 +3595,24 @@ if ('serviceWorker' in navigator) {
   const accEmail = $('#accEmail');
   const accSyncNow = $('#accSyncNow');
   const accSignOut = $('#accSignOut');
+  const profForm = $('#profForm');
+  const profTitleSeg = $('#profTitleSeg');
+  const profAvatarSeg = $('#profAvatarSeg');
+  const profName = $('#profName');
+  const profSpec = $('#profSpec');
+  const profSpecCustomWrap = $('#profSpecCustomWrap');
+  const profSpecCustom = $('#profSpecCustom');
+  const profInst = $('#profInst');
+  const profExamName = $('#profExamName');
+  const profExamDate = $('#profExamDate');
 
   let mode = 'signin';
   let fb = null;
   let currentUser = null;
   let pushTimer = null;
   let syncState = 'ok';
+  let selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
+  let selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
 
   function setMsg(text, kind) {
     if (!msgEl) return;
@@ -3421,6 +3634,49 @@ if ('serviceWorker' in navigator) {
     if (dot) dot.className = 'sync-dot' + (st === 'saving' ? ' saving' : st === 'err' ? ' err' : '');
   }
 
+  function getFallbackName() {
+    if (!currentUser) return '';
+    const raw = (currentUser.displayName || (currentUser.email ? currentUser.email.split('@')[0] : '')).trim();
+    return raw ? raw.split(' ')[0] : '';
+  }
+
+  function populateProfileForm() {
+    selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
+    selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
+    if (profTitleSeg) {
+      profTitleSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.title === selectedTitle));
+    }
+    if (profAvatarSeg) {
+      profAvatarSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.av === selectedAvatar));
+    }
+    if (profName) profName.value = (PROFILE && PROFILE.name) || getFallbackName();
+    if (profInst) profInst.value = (PROFILE && PROFILE.institution) || '';
+    if (profExamName) profExamName.value = (PROFILE && PROFILE.examName) || '';
+    if (profExamDate) profExamDate.value = (PROFILE && PROFILE.examDate) || '';
+    const specVal = (PROFILE && PROFILE.specialty) || '';
+    if (profSpec) {
+      const hasOpt = Array.from(profSpec.options).some(o => o.value === specVal && o.value !== '__custom__');
+      if (!specVal) {
+        profSpec.value = '';
+        if (profSpecCustomWrap) profSpecCustomWrap.style.display = 'none';
+        if (profSpecCustom) profSpecCustom.value = '';
+      } else if (hasOpt) {
+        profSpec.value = specVal;
+        if (profSpecCustomWrap) profSpecCustomWrap.style.display = 'none';
+        if (profSpecCustom) profSpecCustom.value = '';
+      } else {
+        profSpec.value = '__custom__';
+        if (profSpecCustomWrap) profSpecCustomWrap.style.display = 'block';
+        if (profSpecCustom) profSpecCustom.value = specVal;
+      }
+    }
+  }
+
+  function openAccountModal() {
+    populateProfileForm();
+    if (accModal) accModal.style.display = 'grid';
+  }
+
   function updateUserUI(u) {
     if (!u) {
       if (userBtn) userBtn.style.display = 'none';
@@ -3429,14 +3685,15 @@ if ('serviceWorker' in navigator) {
       return;
     }
     if (gate) gate.classList.add('hidden');
-    const displayName = (u.displayName || (u.email ? u.email.split('@')[0] : 'Aluno')).trim();
+    const chosenName = ((PROFILE && PROFILE.name) || '').trim();
+    const displayName = chosenName || (u.displayName || (u.email ? u.email.split('@')[0] : 'Aluno')).trim();
     const firstName = displayName.split(' ')[0];
     const initials = displayName.slice(0, 2).toUpperCase();
     if (userBtn) {
       userBtn.style.display = 'inline-flex';
       userBtn.innerHTML = `<span class="user-av">${u.photoURL ? `<img src="${E(u.photoURL)}" alt="">` : E(initials)}</span><span class="user-nm">${E(firstName)}</span><span class="sync-dot ${syncState === 'saving' ? 'saving' : syncState === 'err' ? 'err' : ''}"></span>`;
     }
-    if (accTitle) accTitle.textContent = displayName;
+    if (accTitle) accTitle.textContent = ((PROFILE && PROFILE.title) || 'Dr(a).') + ' ' + displayName;
     if (accEmail) accEmail.textContent = u.email || '';
   }
 
@@ -3473,7 +3730,16 @@ if ('serviceWorker' in navigator) {
     try {
       const ref = fb.doc(fb.db, 'users', currentUser.uid);
       await fb.setDoc(ref, {
-        profile: { name: currentUser.displayName || '', email: currentUser.email || '' },
+        profile: {
+          title: (PROFILE && PROFILE.title) || 'Dr(a).',
+          name: (PROFILE && PROFILE.name) || currentUser.displayName || '',
+          specialty: (PROFILE && PROFILE.specialty) || '',
+          institution: (PROFILE && PROFILE.institution) || '',
+          examName: (PROFILE && PROFILE.examName) || '',
+          examDate: (PROFILE && PROFILE.examDate) || '',
+          avatarStyle: (PROFILE && PROFILE.avatarStyle) || 'n',
+          email: currentUser.email || ''
+        },
         plan: S,
         questoes: QS,
         resumos: RES_DONE,
@@ -3493,6 +3759,19 @@ if ('serviceWorker' in navigator) {
       const snap = await fb.getDoc(ref);
       if (snap.exists()) {
         const d = snap.data() || {};
+        if (d.profile && typeof d.profile === 'object') {
+          PROFILE = {
+            title: d.profile.title || PROFILE.title || 'Dr(a).',
+            name: d.profile.name || PROFILE.name || '',
+            specialty: d.profile.specialty || '',
+            institution: d.profile.institution || '',
+            examName: d.profile.examName || '',
+            examDate: d.profile.examDate || '',
+            avatarStyle: d.profile.avatarStyle || PROFILE.avatarStyle || 'n'
+          };
+          try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {}
+          updateUserUI(u);
+        }
         if (d.plan && Array.isArray(d.plan.areas)) {
           S = d.plan;
           ensureResumosTopics();
@@ -3580,7 +3859,53 @@ if ('serviceWorker' in navigator) {
     } finally { setBusy(false); }
   });
 
-  if (userBtn) userBtn.addEventListener('click', () => { if (accModal) accModal.style.display = 'grid'; });
+  if (profTitleSeg) profTitleSeg.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-title]');
+    if (!btn) return;
+    selectedTitle = btn.dataset.title;
+    profTitleSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  });
+  if (profAvatarSeg) profAvatarSeg.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-av]');
+    if (!btn) return;
+    selectedAvatar = btn.dataset.av;
+    profAvatarSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  });
+  if (profSpec) profSpec.addEventListener('change', () => {
+    const isCustom = profSpec.value === '__custom__';
+    if (profSpecCustomWrap) profSpecCustomWrap.style.display = isCustom ? 'block' : 'none';
+    if (isCustom && profSpecCustom) profSpecCustom.focus();
+  });
+  if (profForm) profForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nameVal = (profName ? profName.value : '').trim();
+    const specVal = profSpec && profSpec.value === '__custom__'
+      ? (profSpecCustom ? profSpecCustom.value : '').trim()
+      : (profSpec ? profSpec.value : '').trim();
+    const instVal = (profInst ? profInst.value : '').trim();
+    const examNameVal = (profExamName ? profExamName.value : '').trim();
+    const examDateVal = (profExamDate ? profExamDate.value : '').trim();
+    PROFILE = {
+      title: selectedTitle || 'Dr(a).',
+      name: nameVal,
+      specialty: specVal,
+      institution: instVal,
+      examName: examNameVal,
+      examDate: examDateVal,
+      avatarStyle: selectedAvatar || 'n'
+    };
+    saveProfile();
+    if (currentUser) updateUserUI(currentUser);
+    render();
+    if (accModal) accModal.style.display = 'none';
+    await pushToCloud();
+    toast('Perfil atualizado e sincronizado!');
+  });
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-a="open-account"]')) openAccountModal();
+  });
+  if (userBtn) userBtn.addEventListener('click', openAccountModal);
   if (accClose) accClose.addEventListener('click', () => { if (accModal) accModal.style.display = 'none'; });
   if (accModal) accModal.addEventListener('click', e => { if (e.target === accModal) accModal.style.display = 'none'; });
   if (accSyncNow) accSyncNow.addEventListener('click', async () => {
@@ -3601,9 +3926,11 @@ if ('serviceWorker' in navigator) {
       fb.onAuthStateChanged(fb.auth, async user => {
         currentUser = user || null;
         updateUserUI(currentUser);
+        render();
         if (currentUser) await pullFromCloud(currentUser);
       });
     },
+    getFallbackName: getFallbackName,
     schedulePush: function () {
       if (!fb || !currentUser) return;
       setSyncState('saving');
@@ -3613,38 +3940,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
