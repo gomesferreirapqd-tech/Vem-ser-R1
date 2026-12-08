@@ -10,17 +10,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -283,12 +272,37 @@
     }
     .hero > * { position: relative; z-index: 1; }
 
+    .av-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
     .av {
       width: 190px;
       display: grid;
       place-items: end center;
       position: relative;
     }
+    .av-ach-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .av-ach-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .av-ach-btn svg { width: 14px; height: 14px; color: #F7D774; }
     .av::before {
       content: "";
       position: absolute;
@@ -1319,7 +1333,7 @@ try { QS = JSON.parse(localStorage.getItem('vemserr1_questoes_v1')); } catch (e)
 if (!QS || !QS.answers) QS = { answers: {}, strikes: {}, favs: {} };
 const saveQS = () => { try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {} };
 let QF = { q: '', mq: '', gq: '', s: 'all', mode: 'list', idx: 0 };
-let RF = { q: '', s: 'all' };
+let RF = { q: '', s: 'all', a: 'all' };
 let RES_DONE = {};
 try { RES_DONE = JSON.parse(localStorage.getItem('vemserr1_resumos_v1')) || {}; } catch (e) { RES_DONE = {}; }
 const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} };
@@ -1804,7 +1818,10 @@ function dash() {
   const td = (S.pl[TD] || []).filter(x => M[x]), wd = td.filter(x => mk(x).c).length;
   const xpPct = nx ? pc(P - sg[0], nx[0] - sg[0]) : 100;
   return `<section class="card hero grid">
-    <div class="av">${avatar(si)}</div>
+    <div class="av-col">
+      <div class="av">${avatar(si)}</div>
+      <a class="av-ach-btn" href="#conquistas">${ICO.trophy} Ver conquistas</a>
+    </div>
     <div>
       <div class="lv-pill">${ICO.spark} Nível ${si + 1} de ${ST.length}</div>
       <h1>${sg[1]}</h1>
@@ -2150,9 +2167,11 @@ function questoesView(sub) {
 }
 
 function resumosListView() {
+  const areas = [...new Set(RESUMOS.map(r => r.area))].sort(cmpPt);
   const qNorm = RF.q.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const list = RESUMOS.filter(r => {
     const done = !!RES_DONE[r.slug];
+    if (RF.a !== 'all' && r.area !== RF.a) return false;
     if (RF.s === 'done' && !done) return false;
     if (RF.s === 'todo' && done) return false;
     if (qNorm) {
@@ -2162,16 +2181,21 @@ function resumosListView() {
     return true;
   });
   const doneCount = RESUMOS.filter(r => RES_DONE[r.slug]).length;
+  const pct = pc(doneCount, RESUMOS.length);
   return `<div class="bar2">
-    <div class="nv"><a href="#painel">‹ Painel</a></div>
     <div>
-      <h1>Pesquisar Resumo</h1>
-      <small style="color:var(--mut)">${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo disponível' : 'resumos disponíveis'} · ${doneCount} concluído${doneCount === 1 ? '' : 's'}</small>
+      <h1>Resumos</h1>
+      <small style="color:var(--mut)">${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo disponível' : 'resumos disponíveis'} · ${doneCount} lido${doneCount === 1 ? '' : 's'} (${pct}%)</small>
     </div>
   </div>
+  <div style="margin-bottom:16px">${bar(pct, doneCount && doneCount === RESUMOS.length ? 'ok' : '')}</div>
   <div class="flt">
     <input type="text" id="rsq" value="${E(RF.q)}" placeholder="Buscar resumo por matéria, especialidade ou tema (ex.: Trauma, Choque, ATLS)..." aria-label="Buscar resumo">
     ${RF.q.trim() ? `<button class="btn g" data-a="rclear">Limpar</button>` : ''}
+    <select data-a="rfa" aria-label="Filtrar por especialidade" style="flex:0 1 210px;width:auto">
+      <option value="all" ${RF.a === 'all' ? 'selected' : ''}>Todas especialidades</option>
+      ${areas.map(a => `<option value="${E(a)}" ${RF.a === a ? 'selected' : ''}>${E(a)}</option>`).join('')}
+    </select>
     <div class="seg">${[['all', 'Todos'], ['todo', 'Não lidos'], ['done', 'Concluídos']].map(x => `<button class="${RF.s === x[0] ? 'on' : ''}" data-a="rfs" data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
   </div>
   ${list.length ? `<section class="grid spec">${list.map((r, idx) => {
@@ -2353,10 +2377,10 @@ function render() {
   if (m || h == 'semana') { k = 'semana'; html = week(m ? +m[1] : CUR + 1); }
   else if (h.startsWith('especialidades')) { k = 'especialidades'; html = esp(h.slice(15)); }
   else if (h.startsWith('questoes')) { k = 'questoes'; html = questoesView(h.slice(9)); }
-  else if (h == 'resumos') { k = 'painel'; html = resumosListView(); }
-  else if (h.startsWith('resumo-')) { k = 'especialidades'; html = resumoDetailView(h.slice(7)); }
+  else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
+  else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
-  else if (h == 'conquistas') { k = 'conquistas'; html = conquistas(); }
+  else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
@@ -2366,7 +2390,7 @@ function render() {
     ['especialidades', 'Especialidades', ''],
     ['questoes', 'Questões', ''],
     ['revisar', 'Revisar', revCount ? `<span class="nav-badge">${revCount}</span>` : ''],
-    ['conquistas', 'Conquistas', '']
+    ['resumos', 'Resumos', '']
   ];
   const nav = L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}${x[2]}</a>`).join('');
   $('#nt').innerHTML = nav;
@@ -2653,6 +2677,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const s = e.target;
   if (s.tagName != 'SELECT') return;
+  if (s.dataset.a == 'rfa') { RF.a = s.value; render(); return; }
   if (s.dataset.a == 'pa') PK[s.dataset.k] = s.value;
   else if (s.dataset.a == 'add' && s.value) (S.pl[s.dataset.k] = S.pl[s.dataset.k] || []).push(s.value);
   else return;
