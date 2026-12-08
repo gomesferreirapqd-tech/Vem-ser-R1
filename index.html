@@ -583,6 +583,7 @@
     }
     .tg button:hover { border-color: var(--line-strong); color: var(--ink); transform: translateY(-1px); }
     .tg button.on.v { background: var(--blue-soft); border-color: rgba(59, 155, 255, 0.5); color: var(--blue); }
+    .tg button.on.res { background: var(--blue-soft); border-color: rgba(59, 155, 255, 0.5); color: var(--blue); }
     .tg button.on.q { background: var(--vio-soft); border-color: rgba(139, 108, 255, 0.5); color: var(--vio); }
     .tg button.on.r { background: var(--warn2); border-color: rgba(245, 182, 66, 0.5); color: var(--warn); }
     .tg button.on.c { background: var(--ok); border-color: var(--ok); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28); }
@@ -659,6 +660,7 @@
       padding-top: 10px;
       border-top: 1px solid var(--line);
     }
+    .tcard .tg.has-res { grid-template-columns: repeat(2, 1fr); }
     .tcard .tg button { justify-content: center; padding: 7px 10px; border-radius: 11px; }
 
     /* Banco de Questões Styles */
@@ -732,6 +734,165 @@
     .rep-ctx { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; color: var(--mut); }
     .rep-ctx strong { color: var(--ink); }
     .rep-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+    /* Resumos */
+    .res-panel-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .res-panel-card:hover { transform: translateY(-2px); border-color: rgba(59, 155, 255, 0.45); box-shadow: var(--shadow-md); }
+    .res-panel-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .res-panel-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue-soft), var(--vio-soft));
+      border: 1px solid rgba(59, 155, 255, 0.25);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .res-panel-l b { display: block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; letter-spacing: -0.015em; }
+    .res-panel-l small { color: var(--mut); font-size: 0.84rem; }
+    .res-panel-cta {
+      padding: 8px 14px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .res-hero {
+      padding: 24px 26px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid var(--line-strong);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .res-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .res-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .res-tag.amrigs { background: var(--vio-soft); color: var(--vio); }
+    .res-tag.ok { background: var(--ok2); color: var(--ok); }
+    .res-done-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--card2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .res-done-btn:hover { border-color: var(--ok); color: var(--ok); }
+    .res-done-btn.on { background: var(--ok); border-color: var(--ok); color: #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3); }
+    .res-sec { margin-bottom: 16px; }
+    .res-sec h3 {
+      font-size: 1.08rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink);
+    }
+    .res-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .res-sec p { margin: 0 0 10px; color: var(--ink); font-size: 0.94rem; line-height: 1.62; }
+    .res-sec ul { margin: 0 0 10px; padding-left: 19px; display: grid; gap: 6px; }
+    .res-sec li { font-size: 0.93rem; line-height: 1.55; color: var(--ink); }
+    .res-sec li strong, .res-sec p strong { color: var(--ink); }
+    .res-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
+    .res-mini {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .res-mini b { display: block; font-size: 0.92rem; margin-bottom: 5px; color: var(--blue); }
+    .res-mini p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: var(--mut); }
+    .res-mini p strong { color: var(--ink); }
+    .res-box {
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin: 12px 0 4px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border: 1px solid var(--line);
+      background: var(--card2);
+    }
+    .res-box.warn { background: var(--warn2); border-color: rgba(245, 182, 66, 0.35); }
+    .res-box.bad { background: var(--bad2); border-color: rgba(240, 96, 93, 0.35); }
+    .res-box.ok { background: var(--ok2); border-color: rgba(16, 185, 129, 0.35); }
+    .res-box.info { background: var(--blue-soft); border-color: rgba(59, 155, 255, 0.32); }
+    .res-box b.box-t { display: block; margin-bottom: 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .res-box.warn b.box-t { color: var(--warn); }
+    .res-box.bad b.box-t { color: var(--bad); }
+    .res-box.ok b.box-t { color: var(--ok); }
+    .res-box.info b.box-t { color: var(--blue); }
+    .res-tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; border-radius: 14px; border: 1px solid var(--line); }
+    .res-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 520px; }
+    .res-tbl th, .res-tbl td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .res-tbl th { background: var(--card2); font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .res-tbl tr:last-child td { border-bottom: 0; }
+    .res-foot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-top: 6px;
+    }
+    @media (max-width: 720px) {
+      .res-grid-2 { grid-template-columns: 1fr; }
+      .res-panel-card { flex-direction: column; align-items: stretch; }
+      .res-panel-cta { text-align: center; }
+      .res-hero { padding: 18px 16px; }
+      .res-done-btn { width: 100%; justify-content: center; }
+    }
 
     .q-stem {
       font-size: 0.95rem;
@@ -1098,6 +1259,7 @@
 <div class="toast" id="ts" role="status"></div>
 
 <script src="qbank-data.js"></script>
+<script src="resumos-data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1118,7 +1280,8 @@ const ICO = {
   spark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
-  bellOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg>'
+  bellOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+  book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
 };
 
 const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"},{"id":"t216","n":"Complicações da cirrose"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
@@ -1131,8 +1294,124 @@ try { QS = JSON.parse(localStorage.getItem('vemserr1_questoes_v1')); } catch (e)
 if (!QS || !QS.answers) QS = { answers: {}, strikes: {}, favs: {} };
 const saveQS = () => { try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {} };
 let QF = { q: '', mq: '', gq: '', s: 'all', mode: 'list', idx: 0 };
+let RF = { q: '', s: 'all' };
+let RES_DONE = {};
+try { RES_DONE = JSON.parse(localStorage.getItem('vemserr1_resumos_v1')) || {}; } catch (e) { RES_DONE = {}; }
+const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} };
 let REPORT_MODAL = null;
 const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
+
+const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
+  {
+    slug: 'trauma-choque',
+    area: 'Cirurgia',
+    topic: 'Trauma - Choque',
+    title: 'Trauma – Choque',
+    exam: 'Foco AMRIGS',
+    subtitle: 'Conceito, classificação ATLS, focos hemorrágicos, PTM, ácido tranexâmico, hipotensão permissiva e situações especiais.',
+    keywords: 'choque hemorragico hipovolemico neurogenico obstrutivo distributivo cardiogenico atls ptm transfusao macica acido tranexamico crash-2 abc score shock index triade letal diamante letal hipotensao permissiva debito urinario',
+    html: `
+      <section class="card res-sec">
+        <h3><span class="res-num">1</span> Definição, Fisiopatologia e Classes de Choque no Trauma</h3>
+        <p><strong>Choque</strong> é a <strong>má perfusão tecidual generalizada</strong> que compromete a oferta de oxigênio e glicose às células, desviando o metabolismo para a via anaeróbia com produção de ácido lático (<strong>acidose metabólica + aumento do lactato</strong>). É a principal causa de morte evitável no politraumatizado.</p>
+        <div class="res-grid-2">
+          <div class="res-mini"><b>1. Hipovolêmico (Hemorrágico)</b><p>Redução do volume intravascular. <strong>Principal causa no trauma</strong>. Perfil: PVC baixa, DC baixo, RVS alta, SvO₂ baixa.</p></div>
+          <div class="res-mini"><b>2. Obstrutivo</b><p>Bloqueio mecânico ao enchimento cardíaco: <strong>pneumotórax hipertensivo</strong> e <strong>tamponamento cardíaco</strong>.</p></div>
+          <div class="res-mini"><b>3. Distributivo</b><p>Queda da RVS por vasodilatação: <strong>choque neurogênico</strong> (lesão medular alta) e <strong>choque séptico</strong>.</p></div>
+          <div class="res-mini"><b>4. Cardiogênico</b><p>Falha da bomba cardíaca: <strong>contusão miocárdica</strong> e <strong>IAM</strong> (coronariopatas, lesão direta ou cocaína).</p></div>
+        </div>
+        <div class="res-box info"><b class="box-t">Regra de ouro para a prova</b>Todo politraumatizado chocado é <strong>hemorrágico até prova em contrário</strong>. Lesões isoladas abaixo do diafragma quase sempre causam choque exclusivamente hemorrágico; estigmas <strong>acima do diafragma</strong> obrigam a considerar também causas não hemorrágicas (obstrutivo, neurogênico, cardiogênico).</div>
+      </section>
+
+      <section class="card res-sec">
+        <h3><span class="res-num">2</span> Causas Não Hemorrágicas que Caem na Prova</h3>
+        <ul>
+          <li><strong>Choque Neurogênico:</strong> lesão medular <strong>cervical ou torácica alta (acima de T6–T7)</strong> → perda do tônus simpático (parassimpático/vago preservado) → <strong>hipotensão + vasodilatação cutânea + bradicardia (ou ausência de taquicardia)</strong>. Conduta: iniciar <strong>1.000 mL de cristaloide</strong> (pode haver hipovolemia associada) e, se refratário, <strong>noradrenalina</strong>. <em>Atenção:</em> não confundir com <strong>choque medular</strong> (paralisia flácida, arreflexia e hipotonia abaixo da lesão por 24–48 h; o retorno do <strong>reflexo bulbocavernoso</strong> marca o fim do choque medular).</li>
+          <li><strong>Pneumotórax Hipertensivo (Obstrutivo):</strong> desvio do mediastino distorce veias cavas → queda abrupta do retorno venoso. <strong>Diagnóstico clínico</strong> (nunca esperar RX): MV abolido + hipertimpanismo + turgência jugular + desvio contralateral da traqueia. Conduta imediata: <strong>descompressão digital ou toracocentese com agulha no 5º EIC</strong> (entre LAA e LAM), seguida de <strong>drenagem torácica em selo d'água</strong>.</li>
+          <li><strong>Tamponamento Cardíaco (Obstrutivo):</strong> mais comum em ferimentos penetrantes na <strong>Zona de Ziedler</strong>. <strong>Tríade de Beck</strong> (hipofonese de bulhas + turgência jugular + hipotensão) aparece completa apenas na minoria. Conduta: <strong>toracotomia de emergência</strong> (pericardiocentese somente se instável sem cirurgia imediata).</li>
+          <li><strong>Choque Séptico:</strong> incomum na admissão; pensar em infecção prévia ou trauma penetrante abdominal com horas de evolução. Na fase inicial pode cursar com <strong>extremidades quentes</strong> e aumento da pressão de pulso.</li>
+        </ul>
+      </section>
+
+      <section class="card res-sec">
+        <h3><span class="res-num">3</span> Choque Hemorrágico: Focos e Controle Imediato</h3>
+        <p><strong>Hemorragia externa:</strong> a <strong>primeira e principal medida</strong> é a <strong>compressão direta</strong> do ferimento. O <strong>torniquete</strong> fica reservado a sangramentos graves de extremidades não controlados pela compressão. <strong>Nunca</strong> aplicar pinças hemostáticas ou ligaduras às cegas (risco de lesão nervosa e isquemia).</p>
+        <p><strong>Os 5 focos de hemorragia interna:</strong></p>
+        <ul>
+          <li><strong>Abdome:</strong> confirmar com <strong>FAST</strong> ou LPD na sala de trauma. <strong>Instável + FAST positivo = laparotomia exploradora imediata</strong>. <strong>Tomografia é contraindicada em paciente instável.</strong></li>
+          <li><strong>Retroperitônio:</strong> equimose em flancos sugere sangramento; FAST e LPD frequentemente não detectam sangramento retroperitoneal isolado.</li>
+          <li><strong>Tórax:</strong> hemotórax (MV diminuído + macicez à percussão).</li>
+          <li><strong>Pelve:</strong> sangramento potencialmente letal. Conduta imediata na avaliação primária: estabilização com <strong>lençol ou cinta pélvica na altura dos trocânteres maiores</strong> (com rotação interna dos MMII).</li>
+          <li><strong>Ossos longos:</strong> tíbia/úmero perdem até <strong>750 mL</strong>; fêmur até <strong>1.500 mL</strong>. Controle inicial com redução e imobilização (tala/tração).</li>
+        </ul>
+      </section>
+
+      <section class="card res-sec">
+        <h3><span class="res-num">4</span> Reconhecimento Clínico e Classificação (ATLS)</h3>
+        <div class="res-box warn"><b class="box-t">Sinais Precoces × Sinais Tardios (Clássico de Prova)</b><strong>Precoces:</strong> taquicardia (adulto &gt;100, adolescente &gt;120, pré-escolar &gt;140, &lt;1 ano &gt;160 bpm), vasoconstrição/palidez cutânea e <strong>redução da pressão de pulso</strong> (PAS − PAD &lt; 30 mmHg).<br><strong>Tardios:</strong> <strong>hipotensão arterial</strong> e alteração do nível de consciência só surgem após perda de <strong>&gt; 30% da volemia</strong>.<br><strong>Pegadinha:</strong> <strong>Hb e Ht iniciais normais NÃO descartam choque hemorrágico</strong> (só caem após hemodiluição). Avaliar <strong>Base Deficit</strong> e <strong>lactato</strong> na gasometria.</div>
+        <p style="margin-top:12px"><strong>Classificação clássica em 4 classes (ATLS 9ª/10ª ed. — muito cobrada na AMRIGS):</strong></p>
+        <div class="res-tbl-wrap">
+          <table class="res-tbl">
+            <thead><tr><th>Parâmetro</th><th>Classe I</th><th>Classe II</th><th>Classe III</th><th>Classe IV</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Perda (mL / %)</strong></td><td>Até 750 mL (&lt;15%)</td><td>750–1.500 mL (15–30%)</td><td>1.500–2.000 mL (31–40%)</td><td>&gt; 2.000 mL (&gt;40%)</td></tr>
+              <tr><td><strong>FC (bpm)</strong></td><td>&lt; 100</td><td>100–120</td><td>120–140</td><td>&gt; 140</td></tr>
+              <tr><td><strong>PA sistólica</strong></td><td>Normal</td><td>Normal</td><td><strong>Diminuída</strong></td><td><strong>Diminuída</strong></td></tr>
+              <tr><td><strong>Pressão de pulso</strong></td><td>Normal</td><td><strong>Diminuída</strong></td><td>Diminuída</td><td>Diminuída</td></tr>
+              <tr><td><strong>FR (irpm)</strong></td><td>14–20</td><td>20–30</td><td>30–40</td><td>&gt; 35</td></tr>
+              <tr><td><strong>Débito urinário</strong></td><td>&gt; 30 mL/h</td><td>20–30 mL/h</td><td>5–15 mL/h</td><td>Mínimo / ausente</td></tr>
+              <tr><td><strong>Consciência</strong></td><td>Levemente ansioso</td><td>Moderadamente ansioso</td><td>Ansioso / confuso</td><td>Confuso / letárgico</td></tr>
+              <tr><td><strong>Reposição</strong></td><td>Cristaloide</td><td>Cristaloide</td><td>Cristaloide + sangue</td><td><strong>PTM imediato</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Atualização ATLS 11ª edição (Leve / Moderada / Grave):</strong> enfatiza <strong>Base Deficit</strong> (0 a −2 | −2 a −6 | −6 a −10 | ≤ −10 mEq/L) e liberação ainda mais precoce de <strong>sangue total / hemoderivados</strong> já na hemorragia moderada e grave.</p>
+      </section>
+
+      <section class="card res-sec">
+        <h3><span class="res-num">5</span> Manejo na Etapa C, Hemoderivados, PTM e Ácido Tranexâmico</h3>
+        <ul>
+          <li><strong>Ordem XABCDE:</strong> controle de hemorragia exsanguinante (X) → via aérea + coluna cervical (A) → ventilação (B) → circulação (C) → neurológico (D) → exposição/hipotermia (E).</li>
+          <li><strong>Acesso vascular:</strong> em adultos, <strong>2 acessos periféricos calibrosos (≥ 16G–18G)</strong>; se falhar, alternativa preferencial é <strong>intraósseo</strong> (úmero proximal ou tíbia), central ou dissecção (safena magna). Em <strong>crianças</strong>, ordem obrigatória: <strong>1º periférico → 2º intraósseo</strong> (tíbia proximal/fêmur distal) → <strong>3º central femoral → 4º dissecção</strong>. Coletar tipagem, prova cruzada, teste de gravidez e gasometria com lactato.</li>
+          <li><strong>Reposição inicial:</strong> priorizar hemoderivados precocemente (preferencialmente sangue total) quando disponíveis; enquanto aguarda, <strong>1.000 mL de cristaloide isotônico aquecido a 39 °C</strong> (preferência <strong>Ringer Lactato</strong>). Em crianças: <strong>20 mL/kg</strong> de cristaloide; se sem resposta, <strong>10 mL/kg de hemácias</strong>. <strong>Coloides (albumina) são contraindicados</strong> no trauma agudo.</li>
+        </ul>
+        <div class="res-tbl-wrap">
+          <table class="res-tbl">
+            <thead><tr><th>Padrão de Resposta</th><th>Sinais Vitais</th><th>Sangue / Tipo</th><th>Cirurgia</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rápida</strong></td><td>Normalizam</td><td>Baixa · Tipo-específico + prova cruzada</td><td>Possível</td></tr>
+              <tr><td><strong>Transitória</strong></td><td>Melhora temporária</td><td>Moderada/alta · Tipo-específico (considerar PTM)</td><td><strong>Provável</strong></td></tr>
+              <tr><td><strong>Mínima / Ausente</strong></td><td>Mantêm-se alterados</td><td>Imediata · <strong>O− + plasma AB</strong> (<strong>PTM</strong>)</td><td><strong>Extremamente alta</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Protocolo de Transfusão Maciça (PTM):</strong> definido como <strong>&gt; 10 CH em 24 h</strong> ou <strong>≥ 4 CH em 1 h</strong>. Realizar <strong>reanimação hemostática balanceada 1:1:1</strong> (CH : PFC : Plaquetas) ou sangue total — <strong>nunca aguardar exames laboratoriais</strong> para iniciar. Indicações: choque grave/Classe IV, resposta transitória/ausente ou <strong>ABC Score ≥ 2 pontos</strong> (<em>trauma penetrante de tronco, FAST+, PAS ≤ 90 mmHg, FC ≥ 120 bpm</em> — 1 ponto cada). <strong>Shock Index (FC/PAS):</strong> normal 0,5–0,7; valores elevados (&gt; 0,9–1,0) predizem PTM e mortalidade.</li>
+          <li><strong>Ácido Tranexâmico (Estudo CRASH-2):</strong> antifibrinolítico (bloqueia ativação do plasminogênio em plasmina) que <strong>reduz mortalidade por sangramento sem aumentar eventos tromboembólicos</strong>. Indicação: <strong>até 3 horas após o trauma</strong> se FC &gt; 110 bpm ou PAS &lt; 90 mmHg. Dose: <strong>1 g IV em 10 min + 1 g IV em 8 h</strong>.</li>
+          <li><strong>Hipotensão Permissiva:</strong> infusão restritiva mantendo PAS suficiente (<strong>≥ 70–90 mmHg</strong>) até controle cirúrgico para evitar rompimento de coágulos (<em>pop the clot</em>) e coagulopatia dilucional. Melhor indicação: <strong>trauma penetrante de tronco</strong>. <strong>Contraindicada no TCE</strong> (reduz perfusão cerebral) e mal tolerada em idosos.</li>
+          <li><strong>Tríade Letal / Diamante Letal e Controle de Danos:</strong> <strong>Acidose + Hipotermia + Coagulopatia</strong> (+ <strong>Hipocalcemia</strong> pelo citrato das bolsas = <strong>Diamante Letal</strong>). Na transfusão maciça, monitorar especialmente <strong>cálcio (hipocalcemia) e potássio (hipercalemia)</strong>. Aquecer fluidos a <strong>39 °C</strong> (hemácias somente em aquecedor de alto fluxo). <strong>TEG/ROTEM</strong> guiam transfusão em minutos. No paciente <em>in extremis</em>, fazer <strong>Cirurgia de Controle de Danos</strong> (empacotamento hepático, controle rápido de sangramento/contaminação, fechamento de cotos e peritoneostomia — sem anastomoses definitivas).</li>
+        </ul>
+      </section>
+
+      <section class="card res-sec">
+        <h3><span class="res-num">6</span> Medidas Auxiliares na Etapa C e Situações Especiais</h3>
+        <div class="res-grid-2">
+          <div class="res-mini"><b>Sonda Vesical de Demora (SVD)</b><p><strong>Débito urinário</strong> é o indicador mais fidedigno de perfusão tecidual: <strong>0,5 mL/kg/h</strong> (adulto), <strong>1 mL/kg/h</strong> (criança &gt;1 ano), <strong>2 mL/kg/h</strong> (&lt;1 ano).<br><strong>Contraindicada</strong> se suspeita de lesão uretral: sangue no meato, equimose perineal/escrotal (fazer uretrografia retrógrada apenas se estável).</p></div>
+          <div class="res-mini"><b>Sonda Gástrica (SNG / SOG)</b><p>Promove descompressão gástrica e identifica sangramento digestivo.<br><strong>SNG contraindicada</strong> na <strong>fratura de base de crânio</strong> (sinal de Battle, sinal do guaxinim, hemotímpano/otorragia, liquórreia) → passar por via <strong>orogástrica</strong>.</p></div>
+        </div>
+        <div class="res-box bad"><b class="box-t">6 Situações Especiais que Mascaram ou Agravam o Choque</b><strong>Idosos:</strong> menor reserva adrenérgica e maior risco de isquemia orgânica. · <strong>Crianças e Atletas:</strong> grande reserva fisiológica → mantêm PA normal até descompensação súbita e grave (atletas podem ter FC basal ~50 bpm). · <strong>Gestantes:</strong> hipervolemia fisiológica retarda sinais maternos, mas o <strong>feto sofre precocemente</strong>. · <strong>Medicações:</strong> betabloqueadores bloqueiam taquicardia; anticoagulantes/antiagregantes agravam sangramento. · <strong>Hipotermia:</strong> gera coagulopatia e refratariedade à reposição. · <strong>Marca-passo:</strong> impede taquicardia compensatória.</div>
+      </section>
+    `
+  }
+];
+
+function findResumoTarget(areaName, topicName) {
+  const nA = _normQ(areaName), nT = _normQ(topicName);
+  return RESUMOS.find(r => {
+    const rA = _normQ(r.area), rT = _normQ(r.topic);
+    return (rA === nA || rA.includes(nA) || nA.includes(rA)) && (rT === nT || rT.includes(nT) || nT.includes(rT));
+  }) || null;
+}
 
 const _normQ = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
   .replace(/\bhipertensao arterial sistemica\b/g, "has hipertensao arterial sistemica")
@@ -1257,6 +1536,17 @@ const _hepArea = S.areas.find(a => _normQ(a.name) === 'hepatologia');
 if (_hepArea && !_hepArea.topics.some(t => _normQ(t.n).includes('complicacoes da cirrose'))) {
   _hepArea.topics.push({ id: 't216', n: 'Complicações da cirrose' });
 }
+RESUMOS.forEach(r => {
+  const nA = _normQ(r.area);
+  const area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
+  if (!area) return;
+  const nT = _normQ(r.topic);
+  const exists = area.topics.some(t => {
+    const nt = _normQ(t.n);
+    return nt === nT || nt.includes(nT) || nT.includes(nt) || t.id === 'res_' + r.slug;
+  });
+  if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
+});
 sortAlpha();
 const save = () => { sortAlpha(); try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} };
 function applyTheme(t) {
@@ -1376,7 +1666,9 @@ const tg = id => `<div class="tg">${TG.map(f => `<button class="${f[0]} ${mk(id)
 const tgEsp = (id, areaName, topicName) => {
   const target = findQBankTarget(areaName, topicName);
   const hasDoneQ = target.mat && target.mat.questions.some(q => QS.answers[q.id]);
-  return `<div class="tg">${TG.filter(f => f[0] !== "v").map(f => {
+  const res = findResumoTarget(areaName, topicName);
+  const resBtn = res ? `<button class="res ${RES_DONE[res.slug] ? "on" : ""}" data-a="gores" data-slug="${res.slug}" title="Abrir resumo de ${E(res.title)}">${ICO.book}Resumo</button>` : "";
+  return `<div class="tg ${res ? "has-res" : ""}">${resBtn}${TG.filter(f => f[0] !== "v").map(f => {
     if (f[0] === "q") {
       return `<button class="q ${(mk(id).q || hasDoneQ) ? "on" : ""}" data-a="goq" data-route="${target.route}" title="Ir para questões de ${E(target.mat ? target.mat.name : areaName)}">${f[2]}${f[1]}</button>`;
     }
@@ -1509,9 +1801,9 @@ function dash() {
       <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${pc(C, L.length)}%</span></div>
       <div><b>${C}<small> / ${L.length}</small></b><small>matérias concluídas</small></div>
     </div>
-    <a class="card kpi c" href="#conquistas">
-      <div class="kpi-top"><span class="kpi-ico">${ICO.trophy}</span><span class="kpi-tag">Ver evolução ›</span></div>
-      <div><b>${P}</b><small>pontos acumulados</small></div>
+    <a class="card kpi c" href="#resumos">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.book}</span><span class="kpi-tag">Abrir buscador ›</span></div>
+      <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Pesquisar resumo</b><small>${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo' : 'resumos'} · ${RESUMOS.filter(r => RES_DONE[r.slug]).length} concluído${RESUMOS.filter(r => RES_DONE[r.slug]).length === 1 ? '' : 's'}</small></div>
     </a>
     <div class="card kpi b" role="button" tabindex="0" data-a="open-study" style="cursor:pointer">
       <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">Saiba mais ›</span></div>
@@ -1832,6 +2124,75 @@ function questoesView(sub) {
   ${bodyHtml}`;
 }
 
+function resumosListView() {
+  const qNorm = RF.q.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const list = RESUMOS.filter(r => {
+    const done = !!RES_DONE[r.slug];
+    if (RF.s === 'done' && !done) return false;
+    if (RF.s === 'todo' && done) return false;
+    if (qNorm) {
+      const hay = (r.title + ' ' + r.area + ' ' + r.topic + ' ' + r.subtitle + ' ' + (r.keywords || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      if (!hay.includes(qNorm)) return false;
+    }
+    return true;
+  });
+  const doneCount = RESUMOS.filter(r => RES_DONE[r.slug]).length;
+  return `<div class="bar2">
+    <div class="nv"><a href="#painel">‹ Painel</a></div>
+    <div>
+      <h1>Pesquisar Resumo</h1>
+      <small style="color:var(--mut)">${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo disponível' : 'resumos disponíveis'} · ${doneCount} concluído${doneCount === 1 ? '' : 's'}</small>
+    </div>
+  </div>
+  <div class="flt">
+    <input type="text" id="rsq" value="${E(RF.q)}" placeholder="Buscar resumo por matéria, especialidade ou tema (ex.: Trauma, Choque, ATLS)..." aria-label="Buscar resumo">
+    ${RF.q.trim() ? `<button class="btn g" data-a="rclear">Limpar</button>` : ''}
+    <div class="seg">${[['all', 'Todos'], ['todo', 'Não lidos'], ['done', 'Concluídos']].map(x => `<button class="${RF.s === x[0] ? 'on' : ''}" data-a="rfs" data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
+  </div>
+  ${list.length ? `<section class="grid spec">${list.map((r, idx) => {
+    const done = !!RES_DONE[r.slug];
+    return `<a class="card" style="--h:${qHue(idx)}" href="#resumo-${r.slug}">
+      <div class="r">
+        <span class="spec-title"><i class="spec-dot"></i>${E(r.title)}</span>
+        <span class="spec-pct ${done ? 'done' : ''}">${done ? '✓ Lido' : 'Ler'}</span>
+      </div>
+      <p style="margin:0;color:var(--mut);font-size:0.84rem;line-height:1.45">${E(r.subtitle)}</p>
+      <div class="spec-ft"><span><b>${E(r.area)}</b> · ${E(r.exam)}</span><span>Abrir resumo ›</span></div>
+    </a>`;
+  }).join('')}</section>` : `<section class="card"><p class="empty">Nenhum resumo encontrado para os filtros atuais.</p></section>`}`;
+}
+
+function resumoDetailView(slug) {
+  const r = RESUMOS.find(x => x.slug === slug);
+  if (!r) return resumosListView();
+  const done = !!RES_DONE[r.slug];
+  const areaObj = S.areas.find(a => _normQ(a.name) === _normQ(r.area));
+  const backEsp = areaObj ? '#especialidades-' + areaObj.id : '#especialidades';
+  return `<div class="bar2">
+    <div class="nv">
+      <a href="${backEsp}">‹ ${E(r.area)}</a>
+      <a href="#resumos">Pesquisar resumo</a>
+    </div>
+  </div>
+  <section class="res-hero">
+    <div>
+      <div class="res-hero-meta">
+        <span class="res-tag">${E(r.area)}</span>
+        <span class="res-tag amrigs">${E(r.exam)}</span>
+        ${done ? '<span class="res-tag ok">✓ Concluído</span>' : ''}
+      </div>
+      <h1 style="font-size:1.55rem;margin-bottom:6px">${E(r.title)}</h1>
+      <p style="margin:0;color:var(--mut);font-size:0.9rem;max-width:680px">${E(r.subtitle)}</p>
+    </div>
+    <button class="res-done-btn ${done ? 'on' : ''}" data-a="res-done" data-slug="${r.slug}" aria-pressed="${done}">${ICO.done}${done ? 'Resumo concluído' : 'Marcar como concluído'}</button>
+  </section>
+  ${r.html}
+  <div class="res-foot-bar">
+    <span style="color:var(--mut);font-size:0.88rem">${done ? 'Você já marcou este resumo como concluído.' : 'Terminou a leitura? Marque este resumo como concluído para acompanhar seu progresso.'}</span>
+    <button class="res-done-btn ${done ? 'on' : ''}" data-a="res-done" data-slug="${r.slug}" aria-pressed="${done}">${ICO.done}${done ? 'Resumo concluído' : 'Marcar como concluído'}</button>
+  </div>`;
+}
+
 function conquistas() {
   const P = nC() * 10, si = stage(P);
   return `<div class="bar2">
@@ -1967,6 +2328,8 @@ function render() {
   if (m || h == 'semana') { k = 'semana'; html = week(m ? +m[1] : CUR + 1); }
   else if (h.startsWith('especialidades')) { k = 'especialidades'; html = esp(h.slice(15)); }
   else if (h.startsWith('questoes')) { k = 'questoes'; html = questoesView(h.slice(9)); }
+  else if (h == 'resumos') { k = 'painel'; html = resumosListView(); }
+  else if (h.startsWith('resumo-')) { k = 'especialidades'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
   else if (h == 'conquistas') { k = 'conquistas'; html = conquistas(); }
   else html = dash();
@@ -2160,6 +2523,25 @@ document.addEventListener('click', e => {
     const i = $('#qgsq');
     if (i) i.focus();
     return;
+  } else if (a == 'gores') {
+    go('resumo-' + d.slug);
+    return;
+  } else if (a == 'res-done') {
+    RES_DONE[d.slug] = !RES_DONE[d.slug];
+    saveRes();
+    toast(RES_DONE[d.slug] ? 'Resumo marcado como concluído!' : 'Resumo desmarcado.');
+    render();
+    return;
+  } else if (a == 'rfs') {
+    RF.s = d.s;
+    render();
+    return;
+  } else if (a == 'rclear') {
+    RF.q = '';
+    render();
+    const i = $('#rsq');
+    if (i) i.focus();
+    return;
   } else if (a == 'open-report') {
     REPORT_MODAL = { spec: d.spec || '', mat: d.mat || '', qnum: d.qnum || '', qid: d.qid || '' };
     render();
@@ -2279,6 +2661,12 @@ document.addEventListener('input', e => {
     const i = $('#qgsq');
     i.focus();
     i.setSelectionRange(QF.gq.length, QF.gq.length);
+  } else if (e.target.id == 'rsq') {
+    RF.q = e.target.value;
+    render();
+    const i = $('#rsq');
+    i.focus();
+    i.setSelectionRange(RF.q.length, RF.q.length);
   }
 });
 
