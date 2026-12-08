@@ -10,17 +10,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1502,6 +1491,217 @@
         transform: none !important;
       }
     }
+
+    /* Login Obrigatório & Conta na Nuvem */
+    .user-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      height: 40px;
+      padding: 0 11px 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+      max-width: 170px;
+    }
+    .user-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .user-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(115deg, var(--blue), var(--vio));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .user-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .user-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+    .sync-dot.saving { background: var(--warn); }
+    .sync-dot.err { background: var(--bad); }
+    @media (max-width: 720px) {
+      .user-btn { padding: 0 8px 0 6px; }
+      .user-nm { display: none; }
+    }
+    #authGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(85% 65% at 50% 18%, rgba(28, 72, 160, 0.52) 0%, rgba(11, 23, 52, 0.7) 48%, #060911 100%),
+        #060911;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    #authGate.hidden { display: none; }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(13, 19, 33, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      color: #F1F5FD;
+    }
+    .auth-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .auth-logo { width: 64px; height: 64px; margin-bottom: 10px; filter: drop-shadow(0 8px 20px rgba(59, 155, 255, 0.35)); }
+    .auth-logo img, .auth-logo svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .auth-brand h2 {
+      margin: 0;
+      display: block;
+      font: 800 1.65rem/1.1 "Plus Jakarta Sans", sans-serif;
+      font-style: italic;
+      background: linear-gradient(115deg, #B8E6FF 0%, #6FB8FF 48%, #6C7CFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .auth-brand p { margin: 6px 0 0; font-size: 0.88rem; color: #9BB0D4; }
+    .auth-google {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .auth-google:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36); }
+    .auth-google:disabled { opacity: 0.55; cursor: not-allowed; }
+    .auth-div {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: #6B7FA3;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .auth-div::before, .auth-div::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1); }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .auth-tabs button {
+      border: 0;
+      background: transparent;
+      color: #8A99B8;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      transition: all 0.16s ease;
+    }
+    .auth-tabs button.on { background: linear-gradient(115deg, #3B9BFF, #8B6CFF); color: #fff; }
+    .auth-form { display: grid; gap: 11px; }
+    .auth-form label { display: block; font-size: 0.78rem; font-weight: 600; color: #9BB0D4; margin-bottom: 4px; }
+    .auth-form input {
+      width: 100%;
+      background: #141D30;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #F1F5FD;
+      font-size: 16px;
+    }
+    .auth-form input:focus { outline: none; border-color: #3B9BFF; box-shadow: 0 0 0 3px rgba(59, 155, 255, 0.2); }
+    .auth-submit {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 4px;
+      background: linear-gradient(115deg, #3B9BFF, #8B6CFF);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(59, 155, 255, 0.3);
+    }
+    .auth-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+    .auth-reset {
+      border: 0;
+      background: transparent;
+      color: #6FB8FF;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 0;
+      margin-top: 2px;
+      text-align: center;
+      width: 100%;
+    }
+    .auth-reset:hover { text-decoration: underline; }
+    .auth-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .auth-msg.err { display: block; background: rgba(240, 96, 93, 0.16); border: 1px solid rgba(240, 96, 93, 0.38); color: #FF9A98; }
+    .auth-msg.ok { display: block; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.38); color: #6EE7B7; }
+    .auth-msg.info { display: block; background: rgba(59, 155, 255, 0.16); border: 1px solid rgba(59, 155, 255, 0.35); color: #9BD1FF; }
+    .auth-foot { margin-top: 14px; text-align: center; font-size: 0.76rem; color: #6B7FA3; }
+    .acc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--ok2);
+      color: var(--ok);
+      margin-bottom: 14px;
+    }
+    .acc-status.saving { background: var(--warn2); color: var(--warn); }
+    .acc-status.err { background: var(--bad2); color: var(--bad); }
+    .acc-actions { display: grid; gap: 9px; margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -1656,11 +1856,64 @@
     <nav class="top" id="nt"></nav>
     <button class="th" id="notifBtn" data-a="notif" aria-label="Ativar notificações divertidas" title="Notificações de meta diária"></button>
     <button class="th" id="themeBtn" data-a="theme" aria-label="Alternar tema claro ou escuro" title="Alternar tema"></button>
+    <button class="user-btn" id="userBtn" style="display:none" aria-label="Minha conta" title="Conta e sincronização na nuvem"></button>
   </div>
 </header>
 <main id="app"></main>
 <nav class="bot" id="nb"></nav>
 <div class="toast" id="ts" role="status"></div>
+
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="auth-logo" aria-hidden="true">
+        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="auCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="auCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="auLetterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="auStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#auCardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#auCardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#auLetterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#auLetterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#auStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 id="authTitle">Vem ser R1</h2>
+      <p>Entre para salvar e sincronizar seus estudos na nuvem.</p>
+    </div>
+    <button type="button" class="auth-google" id="authGoogleBtn">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>Continuar com Google</span>
+    </button>
+    <div class="auth-div">ou com e-mail</div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="authTabIn" class="on" role="tab" aria-selected="true">Entrar</button>
+      <button type="button" id="authTabUp" role="tab" aria-selected="false">Criar conta</button>
+    </div>
+    <form class="auth-form" id="authForm" novalidate>
+      <div id="authNameWrap" style="display:none">
+        <label for="authName">Nome</label>
+        <input type="text" id="authName" autocomplete="name" placeholder="Seu nome">
+      </div>
+      <div>
+        <label for="authEmail">E-mail</label>
+        <input type="email" id="authEmail" autocomplete="email" placeholder="voce@exemplo.com" required>
+      </div>
+      <div>
+        <label for="authPass">Senha</label>
+        <input type="password" id="authPass" autocomplete="current-password" placeholder="Mínimo 6 caracteres" required>
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmitBtn">Entrar</button>
+      <button type="button" class="auth-reset" id="authResetBtn">Esqueci minha senha</button>
+    </form>
+    <div class="auth-msg" id="authMsg" role="alert"></div>
+    <div class="auth-foot">Seu progresso fica sincronizado em celular, tablet e computador.</div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="accountModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="accClose" aria-label="Fechar">✕</button>
+    <div class="acc-status" id="accStatus">☁️ Sincronizado na nuvem</div>
+    <h2 id="accTitle" style="margin:0 0 4px;font-size:1.3rem">Minha conta</h2>
+    <p id="accEmail" style="margin:0;color:var(--mut);font-size:0.88rem"></p>
+    <div class="acc-actions">
+      <button type="button" class="btn p" id="accSyncNow">Sincronizar agora</button>
+      <button type="button" class="btn g" id="accSignOut" style="color:var(--bad);border-color:rgba(240,96,93,0.35)">Sair da conta</button>
+    </div>
+  </div>
+</div>
 
 <script src="qbank-data.js"></script>
 <script src="resumos-data.js"></script>
@@ -1696,12 +1949,12 @@ const QBANK = window.QBANK || [];
 let QS = null;
 try { QS = JSON.parse(localStorage.getItem('vemserr1_questoes_v1')); } catch (e) {}
 if (!QS || !QS.answers) QS = { answers: {}, strikes: {}, favs: {} };
-const saveQS = () => { try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {} };
+const saveQS = () => { try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let QF = { q: '', mq: '', gq: '', s: 'all', mode: 'list', idx: 0 };
 let RF = { q: '', s: 'all', a: 'all' };
 let RES_DONE = {};
 try { RES_DONE = JSON.parse(localStorage.getItem('vemserr1_resumos_v1')) || {}; } catch (e) { RES_DONE = {}; }
-const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} };
+const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let REPORT_MODAL = null;
 const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
 
@@ -1952,7 +2205,7 @@ RESUMOS.forEach(r => {
   if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
 });
 sortAlpha();
-const save = () => { sortAlpha(); try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} };
+const save = () => { sortAlpha(); try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   const meta = $('#meta-theme');
@@ -3107,6 +3360,248 @@ render();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+/* ================= AUTENTICAÇÃO OBRIGATÓRIA & NUVEM (FIREBASE) ================= */
+(function () {
+  const gate = $('#authGate');
+  const form = $('#authForm');
+  const tabIn = $('#authTabIn');
+  const tabUp = $('#authTabUp');
+  const nameWrap = $('#authNameWrap');
+  const nameIn = $('#authName');
+  const emailIn = $('#authEmail');
+  const passIn = $('#authPass');
+  const submitBtn = $('#authSubmitBtn');
+  const resetBtn = $('#authResetBtn');
+  const googleBtn = $('#authGoogleBtn');
+  const msgEl = $('#authMsg');
+  const userBtn = $('#userBtn');
+  const accModal = $('#accountModal');
+  const accClose = $('#accClose');
+  const accStatus = $('#accStatus');
+  const accTitle = $('#accTitle');
+  const accEmail = $('#accEmail');
+  const accSyncNow = $('#accSyncNow');
+  const accSignOut = $('#accSignOut');
+
+  let mode = 'signin';
+  let fb = null;
+  let currentUser = null;
+  let pushTimer = null;
+  let syncState = 'ok';
+
+  function setMsg(text, kind) {
+    if (!msgEl) return;
+    msgEl.className = 'auth-msg' + (kind ? ' ' + kind : '');
+    msgEl.textContent = text || '';
+  }
+
+  function setBusy(busy) {
+    [submitBtn, googleBtn, resetBtn].forEach(b => { if (b) b.disabled = busy; });
+  }
+
+  function setSyncState(st, label) {
+    syncState = st;
+    if (accStatus) {
+      accStatus.className = 'acc-status' + (st === 'saving' ? ' saving' : st === 'err' ? ' err' : '');
+      accStatus.textContent = label || (st === 'saving' ? '⏳ Salvando na nuvem...' : st === 'err' ? '⚠️ Sem conexão (salvo localmente)' : '☁️ Sincronizado na nuvem');
+    }
+    const dot = userBtn && userBtn.querySelector('.sync-dot');
+    if (dot) dot.className = 'sync-dot' + (st === 'saving' ? ' saving' : st === 'err' ? ' err' : '');
+  }
+
+  function updateUserUI(u) {
+    if (!u) {
+      if (userBtn) userBtn.style.display = 'none';
+      if (accModal) accModal.style.display = 'none';
+      if (gate) gate.classList.remove('hidden');
+      return;
+    }
+    if (gate) gate.classList.add('hidden');
+    const displayName = (u.displayName || (u.email ? u.email.split('@')[0] : 'Aluno')).trim();
+    const firstName = displayName.split(' ')[0];
+    const initials = displayName.slice(0, 2).toUpperCase();
+    if (userBtn) {
+      userBtn.style.display = 'inline-flex';
+      userBtn.innerHTML = `<span class="user-av">${u.photoURL ? `<img src="${E(u.photoURL)}" alt="">` : E(initials)}</span><span class="user-nm">${E(firstName)}</span><span class="sync-dot ${syncState === 'saving' ? 'saving' : syncState === 'err' ? 'err' : ''}"></span>`;
+    }
+    if (accTitle) accTitle.textContent = displayName;
+    if (accEmail) accEmail.textContent = u.email || '';
+  }
+
+  function friendlyErr(err) {
+    const c = (err && err.code) || '';
+    if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return 'E-mail ou senha incorretos.';
+    if (c.includes('email-already-in-use')) return 'Este e-mail já possui conta. Clique em "Entrar".';
+    if (c.includes('weak-password')) return 'A senha precisa ter pelo menos 6 caracteres.';
+    if (c.includes('invalid-email')) return 'Digite um e-mail válido.';
+    if (c.includes('popup-closed-by-user')) return 'Login com Google cancelado.';
+    if (c.includes('unauthorized-domain')) return 'Domínio ainda não autorizado no Firebase (Authentication → Domínios autorizados).';
+    if (c.includes('network-request-failed')) return 'Sem conexão com a internet. Tente novamente.';
+    return 'Não foi possível concluir o login (' + (c || 'erro inesperado') + ').';
+  }
+
+  function ensureResumosTopics() {
+    RESUMOS.forEach(r => {
+      const nA = _normQ(r.area);
+      const area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
+      if (!area) return;
+      const nT = _normQ(r.topic);
+      const exists = area.topics.some(t => {
+        const nt = _normQ(t.n);
+        return nt === nT || nt.includes(nT) || nT.includes(nt) || t.id === 'res_' + r.slug;
+      });
+      if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
+    });
+    sortAlpha();
+  }
+
+  async function pushToCloud() {
+    if (!fb || !currentUser) return;
+    setSyncState('saving');
+    try {
+      const ref = fb.doc(fb.db, 'users', currentUser.uid);
+      await fb.setDoc(ref, {
+        profile: { name: currentUser.displayName || '', email: currentUser.email || '' },
+        plan: S,
+        questoes: QS,
+        resumos: RES_DONE,
+        updatedAt: Date.now()
+      }, { merge: true });
+      setSyncState('ok');
+    } catch (e) {
+      setSyncState('err');
+    }
+  }
+
+  async function pullFromCloud(u) {
+    if (!fb || !u) return;
+    setSyncState('saving', '⏳ Carregando seus dados...');
+    try {
+      const ref = fb.doc(fb.db, 'users', u.uid);
+      const snap = await fb.getDoc(ref);
+      if (snap.exists()) {
+        const d = snap.data() || {};
+        if (d.plan && Array.isArray(d.plan.areas)) {
+          S = d.plan;
+          ensureResumosTopics();
+          try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {}
+        }
+        if (d.questoes && d.questoes.answers) {
+          QS = d.questoes;
+          try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {}
+        }
+        if (d.resumos && typeof d.resumos === 'object') {
+          RES_DONE = d.resumos;
+          try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {}
+        }
+        render();
+        setSyncState('ok');
+      } else {
+        await pushToCloud();
+        toast('Progresso migrado para sua conta na nuvem!');
+      }
+    } catch (e) {
+      setSyncState('err');
+    }
+  }
+
+  function setMode(next) {
+    mode = next;
+    if (tabIn) { tabIn.classList.toggle('on', next === 'signin'); tabIn.setAttribute('aria-selected', next === 'signin'); }
+    if (tabUp) { tabUp.classList.toggle('on', next === 'signup'); tabUp.setAttribute('aria-selected', next === 'signup'); }
+    if (nameWrap) nameWrap.style.display = next === 'signup' ? 'block' : 'none';
+    if (submitBtn) submitBtn.textContent = next === 'signup' ? 'Criar conta e entrar' : 'Entrar';
+    if (resetBtn) resetBtn.style.display = next === 'signin' ? 'block' : 'none';
+    if (passIn) passIn.autocomplete = next === 'signup' ? 'new-password' : 'current-password';
+    setMsg('', '');
+  }
+
+  if (tabIn) tabIn.addEventListener('click', () => setMode('signin'));
+  if (tabUp) tabUp.addEventListener('click', () => setMode('signup'));
+
+  if (googleBtn) googleBtn.addEventListener('click', async () => {
+    if (!fb) { setMsg('Conecte o Firebase no index.html do GitHub para ativar o login.', 'info'); return; }
+    setBusy(true); setMsg('', '');
+    try {
+      const provider = new fb.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      await fb.signInWithPopup(fb.auth, provider);
+    } catch (e) {
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+        try { await fb.signInWithRedirect(fb.auth, new fb.GoogleAuthProvider()); return; } catch (e2) { setMsg(friendlyErr(e2), 'err'); }
+      } else {
+        setMsg(friendlyErr(e), 'err');
+      }
+    } finally { setBusy(false); }
+  });
+
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!fb) { setMsg('Conecte o Firebase no index.html do GitHub para ativar o login.', 'info'); return; }
+    const email = (emailIn.value || '').trim();
+    const pass = passIn.value || '';
+    const name = (nameIn.value || '').trim();
+    if (!email || !pass) { setMsg('Preencha e-mail e senha.', 'err'); return; }
+    setBusy(true); setMsg('', '');
+    try {
+      if (mode === 'signup') {
+        const cred = await fb.createUserWithEmailAndPassword(fb.auth, email, pass);
+        if (name && cred.user) await fb.updateProfile(cred.user, { displayName: name });
+      } else {
+        await fb.signInWithEmailAndPassword(fb.auth, email, pass);
+      }
+    } catch (err) {
+      setMsg(friendlyErr(err), 'err');
+    } finally { setBusy(false); }
+  });
+
+  if (resetBtn) resetBtn.addEventListener('click', async () => {
+    if (!fb) { setMsg('Conecte o Firebase no index.html do GitHub para ativar o login.', 'info'); return; }
+    const email = (emailIn.value || '').trim();
+    if (!email) { setMsg('Digite seu e-mail acima e clique em "Esqueci minha senha".', 'info'); emailIn.focus(); return; }
+    setBusy(true);
+    try {
+      await fb.sendPasswordResetEmail(fb.auth, email);
+      setMsg('Enviamos um link de redefinição de senha para ' + email + '.', 'ok');
+    } catch (err) {
+      setMsg(friendlyErr(err), 'err');
+    } finally { setBusy(false); }
+  });
+
+  if (userBtn) userBtn.addEventListener('click', () => { if (accModal) accModal.style.display = 'grid'; });
+  if (accClose) accClose.addEventListener('click', () => { if (accModal) accModal.style.display = 'none'; });
+  if (accModal) accModal.addEventListener('click', e => { if (e.target === accModal) accModal.style.display = 'none'; });
+  if (accSyncNow) accSyncNow.addEventListener('click', async () => {
+    await pushToCloud();
+    toast('Dados sincronizados na nuvem!');
+  });
+  if (accSignOut) accSignOut.addEventListener('click', async () => {
+    if (!fb) return;
+    await pushToCloud();
+    await fb.signOut(fb.auth);
+    toast('Você saiu da sua conta.');
+  });
+
+  window.VSR_CLOUD = {
+    init: function (sdk) {
+      fb = sdk;
+      if (fb.getRedirectResult) fb.getRedirectResult(fb.auth).catch(() => {});
+      fb.onAuthStateChanged(fb.auth, async user => {
+        currentUser = user || null;
+        updateUserUI(currentUser);
+        if (currentUser) await pullFromCloud(currentUser);
+      });
+    },
+    schedulePush: function () {
+      if (!fb || !currentUser) return;
+      setSyncState('saving');
+      clearTimeout(pushTimer);
+      pushTimer = setTimeout(pushToCloud, 700);
+    }
+  };
+})();
 </script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
