@@ -10,17 +10,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1284,9 +1273,363 @@
       .q-right { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
       .q-right .fav-btn, .q-right .rep-btn { justify-content: center; padding: 9px 10px; font-size: 0.82rem; }
     }
+
+    /* Opening Splash / Vinheta Responsiva */
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
+      background:
+        radial-gradient(80% 65% at 50% 38%, rgba(28, 72, 160, 0.55) 0%, rgba(11, 23, 52, 0.65) 45%, #060911 100%),
+        #060911;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #introSplash::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+      pointer-events: none;
+    }
+    #introSplash.hide {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .sp-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      max-width: 680px;
+    }
+    .sp-aura {
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin-bottom: clamp(18px, 3.6vh, 34px);
+    }
+    .sp-glow {
+      position: absolute;
+      width: clamp(220px, 46vmin, 420px);
+      height: clamp(220px, 46vmin, 420px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 155, 255, 0.42) 0%, rgba(139, 108, 255, 0.18) 42%, transparent 70%);
+      filter: blur(22px);
+      opacity: 0;
+      transform: scale(0.5);
+      animation: spGlowIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      pointer-events: none;
+    }
+    .sp-ring, .sp-ring-2 {
+      position: absolute;
+      width: clamp(130px, 28vmin, 220px);
+      height: clamp(130px, 28vmin, 220px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(91, 176, 255, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sp-ring { animation: spRingOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+    .sp-ring-2 {
+      border-color: rgba(139, 108, 255, 0.38);
+      animation: spRingOut 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+    }
+    .sp-logo {
+      position: relative;
+      z-index: 2;
+      width: clamp(104px, 22vmin, 172px);
+      height: clamp(104px, 22vmin, 172px);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: scale(0.55) rotate(-14deg);
+      filter: drop-shadow(0 16px 36px rgba(59, 155, 255, 0.42));
+      animation: spLogoPop 0.82s cubic-bezier(0.2, 1.18, 0.36, 1) 0.12s forwards;
+    }
+    .sp-logo img, .sp-logo svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .sp-title {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: clamp(2.15rem, 7.6vmin, 4.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0;
+      white-space: nowrap;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+      filter: drop-shadow(0 3px 0 rgba(3, 8, 22, 0.78));
+    }
+    .sp-title .sp-ch {
+      display: inline-block;
+      background: linear-gradient(115deg, #B8E6FF 0%, #6FB8FF 48%, #6C7CFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0;
+      transform: translateY(20px) scale(0.92);
+      animation: spCharIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(0.58s + var(--i) * 0.045s) forwards;
+    }
+    .sp-title .sp-sp { width: 0.26em; }
+    .sp-tag {
+      margin-top: clamp(12px, 2.2vh, 20px);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: clamp(0.98rem, 2.6vmin, 1.32rem);
+      line-height: 1.48;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sp-tag span {
+      display: block;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .sp-tag .sp-t1 {
+      color: #A4B8DA;
+      font-weight: 600;
+      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.18s forwards;
+    }
+    .sp-tag .sp-t2 {
+      color: #FFFFFF;
+      font-weight: 700;
+      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.42s forwards;
+    }
+    .sp-credit {
+      margin-top: clamp(18px, 3.2vh, 28px);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: clamp(0.84rem, 2.1vmin, 1.02rem);
+      font-weight: 600;
+      color: #5EA8FF;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      transform: translateY(10px);
+      -webkit-font-smoothing: antialiased;
+      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.66s forwards;
+    }
+    .sp-credit strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .sp-bar {
+      width: clamp(148px, 34vmin, 240px);
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: clamp(16px, 3vh, 26px);
+      opacity: 0;
+      animation: spFadeUp 0.4s ease 1.45s forwards;
+    }
+    .sp-bar i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #5BB0FF, #6C7CFF);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: spBarFill 1.75s cubic-bezier(0.4, 0, 0.2, 1) 1.48s forwards;
+    }
+    @keyframes spGlowIn {
+      0% { opacity: 0; transform: scale(0.45); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spRingOut {
+      0% { opacity: 0.75; transform: scale(0.55); }
+      100% { opacity: 0; transform: scale(2.15); }
+    }
+    @keyframes spLogoPop {
+      0% { opacity: 0; transform: scale(0.5) rotate(-14deg); }
+      65% { opacity: 1; transform: scale(1.04) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes spCharIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spBarFill {
+      to { transform: scaleX(1); }
+    }
+    @media (max-height: 520px) {
+      .sp-aura { margin-bottom: 12px; }
+      .sp-logo { width: 84px; height: 84px; }
+      .sp-title { font-size: clamp(1.8rem, 7vh, 2.6rem); }
+      .sp-tag { margin-top: 8px; flex-direction: row; gap: 6px; font-size: 0.95rem; }
+      .sp-credit { margin-top: 10px; font-size: 0.82rem; }
+      .sp-bar { margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sp-glow, .sp-ring, .sp-ring-2, .sp-logo, .sp-title .sp-ch, .sp-tag span, .sp-credit, .sp-bar, .sp-bar i {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+<div id="introSplash" role="dialog" aria-modal="true" aria-label="Abertura Vem ser R1">
+  <div class="sp-stage" id="spStage">
+    <div class="sp-aura">
+      <div class="sp-glow" aria-hidden="true"></div>
+      <div class="sp-ring" aria-hidden="true"></div>
+      <div class="sp-ring-2" aria-hidden="true"></div>
+      <div class="sp-logo" aria-hidden="true">
+        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="spCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="spCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="spLetterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="spStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#spCardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#spCardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#spLetterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#spLetterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#spStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <h1 class="sp-title" id="spTitle" aria-label="Vem ser R1"></h1>
+    <div class="sp-tag">
+      <span class="sp-t1">Menos achismo.</span>
+      <span class="sp-t2">Mais aprovação.</span>
+    </div>
+    <div class="sp-credit">Desenvolvido por <strong>Israel Ferreira</strong></div>
+    <div class="sp-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('introSplash');
+  if (!el) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('vemserr1_intro_seen') === '1'; } catch (e) {}
+  if (seen) { el.remove(); return; }
+  var titleEl = document.getElementById('spTitle');
+  if (titleEl) {
+    'Vem ser R1'.split('').forEach(function (ch, idx) {
+      var sp = document.createElement('span');
+      sp.className = ch === ' ' ? 'sp-ch sp-sp' : 'sp-ch';
+      sp.style.setProperty('--i', idx);
+      sp.textContent = ch === ' ' ? '\u00A0' : ch;
+      titleEl.appendChild(sp);
+    });
+  }
+  var prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  var closed = false;
+  var audioCtx = null;
+
+  function startSplashAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      var t0 = audioCtx.currentTime + 0.04;
+      var master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.32, t0);
+      master.connect(audioCtx.destination);
+
+      function tone(freq, start, dur, vol, type) {
+        var osc = audioCtx.createOscillator();
+        var g = audioCtx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t0 + start);
+        g.gain.setValueAtTime(0.0001, t0 + start);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + start + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+        osc.connect(g); g.connect(master);
+        osc.start(t0 + start);
+        osc.stop(t0 + start + dur + 0.03);
+      }
+
+      var bufLen = Math.floor(audioCtx.sampleRate * 0.45);
+      var buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+      var noise = audioCtx.createBufferSource();
+      noise.buffer = buf;
+      var flt = audioCtx.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(240, t0 + 0.05);
+      flt.frequency.exponentialRampToValueAtTime(1600, t0 + 0.42);
+      flt.Q.value = 2.2;
+      var ng = audioCtx.createGain();
+      ng.gain.setValueAtTime(0.001, t0 + 0.05);
+      ng.gain.exponentialRampToValueAtTime(0.24, t0 + 0.25);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
+      noise.connect(flt); flt.connect(ng); ng.connect(master);
+      noise.start(t0 + 0.05);
+
+      var kick = audioCtx.createOscillator();
+      var kg = audioCtx.createGain();
+      kick.type = 'sine';
+      kick.frequency.setValueAtTime(118, t0 + 0.16);
+      kick.frequency.exponentialRampToValueAtTime(42, t0 + 0.48);
+      kg.gain.setValueAtTime(0.001, t0 + 0.16);
+      kg.gain.exponentialRampToValueAtTime(0.55, t0 + 0.19);
+      kg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
+      kick.connect(kg); kg.connect(master);
+      kick.start(t0 + 0.16); kick.stop(t0 + 0.54);
+      tone(1318.5, 0.28, 0.36, 0.18, 'triangle');
+      tone(1760.0, 0.34, 0.42, 0.14, 'sine');
+
+      var scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+      for (var k = 0; k < scale.length; k++) {
+        tone(scale[k], 0.56 + k * 0.052, 0.22, 0.11, 'sine');
+      }
+
+      tone(392.0, 1.18, 0.45, 0.18, 'triangle');
+      tone(523.25, 1.42, 0.55, 0.22, 'triangle');
+
+      [261.63, 329.63, 392.0, 493.88, 587.33].forEach(function (f) {
+        tone(f, 1.66, 1.35, 0.09, 'sine');
+      });
+
+      if (audioCtx.state === 'suspended') {
+        var unlock = function () {
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
+          window.removeEventListener('pointerdown', unlock, true);
+          window.removeEventListener('touchstart', unlock, true);
+          window.removeEventListener('keydown', unlock, true);
+        };
+        window.addEventListener('pointerdown', unlock, true);
+        window.addEventListener('touchstart', unlock, true);
+        window.addEventListener('keydown', unlock, true);
+      }
+    } catch (e) {}
+  }
+
+  function closeSplash() {
+    if (closed) return;
+    closed = true;
+    if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+    try { sessionStorage.setItem('vemserr1_intro_seen', '1'); } catch (e) {}
+    document.body.style.overflow = prevOverflow;
+    el.classList.add('hide');
+    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 560);
+  }
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) startSplashAudio();
+  setTimeout(closeSplash, reduced ? 900 : 3300);
+})();
+</script>
 <div class="amb"></div>
 <header>
   <div class="hd">
