@@ -10,17 +10,6 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -834,7 +823,7 @@
       background: var(--blue-soft);
       color: var(--blue);
     }
-    .res-tag.amrigs { background: var(--vio-soft); color: var(--vio); }
+    .res-tag.tipo { background: var(--vio-soft); color: var(--vio); }
     .res-tag.ok { background: var(--ok2); color: var(--ok); }
     .res-done-btn {
       border: 1px solid var(--line-strong);
@@ -1030,6 +1019,41 @@
     }
     .q-fb.ok { background: var(--ok2); color: var(--ok); }
     .q-fb.bad { background: var(--bad2); color: var(--bad); }
+    .q-exp {
+      margin-top: 13px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 155, 255, 0.28);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .q-exp-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+    }
+    .q-exp-ref {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--mut);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .q-exp p { margin: 0; }
     .q-nav {
       display: flex;
       align-items: center;
@@ -2068,7 +2092,7 @@
       <div class="prof-row">
         <div>
           <label for="profExamName">Prova principal</label>
-          <input type="text" id="profExamName" maxlength="30" placeholder="Ex.: AMRIGS, ENARE"></div>
+          <input type="text" id="profExamName" maxlength="30" placeholder="Ex.: ENARE, USP, SUS-SP"></div>
         <div>
           <label for="profExamDate">Data da prova</label>
           <input type="date" id="profExamDate"></div>
@@ -2083,6 +2107,7 @@
 </div>
 
 <script src="qbank-data.js"></script>
+<script src="qbank-exp.js"></script>
 <script src="resumos-data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -2135,7 +2160,7 @@ const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
     area: 'Cirurgia',
     topic: 'Trauma - Choque',
     title: 'Trauma – Choque',
-    exam: 'Foco AMRIGS',
+    exam: 'Resumo Direto',
     subtitle: 'Conceito, classificação ATLS, focos hemorrágicos, PTM, ácido tranexâmico, hipotensão permissiva e situações especiais.',
     keywords: 'choque hemorragico hipovolemico neurogenico obstrutivo distributivo cardiogenico atls ptm transfusao macica acido tranexamico crash-2 abc score shock index triade letal diamante letal hipotensao permissiva debito urinario',
     html: `
@@ -2177,7 +2202,7 @@ const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
       <section class="card res-sec">
         <h3><span class="res-num">4</span> Reconhecimento Clínico e Classificação (ATLS)</h3>
         <div class="res-box warn"><b class="box-t">Sinais Precoces × Sinais Tardios (Clássico de Prova)</b><strong>Precoces:</strong> taquicardia (adulto &gt;100, adolescente &gt;120, pré-escolar &gt;140, &lt;1 ano &gt;160 bpm), vasoconstrição/palidez cutânea e <strong>redução da pressão de pulso</strong> (PAS − PAD &lt; 30 mmHg).<br><strong>Tardios:</strong> <strong>hipotensão arterial</strong> e alteração do nível de consciência só surgem após perda de <strong>&gt; 30% da volemia</strong>.<br><strong>Pegadinha:</strong> <strong>Hb e Ht iniciais normais NÃO descartam choque hemorrágico</strong> (só caem após hemodiluição). Avaliar <strong>Base Deficit</strong> e <strong>lactato</strong> na gasometria.</div>
-        <p style="margin-top:12px"><strong>Classificação clássica em 4 classes (ATLS 9ª/10ª ed. — muito cobrada na AMRIGS):</strong></p>
+        <p style="margin-top:12px"><strong>Classificação clássica em 4 classes (ATLS 9ª/10ª ed.):</strong></p>
         <div class="res-tbl-wrap">
           <table class="res-tbl">
             <thead><tr><th>Parâmetro</th><th>Classe I</th><th>Classe II</th><th>Classe III</th><th>Classe IV</th></tr></thead>
@@ -2235,9 +2260,15 @@ const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
 
 function findResumoTarget(areaName, topicName) {
   const nA = _normQ(areaName), nT = _normQ(topicName);
-  return RESUMOS.find(r => {
-    const rA = _normQ(r.area), rT = _normQ(r.topic);
-    return (rA === nA || rA.includes(nA) || nA.includes(rA)) && (rT === nT || rT.includes(nT) || nT.includes(rT));
+  const inArea = RESUMOS.filter(r => {
+    const rA = _normQ(r.area);
+    return rA === nA || rA.includes(nA) || nA.includes(rA);
+  });
+  const exact = inArea.find(r => _normQ(r.topic) === nT || _normQ(r.title) === nT);
+  if (exact) return exact;
+  return inArea.find(r => {
+    const rT = _normQ(r.topic);
+    return rT.includes(nT) || nT.includes(rT);
   }) || null;
 }
 
@@ -2364,17 +2395,23 @@ const _hepArea = S.areas.find(a => _normQ(a.name) === 'hepatologia');
 if (_hepArea && !_hepArea.topics.some(t => _normQ(t.n).includes('complicacoes da cirrose'))) {
   _hepArea.topics.push({ id: 't216', n: 'Complicações da cirrose' });
 }
-RESUMOS.forEach(r => {
-  const nA = _normQ(r.area);
-  const area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
-  if (!area) return;
-  const nT = _normQ(r.topic);
-  const exists = area.topics.some(t => {
-    const nt = _normQ(t.n);
-    return nt === nT || nt.includes(nT) || nT.includes(nt) || t.id === 'res_' + r.slug;
+function syncResumosToAreas() {
+  RESUMOS.forEach(r => {
+    const nA = _normQ(r.area);
+    let area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
+    if (!area) {
+      area = { id: 'ar_' + nA.replace(/\s+/g, '_'), name: r.area, topics: [] };
+      S.areas.push(area);
+    }
+    const nT = _normQ(r.topic);
+    const exists = area.topics.some(t => {
+      const nt = _normQ(t.n);
+      return nt === nT || t.id === 'res_' + r.slug;
+    });
+    if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
   });
-  if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
-});
+}
+syncResumosToAreas();
 sortAlpha();
 const save = () => { sortAlpha(); try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 function applyTheme(t) {
@@ -2798,6 +2835,22 @@ function qCardHtml(q, spec, mat) {
     <div class="q-stem">${E(q.stem)}</div>
     <div class="q-opts">${optsHtml}</div>
     <div class="q-foot">${footHtml}</div>
+    ${ch ? (() => {
+      const expRaw = q.exp || (window.QEXP && window.QEXP[q.id]);
+      if (expRaw && expRaw !== '__loading__' && expRaw !== '__err__') {
+        const expTxt = typeof expRaw === 'string' ? expRaw : (expRaw.t || '');
+        const expRef = typeof expRaw === 'object' && expRaw.ref ? expRaw.ref : 'Protocolos MS / Sociedades Brasileiras';
+        if (expTxt) return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(expRef)}</span></div><p>${E(expTxt)}</p></div>`;
+      }
+      if (expRaw === '__err__') {
+        return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${q.id}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p></div>`;
+      }
+      if (window.VSR_CLOUD && window.VSR_CLOUD.canFetchComment && window.VSR_CLOUD.canFetchComment()) {
+        setTimeout(() => window.VSR_CLOUD.ensureComment(q, spec, mat), 0);
+        return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">Protocolos MS / Sociedades Brasileiras</span></div><p style="color:var(--mut)">⏳ Carregando comentário clínico...</p></div>`;
+      }
+      return '';
+    })() : ''}
   </article>`;
 }
 
@@ -3068,7 +3121,7 @@ function resumoDetailView(slug) {
     <div>
       <div class="res-hero-meta">
         <span class="res-tag">${E(r.area)}</span>
-        <span class="res-tag amrigs">${E(r.exam)}</span>
+        <span class="res-tag tipo">${E(r.exam || 'Resumo Direto')}</span>
         ${done ? '<span class="res-tag ok">✓ Concluído</span>' : ''}
       </div>
       <h1 style="font-size:1.55rem;margin-bottom:6px">${E(r.title)}</h1>
@@ -3354,6 +3407,10 @@ document.addEventListener('click', e => {
   } else if (a == 'qans') {
     QS.answers[d.qid] = d.opt;
     saveQS();
+    render();
+    return;
+  } else if (a == 'qexp-retry') {
+    if (window.QEXP) delete window.QEXP[d.qid];
     render();
     return;
   } else if (a == 'qstrike') {
@@ -3721,17 +3778,7 @@ if ('serviceWorker' in navigator) {
   }
 
   function ensureResumosTopics() {
-    RESUMOS.forEach(r => {
-      const nA = _normQ(r.area);
-      const area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
-      if (!area) return;
-      const nT = _normQ(r.topic);
-      const exists = area.topics.some(t => {
-        const nt = _normQ(t.n);
-        return nt === nT || nt.includes(nT) || nT.includes(nt) || t.id === 'res_' + r.slug;
-      });
-      if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
-    });
+    syncResumosToAreas();
     sortAlpha();
   }
 
@@ -3930,6 +3977,88 @@ if ('serviceWorker' in navigator) {
     toast('Você saiu da sua conta.');
   });
 
+  const commentInFlight = new Set();
+  function renderCommentNode(qid, data) {
+    const box = document.querySelector('[data-qexp="' + qid + '"]');
+    if (!box) return;
+    if (data && data !== '__err__' && data.t) {
+      box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(data.ref || 'Protocolos MS / Sociedades Brasileiras')}</span></div><p>${E(data.t)}</p>`;
+    } else if (data === '__err__') {
+      box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${qid}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p>`;
+    }
+  }
+
+  async function ensureComment(q, spec, mat) {
+    const qid = String(q.id);
+    window.QEXP = window.QEXP || {};
+    if (window.QEXP[qid] && window.QEXP[qid] !== '__loading__' && window.QEXP[qid] !== '__err__') return;
+    if (commentInFlight.has(qid)) return;
+    commentInFlight.add(qid);
+    window.QEXP[qid] = '__loading__';
+    try {
+      // 1) Tenta primeiro o cache compartilhado no Firestore (grátis e instantâneo)
+      if (fb && currentUser) {
+        try {
+          const cRef = fb.doc(fb.db, 'question_comments', qid);
+          const cSnap = await fb.getDoc(cRef);
+          if (cSnap.exists()) {
+            const cd = cSnap.data() || {};
+            if (cd.t) {
+              window.QEXP[qid] = { t: cd.t, ref: cd.ref || 'Protocolos MS / Sociedades Brasileiras' };
+              renderCommentNode(qid, window.QEXP[qid]);
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+      // 2) Se ainda não existir no Firestore, gera sob demanda via Cloudflare Worker
+      const apiUrl = (window.VSR_COMMENT_API || '').trim();
+      if (!apiUrl) {
+        delete window.QEXP[qid];
+        const box = document.querySelector('[data-qexp="' + qid + '"]');
+        if (box) box.remove();
+        return;
+      }
+      const resp = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          qid: qid,
+          spec: spec ? spec.name : '',
+          mat: mat ? mat.name : '',
+          stem: q.stem,
+          options: q.options,
+          answer: q.answer
+        })
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const out = await resp.json();
+      if (!out || !out.t) throw new Error('Empty comment');
+      const entry = { t: String(out.t).trim(), ref: String(out.ref || 'Protocolos MS / Sociedades Brasileiras').trim() };
+      window.QEXP[qid] = entry;
+      renderCommentNode(qid, entry);
+      // 3) Salva no cache compartilhado do Firestore para todos os próximos alunos
+      if (fb && currentUser) {
+        try {
+          const cRef = fb.doc(fb.db, 'question_comments', qid);
+          await fb.setDoc(cRef, {
+            t: entry.t,
+            ref: entry.ref,
+            spec: spec ? spec.name : '',
+            mat: mat ? mat.name : '',
+            answer: q.answer,
+            createdAt: Date.now()
+          });
+        } catch (e) {}
+      }
+    } catch (e) {
+      window.QEXP[qid] = '__err__';
+      renderCommentNode(qid, '__err__');
+    } finally {
+      commentInFlight.delete(qid);
+    }
+  }
+
   window.VSR_CLOUD = {
     init: function (sdk) {
       fb = sdk;
@@ -3941,6 +4070,10 @@ if ('serviceWorker' in navigator) {
         if (currentUser) await pullFromCloud(currentUser);
       });
     },
+    canFetchComment: function () {
+      return !!(fb && currentUser && (window.VSR_COMMENT_API || '').trim());
+    },
+    ensureComment: ensureComment,
     getFallbackName: getFallbackName,
     schedulePush: function () {
       if (!fb || !currentUser) return;
@@ -3951,38 +4084,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
