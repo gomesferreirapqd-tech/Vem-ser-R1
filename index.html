@@ -11,17 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -2303,6 +2292,115 @@
       .anki-hero { padding: 22px 18px; }
       .anki-hero .btn { width: 100%; }
     }
+    .side-prof {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+    .side-prof-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--vio));
+      color: #fff;
+      font: 800 0.92rem/1 "Plus Jakarta Sans", sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(59, 155, 255, 0.35);
+    }
+    .side-prof-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .side-prof-txt { min-width: 0; flex: 1; }
+    .side-prof-name {
+      display: block;
+      font: 800 0.96rem/1.2 "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .side-prof-spec {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--blue);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .side-replay-btn {
+      width: 100%;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--mut);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .side-replay-btn:hover { color: var(--ink); border-color: var(--line-strong); background: var(--card-hover); }
+    .anki-lock-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--mut);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 3px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .mon-pass-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--card2);
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-align: center;
+      outline: none;
+      margin-top: 8px;
+    }
+    .mon-pass-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+    .mon-pass-err {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--bad);
+      text-align: center;
+    }
+    .sp-sound {
+      position: absolute;
+      left: calc(18px + env(safe-area-inset-left, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      border: 1px solid rgba(103, 232, 249, 0.4);
+      background: rgba(13, 19, 33, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #E0F7FF;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .sp-sound:hover { background: rgba(59, 155, 255, 0.28); border-color: rgba(103, 232, 249, 0.75); }
   </style>
 </head>
 <body>
@@ -2337,47 +2435,29 @@
     <div class="sp-credit">Desenvolvido por <strong>Israel Ferreira</strong></div>
     <div class="sp-bar" aria-hidden="true"><i></i></div>
   </div>
+  <button type="button" class="sp-sound" id="spSoundBtn" style="display:none" aria-label="Ativar som da abertura">🔊 Ativar som</button>
   <button type="button" class="sp-skip" id="spSkipBtn" aria-label="Pular abertura">Pular</button>
 </div>
 <script>
 (function () {
   var el = document.getElementById('introSplash');
   if (!el) return;
-  var seen = false;
-  try { seen = sessionStorage.getItem('vemserr1_intro_seen') === '1'; } catch (e) {}
-  if (seen) { el.remove(); return; }
-  var titleEl = document.getElementById('spTitle');
-  if (titleEl) {
-    'Vem ser R1'.split('').forEach(function (ch, idx) {
-      var sp = document.createElement('span');
-      sp.className = ch === ' ' ? 'sp-ch sp-sp' : (idx >= 8 ? 'sp-ch sp-r1' : 'sp-ch');
-      sp.style.setProperty('--i', idx);
-      sp.textContent = ch === ' ' ? '\u00A0' : ch;
-      titleEl.appendChild(sp);
-    });
-  }
-  var prevOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-  var closed = false;
-  var audioCtx = null;
+  var splashMarkup = el.outerHTML;
 
-  function startSplashAudio() {
+  function playSplashSound(ctx) {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = new AC();
-      var t0 = audioCtx.currentTime + 0.04;
-      var master = audioCtx.createGain();
-      master.gain.setValueAtTime(0.3, t0);
-      var lp = audioCtx.createBiquadFilter();
+      var t0 = ctx.currentTime + 0.02;
+      var master = ctx.createGain();
+      master.gain.setValueAtTime(0.42, t0);
+      var lp = ctx.createBiquadFilter();
       lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(4200, t0);
+      lp.frequency.setValueAtTime(4800, t0);
       master.connect(lp);
-      lp.connect(audioCtx.destination);
+      lp.connect(ctx.destination);
 
       function tone(freq, start, dur, vol, type) {
-        var osc = audioCtx.createOscillator();
-        var g = audioCtx.createGain();
+        var osc = ctx.createOscillator();
+        var g = ctx.createGain();
         osc.type = type || 'sine';
         osc.frequency.setValueAtTime(freq, t0 + start);
         g.gain.setValueAtTime(0.0001, t0 + start);
@@ -2388,81 +2468,152 @@
         osc.stop(t0 + start + dur + 0.04);
       }
 
-      var bufLen = Math.floor(audioCtx.sampleRate * 0.5);
-      var buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      var bufLen = Math.floor(ctx.sampleRate * 0.52);
+      var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
-      var noise = audioCtx.createBufferSource();
+      var noise = ctx.createBufferSource();
       noise.buffer = buf;
-      var flt = audioCtx.createBiquadFilter();
+      var flt = ctx.createBiquadFilter();
       flt.type = 'bandpass';
-      flt.frequency.setValueAtTime(220, t0 + 0.04);
-      flt.frequency.exponentialRampToValueAtTime(1950, t0 + 0.44);
-      flt.Q.value = 2.4;
-      var ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.001, t0 + 0.04);
-      ng.gain.exponentialRampToValueAtTime(0.22, t0 + 0.24);
+      flt.frequency.setValueAtTime(220, t0 + 0.03);
+      flt.frequency.exponentialRampToValueAtTime(2100, t0 + 0.44);
+      flt.Q.value = 2.2;
+      var ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.001, t0 + 0.03);
+      ng.gain.exponentialRampToValueAtTime(0.28, t0 + 0.22);
       ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
       noise.connect(flt); flt.connect(ng); ng.connect(master);
-      noise.start(t0 + 0.04);
+      noise.start(t0 + 0.03);
 
-      var kick = audioCtx.createOscillator();
-      var kg = audioCtx.createGain();
+      var kick = ctx.createOscillator();
+      var kg = ctx.createGain();
       kick.type = 'sine';
-      kick.frequency.setValueAtTime(124, t0 + 0.14);
+      kick.frequency.setValueAtTime(132, t0 + 0.12);
       kick.frequency.exponentialRampToValueAtTime(40, t0 + 0.46);
-      kg.gain.setValueAtTime(0.001, t0 + 0.14);
-      kg.gain.exponentialRampToValueAtTime(0.52, t0 + 0.17);
+      kg.gain.setValueAtTime(0.001, t0 + 0.12);
+      kg.gain.exponentialRampToValueAtTime(0.62, t0 + 0.15);
       kg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
       kick.connect(kg); kg.connect(master);
-      kick.start(t0 + 0.14); kick.stop(t0 + 0.52);
+      kick.start(t0 + 0.12); kick.stop(t0 + 0.52);
 
-      tone(1318.5, 0.26, 0.38, 0.15, 'triangle');
-      tone(1760.0, 0.34, 0.44, 0.12, 'sine');
+      tone(1318.5, 0.24, 0.38, 0.18, 'triangle');
+      tone(1760.0, 0.32, 0.44, 0.15, 'sine');
 
       var scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
       for (var k = 0; k < scale.length; k++) {
-        tone(scale[k], 0.54 + k * 0.048, 0.24, 0.1, 'sine');
+        tone(scale[k], 0.5 + k * 0.048, 0.26, 0.12, 'sine');
       }
-      tone(1567.98, 0.92, 0.45, 0.12, 'sine');
-
-      tone(392.0, 1.16, 0.48, 0.16, 'triangle');
-      tone(523.25, 1.4, 0.58, 0.2, 'triangle');
+      tone(1567.98, 0.9, 0.5, 0.15, 'sine');
+      tone(392.0, 1.14, 0.5, 0.18, 'triangle');
+      tone(523.25, 1.38, 0.62, 0.22, 'triangle');
 
       [261.63, 329.63, 392.0, 493.88, 587.33].forEach(function (f) {
-        tone(f, 1.62, 1.45, 0.085, 'sine');
+        tone(f, 1.6, 1.55, 0.1, 'sine');
       });
-
-      if (audioCtx.state === 'suspended') {
-        var unlock = function () {
-          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
-          window.removeEventListener('pointerdown', unlock, true);
-          window.removeEventListener('touchstart', unlock, true);
-          window.removeEventListener('keydown', unlock, true);
-        };
-        window.addEventListener('pointerdown', unlock, true);
-        window.addEventListener('touchstart', unlock, true);
-        window.addEventListener('keydown', unlock, true);
-      }
     } catch (e) {}
   }
 
-  function closeSplash() {
-    if (closed) return;
-    closed = true;
-    if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
-    try { sessionStorage.setItem('vemserr1_intro_seen', '1'); } catch (e) {}
-    document.body.style.overflow = prevOverflow;
-    el.classList.add('hide');
-    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 580);
+  function runSplash(node, forcePlay) {
+    if (!node) return;
+    var titleEl = node.querySelector('#spTitle');
+    if (titleEl) {
+      titleEl.innerHTML = '';
+      'Vem ser R1'.split('').forEach(function (ch, idx) {
+        var sp = document.createElement('span');
+        sp.className = ch === ' ' ? 'sp-ch sp-sp' : (idx >= 8 ? 'sp-ch sp-r1' : 'sp-ch');
+        sp.style.setProperty('--i', idx);
+        sp.textContent = ch === ' ' ? '\u00A0' : ch;
+        titleEl.appendChild(sp);
+      });
+    }
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    var closed = false;
+    var audioCtx = null;
+    var soundPlayed = false;
+    var soundBtn = node.querySelector('#spSoundBtn');
+    var skipBtn = node.querySelector('#spSkipBtn');
+    var closeTimer = null;
+
+    function triggerAudio() {
+      if (soundPlayed || closed) return;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().then(function () {
+            if (!soundPlayed && !closed) {
+              soundPlayed = true;
+              if (soundBtn) soundBtn.style.display = 'none';
+              playSplashSound(audioCtx);
+            }
+          }).catch(function () {});
+        } else {
+          soundPlayed = true;
+          if (soundBtn) soundBtn.style.display = 'none';
+          playSplashSound(audioCtx);
+        }
+      } catch (e) {}
+    }
+
+    function initAudio() {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        if (audioCtx.state === 'running' || forcePlay) {
+          triggerAudio();
+        } else {
+          if (soundBtn) soundBtn.style.display = 'inline-flex';
+          var unlock = function (ev) {
+            if (skipBtn && ev && skipBtn.contains(ev.target)) return;
+            triggerAudio();
+            window.removeEventListener('pointerdown', unlock, true);
+            window.removeEventListener('touchstart', unlock, true);
+            window.removeEventListener('keydown', unlock, true);
+          };
+          window.addEventListener('pointerdown', unlock, true);
+          window.addEventListener('touchstart', unlock, true);
+          window.addEventListener('keydown', unlock, true);
+        }
+      } catch (e) {}
+    }
+
+    function closeSplash() {
+      if (closed) return;
+      closed = true;
+      if (closeTimer) clearTimeout(closeTimer);
+      if (audioCtx) { try { audioCtx.close(); } catch (e) {} }
+      try { sessionStorage.setItem('vemserr1_intro_seen', '1'); } catch (e) {}
+      document.body.style.overflow = prevOverflow;
+      node.classList.add('hide');
+      setTimeout(function () { if (node && node.parentNode) node.parentNode.removeChild(node); }, 580);
+    }
+
+    if (soundBtn) soundBtn.addEventListener('click', function (ev) { ev.stopPropagation(); triggerAudio(); });
+    if (skipBtn) skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); closeSplash(); });
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced) initAudio();
+    closeTimer = setTimeout(closeSplash, reduced ? 900 : 3500);
   }
 
-  var skipBtn = document.getElementById('spSkipBtn');
-  if (skipBtn) skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); closeSplash(); });
+  window.VSR_REPLAY_SPLASH = function () {
+    var old = document.getElementById('introSplash');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var wrap = document.createElement('div');
+    wrap.innerHTML = splashMarkup;
+    var fresh = wrap.firstElementChild;
+    document.body.appendChild(fresh);
+    runSplash(fresh, true);
+  };
 
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduced) startSplashAudio();
-  setTimeout(closeSplash, reduced ? 900 : 3400);
+  var seen = false;
+  try { seen = sessionStorage.getItem('vemserr1_intro_seen') === '1'; } catch (e) {}
+  if (seen) { el.remove(); return; }
+  runSplash(el, false);
 })();
 </script>
 <div class="amb"></div>
@@ -2686,6 +2837,12 @@ let MENU_OPEN = false;
 let NOTIF_MODAL = false;
 let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
+const MONITORIA_PASS = '12345';
+let MONITORIA_LOCK_MODAL = false;
+let MONITORIA_PENDING_IDX = null;
+let MONITORIA_ERR = '';
+const isMonitoriaUnlocked = () => { try { return localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); } catch (e) {} };
 let DISMISSED_NOTIFS = {};
 try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismissed_v1')) || {}; } catch (e) { DISMISSED_NOTIFS = {}; }
 const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
@@ -2695,15 +2852,15 @@ const SYS_NOTIFS = [
     id: 'sys_anki_2026',
     kind: 'Novidade',
     date: 'Novo',
-    title: 'Nova aba ANKI disponível no app',
-    body: 'Agora você pode aprender a usar o Anki do zero com aulas em vídeo rodando diretamente dentro do Vem ser R1.'
+    title: 'Nova aba Monitoria disponível no app',
+    body: 'Acesse métodos de estudo práticos para a Residência — começando pelo curso completo de Anki rodando direto dentro do Vem ser R1.'
   },
   {
     id: 'sys_menu_2026',
     kind: 'Atualização',
     date: 'Novo',
     title: 'Novo Menu lateral organizado',
-    body: 'Planejar semana, Banco de questões, Matérias para revisar e Resumos agora ficam reunidos no botão Menu para uma navegação mais limpa.'
+    body: 'Especialidades, Banco de questões, Matérias para revisar e Resumos agora ficam reunidos no botão Menu para uma navegação mais limpa.'
   },
   {
     id: 'sys_photo_2026',
@@ -2728,7 +2885,7 @@ const ANKI_LESSONS = [
   { num: 3, title: 'ANKI - Criando flashcard 2 (Aula 3)', id: 'xJ3aZ4hNsVk', dur: '11:09' },
   { num: 4, title: 'ANKI - Criando flashcard 3 (Aula 4)', id: 'rUraWgMcNGA', dur: '5:28' },
   { num: 5, title: 'ANKI - Criando flashcard 4 (Aula 5)', id: 'lIqUWztiUgo', dur: '10:33' },
-  { num: 6, title: 'ANKI - Aula 6 (em breve)', id: '', dur: 'Em breve' },
+  { num: 6, title: 'ANKI - Mudando cartões de baralho (Aula 6)', id: '', dur: '5:05' },
   { num: 7, title: 'ANKI - Estudo personalizado (Aula 7)', id: 'GVTJNg0-yrQ', dur: '8:59' },
   { num: 8, title: 'ANKI - Adds ons (Aula 8)', id: '0tkgz64Hn04', dur: '9:00' }
 ];
@@ -3833,42 +3990,50 @@ function esp(aid) {
 }
 
 function ankiView() {
+  const unlocked = isMonitoriaUnlocked();
   if (!ANKI_SHOW_COURSE) {
     return `<section class="anki-hero">
       <div>
-        <div class="lv-pill">${ICO.cards} Revisão Espaçada · ANKI</div>
-        <h1>Domine o Anki para a Residência</h1>
-        <p>Aprenda do zero a criar flashcards eficientes, configurar estudos personalizados e usar os melhores add-ons — tudo em aulas passo a passo direto aqui no aplicativo.</p>
+        <div class="lv-pill">${ICO.cards} Monitoria · Métodos de Estudo</div>
+        <h1>Métodos de Estudo para a Residência</h1>
+        <p>Aulas práticas com os métodos de estudo que eu utilizo na rotina de preparação — começando pelo domínio completo do Anki, com novas trilhas sendo adicionadas aqui no aplicativo.</p>
       </div>
       <button type="button" class="btn" data-a="anki-open-course">${ICO.play} Aprender a usar o Anki</button>
     </section>
     <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <article class="card">
-        <h3 style="font-size:1rem;margin-bottom:6px">8 aulas organizadas</h3>
-        <p style="margin:0;color:var(--mut);font-size:0.88rem">Do primeiro contato até personalização avançada e add-ons para acelerar suas revisões.</p>
+        <h3 style="font-size:1rem;margin-bottom:6px">Trilha 1 · Aprender a usar o Anki</h3>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">8 aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
+        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} Abrir aulas</button>
       </article>
       <article class="card">
-        <h3 style="font-size:1rem;margin-bottom:6px">Assista sem sair do app</h3>
-        <p style="margin:0;color:var(--mut);font-size:0.88rem">Todas as aulas abrem no player integrado aqui mesmo, mantendo seu foco total nos estudos.</p>
+        <h3 style="font-size:1rem;margin-bottom:6px">Novos métodos em breve</h3>
+        <p style="margin:0;color:var(--mut);font-size:0.88rem">Em breve novas trilhas de revisão ativa, caderno de erros e organização semanal estarão disponíveis aqui na Monitoria.</p>
       </article>
     </section>`;
   }
   const idx = Math.max(0, Math.min(ANKI_IDX, ANKI_LESSONS.length - 1));
   const cur = ANKI_LESSONS[idx];
-  const ytEmbed = cur.id ? (['https://', 'www.youtube.com/embed/'].join('') + cur.id + '?rel=0&modestbranding=1&playsinline=1') : '';
+  const ytEmbed = (unlocked && cur.id) ? (['https://', 'www.youtube.com/embed/'].join('') + cur.id + '?rel=0&modestbranding=1&playsinline=1') : '';
   return `<div class="bar2">
-    <div class="nv"><button type="button" class="btn g" data-a="anki-back">‹ Voltar</button></div>
+    <div class="nv"><button type="button" class="btn g" data-a="anki-back">‹ Voltar para Monitoria</button></div>
     <div>
       <h1>Aprender a usar o Anki</h1>
-      <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · Player integrado</small>
+      <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · ${unlocked ? 'Acesso liberado' : '🔒 Requer senha de acesso'}</small>
     </div>
   </div>
   <section class="anki-grid">
     <div class="card anki-player-card">
       <div class="anki-player-wrap">
-        ${ytEmbed
-          ? `<iframe src="${ytEmbed}" title="${E(cur.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
-          : `<div class="anki-placeholder"><b>${E(cur.title)}</b><span>O vídeo desta aula será adicionado em breve aqui no aplicativo.</span></div>`}
+        ${!unlocked
+          ? `<div class="anki-placeholder">
+              <b>🔒 Aula protegida por senha</b>
+              <span>Clique em qualquer aula ou no botão abaixo e informe a senha de acesso da Monitoria para assistir.</span>
+              <button type="button" class="btn p" style="margin-top:8px" data-a="mon-open-lock" data-idx="${idx}">Digitar senha de acesso</button>
+            </div>`
+          : ytEmbed
+            ? `<iframe src="${ytEmbed}" title="${E(cur.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+            : `<div class="anki-placeholder"><b>${E(cur.title)}</b><span>Envie o link desta aula para liberar o player aqui no aplicativo.</span></div>`}
       </div>
       <div class="anki-meta">
         <div>
@@ -3890,6 +4055,7 @@ function ankiView() {
             <b>${E(ls.title)}</b>
             <span class="anki-dur">${E(ls.dur)}</span>
           </span>
+          ${!unlocked ? '<span class="anki-lock-pill" aria-label="Bloqueado">🔒</span>' : ''}
         </button>`).join('')}
       </div>
     </aside>
@@ -3919,18 +4085,18 @@ function render() {
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
   else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
-  else if (h == 'anki') { k = 'anki'; html = ankiView(); }
+  else if (h == 'monitoria' || h == 'anki') { k = 'monitoria'; html = ankiView(); }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
-  const menuRoutes = ['semana', 'questoes', 'revisar', 'resumos'];
+  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos'];
   const menuActive = MENU_OPEN || menuRoutes.includes(k);
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const L = [
-    ['painel', 'Painel'],
-    ['especialidades', 'Especialidades'],
-    ['anki', 'ANKI']
+    ['painel', 'Painel geral'],
+    ['semana-' + (CUR + 1), 'Planejar semana'],
+    ['monitoria', 'Monitoria']
   ];
   const nav = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
   $('#nt').innerHTML = nav;
@@ -4010,20 +4176,51 @@ function render() {
       </div>
     </div>
   </div>` : '';
+  const mTitleRaw = (PROFILE && PROFILE.title) || 'Dr.';
+  const mTitle = (mTitleRaw === 'Dr(a).') ? 'Dr.' : mTitleRaw;
+  const mRawName = ((PROFILE && PROFILE.name) || '').trim() || (window.VSR_CLOUD && window.VSR_CLOUD.getFallbackName ? window.VSR_CLOUD.getFallbackName() : '');
+  const mFullName = mRawName ? (/^dra?\.?\s/i.test(mRawName) ? mRawName : (mTitle + ' ' + mRawName)) : 'Dr. Futuro R1';
+  const mSpec = ((PROFILE && PROFILE.specialty) || '').trim();
+  const mSub = mSpec ? ('Residente de ' + mSpec) : 'Defina sua especialidade no perfil';
+  const mPhoto = (PROFILE && PROFILE.photo) || '';
+  const mInitials = (mRawName || 'R1').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || 'R1';
   const sideMenuHtml = MENU_OPEN ? `<div class="side-backdrop" data-a="close-menu" role="dialog" aria-modal="true" aria-label="Menu principal">
     <aside class="side-drawer">
       <div class="side-head">
-        <b>Menu</b>
+        <div class="side-prof">
+          <div class="side-prof-av">${mPhoto ? `<img src="${E(mPhoto)}" alt="Foto de perfil">` : E(mInitials)}</div>
+          <div class="side-prof-txt">
+            <span class="side-prof-name">${E(mFullName)}</span>
+            <span class="side-prof-spec">${E(mSub)}</span>
+          </div>
+        </div>
         <button type="button" class="side-close" data-a="close-menu" aria-label="Fechar menu">✕</button>
       </div>
       <div class="side-list">
-        <a href="#semana-${CUR + 1}" class="side-item ${k == 'semana' ? 'on' : ''}"><span class="side-item-l">${ICO.cal}<span>Planejar semana</span></span><span>›</span></a>
+        <a href="#especialidades" class="side-item ${k == 'especialidades' ? 'on' : ''}"><span class="side-item-l">${ICO.grid}<span>Especialidades</span></span><span>›</span></a>
         <a href="#questoes" class="side-item ${k == 'questoes' ? 'on' : ''}"><span class="side-item-l">${ICO.layers}<span>Banco de questões</span></span><span>›</span></a>
         <a href="#revisar" class="side-item ${k == 'revisar' ? 'on' : ''}"><span class="side-item-l">${ICO.repeat}<span>Matérias para revisar</span></span>${revCount ? `<span class="nav-badge">${revCount}</span>` : '<span>›</span>'}</a>
         <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
       </div>
-      <div class="side-foot">Vem ser R1 · Menos achismo. Mais aprovação.</div>
+      <div class="side-foot">
+        <button type="button" class="side-replay-btn" data-a="replay-splash">${ICO.play} Rever vinheta com som</button>
+        Vem ser R1 · Menos achismo. Mais aprovação.
+      </div>
     </aside>
+  </div>` : '';
+  const monLockModalHtml = MONITORIA_LOCK_MODAL ? `<div class="modal-backdrop" data-a="mon-close-lock" role="dialog" aria-modal="true" aria-labelledby="monLockTitle">
+    <div class="modal-card" style="max-width:400px">
+      <button type="button" class="modal-close" data-a="mon-close-lock" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">🔒 Acesso à Monitoria</div>
+      <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.25rem">Digite a senha de acesso</h2>
+      <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem;line-height:1.45">Informe a senha para liberar todos os vídeos da aba Monitoria.</p>
+      <input type="password" id="monPassInput" class="mon-pass-input" inputmode="numeric" autocomplete="off" placeholder="•••••" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
+      ${MONITORIA_ERR ? `<div class="mon-pass-err">${E(MONITORIA_ERR)}</div>` : ''}
+      <div class="rep-actions" style="margin-top:14px">
+        <button type="button" class="btn p" data-a="mon-unlock">Desbloquear</button>
+        <button type="button" class="btn g" data-a="mon-close-lock">Cancelar</button>
+      </div>
+    </div>
   </div>` : '';
   const sysList = activeSysNotifs();
   const notifModalHtml = NOTIF_MODAL ? `<div class="modal-backdrop" data-a="close-notifs" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
@@ -4049,7 +4246,8 @@ function render() {
       </div>
     </div>
   </div>` : '';
-  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + notifModalHtml + modalHtml + repModalHtml;
+  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
+  if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
 }
 
 const rm = id => {
@@ -4104,6 +4302,11 @@ document.addEventListener('click', e => {
     toast('Mensagem excluída.');
     render();
     return;
+  } else if (a == 'replay-splash') {
+    MENU_OPEN = false;
+    render();
+    if (window.VSR_REPLAY_SPLASH) window.VSR_REPLAY_SPLASH();
+    return;
   } else if (a == 'anki-open-course') {
     ANKI_SHOW_COURSE = true;
     render();
@@ -4114,18 +4317,70 @@ document.addEventListener('click', e => {
     render();
     window.scrollTo(0, 0);
     return;
+  } else if (a == 'mon-open-lock') {
+    MONITORIA_PENDING_IDX = d.idx !== undefined ? Number(d.idx) : ANKI_IDX;
+    MONITORIA_ERR = '';
+    MONITORIA_LOCK_MODAL = true;
+    render();
+    return;
+  } else if (a == 'mon-close-lock') {
+    MONITORIA_LOCK_MODAL = false;
+    MONITORIA_ERR = '';
+    render();
+    return;
+  } else if (a == 'mon-unlock') {
+    const inp = $('#monPassInput');
+    const val = (inp && inp.value ? inp.value : '').trim();
+    if (val === MONITORIA_PASS) {
+      unlockMonitoria();
+      MONITORIA_LOCK_MODAL = false;
+      MONITORIA_ERR = '';
+      if (MONITORIA_PENDING_IDX !== null && !isNaN(MONITORIA_PENDING_IDX)) ANKI_IDX = MONITORIA_PENDING_IDX;
+      MONITORIA_PENDING_IDX = null;
+      toast('Acesso à Monitoria liberado!');
+      render();
+      window.scrollTo(0, 0);
+    } else {
+      MONITORIA_ERR = 'Senha incorreta. Tente novamente.';
+      render();
+    }
+    return;
   } else if (a == 'anki-select') {
-    ANKI_IDX = Number(d.idx) || 0;
+    const nextIdx = Number(d.idx) || 0;
+    if (!isMonitoriaUnlocked()) {
+      MONITORIA_PENDING_IDX = nextIdx;
+      MONITORIA_ERR = '';
+      MONITORIA_LOCK_MODAL = true;
+      render();
+      return;
+    }
+    ANKI_IDX = nextIdx;
     render();
     window.scrollTo(0, 0);
     return;
   } else if (a == 'anki-prev') {
-    if (ANKI_IDX > 0) ANKI_IDX--;
+    const nextIdx = ANKI_IDX > 0 ? ANKI_IDX - 1 : 0;
+    if (!isMonitoriaUnlocked()) {
+      MONITORIA_PENDING_IDX = nextIdx;
+      MONITORIA_ERR = '';
+      MONITORIA_LOCK_MODAL = true;
+      render();
+      return;
+    }
+    ANKI_IDX = nextIdx;
     render();
     window.scrollTo(0, 0);
     return;
   } else if (a == 'anki-next') {
-    if (ANKI_IDX < ANKI_LESSONS.length - 1) ANKI_IDX++;
+    const nextIdx = ANKI_IDX < ANKI_LESSONS.length - 1 ? ANKI_IDX + 1 : ANKI_IDX;
+    if (!isMonitoriaUnlocked()) {
+      MONITORIA_PENDING_IDX = nextIdx;
+      MONITORIA_ERR = '';
+      MONITORIA_LOCK_MODAL = true;
+      render();
+      return;
+    }
+    ANKI_IDX = nextIdx;
     render();
     window.scrollTo(0, 0);
     return;
@@ -4893,40 +5148,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
