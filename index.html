@@ -11,17 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -2556,6 +2545,37 @@
     var skipBtn = node.querySelector('#spSkipBtn');
     var closeTimer = null;
 
+    var htmlAudio = null;
+    function buildSplashWavUrl() {
+      try {
+        var sr = 22050, dur = 3.2, n = Math.floor(sr * dur);
+        var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+        function ws(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
+        ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        ws(36, 'data'); v.setUint32(40, n * 2, true);
+        var notes = [[1318.5,0.22,0.38,0.16],[1760,0.3,0.42,0.13],[523.25,0.48,0.26,0.11],[587.33,0.53,0.26,0.11],[659.25,0.58,0.26,0.11],[783.99,0.63,0.26,0.11],[880,0.68,0.26,0.11],[1046.5,0.73,0.26,0.11],[1174.66,0.78,0.26,0.11],[1318.51,0.83,0.32,0.12],[1567.98,0.9,0.5,0.14],[392,1.12,0.52,0.16],[523.25,1.36,0.64,0.2],[261.63,1.58,1.5,0.09],[329.63,1.58,1.5,0.09],[392,1.58,1.5,0.09],[493.88,1.58,1.5,0.09],[587.33,1.58,1.5,0.09]];
+        for (var i = 0; i < n; i++) {
+          var t = i / sr, s = 0;
+          if (t >= 0.1 && t <= 0.48) {
+            var kt = t - 0.1, kf = 132 * Math.pow(40 / 132, kt / 0.38);
+            s += Math.sin(2 * Math.PI * kf * kt) * Math.exp(-kt * 8.5) * 0.48;
+          }
+          for (var j = 0; j < notes.length; j++) {
+            var nt = notes[j];
+            if (t >= nt[1] && t <= nt[1] + nt[2]) {
+              var lt = t - nt[1], env = Math.min(1, lt / 0.02) * Math.exp(-lt * (3.6 / nt[2]));
+              s += Math.sin(2 * Math.PI * nt[0] * lt) * nt[3] * env;
+            }
+          }
+          if (s > 0.95) s = 0.95; if (s < -0.95) s = -0.95;
+          v.setInt16(44 + i * 2, Math.floor(s * 32767), true);
+        }
+        return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      } catch (e) { return ''; }
+    }
+
     function triggerAudio() {
       if (soundPlayed || closed) return;
       try {
@@ -2578,23 +2598,33 @@
 
     function initAudio() {
       try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioCtx = new AC();
-        triggerAudio();
-        if (audioCtx.state === 'suspended') {
-          var unlock = function (ev) {
-            if (skipBtn && ev && skipBtn.contains(ev.target)) return;
-            triggerAudio();
-            window.removeEventListener('pointerdown', unlock, true);
-            window.removeEventListener('touchstart', unlock, true);
-            window.removeEventListener('keydown', unlock, true);
-          };
-          window.addEventListener('pointerdown', unlock, true);
-          window.addEventListener('touchstart', unlock, true);
-          window.addEventListener('keydown', unlock, true);
+        var wavUrl = buildSplashWavUrl();
+        if (wavUrl) {
+          htmlAudio = new Audio(wavUrl);
+          htmlAudio.volume = 0.72;
+          htmlAudio.playsInline = true;
+          var p = htmlAudio.play();
+          if (p && typeof p.then === 'function') {
+            p.then(function () { soundPlayed = true; }).catch(function () {
+              triggerAudio();
+              var unlock = function (ev) {
+                if (skipBtn && ev && skipBtn.contains(ev.target)) return;
+                triggerAudio();
+                window.removeEventListener('pointerdown', unlock, true);
+                window.removeEventListener('touchstart', unlock, true);
+                window.removeEventListener('keydown', unlock, true);
+              };
+              window.addEventListener('pointerdown', unlock, true);
+              window.addEventListener('touchstart', unlock, true);
+              window.addEventListener('keydown', unlock, true);
+            });
+          } else {
+            soundPlayed = true;
+          }
+          return;
         }
-      } catch (e) {}
+        triggerAudio();
+      } catch (e) { triggerAudio(); }
     }
 
     function closeSplash() {
@@ -4012,7 +4042,7 @@ function ankiView() {
       <div>
         <div class="lv-pill">${ICO.cards} Monitoria · Métodos de Estudo</div>
         <h1>Métodos de Estudo para a Residência</h1>
-        <p style="max-width:70ch">Minha virada de chave nos estudos começou em 2019, bem longe da Medicina: na faculdade de História, durante uma matéria chamada Metodologias de Estudo.<br><br>Descobrir que existem técnicas cientificamente comprovadas para aprender melhor me deixou obcecado pelo tema. Passei a estudar a rotina de aprovados no ITA, IME, Auditor Fiscal, Juiz, PF, PRF e EFOMM — e percebi que os mesmos padrões se repetiam no topo.<br><br>Testei método por método na pele. Hoje, coloco todo esse arsenal em prática na minha preparação para a Residência Médica, exatamente na mesma jornada que você. Bora evoluir juntos!</p>
+        <p style="max-width:70ch">Minha virada de chave nos estudos começou em 2019, bem longe da Medicina: na faculdade de História, durante uma matéria chamada Metodologias de Estudo.<br><br>Descobrir que existem técnicas cientificamente comprovadas para aprender melhor me deixou obcecado pelo tema. Passei a estudar a rotina e a conversar com aprovados no ITA, IME, Auditor Fiscal, Juiz, PF, PRF e EFOMM, e percebi que os mesmos padrões se repetiam no topo.<br><br>Testei método por método na pele. Hoje, coloco todo esse arsenal em prática na minha preparação para a Residência Médica, exatamente na mesma jornada que você. Bora evoluir juntos!</p>
       </div>
     </section>
     <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
@@ -4124,7 +4154,7 @@ function render() {
       <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Estude comigo</div>
       <h2 id="studyModalTitle" style="margin:0 0 10px;font-size:1.35rem">Melhore sua preparação estudando comigo!</h2>
       <p style="margin:0;color:var(--mut);font-size:.93rem;line-height:1.55">
-        Oi, eu sou o Israel Ferreira! Depois de anos como concurseiro desde os 18 e de deixar um cargo público para trás, recomecei na Medicina depois dos 30. Nas minhas redes sociais eu compartilho minha rotina real de preparação para a residência e dicas práticas de estudo, vai ser um prazer trocar ideia com você. <strong style="color:var(--ink)">Vem ser R1 comigo!</strong>
+        Oi, eu sou o Israel Ferreira! Depois de anos como concurseiro (desde os 18 anos) e de deixar um cargo público para trás, recomecei na Medicina depois dos 30. Nas minhas redes sociais eu compartilho minha rotina real de preparação para a residência e dicas práticas de estudo, vai ser um prazer trocar ideia com você. <strong style="color:var(--ink)">Vem ser R1 comigo!</strong>
       </p>
       <div class="social-links">
         <a class="social-btn" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer">
@@ -4138,18 +4168,6 @@ function render() {
             </div>
           </div>
           <span style="color:var(--blue);font-size:.85rem">Abrir ↗</span>
-        </a>
-        <a class="social-btn" href="https://youtube.com/@israel.gferreira" target="_blank" rel="noopener noreferrer">
-          <div class="social-btn-l">
-            <span class="social-ico yt" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-            </span>
-            <div>
-              <div style="font-size:.95rem">YouTube</div>
-              <small style="color:var(--mut);font-weight:500">@israel.gferreira</small>
-            </div>
-          </div>
-          <span style="color:var(--blue);font-size:.85rem">Inscrever-se ↗</span>
         </a>
       </div>
     </div>
@@ -4221,7 +4239,6 @@ function render() {
       </div>
       <div class="side-foot">
         <button type="button" class="side-support-btn" data-a="open-share"><span class="side-item-l">${ICO.spark}<span>Apoie o VSR1</span></span><span>↗</span></button>
-        <button type="button" class="side-replay-btn" data-a="replay-splash">${ICO.play} Rever vinheta com som</button>
         Vem ser R1 · Menos achismo. Mais aprovação.
       </div>
     </aside>
@@ -4231,7 +4248,7 @@ function render() {
       <button type="button" class="modal-close" data-a="close-share" aria-label="Fechar">✕</button>
       <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Apoie o VSR1</div>
       <h2 id="shareModalTitle" style="margin:0 0 8px;font-size:1.35rem">Compartilhe o Vem ser R1!</h2>
-      <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.55">Ajude o projeto a crescer compartilhando o aplicativo com outros estudantes de Medicina. A mensagem já vai pronta com o link do app e o Instagram <strong style="color:var(--ink)">@israel.gferreira</strong>.</p>
+      <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.55">Ajude o projeto a crescer compartilhando o aplicativo com outros estudantes de Medicina.</p>
       <div class="social-links">
         <button type="button" class="social-btn" data-a="share-wa" style="width:100%;text-align:left;cursor:pointer">
           <div class="social-btn-l">
@@ -4240,7 +4257,7 @@ function render() {
             </span>
             <div>
               <div style="font-size:.95rem">Compartilhar no WhatsApp</div>
-              <small style="color:var(--mut);font-weight:500">Envia o link do app + @israel.gferreira</small>
+              <small style="color:var(--mut);font-weight:500">Enviar o link do app</small>
             </div>
           </div>
           <span style="color:var(--blue);font-size:.85rem">Enviar ↗</span>
@@ -4252,10 +4269,10 @@ function render() {
             </span>
             <div>
               <div style="font-size:.95rem">Compartilhar no Instagram</div>
-              <small style="color:var(--mut);font-weight:500">Copia link + @israel.gferreira para colar no Direct ou Stories</small>
+              <small style="color:var(--mut);font-weight:500">Enviar o link do app</small>
             </div>
           </div>
-          <span style="color:var(--blue);font-size:.85rem">Copiar ↗</span>
+          <span style="color:var(--blue);font-size:.85rem">Enviar ↗</span>
         </button>
       </div>
     </div>
@@ -4377,7 +4394,7 @@ document.addEventListener('click', e => {
     if (navigator.share) {
       navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => {});
     }
-    toast('Link do app + @israel.gferreira copiados! Cole no Instagram.');
+    toast('Link do app copiado! Cole no Instagram.');
     return;
   } else if (a == 'dismiss-notif') {
     DISMISSED_NOTIFS[d.id] = 1;
@@ -5233,41 +5250,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
