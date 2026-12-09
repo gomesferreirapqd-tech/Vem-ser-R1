@@ -8,19 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="Vem ser R1">
   <meta name="theme-color" id="meta-theme" content="#060911">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-    <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
-      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-    });
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -878,13 +868,14 @@
     .res-sec li { font-size: 0.93rem; line-height: 1.55; color: var(--ink); }
     .res-sec li strong, .res-sec p strong { color: var(--ink); }
     .res-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0; }
-    ..res-mini > b:first-child {
+    .res-mini {
       background: var(--card2);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 13px 14px;
     }
-    .res-mini > b { display: block; font-size: 0.93rem; margin-bottom: 6px; color: var(--blue); line-height: 1.35; }
+    .res-mini > b:first-child { display: block; font-size: 0.93rem; margin-bottom: 6px; color: var(--blue); line-height: 1.35; }
+    .res-mini > b:not(:first-child) { display: inline; color: var(--ink); font-weight: 700; }
     .res-mini p { margin: 0; font-size: 0.9rem; line-height: 1.58; color: var(--mut); }
     .res-mini p + p { margin-top: 6px; }
     .res-mini p b, .res-mini p strong, .res-mini li b, .res-mini li strong { display: inline; color: var(--ink); font-weight: 700; font-size: inherit; margin: 0; }
@@ -1320,7 +1311,7 @@
       .q-right .fav-btn, .q-right .rep-btn { justify-content: center; padding: 9px 10px; font-size: 0.82rem; }
     }
 
-    /* Opening Splash / Vinheta Responsiva */
+    /* Opening Splash / Vinheta Responsiva v2 (VS R1) */
     #introSplash {
       position: fixed;
       inset: 0;
@@ -1331,27 +1322,56 @@
       justify-content: center;
       padding: calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px));
       background:
-        radial-gradient(80% 65% at 50% 38%, rgba(28, 72, 160, 0.55) 0%, rgba(11, 23, 52, 0.65) 45%, #060911 100%),
+        radial-gradient(76% 58% at 50% 36%, rgba(36, 118, 230, 0.36) 0%, rgba(72, 46, 168, 0.22) 38%, rgba(8, 16, 36, 0.85) 68%, #060911 100%),
         #060911;
       overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
-      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1), transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), filter 0.56s ease;
     }
     #introSplash::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+      background-image: radial-gradient(rgba(165, 224, 255, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #introSplash::after {
+      content: "";
+      position: absolute;
+      width: 140vmax;
+      height: 140vmax;
+      background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(103, 232, 249, 0.06) 50deg, transparent 110deg, rgba(139, 108, 255, 0.07) 210deg, transparent 290deg);
+      animation: spBgSpin 14s linear infinite;
       pointer-events: none;
     }
     #introSplash.hide {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.06);
+      filter: blur(6px);
       pointer-events: none;
+    }
+    .sp-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .sp-particles span {
+      position: absolute;
+      width: var(--s, 4px);
+      height: var(--s, 4px);
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFFFF 0%, #67E8F9 55%, transparent 100%);
+      box-shadow: 0 0 10px rgba(103, 232, 249, 0.85);
+      opacity: 0;
+      animation: spSparkle var(--d, 2.6s) ease-in-out var(--dl, 0.2s) infinite;
     }
     .sp-stage {
       position: relative;
@@ -1368,45 +1388,73 @@
       position: relative;
       display: grid;
       place-items: center;
-      margin-bottom: clamp(18px, 3.6vh, 34px);
+      margin-bottom: clamp(18px, 3.4vh, 32px);
     }
     .sp-glow {
       position: absolute;
-      width: clamp(220px, 46vmin, 420px);
-      height: clamp(220px, 46vmin, 420px);
+      width: clamp(230px, 48vmin, 440px);
+      height: clamp(230px, 48vmin, 440px);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(59, 155, 255, 0.42) 0%, rgba(139, 108, 255, 0.18) 42%, transparent 70%);
-      filter: blur(22px);
+      background: radial-gradient(circle, rgba(103, 232, 249, 0.36) 0%, rgba(59, 155, 255, 0.28) 32%, rgba(139, 108, 255, 0.16) 56%, transparent 74%);
+      filter: blur(26px);
       opacity: 0;
-      transform: scale(0.5);
-      animation: spGlowIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      transform: scale(0.45);
+      animation: spGlowIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards, spGlowPulse 3s ease-in-out 1.25s infinite;
       pointer-events: none;
     }
-    .sp-ring, .sp-ring-2 {
+    .sp-orbit {
       position: absolute;
-      width: clamp(130px, 28vmin, 220px);
-      height: clamp(130px, 28vmin, 220px);
+      width: clamp(148px, 31vmin, 242px);
+      height: clamp(148px, 31vmin, 242px);
       border-radius: 50%;
-      border: 1.5px solid rgba(91, 176, 255, 0.45);
+      background: conic-gradient(from 190deg, transparent 0deg, transparent 220deg, rgba(103, 232, 249, 0.85) 315deg, rgba(139, 108, 255, 0.65) 345deg, transparent 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      opacity: 0;
+      animation: spOrbitIn 0.8s ease 0.2s forwards, spOrbitSpin 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.2s infinite;
+      pointer-events: none;
+    }
+    .sp-ring, .sp-ring-2, .sp-ring-3 {
+      position: absolute;
+      width: clamp(128px, 27vmin, 214px);
+      height: clamp(128px, 27vmin, 214px);
+      border-radius: 50%;
+      border: 1.5px solid rgba(103, 232, 249, 0.5);
       opacity: 0;
       pointer-events: none;
     }
-    .sp-ring { animation: spRingOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards; }
+    .sp-ring { animation: spRingOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards; }
     .sp-ring-2 {
-      border-color: rgba(139, 108, 255, 0.38);
-      animation: spRingOut 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+      border-color: rgba(59, 155, 255, 0.42);
+      animation: spRingOut 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+    }
+    .sp-ring-3 {
+      border-color: rgba(139, 108, 255, 0.36);
+      animation: spRingOut 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards;
     }
     .sp-logo {
       position: relative;
       z-index: 2;
-      width: clamp(104px, 22vmin, 172px);
-      height: clamp(104px, 22vmin, 172px);
+      width: clamp(114px, 24vmin, 186px);
+      height: clamp(114px, 24vmin, 186px);
       display: grid;
       place-items: center;
       opacity: 0;
-      transform: scale(0.55) rotate(-14deg);
-      filter: drop-shadow(0 16px 36px rgba(59, 155, 255, 0.42));
-      animation: spLogoPop 0.82s cubic-bezier(0.2, 1.18, 0.36, 1) 0.12s forwards;
+      transform: scale(0.48) rotate(-14deg) translateY(10px);
+      filter: drop-shadow(0 18px 38px rgba(56, 189, 248, 0.42)) drop-shadow(0 0 18px rgba(139, 108, 255, 0.25));
+      animation: spLogoPop 0.84s cubic-bezier(0.2, 1.2, 0.36, 1) 0.1s forwards, spLogoFloat 3.2s ease-in-out 0.96s infinite;
+      overflow: visible;
+    }
+    .sp-logo::after {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 26%;
+      background: linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.48) 50%, transparent 72%);
+      transform: translateX(-140%) skewX(-18deg);
+      opacity: 0;
+      animation: spSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+      pointer-events: none;
     }
     .sp-logo img, .sp-logo svg {
       width: 100%;
@@ -1418,31 +1466,49 @@
       font-family: "Plus Jakarta Sans", "Inter", sans-serif;
       font-style: italic;
       font-weight: 800;
-      font-size: clamp(2.15rem, 7.6vmin, 4.15rem);
-      line-height: 1.08;
+      font-size: clamp(2.25rem, 7.8vmin, 4.25rem);
+      line-height: 1.06;
       letter-spacing: -0.025em;
       margin: 0;
       white-space: nowrap;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: geometricPrecision;
-      filter: drop-shadow(0 3px 0 rgba(3, 8, 22, 0.78));
+      filter: drop-shadow(0 4px 12px rgba(3, 8, 22, 0.82));
     }
     .sp-title .sp-ch {
       display: inline-block;
-      background: linear-gradient(115deg, #B8E6FF 0%, #6FB8FF 48%, #6C7CFF 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9ECFF 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       opacity: 0;
-      transform: translateY(20px) scale(0.92);
-      animation: spCharIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) calc(0.58s + var(--i) * 0.045s) forwards;
+      transform: translateY(22px) scale(0.9);
+      animation: spCharIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(0.54s + var(--i) * 0.042s) forwards;
     }
-    .sp-title .sp-sp { width: 0.26em; }
+    .sp-title .sp-ch.sp-r1 {
+      background: linear-gradient(125deg, #67E8F9 0%, #3B9BFF 52%, #8B6CFF 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 14px rgba(103, 232, 249, 0.45));
+    }
+    .sp-title .sp-sp { width: 0.25em; }
+    .sp-beam {
+      width: clamp(92px, 24vmin, 168px);
+      height: 2px;
+      border-radius: 99px;
+      margin-top: clamp(10px, 1.8vh, 16px);
+      background: linear-gradient(90deg, transparent 0%, #67E8F9 35%, #3B9BFF 60%, #8B6CFF 82%, transparent 100%);
+      box-shadow: 0 0 14px rgba(103, 232, 249, 0.65);
+      opacity: 0;
+      transform: scaleX(0);
+      animation: spBeamIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.98s forwards;
+    }
     .sp-tag {
-      margin-top: clamp(12px, 2.2vh, 20px);
+      margin-top: clamp(10px, 2vh, 18px);
       font-family: "Inter", system-ui, sans-serif;
-      font-size: clamp(0.98rem, 2.6vmin, 1.32rem);
+      font-size: clamp(0.98rem, 2.6vmin, 1.3rem);
       line-height: 1.48;
       display: flex;
       flex-direction: column;
@@ -1457,64 +1523,124 @@
     .sp-tag .sp-t1 {
       color: #A4B8DA;
       font-weight: 600;
-      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.18s forwards;
+      animation: spFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
     }
     .sp-tag .sp-t2 {
       color: #FFFFFF;
       font-weight: 700;
-      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.42s forwards;
+      letter-spacing: 0.01em;
+      animation: spFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.38s forwards;
     }
     .sp-credit {
-      margin-top: clamp(18px, 3.2vh, 28px);
+      margin-top: clamp(16px, 3vh, 26px);
       font-family: "Inter", system-ui, sans-serif;
-      font-size: clamp(0.84rem, 2.1vmin, 1.02rem);
+      font-size: clamp(0.84rem, 2.1vmin, 1rem);
       font-weight: 600;
-      color: #5EA8FF;
-      letter-spacing: 0.01em;
+      color: #67C6FF;
+      letter-spacing: 0.015em;
       opacity: 0;
       transform: translateY(10px);
       -webkit-font-smoothing: antialiased;
-      animation: spFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.66s forwards;
+      animation: spFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 1.62s forwards;
     }
     .sp-credit strong {
       color: #FFFFFF;
       font-weight: 700;
     }
     .sp-bar {
-      width: clamp(148px, 34vmin, 240px);
-      height: 3px;
+      position: relative;
+      width: clamp(156px, 36vmin, 248px);
+      height: 4px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
-      margin-top: clamp(16px, 3vh, 26px);
+      margin-top: clamp(16px, 3vh, 24px);
       opacity: 0;
-      animation: spFadeUp 0.4s ease 1.45s forwards;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      animation: spFadeUp 0.4s ease 1.4s forwards;
     }
     .sp-bar i {
       display: block;
       width: 100%;
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, #5BB0FF, #6C7CFF);
+      background: linear-gradient(90deg, #67E8F9 0%, #3B9BFF 52%, #8B6CFF 100%);
+      box-shadow: 0 0 12px rgba(103, 232, 249, 0.7);
       transform-origin: left center;
       transform: scaleX(0);
-      animation: spBarFill 1.75s cubic-bezier(0.4, 0, 0.2, 1) 1.48s forwards;
+      animation: spBarFill 1.85s cubic-bezier(0.4, 0, 0.2, 1) 1.42s forwards;
+    }
+    .sp-skip {
+      position: absolute;
+      right: calc(18px + env(safe-area-inset-right, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(13, 19, 33, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #B9CBE8;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      opacity: 0;
+      animation: spFadeUp 0.4s ease 0.9s forwards;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sp-skip:hover {
+      background: rgba(59, 155, 255, 0.2);
+      border-color: rgba(103, 232, 249, 0.45);
+      color: #FFFFFF;
+    }
+    @keyframes spBgSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spSparkle {
+      0%, 100% { opacity: 0; transform: translateY(8px) scale(0.5); }
+      45% { opacity: 0.85; transform: translateY(-6px) scale(1.1); }
+      75% { opacity: 0.35; transform: translateY(-16px) scale(0.8); }
     }
     @keyframes spGlowIn {
-      0% { opacity: 0; transform: scale(0.45); }
+      0% { opacity: 0; transform: scale(0.42); }
       100% { opacity: 1; transform: scale(1); }
     }
+    @keyframes spGlowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes spOrbitIn {
+      to { opacity: 0.78; }
+    }
+    @keyframes spOrbitSpin {
+      to { transform: rotate(360deg); }
+    }
     @keyframes spRingOut {
-      0% { opacity: 0.75; transform: scale(0.55); }
-      100% { opacity: 0; transform: scale(2.15); }
+      0% { opacity: 0.78; transform: scale(0.55); }
+      100% { opacity: 0; transform: scale(2.25); }
     }
     @keyframes spLogoPop {
-      0% { opacity: 0; transform: scale(0.5) rotate(-14deg); }
-      65% { opacity: 1; transform: scale(1.04) rotate(2deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      0% { opacity: 0; transform: scale(0.46) rotate(-14deg) translateY(12px); }
+      62% { opacity: 1; transform: scale(1.06) rotate(2.5deg) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
+    }
+    @keyframes spLogoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes spSheen {
+      0% { opacity: 0; transform: translateX(-140%) skewX(-18deg); }
+      35% { opacity: 0.8; }
+      100% { opacity: 0; transform: translateX(150%) skewX(-18deg); }
     }
     @keyframes spCharIn {
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes spBeamIn {
+      0% { opacity: 0; transform: scaleX(0); }
+      100% { opacity: 1; transform: scaleX(1); }
     }
     @keyframes spFadeUp {
       to { opacity: 1; transform: translateY(0); }
@@ -1523,15 +1649,17 @@
       to { transform: scaleX(1); }
     }
     @media (max-height: 520px) {
-      .sp-aura { margin-bottom: 12px; }
-      .sp-logo { width: 84px; height: 84px; }
+      .sp-aura { margin-bottom: 10px; }
+      .sp-logo { width: 88px; height: 88px; }
+      .sp-orbit { width: 114px; height: 114px; }
       .sp-title { font-size: clamp(1.8rem, 7vh, 2.6rem); }
-      .sp-tag { margin-top: 8px; flex-direction: row; gap: 6px; font-size: 0.95rem; }
-      .sp-credit { margin-top: 10px; font-size: 0.82rem; }
-      .sp-bar { margin-top: 12px; }
+      .sp-beam { margin-top: 6px; }
+      .sp-tag { margin-top: 6px; flex-direction: row; gap: 6px; font-size: 0.95rem; }
+      .sp-credit { margin-top: 8px; font-size: 0.82rem; }
+      .sp-bar { margin-top: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sp-glow, .sp-ring, .sp-ring-2, .sp-logo, .sp-title .sp-ch, .sp-tag span, .sp-credit, .sp-bar, .sp-bar i {
+      #introSplash::after, .sp-particles span, .sp-glow, .sp-orbit, .sp-ring, .sp-ring-2, .sp-ring-3, .sp-logo, .sp-logo::after, .sp-title .sp-ch, .sp-beam, .sp-tag span, .sp-credit, .sp-bar, .sp-bar i, .sp-skip {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
@@ -1827,20 +1955,370 @@
       .greet-edit { width: 100%; text-align: center; }
       .acc-actions-row, .prof-row { grid-template-columns: 1fr; }
     }
+
+    /* Menu Button & Sidebar Drawer */
+    nav .nav-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      color: var(--mut);
+      font-size: 0.87rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    nav .nav-btn:hover:not(.on) { color: var(--ink); background: var(--card2); }
+    nav .nav-btn.on {
+      background: linear-gradient(115deg, var(--blue), var(--vio));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 155, 255, 0.3);
+    }
+    @media (max-width: 720px) {
+      nav.bot { justify-content: space-between; }
+      nav.bot a, nav.bot .nav-btn {
+        flex: 1 1 0;
+        padding: 10px 8px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+      }
+    }
+    .side-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 9, 17, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: flex-start;
+      animation: fadeIn 0.18s ease;
+    }
+    .side-drawer {
+      width: min(310px, 84vw);
+      height: 100%;
+      background: var(--card);
+      border-right: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-lg);
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      animation: slideDrawer 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideDrawer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+    .side-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-head b {
+      font: 800 1.08rem/1 "Plus Jakarta Sans", sans-serif;
+      color: var(--ink);
+    }
+    .side-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--mut);
+      display: grid;
+      place-items: center;
+    }
+    .side-close:hover { color: var(--ink); border-color: var(--line-strong); }
+    .side-list { display: grid; gap: 8px; }
+    .side-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.16s ease;
+    }
+    .side-item:hover { border-color: var(--line-strong); background: var(--card-hover); transform: translateX(2px); }
+    .side-item.on {
+      background: linear-gradient(115deg, var(--blue), var(--vio));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(59, 155, 255, 0.28);
+    }
+    .side-item-l { display: inline-flex; align-items: center; gap: 10px; }
+    .side-item-l svg { flex-shrink: 0; }
+    .side-item:not(.on) .side-item-l svg { color: var(--blue); }
+    .side-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--mut);
+    }
+
+    /* System Notifications Badge & Modal */
+    #notifBtn { position: relative; }
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--bad);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+      border: 2px solid var(--bg);
+      font-variant-numeric: tabular-nums;
+    }
+    .notif-list { display: grid; gap: 10px; margin-top: 14px; max-height: 52dvh; overflow-y: auto; padding-right: 2px; }
+    .notif-item {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      gap: 7px;
+    }
+    .notif-item-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .notif-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .notif-tag.upd { background: var(--vio-soft); color: var(--vio); }
+    .notif-date { font-size: 0.75rem; color: var(--mut2); font-weight: 600; }
+    .notif-item h4 { margin: 0; font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+    .notif-item p { margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--mut); }
+    .notif-del-btn {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--mut);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .notif-del-btn:hover { color: var(--bad); border-color: rgba(240, 96, 93, 0.45); background: var(--bad2); }
+    .notif-empty {
+      margin: 14px 0 6px;
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: 16px;
+      background: var(--card2);
+      border: 1px dashed var(--line-strong);
+      color: var(--mut);
+      font-size: 0.88rem;
+    }
+    .notif-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Profile Photo Uploader */
+    .prof-photo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+    }
+    .prof-photo-av {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(115deg, var(--blue), var(--vio));
+      color: #fff;
+      font: 800 1.25rem/1 "Plus Jakarta Sans", sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--line-strong);
+    }
+    .prof-photo-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prof-photo-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .prof-photo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .prof-photo-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .prof-photo-btn.rem { color: var(--bad); border-color: rgba(240, 96, 93, 0.35); }
+    .prof-photo-btn.rem:hover { background: var(--bad2); }
+
+    /* ANKI Tab & Embedded Player */
+    .anki-hero {
+      padding: 30px 28px;
+      border-radius: 26px;
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .anki-hero h1 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); color: #fff; margin-bottom: 8px; }
+    .anki-hero p { margin: 0; color: rgba(232, 240, 255, 0.9); max-width: 56ch; font-size: 0.94rem; line-height: 1.55; }
+    .anki-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .anki-player-card { padding: 16px; }
+    .anki-player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050811;
+      border: 1px solid var(--line);
+    }
+    .anki-player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .anki-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 8px;
+      color: var(--mut);
+    }
+    .anki-placeholder b { color: var(--ink); font-size: 1.05rem; }
+    .anki-meta { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .anki-meta h2 { margin: 0; font-size: 1.12rem; display: block; }
+    .anki-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .anki-list { display: grid; gap: 8px; }
+    .anki-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+    .anki-item:hover { border-color: var(--line-strong); background: var(--card-hover); }
+    .anki-item.on {
+      background: var(--blue-soft);
+      border-color: rgba(59, 155, 255, 0.55);
+    }
+    .anki-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .anki-item.on .anki-num { background: linear-gradient(115deg, var(--blue), var(--vio)); border-color: transparent; color: #fff; }
+    .anki-item-txt { flex: 1; min-width: 0; }
+    .anki-item-txt b { display: block; font-size: 0.87rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    .anki-dur { font-size: 0.75rem; color: var(--mut); font-weight: 600; font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) {
+      .anki-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .anki-hero { padding: 22px 18px; }
+      .anki-hero .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
 <div id="introSplash" role="dialog" aria-modal="true" aria-label="Abertura Vem ser R1">
+  <div class="sp-particles" aria-hidden="true">
+    <span style="--x:18%;--y:28%;--s:4px;--d:2.8s;--dl:0.1s"></span>
+    <span style="--x:80%;--y:24%;--s:5px;--d:3.1s;--dl:0.35s"></span>
+    <span style="--x:26%;--y:68%;--s:3px;--d:2.5s;--dl:0.55s"></span>
+    <span style="--x:74%;--y:64%;--s:4px;--d:2.9s;--dl:0.2s"></span>
+    <span style="--x:38%;--y:20%;--s:3px;--d:3.2s;--dl:0.7s"></span>
+    <span style="--x:64%;--y:78%;--s:5px;--d:2.7s;--dl:0.45s"></span>
+    <span style="--x:14%;--y:52%;--s:3px;--d:3.0s;--dl:0.85s"></span>
+    <span style="--x:86%;--y:48%;--s:4px;--d:2.6s;--dl:0.6s"></span>
+  </div>
   <div class="sp-stage" id="spStage">
     <div class="sp-aura">
       <div class="sp-glow" aria-hidden="true"></div>
+      <div class="sp-orbit" aria-hidden="true"></div>
       <div class="sp-ring" aria-hidden="true"></div>
       <div class="sp-ring-2" aria-hidden="true"></div>
+      <div class="sp-ring-3" aria-hidden="true"></div>
       <div class="sp-logo" aria-hidden="true">
-        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="spCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="spCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="spLetterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="spStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#spCardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#spCardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#spLetterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#spLetterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#spStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        <img src="icon-192.png?v=2" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="spCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38B6FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="spCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0A1220"/></linearGradient><linearGradient id="spVsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="spR1Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#3B9BFF"/><stop offset="100%" stop-color="#8B6CFF"/></linearGradient><linearGradient id="spSwoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="65%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#E0F7FF"/></linearGradient><linearGradient id="spStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(12 68 66)"><rect x="30" y="22" width="68" height="82" rx="16" fill="url(#spCardBack)" stroke="#93D5FF" stroke-width="4"/></g><g transform="rotate(-8 52 56)"><rect x="15" y="14" width="72" height="84" rx="16" fill="url(#spCardFront)" stroke="#EAF3FF" stroke-width="4.5"/><path d="M22 68 C26 83, 46 88, 72 80 C48 82, 32 77, 27 65 Z" fill="url(#spSwoosh)"/><text x="22" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="url(#spVsGrad)">VS</text><text x="51" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="url(#spR1Grad)">R1</text></g><path d="M85 67 L89.6 76.4 L100 77.9 L92.5 85.2 L94.3 95.5 L85 90.6 L75.7 95.5 L77.5 85.2 L70 77.9 L80.4 76.4 Z" fill="url(#spStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
       </div>
     </div>
     <h1 class="sp-title" id="spTitle" aria-label="Vem ser R1"></h1>
+    <div class="sp-beam" aria-hidden="true"></div>
     <div class="sp-tag">
       <span class="sp-t1">Menos achismo.</span>
       <span class="sp-t2">Mais aprovação.</span>
@@ -1848,6 +2326,7 @@
     <div class="sp-credit">Desenvolvido por <strong>Israel Ferreira</strong></div>
     <div class="sp-bar" aria-hidden="true"><i></i></div>
   </div>
+  <button type="button" class="sp-skip" id="spSkipBtn" aria-label="Pular abertura">Pular</button>
 </div>
 <script>
 (function () {
@@ -1860,7 +2339,7 @@
   if (titleEl) {
     'Vem ser R1'.split('').forEach(function (ch, idx) {
       var sp = document.createElement('span');
-      sp.className = ch === ' ' ? 'sp-ch sp-sp' : 'sp-ch';
+      sp.className = ch === ' ' ? 'sp-ch sp-sp' : (idx >= 8 ? 'sp-ch sp-r1' : 'sp-ch');
       sp.style.setProperty('--i', idx);
       sp.textContent = ch === ' ' ? '\u00A0' : ch;
       titleEl.appendChild(sp);
@@ -1878,8 +2357,12 @@
       audioCtx = new AC();
       var t0 = audioCtx.currentTime + 0.04;
       var master = audioCtx.createGain();
-      master.gain.setValueAtTime(0.32, t0);
-      master.connect(audioCtx.destination);
+      master.gain.setValueAtTime(0.3, t0);
+      var lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(4200, t0);
+      master.connect(lp);
+      lp.connect(audioCtx.destination);
 
       function tone(freq, start, dur, vol, type) {
         var osc = audioCtx.createOscillator();
@@ -1887,14 +2370,14 @@
         osc.type = type || 'sine';
         osc.frequency.setValueAtTime(freq, t0 + start);
         g.gain.setValueAtTime(0.0001, t0 + start);
-        g.gain.exponentialRampToValueAtTime(vol, t0 + start + 0.02);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + start + 0.025);
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
         osc.connect(g); g.connect(master);
         osc.start(t0 + start);
-        osc.stop(t0 + start + dur + 0.03);
+        osc.stop(t0 + start + dur + 0.04);
       }
 
-      var bufLen = Math.floor(audioCtx.sampleRate * 0.45);
+      var bufLen = Math.floor(audioCtx.sampleRate * 0.5);
       var buf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
@@ -1902,39 +2385,41 @@
       noise.buffer = buf;
       var flt = audioCtx.createBiquadFilter();
       flt.type = 'bandpass';
-      flt.frequency.setValueAtTime(240, t0 + 0.05);
-      flt.frequency.exponentialRampToValueAtTime(1600, t0 + 0.42);
-      flt.Q.value = 2.2;
+      flt.frequency.setValueAtTime(220, t0 + 0.04);
+      flt.frequency.exponentialRampToValueAtTime(1950, t0 + 0.44);
+      flt.Q.value = 2.4;
       var ng = audioCtx.createGain();
-      ng.gain.setValueAtTime(0.001, t0 + 0.05);
-      ng.gain.exponentialRampToValueAtTime(0.24, t0 + 0.25);
-      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.48);
+      ng.gain.setValueAtTime(0.001, t0 + 0.04);
+      ng.gain.exponentialRampToValueAtTime(0.22, t0 + 0.24);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
       noise.connect(flt); flt.connect(ng); ng.connect(master);
-      noise.start(t0 + 0.05);
+      noise.start(t0 + 0.04);
 
       var kick = audioCtx.createOscillator();
       var kg = audioCtx.createGain();
       kick.type = 'sine';
-      kick.frequency.setValueAtTime(118, t0 + 0.16);
-      kick.frequency.exponentialRampToValueAtTime(42, t0 + 0.48);
-      kg.gain.setValueAtTime(0.001, t0 + 0.16);
-      kg.gain.exponentialRampToValueAtTime(0.55, t0 + 0.19);
-      kg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.52);
+      kick.frequency.setValueAtTime(124, t0 + 0.14);
+      kick.frequency.exponentialRampToValueAtTime(40, t0 + 0.46);
+      kg.gain.setValueAtTime(0.001, t0 + 0.14);
+      kg.gain.exponentialRampToValueAtTime(0.52, t0 + 0.17);
+      kg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
       kick.connect(kg); kg.connect(master);
-      kick.start(t0 + 0.16); kick.stop(t0 + 0.54);
-      tone(1318.5, 0.28, 0.36, 0.18, 'triangle');
-      tone(1760.0, 0.34, 0.42, 0.14, 'sine');
+      kick.start(t0 + 0.14); kick.stop(t0 + 0.52);
+
+      tone(1318.5, 0.26, 0.38, 0.15, 'triangle');
+      tone(1760.0, 0.34, 0.44, 0.12, 'sine');
 
       var scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
       for (var k = 0; k < scale.length; k++) {
-        tone(scale[k], 0.56 + k * 0.052, 0.22, 0.11, 'sine');
+        tone(scale[k], 0.54 + k * 0.048, 0.24, 0.1, 'sine');
       }
+      tone(1567.98, 0.92, 0.45, 0.12, 'sine');
 
-      tone(392.0, 1.18, 0.45, 0.18, 'triangle');
-      tone(523.25, 1.42, 0.55, 0.22, 'triangle');
+      tone(392.0, 1.16, 0.48, 0.16, 'triangle');
+      tone(523.25, 1.4, 0.58, 0.2, 'triangle');
 
       [261.63, 329.63, 392.0, 493.88, 587.33].forEach(function (f) {
-        tone(f, 1.66, 1.35, 0.09, 'sine');
+        tone(f, 1.62, 1.45, 0.085, 'sine');
       });
 
       if (audioCtx.state === 'suspended') {
@@ -1958,12 +2443,15 @@
     try { sessionStorage.setItem('vemserr1_intro_seen', '1'); } catch (e) {}
     document.body.style.overflow = prevOverflow;
     el.classList.add('hide');
-    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 560);
+    setTimeout(function () { if (el && el.parentNode) el.parentNode.removeChild(el); }, 580);
   }
+
+  var skipBtn = document.getElementById('spSkipBtn');
+  if (skipBtn) skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); closeSplash(); });
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced) startSplashAudio();
-  setTimeout(closeSplash, reduced ? 900 : 3300);
+  setTimeout(closeSplash, reduced ? 900 : 3400);
 })();
 </script>
 <div class="amb"></div>
@@ -1971,7 +2459,7 @@
   <div class="hd">
     <a class="brand" href="#painel">
       <div class="brand-logo" aria-hidden="true">
-        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="cardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="letterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#cardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#cardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#letterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#letterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        <img src="icon-192.png?v=2" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38B6FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="cardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0A1220"/></linearGradient><linearGradient id="vsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="r1Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#3B9BFF"/><stop offset="100%" stop-color="#8B6CFF"/></linearGradient><linearGradient id="swooshGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="65%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#E0F7FF"/></linearGradient><linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(12 68 66)"><rect x="30" y="22" width="68" height="82" rx="16" fill="url(#cardBack)" stroke="#93D5FF" stroke-width="4"/></g><g transform="rotate(-8 52 56)"><rect x="15" y="14" width="72" height="84" rx="16" fill="url(#cardFront)" stroke="#EAF3FF" stroke-width="4.5"/><path d="M22 68 C26 83, 46 88, 72 80 C48 82, 32 77, 27 65 Z" fill="url(#swooshGrad)"/><text x="22" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="url(#vsGrad)">VS</text><text x="51" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="url(#r1Grad)">R1</text></g><path d="M85 67 L89.6 76.4 L100 77.9 L92.5 85.2 L94.3 95.5 L85 90.6 L75.7 95.5 L77.5 85.2 L70 77.9 L80.4 76.4 Z" fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
       </div>
       <div class="brand-txt">
         <b>Vem ser R1</b>
@@ -1979,7 +2467,7 @@
       </div>
     </a>
     <nav class="top" id="nt"></nav>
-    <button class="th" id="notifBtn" data-a="notif" aria-label="Ativar notificações divertidas" title="Notificações de meta diária"></button>
+    <button class="th" id="notifBtn" data-a="open-notifs" aria-label="Notificações do sistema" title="Notificações e novidades"></button>
     <button class="th" id="themeBtn" data-a="theme" aria-label="Alternar tema claro ou escuro" title="Alternar tema"></button>
     <button class="user-btn" id="userBtn" style="display:none" aria-label="Minha conta" title="Conta e sincronização na nuvem"></button>
   </div>
@@ -1992,7 +2480,7 @@
   <div class="auth-card">
     <div class="auth-brand">
       <div class="auth-logo" aria-hidden="true">
-        <img src="icon-192.png" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="auCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2998FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="auCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0B1322"/></linearGradient><linearGradient id="auLetterGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="auStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="url(#auCardBack)" stroke="#D8EBFF" stroke-width="4.5"/></g><g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="url(#auCardFront)" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="url(#auLetterGrad)"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="url(#auLetterGrad)"/></g></g><path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="url(#auStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        <img src="icon-192.png?v=2" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="auCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38B6FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="auCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0A1220"/></linearGradient><linearGradient id="auVsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="auR1Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#3B9BFF"/><stop offset="100%" stop-color="#8B6CFF"/></linearGradient><linearGradient id="auSwoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="65%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#E0F7FF"/></linearGradient><linearGradient id="auStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(12 68 66)"><rect x="30" y="22" width="68" height="82" rx="16" fill="url(#auCardBack)" stroke="#93D5FF" stroke-width="4"/></g><g transform="rotate(-8 52 56)"><rect x="15" y="14" width="72" height="84" rx="16" fill="url(#auCardFront)" stroke="#EAF3FF" stroke-width="4.5"/><path d="M22 68 C26 83, 46 88, 72 80 C48 82, 32 77, 27 65 Z" fill="url(#auSwoosh)"/><text x="22" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="url(#auVsGrad)">VS</text><text x="51" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="url(#auR1Grad)">R1</text></g><path d="M85 67 L89.6 76.4 L100 77.9 L92.5 85.2 L94.3 95.5 L85 90.6 L75.7 95.5 L77.5 85.2 L70 77.9 L80.4 76.4 Z" fill="url(#auStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
       </div>
       <h2 id="authTitle">Vem ser R1</h2>
       <p>Entre para salvar e sincronizar seus estudos na nuvem.</p>
@@ -2034,6 +2522,20 @@
     <h2 id="accTitle" style="margin:0 0 4px;font-size:1.3rem">Minha conta</h2>
     <p id="accEmail" style="margin:0;color:var(--mut);font-size:0.88rem"></p>
     <form class="prof-form" id="profForm">
+      <div>
+        <label>Foto de perfil</label>
+        <div class="prof-photo-box">
+          <div class="prof-photo-av" id="profPhotoPreview"></div>
+          <div style="display:grid;gap:6px">
+            <input type="file" id="profPhotoInput" accept="image/*" style="display:none">
+            <div class="prof-photo-actions">
+              <button type="button" class="prof-photo-btn" id="profPhotoBtn">Alterar foto</button>
+              <button type="button" class="prof-photo-btn rem" id="profPhotoRemove" style="display:none">Remover foto</button>
+            </div>
+            <small style="color:var(--mut);font-size:0.74rem">Envie uma imagem do seu aparelho para personalizar seu perfil.</small>
+          </div>
+        </div>
+      </div>
       <div>
         <label>Como prefere ser chamado(a)?</label>
         <div class="prof-seg" id="profTitleSeg" role="group" aria-label="Tratamento">
@@ -2141,7 +2643,11 @@ const ICO = {
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   bellOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
-  book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>'
+  book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+  menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+  trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  camera: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+  cards: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="13" x="2" y="7" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>'
 };
 
 const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"},{"id":"t216","n":"Complicações da cirrose"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
@@ -2158,12 +2664,63 @@ let RF = { q: '', s: 'all', a: 'all' };
 let RES_DONE = {};
 try { RES_DONE = JSON.parse(localStorage.getItem('vemserr1_resumos_v1')) || {}; } catch (e) { RES_DONE = {}; }
 const saveRes = () => { try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
-const DEF_PROFILE = { title: 'Dr(a).', name: '', specialty: '', institution: '', examName: '', examDate: '', avatarStyle: 'n' };
+const DEF_PROFILE = { title: 'Dr(a).', name: '', specialty: '', institution: '', examName: '', examDate: '', avatarStyle: 'n', photo: '' };
 let PROFILE = Object.assign({}, DEF_PROFILE);
 try { const _p = JSON.parse(localStorage.getItem('vemserr1_profile_v1')); if (_p && typeof _p === 'object') PROFILE = Object.assign({}, DEF_PROFILE, _p); } catch (e) {}
 const saveProfile = () => { try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let REPORT_MODAL = null;
 const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
+
+let MENU_OPEN = false;
+let NOTIF_MODAL = false;
+let ANKI_SHOW_COURSE = false;
+let ANKI_IDX = 0;
+let DISMISSED_NOTIFS = {};
+try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismissed_v1')) || {}; } catch (e) { DISMISSED_NOTIFS = {}; }
+const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
+
+const SYS_NOTIFS = [
+  {
+    id: 'sys_anki_2026',
+    kind: 'Novidade',
+    date: 'Novo',
+    title: 'Nova aba ANKI disponível no app',
+    body: 'Agora você pode aprender a usar o Anki do zero com aulas em vídeo rodando diretamente dentro do Vem ser R1.'
+  },
+  {
+    id: 'sys_menu_2026',
+    kind: 'Atualização',
+    date: 'Novo',
+    title: 'Novo Menu lateral organizado',
+    body: 'Planejar semana, Banco de questões, Matérias para revisar e Resumos agora ficam reunidos no botão Menu para uma navegação mais limpa.'
+  },
+  {
+    id: 'sys_photo_2026',
+    kind: 'Novidade',
+    date: 'Novo',
+    title: 'Foto de perfil personalizada',
+    body: 'Acesse seu perfil no topo da tela para enviar sua própria foto e sincronizar em todos os seus dispositivos.'
+  },
+  {
+    id: 'sys_comments_resumos_2026',
+    kind: 'Atualização',
+    date: 'Recente',
+    title: 'Comentários clínicos e 350 Resumos ativos',
+    body: 'Todas as questões agora contam com comentários clínicos sob demanda e o acervo de resumos diretos foi expandido.'
+  }
+];
+const activeSysNotifs = () => SYS_NOTIFS.filter(n => !DISMISSED_NOTIFS[n.id]);
+
+const ANKI_LESSONS = [
+  { num: 1, title: 'ANKI - Comece por aqui!', id: 'LGTaa3Qs2Gk', dur: '8:04' },
+  { num: 2, title: 'ANKI - Criando Flashcard (Aula 2)', id: 'sYcwBi2QuYI', dur: '13:05' },
+  { num: 3, title: 'ANKI - Criando flashcard 2 (Aula 3)', id: 'xJ3aZ4hNsVk', dur: '11:09' },
+  { num: 4, title: 'ANKI - Criando flashcard 3 (Aula 4)', id: 'rUraWgMcNGA', dur: '5:28' },
+  { num: 5, title: 'ANKI - Criando flashcard 4 (Aula 5)', id: 'lIqUWztiUgo', dur: '10:33' },
+  { num: 6, title: 'ANKI - Aula 6 (em breve)', id: '', dur: 'Em breve' },
+  { num: 7, title: 'ANKI - Estudo personalizado (Aula 7)', id: 'GVTJNg0-yrQ', dur: '8:59' },
+  { num: 8, title: 'ANKI - Adds ons (Aula 8)', id: '0tkgz64Hn04', dur: '9:00' }
+];
 
 const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
   {
@@ -2448,9 +3005,10 @@ const randomFunny = () => FUNNY_MSGS[Math.floor(Math.random() * FUNNY_MSGS.lengt
 function updateNotifBtn() {
   const nb = $('#notifBtn');
   if (!nb) return;
-  nb.innerHTML = NOTIF_ON ? ICO.bell : ICO.bellOff;
-  nb.style.color = NOTIF_ON ? 'var(--ok)' : 'var(--mut)';
-  nb.style.borderColor = NOTIF_ON ? 'rgba(16, 185, 129, 0.45)' : 'var(--line)';
+  const unread = activeSysNotifs().length;
+  nb.innerHTML = ICO.bell + (unread ? `<span class="notif-badge">${unread}</span>` : '');
+  nb.style.color = unread ? 'var(--blue)' : (NOTIF_ON ? 'var(--ok)' : 'var(--mut)');
+  nb.style.borderColor = unread ? 'rgba(59, 155, 255, 0.45)' : (NOTIF_ON ? 'rgba(16, 185, 129, 0.45)' : 'var(--line)');
 }
 updateNotifBtn();
 
@@ -3263,11 +3821,76 @@ function esp(aid) {
   </section>`;
 }
 
+function ankiView() {
+  if (!ANKI_SHOW_COURSE) {
+    return `<section class="anki-hero">
+      <div>
+        <div class="lv-pill">${ICO.cards} Revisão Espaçada · ANKI</div>
+        <h1>Domine o Anki para a Residência</h1>
+        <p>Aprenda do zero a criar flashcards eficientes, configurar estudos personalizados e usar os melhores add-ons — tudo em aulas passo a passo direto aqui no aplicativo.</p>
+      </div>
+      <button type="button" class="btn" data-a="anki-open-course">${ICO.play} Aprender a usar o Anki</button>
+    </section>
+    <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <article class="card">
+        <h3 style="font-size:1rem;margin-bottom:6px">8 aulas organizadas</h3>
+        <p style="margin:0;color:var(--mut);font-size:0.88rem">Do primeiro contato até personalização avançada e add-ons para acelerar suas revisões.</p>
+      </article>
+      <article class="card">
+        <h3 style="font-size:1rem;margin-bottom:6px">Assista sem sair do app</h3>
+        <p style="margin:0;color:var(--mut);font-size:0.88rem">Todas as aulas abrem no player integrado aqui mesmo, mantendo seu foco total nos estudos.</p>
+      </article>
+    </section>`;
+  }
+  const idx = Math.max(0, Math.min(ANKI_IDX, ANKI_LESSONS.length - 1));
+  const cur = ANKI_LESSONS[idx];
+  const ytEmbed = cur.id ? (['https://', 'www.youtube.com/embed/'].join('') + cur.id + '?rel=0&modestbranding=1&playsinline=1') : '';
+  return `<div class="bar2">
+    <div class="nv"><button type="button" class="btn g" data-a="anki-back">‹ Voltar</button></div>
+    <div>
+      <h1>Aprender a usar o Anki</h1>
+      <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · Player integrado</small>
+    </div>
+  </div>
+  <section class="anki-grid">
+    <div class="card anki-player-card">
+      <div class="anki-player-wrap">
+        ${ytEmbed
+          ? `<iframe src="${ytEmbed}" title="${E(cur.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+          : `<div class="anki-placeholder"><b>${E(cur.title)}</b><span>O vídeo desta aula será adicionado em breve aqui no aplicativo.</span></div>`}
+      </div>
+      <div class="anki-meta">
+        <div>
+          <h2>${E(cur.title)}</h2>
+          <small style="color:var(--mut);font-size:0.82rem">Aula ${cur.num} de ${ANKI_LESSONS.length} · ${E(cur.dur)}</small>
+        </div>
+        <div class="anki-nav">
+          <button type="button" class="btn g" data-a="anki-prev" ${idx === 0 ? 'disabled' : ''}>‹ Anterior</button>
+          <button type="button" class="btn p" data-a="anki-next" ${idx >= ANKI_LESSONS.length - 1 ? 'disabled' : ''}>Próxima aula ›</button>
+        </div>
+      </div>
+    </div>
+    <aside class="card" style="padding:16px">
+      <h3 style="font-size:0.98rem;margin-bottom:12px">Aulas da playlist (${ANKI_LESSONS.length})</h3>
+      <div class="anki-list">
+        ${ANKI_LESSONS.map((ls, i) => `<button type="button" class="anki-item ${i === idx ? 'on' : ''}" data-a="anki-select" data-idx="${i}">
+          <span class="anki-num">${ls.num}</span>
+          <span class="anki-item-txt">
+            <b>${E(ls.title)}</b>
+            <span class="anki-dur">${E(ls.dur)}</span>
+          </span>
+        </button>`).join('')}
+      </div>
+    </aside>
+  </section>`;
+}
+
 // Abre direto no preview das 10 questões de HIV se não houver hash na URL
 let ROUTE = (location.hash && location.hash.slice(1)) || 'painel';
 const go = r => {
   if (!r || !r.startsWith('questoes-')) QF.mq = '';
   ROUTE = r || 'painel';
+  MENU_OPEN = false;
   cf = '';
   try { history.replaceState(null, '', '#' + ROUTE); } catch (e) {}
   render();
@@ -3285,22 +3908,23 @@ function render() {
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
   else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
+  else if (h == 'anki') { k = 'anki'; html = ankiView(); }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
+  const menuRoutes = ['semana', 'questoes', 'revisar', 'resumos'];
+  const menuActive = MENU_OPEN || menuRoutes.includes(k);
+  const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const L = [
-    ['painel', 'Painel', ''],
-    ['semana-' + (CUR + 1), 'Semanas', ''],
-    ['especialidades', 'Especialidades', ''],
-    ['questoes', 'Questões', ''],
-    ['revisar', 'Revisar', revCount ? `<span class="nav-badge">${revCount}</span>` : ''],
-    ['resumos', 'Resumos', '']
+    ['painel', 'Painel'],
+    ['especialidades', 'Especialidades'],
+    ['anki', 'ANKI']
   ];
-  const nav = L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}${x[2]}</a>`).join('');
+  const nav = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
   $('#nt').innerHTML = nav;
   $('#nb').innerHTML = nav;
-  const activeBot = $('#nb a.on');
+  const activeBot = $('#nb .on');
   if (activeBot) activeBot.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
   const modalHtml = STUDY_MODAL ? `<div class="modal-backdrop" data-a="close-study" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
     <div class="modal-card">
@@ -3375,7 +3999,46 @@ function render() {
       </div>
     </div>
   </div>` : '';
-  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + modalHtml + repModalHtml;
+  const sideMenuHtml = MENU_OPEN ? `<div class="side-backdrop" data-a="close-menu" role="dialog" aria-modal="true" aria-label="Menu principal">
+    <aside class="side-drawer">
+      <div class="side-head">
+        <b>Menu</b>
+        <button type="button" class="side-close" data-a="close-menu" aria-label="Fechar menu">✕</button>
+      </div>
+      <div class="side-list">
+        <a href="#semana-${CUR + 1}" class="side-item ${k == 'semana' ? 'on' : ''}"><span class="side-item-l">${ICO.cal}<span>Planejar semana</span></span><span>›</span></a>
+        <a href="#questoes" class="side-item ${k == 'questoes' ? 'on' : ''}"><span class="side-item-l">${ICO.layers}<span>Banco de questões</span></span><span>›</span></a>
+        <a href="#revisar" class="side-item ${k == 'revisar' ? 'on' : ''}"><span class="side-item-l">${ICO.repeat}<span>Matérias para revisar</span></span>${revCount ? `<span class="nav-badge">${revCount}</span>` : '<span>›</span>'}</a>
+        <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
+      </div>
+      <div class="side-foot">Vem ser R1 · Menos achismo. Mais aprovação.</div>
+    </aside>
+  </div>` : '';
+  const sysList = activeSysNotifs();
+  const notifModalHtml = NOTIF_MODAL ? `<div class="modal-backdrop" data-a="close-notifs" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-a="close-notifs" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">${ICO.bell} Central do Sistema</div>
+      <h2 id="notifModalTitle" style="margin:0 0 4px;font-size:1.3rem">Notificações e novidades</h2>
+      <small style="color:var(--mut)">${sysList.length ? `${sysList.length} ${sysList.length === 1 ? 'mensagem não lida' : 'mensagens não lidas'}` : 'Tudo em dia!'}</small>
+      ${sysList.length
+        ? `<div class="notif-list">${sysList.map(n => `<article class="notif-item">
+            <div class="notif-item-hd">
+              <span class="notif-tag ${n.kind === 'Atualização' ? 'upd' : ''}">${E(n.kind)}</span>
+              <span class="notif-date">${E(n.date)}</span>
+            </div>
+            <h4>${E(n.title)}</h4>
+            <p>${E(n.body)}</p>
+            <button type="button" class="notif-del-btn" data-a="dismiss-notif" data-id="${E(n.id)}">${ICO.trash} Excluir</button>
+          </article>`).join('')}</div>`
+        : `<div class="notif-empty">Nenhuma notificação nova por aqui. Você já leu todas as novidades!</div>`}
+      <div class="notif-foot">
+        <span style="font-size:0.8rem;color:var(--mut)">Lembretes diários de meta: <strong style="color:var(--ink)">${NOTIF_ON ? 'Ativos' : 'Pausados'}</strong></span>
+        <button type="button" class="btn g" style="padding:6px 12px;font-size:0.8rem" data-a="notif">${NOTIF_ON ? 'Pausar lembretes' : 'Ativar lembretes'}</button>
+      </div>
+    </div>
+  </div>` : '';
+  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + notifModalHtml + modalHtml + repModalHtml;
 }
 
 const rm = id => {
@@ -3386,7 +4049,7 @@ const rm = id => {
 
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1) || 'painel';
-  if (h !== ROUTE) { ROUTE = h; cf = ''; render(); window.scrollTo(0, 0); }
+  if (h !== ROUTE) { ROUTE = h; MENU_OPEN = false; cf = ''; render(); window.scrollTo(0, 0); }
 });
 
 document.addEventListener('click', e => {
@@ -3398,13 +4061,62 @@ document.addEventListener('click', e => {
   }
   const b = e.target.closest('[data-a]');
   if (!b || b.tagName == 'SELECT') return;
-  if (b.classList.contains('modal-backdrop') && e.target !== b) return;
+  if ((b.classList.contains('modal-backdrop') || b.classList.contains('side-backdrop')) && e.target !== b) return;
   const a = b.dataset.a, d = b.dataset;
 
   if (a == 'theme') {
     const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     localStorage.setItem('vemserr1_theme', next);
     applyTheme(next);
+    return;
+  } else if (a == 'toggle-menu') {
+    MENU_OPEN = !MENU_OPEN;
+    render();
+    return;
+  } else if (a == 'close-menu') {
+    MENU_OPEN = false;
+    render();
+    return;
+  } else if (a == 'open-notifs') {
+    NOTIF_MODAL = true;
+    MENU_OPEN = false;
+    render();
+    return;
+  } else if (a == 'close-notifs') {
+    NOTIF_MODAL = false;
+    render();
+    return;
+  } else if (a == 'dismiss-notif') {
+    DISMISSED_NOTIFS[d.id] = 1;
+    saveDismissedNotifs();
+    updateNotifBtn();
+    toast('Mensagem excluída.');
+    render();
+    return;
+  } else if (a == 'anki-open-course') {
+    ANKI_SHOW_COURSE = true;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'anki-back') {
+    ANKI_SHOW_COURSE = false;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'anki-select') {
+    ANKI_IDX = Number(d.idx) || 0;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'anki-prev') {
+    if (ANKI_IDX > 0) ANKI_IDX--;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'anki-next') {
+    if (ANKI_IDX < ANKI_LESSONS.length - 1) ANKI_IDX++;
+    render();
+    window.scrollTo(0, 0);
     return;
   } else if (a == 'notif') {
     toggleNotifications(false).then(() => render());
@@ -3630,9 +4342,11 @@ document.addEventListener('input', e => {
 });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && (STUDY_MODAL || REPORT_MODAL)) {
+  if (e.key === 'Escape' && (STUDY_MODAL || REPORT_MODAL || MENU_OPEN || NOTIF_MODAL)) {
     STUDY_MODAL = false;
     REPORT_MODAL = null;
+    MENU_OPEN = false;
+    NOTIF_MODAL = false;
     render();
     return;
   }
@@ -3684,6 +4398,10 @@ if ('serviceWorker' in navigator) {
   const profInst = $('#profInst');
   const profExamName = $('#profExamName');
   const profExamDate = $('#profExamDate');
+  const profPhotoPreview = $('#profPhotoPreview');
+  const profPhotoInput = $('#profPhotoInput');
+  const profPhotoBtn = $('#profPhotoBtn');
+  const profPhotoRemove = $('#profPhotoRemove');
 
   let mode = 'signin';
   let fb = null;
@@ -3692,6 +4410,7 @@ if ('serviceWorker' in navigator) {
   let syncState = 'ok';
   let selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
   let selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
+  let pendingPhoto = (PROFILE && PROFILE.photo) || '';
 
   function setMsg(text, kind) {
     if (!msgEl) return;
@@ -3719,9 +4438,20 @@ if ('serviceWorker' in navigator) {
     return raw ? raw.split(' ')[0] : '';
   }
 
+  function renderPhotoPreview() {
+    if (!profPhotoPreview) return;
+    const src = pendingPhoto || (currentUser && currentUser.photoURL) || '';
+    const chosenName = ((profName && profName.value) || (PROFILE && PROFILE.name) || getFallbackName() || 'AL').trim();
+    const initials = chosenName.slice(0, 2).toUpperCase();
+    profPhotoPreview.innerHTML = src ? `<img src="${E(src)}" alt="Foto de perfil">` : E(initials);
+    if (profPhotoRemove) profPhotoRemove.style.display = pendingPhoto ? 'inline-flex' : 'none';
+    if (profPhotoBtn) profPhotoBtn.innerHTML = ICO.camera + (pendingPhoto ? ' Trocar foto' : ' Alterar foto');
+  }
+
   function populateProfileForm() {
     selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
     selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
+    pendingPhoto = (PROFILE && PROFILE.photo) || '';
     if (profTitleSeg) {
       profTitleSeg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.title === selectedTitle));
     }
@@ -3749,6 +4479,7 @@ if ('serviceWorker' in navigator) {
         if (profSpecCustom) profSpecCustom.value = specVal;
       }
     }
+    renderPhotoPreview();
   }
 
   function openAccountModal() {
@@ -3768,9 +4499,10 @@ if ('serviceWorker' in navigator) {
     const displayName = chosenName || (u.displayName || (u.email ? u.email.split('@')[0] : 'Aluno')).trim();
     const firstName = displayName.split(' ')[0];
     const initials = displayName.slice(0, 2).toUpperCase();
+    const photoSrc = (PROFILE && PROFILE.photo) || u.photoURL || '';
     if (userBtn) {
       userBtn.style.display = 'inline-flex';
-      userBtn.innerHTML = `<span class="user-av">${u.photoURL ? `<img src="${E(u.photoURL)}" alt="">` : E(initials)}</span><span class="user-nm">${E(firstName)}</span><span class="sync-dot ${syncState === 'saving' ? 'saving' : syncState === 'err' ? 'err' : ''}"></span>`;
+      userBtn.innerHTML = `<span class="user-av">${photoSrc ? `<img src="${E(photoSrc)}" alt="">` : E(initials)}</span><span class="user-nm">${E(firstName)}</span><span class="sync-dot ${syncState === 'saving' ? 'saving' : syncState === 'err' ? 'err' : ''}"></span>`;
     }
     if (accTitle) accTitle.textContent = ((PROFILE && PROFILE.title) || 'Dr(a).') + ' ' + displayName;
     if (accEmail) accEmail.textContent = u.email || '';
@@ -3807,11 +4539,13 @@ if ('serviceWorker' in navigator) {
           examName: (PROFILE && PROFILE.examName) || '',
           examDate: (PROFILE && PROFILE.examDate) || '',
           avatarStyle: (PROFILE && PROFILE.avatarStyle) || 'n',
+          photo: (PROFILE && PROFILE.photo) || '',
           email: currentUser.email || ''
         },
         plan: S,
         questoes: QS,
         resumos: RES_DONE,
+        dismissedNotifs: DISMISSED_NOTIFS,
         updatedAt: Date.now()
       }, { merge: true });
       setSyncState('ok');
@@ -3836,7 +4570,8 @@ if ('serviceWorker' in navigator) {
             institution: d.profile.institution || '',
             examName: d.profile.examName || '',
             examDate: d.profile.examDate || '',
-            avatarStyle: d.profile.avatarStyle || PROFILE.avatarStyle || 'n'
+            avatarStyle: d.profile.avatarStyle || PROFILE.avatarStyle || 'n',
+            photo: typeof d.profile.photo === 'string' ? d.profile.photo : (PROFILE.photo || '')
           };
           try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {}
           updateUserUI(u);
@@ -3853,6 +4588,11 @@ if ('serviceWorker' in navigator) {
         if (d.resumos && typeof d.resumos === 'object') {
           RES_DONE = d.resumos;
           try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {}
+        }
+        if (d.dismissedNotifs && typeof d.dismissedNotifs === 'object') {
+          DISMISSED_NOTIFS = Object.assign({}, DISMISSED_NOTIFS, d.dismissedNotifs);
+          try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {}
+          updateNotifBtn();
         }
         render();
         setSyncState('ok');
@@ -3945,6 +4685,52 @@ if ('serviceWorker' in navigator) {
     if (profSpecCustomWrap) profSpecCustomWrap.style.display = isCustom ? 'block' : 'none';
     if (isCustom && profSpecCustom) profSpecCustom.focus();
   });
+  if (profPhotoBtn && profPhotoInput) {
+    profPhotoBtn.addEventListener('click', () => profPhotoInput.click());
+  }
+  if (profPhotoRemove) {
+    profPhotoRemove.addEventListener('click', () => {
+      pendingPhoto = '';
+      if (profPhotoInput) profPhotoInput.value = '';
+      renderPhotoPreview();
+    });
+  }
+  if (profPhotoInput) {
+    profPhotoInput.addEventListener('change', () => {
+      const file = profPhotoInput.files && profPhotoInput.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        toast('Selecione um arquivo de imagem válido.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const size = 192;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            pendingPhoto = canvas.toDataURL('image/jpeg', 0.78);
+            renderPhotoPreview();
+            toast('Foto carregada! Clique em Salvar perfil para confirmar.');
+          } catch (err) {
+            toast('Não foi possível processar esta imagem.');
+          }
+        };
+        img.onerror = () => toast('Não foi possível ler esta imagem.');
+        img.src = reader.result;
+      };
+      reader.onerror = () => toast('Erro ao abrir o arquivo selecionado.');
+      reader.readAsDataURL(file);
+    });
+  }
   if (profForm) profForm.addEventListener('submit', async e => {
     e.preventDefault();
     const nameVal = (profName ? profName.value : '').trim();
@@ -3961,7 +4747,8 @@ if ('serviceWorker' in navigator) {
       institution: instVal,
       examName: examNameVal,
       examDate: examDateVal,
-      avatarStyle: selectedAvatar || 'n'
+      avatarStyle: selectedAvatar || 'n',
+      photo: pendingPhoto || ''
     };
     saveProfile();
     if (currentUser) updateUserUI(currentUser);
@@ -4095,40 +4882,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
