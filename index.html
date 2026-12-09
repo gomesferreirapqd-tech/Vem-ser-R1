@@ -11,17 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1178,7 +1167,9 @@
       -webkit-backdrop-filter: blur(10px);
       display: grid;
       place-items: center;
-      padding: 18px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       animation: fadeIn 0.2s ease;
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -2422,7 +2413,7 @@
     }
     .side-support-btn:hover { transform: translateY(-1px); border-color: rgba(103, 232, 249, 0.75); box-shadow: 0 8px 22px rgba(59, 155, 255, 0.34); }
     .social-ico.wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
-    .notif-backdrop { top: 66px; align-items: flex-start; padding-top: 22px; }
+    .notif-backdrop { top: var(--hd-h, calc(76px + env(safe-area-inset-top, 0px))); align-items: flex-start; padding: 14px 16px calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 55; }
   </style>
 </head>
 <body>
@@ -2693,6 +2684,7 @@
 <main id="app"></main>
 <nav class="bot" id="nb"></nav>
 <div class="toast" id="ts" role="status"></div>
+<div id="overlays"></div>
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="auth-card">
@@ -4326,9 +4318,17 @@ function render() {
       </div>
     </div>
   </div>` : '';
-  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
+  const hdEl = document.querySelector('header');
+  if (hdEl) document.documentElement.style.setProperty('--hd-h', hdEl.offsetHeight + 'px');
+  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>`;
+  const ovEl = $('#overlays');
+  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
 }
+window.addEventListener('resize', () => {
+  const hdEl = document.querySelector('header');
+  if (hdEl) document.documentElement.style.setProperty('--hd-h', hdEl.offsetHeight + 'px');
+});
 
 const rm = id => {
   S.areas.forEach(a => a.topics = a.topics.filter(t => t.id != id));
@@ -5261,41 +5261,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
