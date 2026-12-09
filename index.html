@@ -11,41 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -2449,6 +2414,241 @@
     .side-support-btn:hover { transform: translateY(-1px); border-color: rgba(103, 232, 249, 0.75); box-shadow: 0 8px 22px rgba(59, 155, 255, 0.34); }
     .social-ico.wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
     .notif-backdrop { top: var(--hd-h, calc(76px + env(safe-area-inset-top, 0px))); align-items: flex-start; padding: 14px 16px calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 55; }
+
+    /* ===== GUIA PRÁTICO (Mobile-First) ===== */
+    .gp-wrap { display: flex; flex-direction: column; gap: 16px; }
+    .gp-hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .gp-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .gp-head-row h1 { font-size: 1.35rem; margin: 0; letter-spacing: -0.02em; }
+    .gp-head-row p { margin: 3px 0 0; font-size: .85rem; color: var(--mut); }
+    .gp-mod-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gp-mod-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all .15s;
+    }
+    .gp-mod-btn:hover { border-color: var(--blue); }
+    .gp-mod-btn.on {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      box-shadow: 0 4px 16px rgba(59, 155, 255, .16);
+    }
+    .gp-mod-ico {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+    }
+    .gp-mod-btn.on .gp-mod-ico { background: var(--blue); border-color: var(--blue); }
+    .gp-mod-title { font-weight: 700; font-size: .92rem; display: block; line-height: 1.2; }
+    .gp-mod-sub { font-size: .75rem; color: var(--mut); display: block; margin-top: 2px; }
+    .gp-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .gp-search { position: relative; flex: 1; min-width: 220px; }
+    .gp-search input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      font-size: 16px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .gp-search input:focus { border-color: var(--blue); background: var(--card); }
+    .gp-search span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--mut); pointer-events: none; font-size: 14px; }
+    .gp-sus-btn {
+      border: 1.5px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: .84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .gp-sus-btn.on { background: var(--ok2); color: var(--ok); border-color: rgba(16, 185, 129, .45); }
+    .gp-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .gp-chips::-webkit-scrollbar { display: none; }
+    .gp-chip {
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--mut);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: .79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all .14s;
+    }
+    .gp-chip.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .gp-grid { display: grid; grid-template-columns: 275px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .gp-side {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: calc(var(--hd-h, 76px) + 12px);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+    }
+    .gp-side-lbl { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); padding: 4px 10px 6px; }
+    .gp-cls-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all .14s;
+    }
+    .gp-cls-btn:hover { background: var(--card2); }
+    .gp-cls-btn.on { background: var(--blue-soft); border-color: rgba(59, 155, 255, .45); color: var(--blue); }
+    .gp-cls-l { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .gp-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .gp-cls-name { font-size: .86rem; font-weight: 700; line-height: 1.25; }
+    .gp-cls-sub { font-size: .72rem; color: var(--mut); display: block; margin-top: 1px; }
+    .gp-cls-cnt { font-size: .72rem; font-weight: 700; color: var(--mut); background: var(--card2); padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+    .gp-cls-btn.on .gp-cls-cnt { background: var(--blue); color: #fff; }
+    .gp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .gp-card-hd {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+    }
+    .gp-card-hd h2 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 9px; letter-spacing: -0.02em; }
+    .gp-card-sum { margin: 6px 0 0; font-size: .88rem; color: var(--mut); line-height: 1.5; }
+    .gp-target-tag { font-size: .75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
+    .gp-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .gp-info-box { background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+    .gp-info-box h3 { margin: 0 0 7px; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); }
+    .gp-info-box p { margin: 0; font-size: .84rem; line-height: 1.5; color: var(--ink); }
+    .gp-use-ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+    .gp-use-ul li { font-size: .83rem; line-height: 1.42; padding-left: 13px; position: relative; color: var(--ink); }
+    .gp-use-ul li::before { content: '•'; position: absolute; left: 1px; color: var(--blue); font-weight: 900; }
+    .gp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gp-pill { font-size: .76rem; font-weight: 600; padding: 4px 9px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+    .gp-pill.key { background: var(--blue-soft); border-color: rgba(59, 155, 255, .4); color: var(--blue); }
+    .gp-sec-hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .gp-sec-hd h3 { margin: 0; font-size: .95rem; font-weight: 800; }
+    .gp-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gp-drugs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .gp-drug {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .gp-drug-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .gp-drug-name { font-size: .92rem; font-weight: 800; line-height: 1.25; }
+    .gp-drug-sub { font-size: .74rem; color: var(--mut); font-weight: 600; margin-top: 2px; }
+    .gp-drug-use { font-size: .82rem; color: var(--mut); line-height: 1.45; }
+    .gp-sus { font-size: .7rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; border: 1px solid transparent; flex-shrink: 0; }
+    .gp-sus.ubs { background: var(--ok2); color: var(--ok); border-color: rgba(16, 185, 129, .4); }
+    .gp-sus.hosp { background: var(--blue-soft); color: var(--blue); border-color: rgba(59, 155, 255, .4); }
+    .gp-sus.esp { background: var(--vio-soft); color: var(--vio); border-color: rgba(139, 108, 255, .4); }
+    .gp-sus.no { background: rgba(148, 163, 184, .12); color: var(--mut); border-color: var(--line); }
+    .gp-pearl {
+      background: var(--warn2);
+      border: 1px solid rgba(245, 182, 66, .35);
+      color: var(--ink);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: .83rem;
+      line-height: 1.48;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .gp-pearl strong { color: var(--warn); }
+    .gp-res-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .84rem; color: var(--mut); margin-bottom: 12px; }
+    .gp-empty { text-align: center; padding: 36px 16px; color: var(--mut); background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; font-size: .88rem; }
+    .gp-wrap mark { background: var(--warn); color: #060911; border-radius: 3px; padding: 0 2px; }
+
+    @media (max-width: 860px) {
+      .gp-hero { padding: 14px; gap: 12px; }
+      .gp-mod-tabs { gap: 8px; }
+      .gp-mod-btn { padding: 10px 11px; gap: 8px; }
+      .gp-mod-ico { width: 32px; height: 32px; font-size: 16px; }
+      .gp-controls { flex-direction: column; align-items: stretch; }
+      .gp-search { min-width: 0; width: 100%; }
+      .gp-sus-btn { width: 100%; text-align: center; }
+      .gp-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gp-side {
+        position: static;
+        max-height: none;
+        flex-direction: row;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px;
+        gap: 7px;
+        scrollbar-width: none;
+      }
+      .gp-side::-webkit-scrollbar { display: none; }
+      .gp-side-lbl { display: none; }
+      .gp-cls-btn {
+        width: auto;
+        flex-shrink: 0;
+        background: var(--card2);
+        border-color: var(--line);
+        padding: 8px 12px;
+      }
+      .gp-cls-sub { display: none; }
+      .gp-card { padding: 15px; }
+      .gp-card-hd h2 { font-size: 1.15rem; }
+      .gp-info-grid { grid-template-columns: 1fr; gap: 10px; }
+      .gp-drugs { grid-template-columns: 1fr; }
+      .gp-drug-top { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
@@ -4145,6 +4345,454 @@ function ankiView() {
   </section>`;
 }
 
+// ===== GUIA PRÁTICO (Antibióticos & Psiquiatria · Brasil / RENAME 2024) =====
+const GP_STATE = { mod: 'atb', target: 'Todos', cls: 'penicilinas', susOnly: false, q: '' };
+const GP_DATA = {
+  atb: {
+    title: 'Antibióticos',
+    ico: '💊',
+    sub: '13 classes · RENAME 2024',
+    placeholder: 'Buscar classe, fármaco, bactéria ou doença (ex: MRSA, ITU, Amoxicilina)...',
+    box3Title: '🦠 Principais Microrganismos',
+    targets: ['Todos', 'Parede celular', 'Síntese proteica', 'DNA / Folato', 'Membrana'],
+    classes: [
+      {
+        id: 'penicilinas', name: 'Penicilinas', short: 'β-lactâmicos · 1ª linha', target: 'Parede celular', effect: 'Bactericida', color: '#4f46e5',
+        summary: 'Base do tratamento ambulatorial e hospitalar no Brasil — excelentes contra estreptococos, sífilis e infecções respiratórias comuns.',
+        mechanism: 'Ligam-se às PBPs (proteínas ligadoras de penicilina), bloqueando a transpeptidação do peptideoglicano e causando lise da parede celular.',
+        uses: ['Faringoamigdalite estreptocócica, OMA e rinossinusite', 'Sífilis (Penicilina G Benzatina = padrão-ouro)', 'PAC ambulatorial e celulites', 'Infecções hospitalares graves e Pseudomonas (Pipetazo)'],
+        microbes: [{ n: 'Streptococcus (S. pyogenes, S. pneumoniae)', k: 1 }, { n: 'Treponema pallidum (Sífilis)', k: 1 }, { n: 'MSSA (Oxacilina)', k: 1 }, { n: 'Enterococcus / Listeria (Ampicilina)' }, { n: 'Pseudomonas (Pipetazo)', k: 1 }, { n: 'Anaeróbios (c/ inib. β-lactamase)' }],
+        drugs: [
+          { name: 'Amoxicilina', sub: 'Aminopenicilina · VO', sus: 'ubs', use: '1ª escolha em OMA, sinusite, PAC sem comorbidades e faringite.' },
+          { name: 'Amoxicilina + Clavulanato', sub: 'Inib. β-lactamase · VO', sus: 'ubs', use: 'Produtores de β-lactamase e anaeróbios (mordeduras, PAC c/ comorbidades, sinusite refratária).' },
+          { name: 'Penicilina G Benzatina', sub: 'Natural · IM (21 dias)', sus: 'ubs', use: 'Padrão-ouro em sífilis, faringite estreptocócica e profilaxia de febre reumática (aplicada na UBS).' },
+          { name: 'Penicilina G Cristalina', sub: 'Natural · IV', sus: 'hosp', use: 'Neurossífilis, sífilis congênita e endocardite por estreptococo sensível.' },
+          { name: 'Oxacilina', sub: 'Anti-estafilocócica · IV', sus: 'hosp', use: 'Escolha para S. aureus sensível (MSSA) — celulite grave, osteomielite, endocardite.' },
+          { name: 'Ampicilina + Sulbactam', sub: 'Inib. β-lactamase · IV', sus: 'hosp', use: 'Pneumonia aspirativa, infecções intra-abdominais e PAC internada.' },
+          { name: 'Piperacilina + Tazobactam', sub: 'Ureidopenicilina · IV', sus: 'hosp', use: 'Amplo espectro hospitalar com Pseudomonas e anaeróbios (sepse, PAV, neutropenia febril).' }
+        ],
+        pearl: 'Piperacilina é ureidopenicilina (não carboxipenicilina). Nenhuma penicilina convencional cobre MRSA (use Vancomicina, Linezolida ou Daptomicina).'
+      },
+      {
+        id: 'cefalosporinas', name: 'Cefalosporinas', short: '1ª a 5ª geração', target: 'Parede celular', effect: 'Bactericida', color: '#2563eb',
+        summary: 'Divididas em 5 gerações: ao subir (1ª → 4ª), ganha força contra Gram-negativos e Pseudomonas; a 5ª geração ganha cobertura contra MRSA.',
+        mechanism: 'Inibem a síntese da parede celular ligando-se às PBPs, com maior estabilidade frente a diversas β-lactamases.',
+        uses: ['1ª ger.: pele/partes moles e profilaxia cirúrgica', '2ª ger.: infecções respiratórias e cirurgias abdominais', '3ª ger.: PAC internada, meningite, pielonefrite e gonorreia', '4ª ger.: neutropenia febril e Pseudomonas · 5ª ger.: MRSA'],
+        microbes: [{ n: '1ª: Gram + (MSSA, Estrepto)', k: 1 }, { n: '2ª: Gram + e H. influenzae' }, { n: '3ª: Gram −, Pneumococo, Gonococo', k: 1 }, { n: 'Ceftazidima / Cefepime: Pseudomonas', k: 1 }, { n: 'Ceftarolina (5ª): MRSA', k: 1 }],
+        drugs: [
+          { name: 'Cefalexina', sub: '1ª Geração · VO', sus: 'ubs', use: 'Infecções de pele leves (impetigo, celulite) e ITU em gestantes.' },
+          { name: 'Cefazolina', sub: '1ª Geração · IV', sus: 'hosp', use: 'Padrão-ouro para profilaxia de cirurgias limpas (alvo: S. aureus coagulase +).' },
+          { name: 'Cefuroxima', sub: '2ª Geração · VO / IV', sus: 'hosp', use: 'PAC, sinusite e profilaxia cirúrgica.' },
+          { name: 'Ceftriaxona', sub: '3ª Geração · IV / IM', sus: 'ubs', use: 'Curinga de UPA e enfermaria: meningite, PAC internada, pielonefrite, PBE e gonorreia (dose única IM).' },
+          { name: 'Ceftazidima', sub: '3ª Geração · IV', sus: 'hosp', use: 'Forte ação contra Pseudomonas aeruginosa (perde cobertura para Gram +).' },
+          { name: 'Cefepime', sub: '4ª Geração · IV', sus: 'hosp', use: 'Amplo espectro (Gram + e − + Pseudomonas) — neutropenia febril e PAV.' },
+          { name: 'Ceftarolina', sub: '5ª Geração · IV', sus: 'no', use: 'Única cefalosporina com cobertura para MRSA (não cobre Pseudomonas).' }
+        ],
+        pearl: 'Nenhuma cefalosporina cobre Enterococcus nem Listeria — associe Ampicilina na meningite em idosos, gestantes e recém-nascidos.'
+      },
+      {
+        id: 'carbapenemicos', name: 'Carbapenêmicos', short: 'Espectro ultramplo · ESBL', target: 'Parede celular', effect: 'Bactericida', color: '#7c3aed',
+        summary: 'Os β-lactâmicos de maior espectro hospitalar — escolha principal para bactérias produtoras de ESBL e sepse grave.',
+        mechanism: 'Ligam-se com altíssima afinidade às PBPs e resistem à maioria das β-lactamases, incluindo ESBL e AmpC.',
+        uses: ['Sepse grave e infecções hospitalares em UTI', 'Enterobactérias produtoras de ESBL', 'PAV e neutropenia febril', 'Infecções intra-abdominais graves polimicrobianas'],
+        microbes: [{ n: 'Gram − ESBL', k: 1 }, { n: 'Pseudomonas (exceto Ertapeném)', k: 1 }, { n: 'Anaeróbios (B. fragilis)', k: 1 }, { n: 'Gram + (MSSA, Estrepto)' }],
+        drugs: [
+          { name: 'Meropenem', sub: 'Carbapenêmico · IV', sus: 'hosp', use: 'Mais usado em UTI no SUS (ESBL, Pseudomonas, meningite hospitalar); menor risco de convulsão.' },
+          { name: 'Imipeném + Cilastatina', sub: 'Carbapenêmico · IV', sus: 'hosp', use: 'Cilastatina bloqueia degradação renal. Evitar em epilepsia/meningite (baixa limiar convulsivo).' },
+          { name: 'Ertapeném', sub: 'Carbapenêmico · IV / IM (1x/dia)', sus: 'no', use: 'Cobre ESBL em dose única diária, mas NÃO cobre Pseudomonas nem Acinetobacter.' }
+        ],
+        pearl: 'Pegadinha clássica: Ertapeném NÃO cobre Pseudomonas! Nenhum carbapenêmico cobre MRSA ou carbapenemase (KPC).'
+      },
+      {
+        id: 'glicopeptideos', name: 'Glicopeptídeos', short: 'Padrão-ouro p/ MRSA', target: 'Parede celular', effect: 'Bactericida', color: '#9333ea',
+        summary: 'Pilar hospitalar para Gram-positivos resistentes, especialmente S. aureus resistente à meticilina (MRSA).',
+        mechanism: 'Ligam-se à terminação D-Ala-D-Ala do peptideoglicano, bloqueando o alongamento da parede (não penetram Gram-negativos).',
+        uses: ['Sepse, endocardite, osteomielite e PAV por MRSA', 'Infecção de cateter central (S. epidermidis)', 'Meningite empírica (+ Ceftriaxona)', 'Colite por C. difficile (Vancomicina VO)'],
+        microbes: [{ n: 'MRSA', k: 1 }, { n: 'Staphylococcus coagulase −', k: 1 }, { n: 'Enterococcus (não-VRE)' }, { n: 'C. difficile (VO)', k: 1 }],
+        drugs: [
+          { name: 'Vancomicina', sub: 'Glicopeptídeo · IV (VO p/ C. diff)', sus: 'hosp', use: '1ª linha hospitalar para MRSA no SUS. Monitorar vancocinemia e creatinina (nefrotóxica).' },
+          { name: 'Teicoplanina', sub: 'Glicopeptídeo · IV / IM', sus: 'no', use: 'Alternativa com menor nefrotoxicidade e sem síndrome do homem vermelho.' }
+        ],
+        pearl: 'Infusão rápida de Vancomicina causa rubor mediado por histamina (Síndrome do Homem Vermelho): reduza a velocidade de infusão e use anti-H1.'
+      },
+      {
+        id: 'macrolideos', name: 'Macrolídeos', short: 'Atípicos e alérgicos', target: 'Síntese proteica', effect: 'Bacteriostático', color: '#0891b2',
+        summary: 'Essenciais para bactérias atípicas (respiratórias e ISTs) e principal alternativa em alérgicos à penicilina na UBS.',
+        mechanism: 'Ligam-se à subunidade ribossômica 50S, bloqueando a translocação e a síntese proteica bacteriana.',
+        uses: ['PAC (em associação com β-lactâmico) e pneumonia atípica', 'ISTs: Clamídia (dose única) e cancro mole', 'Coqueluche (Bordetella) e Campylobacter', 'Erradicação de H. pylori (Claritromicina)'],
+        microbes: [{ n: 'Mycoplasma, Chlamydia, Legionella', k: 1 }, { n: 'Bordetella pertussis', k: 1 }, { n: 'Campylobacter jejuni' }, { n: 'Gram + (alérgicos)' }, { n: 'H. pylori' }],
+        drugs: [
+          { name: 'Azitromicina', sub: 'Macrolídeo · VO (1x/dia)', sus: 'ubs', use: 'Clamídia (1g dose única), PAC com β-lactâmico, coqueluche e diarreia invasiva.' },
+          { name: 'Claritromicina', sub: 'Macrolídeo · VO / IV', sus: 'ubs', use: 'Erradicação de H. pylori, PAC e complexo Mycobacterium avium (MAC).' },
+          { name: 'Eritromicina', sub: 'Macrolídeo · VO', sus: 'ubs', use: 'Mais efeitos gastrointestinais (procinético); pouco usada hoje frente à azitromicina.' }
+        ],
+        pearl: 'Prolongam o intervalo QT (risco de Torsades). Claritromicina e Eritromicina inibem fortemente a CYP3A4 (atenção a estatinas e varfarina).'
+      },
+      {
+        id: 'quinolonas', name: 'Quinolonas', short: 'ITU complicada e respiratórias', target: 'DNA / Folato', effect: 'Bactericida', color: '#d97706',
+        summary: 'Alta biodisponibilidade oral e ótima penetração em próstata, osso e pulmão. Grupo Alerta da RENAME (uso criterioso).',
+        mechanism: 'Inibem DNA girase (topoisomerase II) e topoisomerase IV, bloqueando replicação e reparo do DNA bacteriano.',
+        uses: ['Pielonefrite, ITU complicada e prostatite (Ciprofloxacino)', 'PAC com comorbidades ou alergia a β-lactâmico (Levofloxacino)', 'Osteomielite por Gram − e diarreia bacteriana grave', 'Tuberculose resistente (Levofloxacino — 2ª linha)'],
+        microbes: [{ n: 'Gram − entéricos (E. coli, Klebsiella)', k: 1 }, { n: 'Pseudomonas (Cipro / Levo)', k: 1 }, { n: 'Pneumococo e Atípicos (Levo / Moxi)', k: 1 }, { n: 'Anaeróbios (só Moxifloxacino)' }],
+        drugs: [
+          { name: 'Ciprofloxacino', sub: '2ª Geração · VO / IV', sus: 'ubs', use: 'Forte contra Gram − e Pseudomonas (pielonefrite, prostatite). NÃO usar isolado para pneumonia.' },
+          { name: 'Levofloxacino', sub: 'Respiratória · VO / IV', sus: 'hosp', use: 'Cobre Gram +, Gram − e atípicos (PAC e TB resistente — Estratégico no SUS).' },
+          { name: 'Moxifloxacino', sub: 'Respiratória · VO / IV', sus: 'no', use: 'Cobre anaeróbios, mas NÃO atinge boa concentração urinária (não usar em ITU!).' }
+        ],
+        pearl: 'Evitar em gestantes e crianças. Efeitos de prova: tendinite/ruptura do tendão de Aquiles, QT longo, delirium em idosos e dissecção de aorta.'
+      },
+      {
+        id: 'aminoglicosideos', name: 'Aminoglicosídeos', short: 'Gram − graves e sinergismo', target: 'Síntese proteica', effect: 'Bactericida', color: '#0284c7',
+        summary: 'Bactericidas potentes contra Gram-negativos aeróbios; clássicos em sinergismo com β-lactâmicos na endocardite e sepse neonatal.',
+        mechanism: 'Ligam-se irreversivelmente à subunidade 30S, gerando leitura incorreta do RNAm. Dependem de O₂ para entrar na bactéria.',
+        uses: ['Sepse neonatal (Ampicilina + Gentamicina)', 'Endocardite bacteriana (sinergismo p/ Enterococcus)', 'Infecções hospitalares graves por Gram − e Pseudomonas', 'Brucelose e tuberculose resistente'],
+        microbes: [{ n: 'Bacilos Gram − aeróbios', k: 1 }, { n: 'Pseudomonas aeruginosa', k: 1 }, { n: 'Sinergismo com β-lactâmicos' }, { n: 'NÃO cobrem anaeróbios' }],
+        drugs: [
+          { name: 'Gentamicina', sub: 'Aminoglicosídeo · IV / IM', sus: 'hosp', use: 'Sepse neonatal, pielonefrite grave, endocardite (sinergismo) e brucelose.' },
+          { name: 'Amicacina', sub: 'Aminoglicosídeo · IV / IM', sus: 'hosp', use: 'Mais resistente a enzimas inativadoras; Gram − multirresistentes e TB.' },
+          { name: 'Estreptomicina', sub: 'Aminoglicosídeo · IM', sus: 'hosp', use: 'Esquemas especiais de TB e brucelose (Componente Estratégico SUS).' },
+          { name: 'Neomicina', sub: 'Aminoglicosídeo · Tópico', sus: 'ubs', use: 'Apenas uso tópico (alta toxicidade sistêmica).' }
+        ],
+        pearl: 'Têm efeito pós-antibiótico (dose única diária reduz toxicidade). Causam nefrotoxicidade (reversível), ototoxicidade (irreversível) e bloqueio neuromuscular.'
+      },
+      {
+        id: 'tetraciclinas', name: 'Tetraciclinas', short: 'Zoonoses, ISTs e atípicos', target: 'Síntese proteica', effect: 'Bacteriostático', color: '#0d9488',
+        summary: 'Amplo espectro oral, indispensáveis em febre maculosa, ISTs (clamídia, sífilis em alérgicos), acne e CA-MRSA.',
+        mechanism: 'Ligam-se à subunidade ribossômica 30S, impedindo a ligação do RNAt ao complexo ribossomal.',
+        uses: ['Febre maculosa (Doxiciclina = escolha absoluta em qualquer idade)', 'Clamídia, DIP e sífilis em alérgicos à penicilina', 'Pele por CA-MRSA e acne moderada/grave', 'PAC ambulatorial (atípicos) e profilaxia de malária'],
+        microbes: [{ n: 'Rickettsia (Febre maculosa)', k: 1 }, { n: 'Chlamydia e Mycoplasma', k: 1 }, { n: 'Treponema / Leptospira / Borrelia', k: 1 }, { n: 'CA-MRSA (Doxiciclina)' }],
+        drugs: [
+          { name: 'Doxiciclina', sub: 'Longa ação · VO', sus: 'ubs', use: 'Principal no SUS: febre maculosa, clamídia, sífilis em alérgicos, DIP, brucelose e CA-MRSA.' },
+          { name: 'Tetraciclina', sub: 'Curta ação · VO', sus: 'ubs', use: 'Esquema quádruplo de resgate para H. pylori.' },
+          { name: 'Tigeciclina', sub: 'Glicilciclina · IV', sus: 'no', use: 'Multirresistentes (MRSA, VRE, Acinetobacter). Não cobre Pseudomonas nem Proteus.' }
+        ],
+        pearl: 'Evitar em gestantes e crianças < 8 anos (exceto febre maculosa!) por alteração dentária/óssea. Não ingerir com leite, cálcio ou ferro.'
+      },
+      {
+        id: 'sulfas', name: 'Sulfas + Trimetoprima', short: 'Bloqueio do folato · HIV', target: 'DNA / Folato', effect: 'Bactericida', color: '#ca8a04',
+        summary: 'SMX-TMP (Bactrim) é acessível na UBS e indispensável para CA-MRSA, ITU e profilaxia/tratamento de oportunistas no HIV.',
+        mechanism: 'Bloqueio sequencial do ácido fólico: Sulfametoxazol inibe di-hidropteroato sintase e Trimetoprima inibe di-hidrofolato redutase.',
+        uses: ['Pneumocistose (P. jirovecii) e Toxoplasmose no HIV', 'Infecções de pele/abscessos por CA-MRSA', 'ITU não complicada (conforme perfil local)', 'Nocardiose e Stenotrophomonas'],
+        microbes: [{ n: 'CA-MRSA', k: 1 }, { n: 'Pneumocystis jirovecii', k: 1 }, { n: 'Toxoplasma gondii', k: 1 }, { n: 'Gram − urinários e Nocardia' }],
+        drugs: [
+          { name: 'Sulfametoxazol + Trimetoprima', sub: 'SMX-TMP · VO / IV', sus: 'ubs', use: 'Disponível na UBS: CA-MRSA, profilaxia e tratamento de PCP/neurotoxo, ITU.' },
+          { name: 'Sulfadiazina', sub: 'Sulfonamida · VO / Tópico', sus: 'ubs', use: 'Neurotoxoplasmose (+ pirimetamina) e sulfadiazina de prata em queimaduras.' }
+        ],
+        pearl: 'Atenção a Stevens-Johnson/NET, hipercalemia (trimetoprima bloqueia ENaC igual amilorida!), mielossupressão e hemólise em G6PD.'
+      },
+      {
+        id: 'lincosamidas', name: 'Lincosamidas', short: 'Anaeróbios orais e antitoxina', target: 'Síntese proteica', effect: 'Bacteriostático', color: '#db2777',
+        summary: 'Ótima ação contra Gram-positivos (incluindo CA-MRSA) e anaeróbios acima do diafragma, além de frear exotoxinas na fasceíte necrosante.',
+        mechanism: 'Ligam-se à subunidade 50S, bloqueando a síntese proteica e inibindo a produção de exotoxinas bacterianas.',
+        uses: ['Abscesso pulmonar, aspiração e infecções odontogênicas', 'Pele por CA-MRSA ou alérgicos à penicilina', 'Fasceíte necrosante e choque tóxico (efeito antitoxina)', 'Hidradenite supurativa e toxoplasmose (alternativa)'],
+        microbes: [{ n: 'Anaeróbios acima do diafragma', k: 1 }, { n: 'Streptococcus e MSSA / CA-MRSA', k: 1 }, { n: 'Toxoplasma (alternativa)' }],
+        drugs: [
+          { name: 'Clindamicina', sub: 'Lincosamida · VO / IV', sus: 'hosp', use: 'Amplo uso hospitalar no SUS e na RENAME 2024 (hidradenite supurativa e programas estratégicos).' }
+        ],
+        pearl: 'Clindamicina é classicamente o antibiótico mais ligado à colite pseudomembranosa por Clostridioides difficile.'
+      },
+      {
+        id: 'nitroimidazolicos', name: 'Nitroimidazólicos', short: 'Anaeróbios abdominais e protozoários', target: 'DNA / Folato', effect: 'Bactericida', color: '#e11d48',
+        summary: 'Referência absoluta para anaeróbios abaixo do diafragma e protozoários intestinais/genitais.',
+        mechanism: 'Forma radicais livres tóxicos em ambiente anaeróbio que fragmentam o DNA do microrganismo.',
+        uses: ['Infecções intra-abdominais (+ Ceftriaxona ou Cipro)', 'Vaginose bacteriana (Gardnerella) e Tricomoníase', 'Amebíase e Giardíase', 'Colite por C. difficile (alternativa)'],
+        microbes: [{ n: 'Anaeróbios (B. fragilis, Clostridium)', k: 1 }, { n: 'Gardnerella vaginalis', k: 1 }, { n: 'Trichomonas, Giardia, Entamoeba', k: 1 }],
+        drugs: [
+          { name: 'Metronidazol', sub: 'Nitroimidazólico · VO / IV / Gel', sus: 'ubs', use: 'Presente em toda UBS e hospital do SUS: vaginose, tricomoníase, giardíase, amebíase e abdome.' },
+          { name: 'Secnidazol / Tinidazol', sub: 'Nitroimidazólico · VO (dose única)', sus: 'no', use: 'Alternativas em dose única na rede privada para giardíase, tricomoníase e vaginose.' }
+        ],
+        pearl: 'Proibir álcool durante o tratamento e até 48h depois (efeito dissulfiram/antabuse: rubor, vômitos e hipotensão).'
+      },
+      {
+        id: 'urinarios', name: 'Antissépticos Urinários', short: '1ª linha em cistite', target: 'Parede celular', effect: 'Bactericida', color: '#16a34a',
+        summary: 'Concentram-se apenas na urina (trato urinário baixo), sendo 1ª linha para cistite não complicada sem induzir resistência sistêmica.',
+        mechanism: 'Nitrofurantoína lesa DNA/ribossomos via metabólitos reativos; Fosfomicina inibe MurA (1º passo da parede celular).',
+        uses: ['Cistite aguda não complicada (1ª escolha)', 'Bacteriúria assintomática e cistite em gestantes', 'Profilaxia de ITU recorrente'],
+        microbes: [{ n: 'Escherichia coli', k: 1 }, { n: 'Staphylococcus saprophyticus', k: 1 }, { n: 'Enterococcus urinário' }],
+        drugs: [
+          { name: 'Nitrofurantoína', sub: 'Nitrofurano · VO (5 dias)', sus: 'ubs', use: '1ª escolha no SUS para cistite não complicada (evitar após 38 semanas de gestação).' },
+          { name: 'Fosfomicina trometamol', sub: 'Fosfônico · VO (dose única 3g)', sus: 'no', use: 'Dose única, ótima adesão e segura na gestação, mas fora da RENAME básica.' }
+        ],
+        pearl: 'NUNCA use Nitrofurantoína ou Fosfomicina em pielonefrite — não atingem concentração no parênquima renal!'
+      },
+      {
+        id: 'reserva', name: 'Reserva Hospitalar (MDR)', short: 'MRSA, VRE, KPC', target: 'Membrana', effect: 'Último recurso', color: '#dc2626',
+        summary: 'Antibióticos do grupo Reservado (OMS/RENAME) para bactérias multirresistentes em UTI: MRSA resistente, VRE, KPC e Acinetobacter.',
+        mechanism: 'Linezolida (50S); Daptomicina (despolariza membrana de Gram +); Polimixinas (rompem membrana externa de Gram −).',
+        uses: ['Pneumonia por MRSA e VRE (Linezolida)', 'Bacteremia/endocardite direita por MRSA/VRE (Daptomicina)', 'Gram − pan-resistentes — KPC e Acinetobacter (Polimixinas)'],
+        microbes: [{ n: 'MRSA e VRE', k: 1 }, { n: 'KPC / Pseudomonas MDR', k: 1 }, { n: 'Acinetobacter baumannii MDR', k: 1 }],
+        drugs: [
+          { name: 'Linezolida', sub: 'Oxazolidinona · VO / IV', sus: 'hosp', use: 'Grupo Reservado RENAME 2024 (MRSA pulmonar, VRE, TB XDR). Monitorar plaquetas (>14d).' },
+          { name: 'Polimixina B / Colistimetato', sub: 'Polimixina · IV', sus: 'hosp', use: 'Grupo Reservado SUS para Gram − resistentes a carbapenêmicos. Alta nefro e neurotoxicidade.' },
+          { name: 'Daptomicina', sub: 'Lipopeptídeo · IV', sus: 'no', use: 'Bacteremia/endocardite por MRSA/VRE. NÃO usar em pneumonia (inativada pelo surfactante!).' }
+        ],
+        pearl: 'Cai muito: (1) Daptomicina NÃO trata pneumonia (surfactante inativa); (2) Linezolida inibe MAO → risco de síndrome serotoninérgica com ISRS.'
+      }
+    ]
+  },
+  psiq: {
+    title: 'Psiquiatria',
+    ico: '🧠',
+    sub: '9 classes · RENAME 2024',
+    placeholder: 'Buscar classe, psicofármaco, transtorno ou sintoma (ex: depressão, TAB, lítio, ansiedade)...',
+    box3Title: '🧬 Alvos e Neurotransmissores',
+    targets: ['Todos', 'Antidepressivos', 'Antipsicóticos', 'Humor', 'Ansiedade / Sono', 'TDAH / Dependência'],
+    classes: [
+      {
+        id: 'isrs', name: 'ISRS', short: '1ª linha depressão e ansiedade', target: 'Antidepressivos', effect: 'Seletivo 5-HT', color: '#3b82f6',
+        summary: 'Primeira escolha para depressão maior e praticamente todos os transtornos de ansiedade por aliarem alta eficácia e ótimo perfil de segurança.',
+        mechanism: 'Inibem seletivamente o transportador de serotonina (SERT), aumentando a disponibilidade de 5-HT na fenda sináptica.',
+        uses: ['Transtorno depressivo maior (TDM)', 'TAG, síndrome do pânico, fobia social e TEPT', 'TOC (geralmente em doses mais altas)', 'Bulimia nervosa e transtorno disfórico pré-menstrual'],
+        microbes: [{ n: 'Bloqueio seletivo de SERT (↑ 5-HT)', k: 1 }, { n: 'Baixa afinidade H1 / α1 / M' }, { n: 'Efeito pleno em 2–6 semanas' }],
+        drugs: [
+          { name: 'Fluoxetina', sub: 'ISRS · VO (meia-vida longa)', sus: 'ubs', use: 'Único ISRS na RENAME nacional (UBS): TDM, ansiedade, bulimia e adolescentes. Menor síndrome de retirada.' },
+          { name: 'Sertralina', sub: 'ISRS · VO', sus: 'no', use: 'Preferida em cardiopatas, idosos e lactantes (pouca interação CYP). Fora da RENAME nacional (presente em algumas REMUMEs).' },
+          { name: 'Escitalopram', sub: 'ISRS · VO', sus: 'no', use: 'Mais seletivo e bem tolerado em TAG e TDM; atenção a prolongamento de QT em doses altas.' },
+          { name: 'Citalopram', sub: 'ISRS · VO', sus: 'no', use: 'Bom perfil de interações; limitar dose em idosos (risco de QT longo).' },
+          { name: 'Paroxetina', sub: 'ISRS · VO', sus: 'no', use: 'Mais sedativa e anticolinérgica; maior síndrome de descontinuação e evitar na gestação (risco cardíaco fetal).' }
+        ],
+        pearl: 'Efeitos comuns: disfunção sexual, náuseas iniciais e hiponatremia (SIADH) em idosos. Nunca associar com IMAO ou Linezolida (síndrome serotoninérgica).'
+      },
+      {
+        id: 'irsn', name: 'IRSN (Duais)', short: 'Depressão, ansiedade e dor', target: 'Antidepressivos', effect: '5-HT + NE', color: '#6366f1',
+        summary: 'Atuam em serotonina e noradrenalina — excelentes na depressão moderada/grave, ansiedade e comorbidade com dor neuropática ou fibromialgia.',
+        mechanism: 'Inibem simultaneamente a recaptação de serotonina (SERT) e noradrenalina (NET) sem bloqueio relevante de receptores H1, α1 ou muscarínicos.',
+        uses: ['Depressão maior (especialmente com fadiga ou falha a ISRS)', 'TAG, pânico e fobia social', 'Dor neuropática diabética e fibromialgia (Duloxetina)', 'Fogachos da menopausa (Venlafaxina / Desvenlafaxina)'],
+        microbes: [{ n: 'Bloqueio de SERT (↑ 5-HT)', k: 1 }, { n: 'Bloqueio de NET (↑ NE)', k: 1 }, { n: 'Via descendente da dor' }],
+        drugs: [
+          { name: 'Venlafaxina', sub: 'IRSN · VO', sus: 'no', use: 'Em doses baixas age mais em 5-HT; em doses médias/altas ativa NE (pode elevar PA diastólica).' },
+          { name: 'Desvenlafaxina', sub: 'IRSN · VO', sus: 'no', use: 'Metabólito ativo da venlafaxina; menos interações hepáticas (CYP).' },
+          { name: 'Duloxetina', sub: 'IRSN · VO', sus: 'no', use: 'Referência em depressão associada a dor neuropática, fibromialgia ou lombalgia crônica.' }
+        ],
+        pearl: 'Venlafaxina pode elevar a pressão arterial em doses altas e causa síndrome de descontinuação intensa se suspensa abruptamente (sempre desmamar!).'
+      },
+      {
+        id: 'adt', name: 'Tricíclicos (ADT)', short: 'Depressão, dor crônica e TOC', target: 'Antidepressivos', effect: '5-HT + NE + M/H1/α1', color: '#8b5cf6',
+        summary: 'Muito eficazes e disponíveis na UBS, hoje mais usados em dor neuropática, profilaxia de enxaqueca, TOC (clomipramina) e depressão refratária.',
+        mechanism: 'Inibem recaptação de 5-HT e NE (SERT/NET), mas também bloqueiam receptores H1, α1 e muscarínicos (gerando mais efeitos adversos).',
+        uses: ['Dor neuropática e fibromialgia (Amitriptilina / Nortriptilina)', 'Profilaxia de enxaqueca e cefaleia tensional', 'TOC refratário (Clomipramina = mais serotoninérgica)', 'Depressão maior e enurese noturna (Imipramina)'],
+        microbes: [{ n: '↑ 5-HT e NE (SERT/NET)', k: 1 }, { n: 'Block H1 (sono/peso)', k: 1 }, { n: 'Block α1 (hipotensão)', k: 1 }, { n: 'Block M (boca seca/constip.)', k: 1 }],
+        drugs: [
+          { name: 'Amitriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: dor neuropática, profilaxia de enxaqueca, fibromialgia e depressão (mais sedativa).' },
+          { name: 'Nortriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: menos efeitos anticolinérgicos e hipotensão que a amitriptilina (preferida em idosos).' },
+          { name: 'Clomipramina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: altíssima potência serotoninérgica — referência em TOC resistente a ISRS.' },
+          { name: 'Imipramina', sub: 'ADT · VO', sus: 'no', use: 'Depressão, pânico e enurese noturna (fora da RENAME 2024).' }
+        ],
+        pearl: 'Intoxicação por ADT é emergência letal (bloqueio de canais de Na⁺ cardíacos → QRS alargado e arritmias): o antídoto de prova é Bicarbonato de Sódio IV!'
+      },
+      {
+        id: 'atipicos_ad', name: 'Atípicos e Moduladores', short: 'Tabagismo, insônia e refratários', target: 'Antidepressivos', effect: 'Mecanismos únicos', color: '#0ea5e9',
+        summary: 'Antidepressivos com mecanismos diferenciados, ideais para perfis específicos: tabagismo, insônia, perda de peso ou depressão resistente.',
+        mechanism: 'Bupropiona inibe DAT/NET; Mirtazapina antagoniza α2 e 5-HT2/5-HT3; Trazodona antagoniza 5-HT2A/H1; Escetamina antagoniza NMDA.',
+        uses: ['Cessação do tabagismo e depressão com fadiga (Bupropiona)', 'Depressão com insônia e perda de apetite/peso (Mirtazapina)', 'Insônia crônica em doses baixas (Trazodona)', 'Depressão resistente grave / risco suicida agudo (Escetamina)'],
+        microbes: [{ n: 'DAT / NET (Bupropiona)', k: 1 }, { n: 'Anti-α2 / 5-HT2 (Mirtazapina)', k: 1 }, { n: 'Anti-5-HT2A (Trazodona)' }, { n: 'Antagonista NMDA (Escetamina)', k: 1 }],
+        drugs: [
+          { name: 'Bupropiona', sub: 'Unicíclico · VO', sus: 'ubs', use: 'No SUS pelo Programa de Tabagismo! Não causa disfunção sexual nem ganho de peso. Contraindicada em epilepsia e bulimia.' },
+          { name: 'Mirtazapina', sub: 'Tetracíclico · VO', sus: 'no', use: 'Ótima em idosos com insônia e emagrecimento; menos disfunção sexual.' },
+          { name: 'Trazodona', sub: 'Modulador 5-HT · VO', sus: 'no', use: 'Muito usada em doses baixas (25–100mg) para insônia; atenção a priapismo.' },
+          { name: 'Escetamina', sub: 'Antagonista NMDA · Intranasal', sus: 'no', use: 'Ação antidepressiva rápida em depressão resistente (aplicação supervisionada).' }
+        ],
+        pearl: 'Bupropiona reduz o limiar convulsivo — NUNCA prescreva para pacientes com epilepsia, anorexia ou bulimia nervosa!'
+      },
+      {
+        id: 'ap_tipicos', name: 'Antipsicóticos Típicos (1ª Ger.)', short: 'Psicose e agitação aguda', target: 'Antipsicóticos', effect: 'Antagonista D2', color: '#e11d48',
+        summary: 'Potentes no controle de sintomas positivos (delírios, alucinações), delirium e agitação psicomotora aguda — amplamente disponíveis no SUS.',
+        mechanism: 'Bloqueio potente de receptores dopaminérgicos D2 na via mesolímbica (melhora psicose) e nigroestriatal (gera sintomas extrapiramidais).',
+        uses: ['Esquizofrenia e surto psicótico agudo', 'Agitação psicomotora grave (Haloperidol IM ± Prometazina)', 'Delirium hiperativo no hospital (Haloperidol dose baixa)', 'Manutenção em baixa adesão (Haloperidol Decanoato IM mensal)'],
+        microbes: [{ n: 'Bloqueio D2 mesolímbico', k: 1 }, { n: '↑ SEP (alta potência: Haldol)', k: 1 }, { n: '↑ Sedação / H1 / α1 (baixa potência)' }],
+        drugs: [
+          { name: 'Haloperidol', sub: 'Alta potência · VO / IM / Decanoato', sus: 'ubs', use: 'Na UBS e pronto-socorro: psicose, agitação aguda e delirium. Pouca sedação, mas alto risco de SEP.' },
+          { name: 'Clorpromazina', sub: 'Baixa potência · VO / IM', sus: 'ubs', use: 'Na UBS: mais sedação, hipotensão postural e efeitos anticolinérgicos; menor SEP que Haldol.' },
+          { name: 'Levomepromazina', sub: 'Baixa potência · VO', sus: 'no', use: 'Sedação intensa (fora da RENAME nacional, comum em algumas redes municipais).' },
+          { name: 'Biperideno (adjuvante)', sub: 'Anticolinérgico · VO / IM', sus: 'ubs', use: 'Na UBS/PS: trata distonia aguda e parkinsonismo induzidos por antipsicóticos.' }
+        ],
+        pearl: 'Rigidez em cano de chumbo + febre alta + disautonomia + CPK elevada = Síndrome Neuroléptica Maligna (suspender antipsicótico + suporte + Dantroleno/Bromocriptina).'
+      },
+      {
+        id: 'ap_atipicos', name: 'Antipsicóticos Atípicos (2ª Ger.)', short: 'Menor SEP · Esquizofrenia e TAB', target: 'Antipsicóticos', effect: 'D2 + 5-HT2A', color: '#db2777',
+        summary: 'Menor risco de efeitos extrapiramidais e atuação em sintomas negativos e estabilização do humor — fornecidos pelo SUS via Componente Especializado.',
+        mechanism: 'Antagonismo combinado de receptores D2 e 5-HT2A (o bloqueio 5-HT2A libera dopamina na via nigroestriatal, reduzindo SEP).',
+        uses: ['Esquizofrenia (1ª linha e refratária com Clozapina)', 'Transtorno Afetivo Bipolar — mania e depressão bipolar (Quetiapina)', 'Irritabilidade no TEA (Risperidona / Aripiprazol)', 'Potencialização de antidepressivos na depressão refratária'],
+        microbes: [{ n: 'Antagonismo D2 + 5-HT2A', k: 1 }, { n: 'Menor SEP que 1ª geração', k: 1 }, { n: 'Maior risco metabólico (Olanzapina/Clozapina)' }],
+        drugs: [
+          { name: 'Risperidona', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: esquizofrenia, TAB e TEA. Em doses altas pode causar SEP e hiperprolactinemia (galactorreia).' },
+          { name: 'Quetiapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: 1ª escolha na depressão bipolar, psicose no Parkinson (quase zero SEP) e esquizofrenia.' },
+          { name: 'Olanzapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: alta eficácia em mania e esquizofrenia, porém maior ganho de peso e síndrome metabólica.' },
+          { name: 'Clozapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: PADRÃO-OURO em esquizofrenia refratária (falha a 2 antipsicóticos) e reduz suicídio. Exige hemograma periódico (agranulocitose!).' },
+          { name: 'Ziprasidona', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: baixo ganho de peso; atenção ao intervalo QT.' },
+          { name: 'Aripiprazol', sub: 'Agonista parcial D2 · VO', sus: 'no', use: 'Baixo ganho de peso e sem hiperprolactinemia; pode causar acatisia.' }
+        ],
+        pearl: 'Clozapina exige monitoramento rigoroso de neutrófilos no hemograma pelo risco de agranulocitose (além de miocardite e sialorreia).'
+      },
+      {
+        id: 'humor', name: 'Estabilizadores do Humor', short: 'Transtorno Afetivo Bipolar', target: 'Humor', effect: 'Antimaníaco / Profilaxia', color: '#f59e0b',
+        summary: 'Base do tratamento do Transtorno Afetivo Bipolar (mania aguda, depressão bipolar e prevenção de recaídas) — maioria disponível direto na UBS.',
+        mechanism: 'Modulam vias de sinalização intracelular (inositol/GSK-3β no Lítio), aumentam GABA e bloqueiam canais de Na⁺/Ca²⁺ (Valproato, Carbamazepina, Lamotrigina).',
+        uses: ['Mania aguda e manutenção no TAB (Lítio e Valproato)', 'Prevenção de comportamento suicida no TAB (Lítio)', 'Depressão bipolar e manutenção de polo depressivo (Lamotrigina)', 'Epilepsia e neuralgia do trigêmeo (Carbamazepina)'],
+        microbes: [{ n: 'Sinalização IP3 / GSK-3β (Lítio)', k: 1 }, { n: '↑ GABA e Block Na⁺/Ca²⁺ (Valproato)', k: 1 }, { n: 'Block Na⁺ (Carbamazepina / Lamotrigina)' }],
+        drugs: [
+          { name: 'Carbonato de Lítio', sub: 'Estabilizador · VO', sus: 'ubs', use: 'Na UBS: padrão-ouro no TAB e único com forte evidência na redução de suicídio. Janela estreita (0,6–1,2 mEq/L); monitorar TSH e função renal.' },
+          { name: 'Ácido Valproico / Valproato', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS: excelente em mania aguda e cicladores rápidos. Contraindicado em mulheres em idade fértil (teratogênico: defeito de tubo neural!).' },
+          { name: 'Carbamazepina', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS: 2ª linha no TAB e 1ª em neuralgia do trigêmeo. Forte indutor enzimático CYP.' },
+          { name: 'Lamotrigina', sub: 'Anticonvulsivante · VO', sus: 'esp', use: 'SUS Especializado: excelente na depressão bipolar (pouco efeito em mania). Titular devagar pelo risco de Stevens-Johnson!' }
+        ],
+        pearl: 'AINEs, tiazídicos e IECA aumentam o nível sérico de Lítio (risco de intoxicação!). Lítio causa diabetes insipidus nefrogênico, hipotireoidismo e anomalia de Ebstein na gestação.'
+      },
+      {
+        id: 'bzd', name: 'Benzodiazepínicos e Hipnóticos', short: 'Ansiedade aguda e insônia', target: 'Ansiedade / Sono', effect: 'Agonista GABAa', color: '#10b981',
+        summary: 'Ação rápida em crises de ansiedade, abstinência alcoólica e insônia de curto prazo — evitar uso crônico por risco de tolerância, dependência e quedas.',
+        mechanism: 'BZD aumentam a frequência de abertura do canal de Cl⁻ no receptor GABAa; Drogas Z (Zolpidem) ligam-se seletivamente à subunidade α1.',
+        uses: ['Crise aguda de ansiedade/pânico e ponte inicial com ISRS', 'Síndrome de abstinência alcoólica e delirium tremens (Diazepam)', 'Estado de mal epiléptico (Diazepam / Midazolam)', 'Insônia de curto prazo (Zolpidem — após higiene do sono)'],
+        microbes: [{ n: 'Modulador alostérico GABAa (↑ Cl⁻)', k: 1 }, { n: 'Seletivo α1 GABAa (Zolpidem)', k: 1 }, { n: 'Antídoto: Flumazenil IV', k: 1 }],
+        drugs: [
+          { name: 'Diazepam', sub: 'BZD longa ação · VO / IV', sus: 'ubs', use: 'Na UBS e PS: abstinência alcoólica (padrão-ouro), convulsão aguda e espasmos musculares.' },
+          { name: 'Clonazepam', sub: 'BZD longa ação · VO / Gotas', sus: 'ubs', use: 'Na UBS: crises de pânico/ansiedade aguda (curto prazo) e transtorno comportamental do sono REM.' },
+          { name: 'Midazolam', sub: 'BZD ultracurta · IV / IM', sus: 'hosp', use: 'Hospitalar/PS: sedação para procedimentos, intubação e estado de mal epiléptico.' },
+          { name: 'Lorazepam', sub: 'BZD ação curta · VO', sus: 'no', use: 'Metabolismo por glicuronidação direta (sem metabólitos ativos) — escolha em hepatopatas e idosos (L-O-T).' },
+          { name: 'Alprazolam', sub: 'BZD ação média · VO', sus: 'no', use: 'Início rápido no pânico, mas alto potencial de dependência e rebote.' },
+          { name: 'Zolpidem', sub: 'Droga Z (não BZD) · VO', sus: 'no', use: 'Indutor do sono (não é benzodiazepínico!); risco de sonambulismo e dependência com uso contínuo.' },
+          { name: 'Buspirona', sub: 'Agonista parcial 5-HT1A · VO', sus: 'no', use: 'Ansiolítico para TAG sem sedação e sem dependência (demora 2–4 semanas para agir).' }
+        ],
+        pearl: 'Em hepatopatas, lembre do mnemônico LOT (Lorazepam, Oxazepam, Temazepam) — não sofrem oxidação hepática. Evite BZD em idosos (critérios de Beers: quedas e delirium).'
+      },
+      {
+        id: 'tdah_dep', name: 'TDAH e Dependência Química', short: 'Psicoestimulantes e abstinência', target: 'TDAH / Dependência', effect: 'DA / NE / Opióide', color: '#14b8a6',
+        summary: 'Fármacos de 1ª linha para TDAH e suporte farmacológico para cessação de tabagismo e transtorno por uso de álcool.',
+        mechanism: 'Estimulantes aumentam dopamina e noradrenalina no córtex pré-frontal; Naltrexona bloqueia receptores µ (reduz prazer/fissura); Dissulfiram inibe aldeído desidrogenase.',
+        uses: ['TDAH em crianças (>6 anos) e adultos (Metilfenidato / Lisdexanfetamina)', 'Transtorno de compulsão alimentar (Lisdexanfetamina)', 'Tabagismo (Adesivo/Goma de nicotina + Bupropiona no SUS)', 'Transtorno por uso de álcool (Naltrexona / Dissulfiram)'],
+        microbes: [{ n: '↑ DA e NE pré-frontal (TDAH)', k: 1 }, { n: 'Reposição nicotínica (Tabagismo)', k: 1 }, { n: 'Antagonista µ / Aldeído desidrog. (Álcool)' }],
+        drugs: [
+          { name: 'Nicotina (Adesivo / Goma)', sub: 'Reposição · Transdérmico / Oral', sus: 'ubs', use: 'Gratuito no SUS pelo Programa Nacional de Controle do Tabagismo (pode associar com Bupropiona).' },
+          { name: 'Metilfenidato', sub: 'Psicoestimulante · VO (Receita A)', sus: 'no', use: '1ª linha no TDAH (inibe DAT/NET). Fora da RENAME nacional (alguns estados/municípios fornecem).' },
+          { name: 'Lisdexanfetamina', sub: 'Pró-fármaco anfetamínico · VO', sus: 'no', use: 'TDAH (duração longa) e transtorno de compulsão alimentar periódica.' },
+          { name: 'Naltrexona', sub: 'Antagonista opioide µ · VO', sus: 'no', use: '1ª linha no etilismo (reduz fissura e recaídas pesadas); não exige abstinência prévia total.' },
+          { name: 'Dissulfiram', sub: 'Inibidor aldeído desidrogenase · VO', sus: 'no', use: 'Terapia aversiva no etilismo (exige paciente altamente motivado e abstinente).' }
+        ],
+        pearl: 'Antes de iniciar psicoestimulantes para TDAH, sempre investigue história pessoal/familiar de cardiopatia estrutural ou arritmia e monitore peso, estatura e PA.'
+      }
+    ]
+  }
+};
+
+function gpHi(text, q) {
+  const raw = String(text || '');
+  if (!q) return E(raw);
+  const ql = q.toLowerCase();
+  const low = raw.toLowerCase();
+  let out = '', pos = 0, idx;
+  while ((idx = low.indexOf(ql, pos)) !== -1) {
+    out += E(raw.slice(pos, idx)) + '<mark>' + E(raw.slice(idx, idx + q.length)) + '</mark>';
+    pos = idx + q.length;
+  }
+  return out + E(raw.slice(pos));
+}
+function gpSusBadge(st) {
+  if (st == 'ubs') return '<span class="gp-sus ubs">✓ SUS · UBS</span>';
+  if (st == 'hosp') return '<span class="gp-sus hosp">✓ SUS · Hospitalar</span>';
+  if (st == 'esp') return '<span class="gp-sus esp">✓ SUS · Especializado</span>';
+  return '<span class="gp-sus no">Não SUS · Privado</span>';
+}
+function gpRenderCard(c, box3Title, q) {
+  const drugs = GP_STATE.susOnly ? c.drugs.filter(d => d.sus != 'no') : c.drugs;
+  return `<article class="gp-card">
+    <div class="gp-card-hd">
+      <div>
+        <h2><span class="gp-dot" style="background:${c.color};width:11px;height:11px"></span>${gpHi(c.name, q)}</h2>
+        <p class="gp-card-sum">${gpHi(c.summary, q)}</p>
+      </div>
+      <span class="gp-target-tag">${E(c.target)} · ${E(c.effect)}</span>
+    </div>
+    <div class="gp-info-grid">
+      <div class="gp-info-box">
+        <h3>⚙️ Mecanismo de Ação</h3>
+        <p>${gpHi(c.mechanism, q)}</p>
+      </div>
+      <div class="gp-info-box">
+        <h3>🎯 Para que é usada</h3>
+        <ul class="gp-use-ul">${c.uses.map(u => `<li>${gpHi(u, q)}</li>`).join('')}</ul>
+      </div>
+      <div class="gp-info-box">
+        <h3>${box3Title}</h3>
+        <div class="gp-pills">${c.microbes.map(m => `<span class="gp-pill ${m.k ? 'key' : ''}">${gpHi(m.n, q)}</span>`).join('')}</div>
+      </div>
+    </div>
+    <div class="gp-sec-hd">
+      <h3>💊 Medicamentos mais usados no Brasil (${drugs.length})</h3>
+      <div class="gp-legend">
+        <span class="gp-sus ubs">✓ SUS · UBS</span>
+        ${GP_STATE.mod == 'atb' ? '<span class="gp-sus hosp">✓ SUS · Hosp.</span>' : '<span class="gp-sus esp">✓ SUS · Espec.</span>'}
+        <span class="gp-sus no">Não SUS</span>
+      </div>
+    </div>
+    ${drugs.length ? `<div class="gp-drugs">${drugs.map(d => `<div class="gp-drug">
+      <div class="gp-drug-top">
+        <div>
+          <div class="gp-drug-name">${gpHi(d.name, q)}</div>
+          <div class="gp-drug-sub">${gpHi(d.sub, q)}</div>
+        </div>
+        ${gpSusBadge(d.sus)}
+      </div>
+      <div class="gp-drug-use">${gpHi(d.use, q)}</div>
+    </div>`).join('')}</div>` : '<p style="color:var(--mut);font-size:.84rem;margin:0 0 14px">Nenhum fármaco desta classe no filtro Somente SUS.</p>'}
+    <div class="gp-pearl"><span>💡</span><div><strong>Dica prática / Prova:</strong> ${gpHi(c.pearl, q)}</div></div>
+  </article>`;
+}
+function guiaPraticoView() {
+  const mod = GP_DATA[GP_STATE.mod] || GP_DATA.atb;
+  const list = mod.classes.filter(c => GP_STATE.target == 'Todos' || c.target == GP_STATE.target);
+  if (list.length && !list.some(c => c.id == GP_STATE.cls)) GP_STATE.cls = list[0].id;
+  const qRaw = GP_STATE.q.trim();
+  const q = qRaw.toLowerCase();
+  let mainHtml = '';
+  if (q) {
+    const hits = list.filter(c => [c.name, c.short, c.target, c.summary, c.mechanism, c.pearl, ...c.uses, ...c.microbes.map(m => m.n), ...c.drugs.map(d => d.name + ' ' + d.sub + ' ' + d.use)].join(' ').toLowerCase().includes(q));
+    mainHtml = hits.length
+      ? `<div class="gp-res-bar"><span><strong>${hits.length}</strong> classe(s) encontrada(s) para "<strong>${E(qRaw)}</strong>"</span><button type="button" class="btn g" data-a="gp-clear">Limpar</button></div><div style="display:flex;flex-direction:column;gap:14px">${hits.map(c => gpRenderCard(c, mod.box3Title, qRaw)).join('')}</div>`
+      : `<div class="gp-empty">Nenhum resultado para "<strong>${E(qRaw)}</strong>" em ${E(mod.title)}.</div>`;
+  } else {
+    const cur = list.find(c => c.id == GP_STATE.cls) || list[0];
+    mainHtml = cur ? gpRenderCard(cur, mod.box3Title, '') : '<div class="gp-empty">Nenhuma classe encontrada.</div>';
+  }
+  return `<section class="gp-wrap">
+    <div class="gp-hero">
+      <div class="gp-head-row">
+        <div>
+          <h1>Guia prático de Farmacologia</h1>
+          <p>Classes, mecanismo, indicações e disponibilidade no SUS (RENAME 2024)</p>
+        </div>
+      </div>
+      <div class="gp-mod-tabs">
+        <button type="button" class="gp-mod-btn ${GP_STATE.mod == 'atb' ? 'on' : ''}" data-a="gp-mod" data-m="atb">
+          <span class="gp-mod-ico">💊</span>
+          <span><span class="gp-mod-title">Antibióticos</span><span class="gp-mod-sub">${GP_DATA.atb.sub}</span></span>
+        </button>
+        <button type="button" class="gp-mod-btn ${GP_STATE.mod == 'psiq' ? 'on' : ''}" data-a="gp-mod" data-m="psiq">
+          <span class="gp-mod-ico">🧠</span>
+          <span><span class="gp-mod-title">Psiquiatria</span><span class="gp-mod-sub">${GP_DATA.psiq.sub}</span></span>
+        </button>
+      </div>
+      <div class="gp-controls">
+        <div class="gp-search"><span>🔍</span><input id="gpq" type="search" value="${E(GP_STATE.q)}" placeholder="${E(mod.placeholder)}"></div>
+        <button type="button" class="gp-sus-btn ${GP_STATE.susOnly ? 'on' : ''}" data-a="gp-sus">🏥 ${GP_STATE.susOnly ? 'Mostrando só SUS ✓' : 'Somente SUS'}</button>
+      </div>
+      <div class="gp-chips">${mod.targets.map(t => `<button type="button" class="gp-chip ${GP_STATE.target == t ? 'on' : ''}" data-a="gp-target" data-t="${E(t)}">${E(t)}</button>`).join('')}</div>
+    </div>
+    <div class="gp-grid">
+      <aside class="gp-side">
+        <div class="gp-side-lbl">Classes (${list.length})</div>
+        ${list.map(c => {
+          const cnt = GP_STATE.susOnly ? c.drugs.filter(d => d.sus != 'no').length : c.drugs.length;
+          return `<button type="button" class="gp-cls-btn ${!q && c.id == GP_STATE.cls ? 'on' : ''}" data-a="gp-cls" data-id="${c.id}">
+            <span class="gp-cls-l"><span class="gp-dot" style="background:${c.color}"></span><span><span class="gp-cls-name">${E(c.name)}</span><span class="gp-cls-sub">${E(c.short)}</span></span></span>
+            <span class="gp-cls-cnt">${cnt}</span>
+          </button>`;
+        }).join('')}
+      </aside>
+      <div>${mainHtml}</div>
+    </div>
+  </section>`;
+}
+
 // Abre direto no preview das 10 questões de HIV se não houver hash na URL
 let ROUTE = (location.hash && location.hash.slice(1)) || 'painel';
 const go = r => {
@@ -4167,13 +4815,14 @@ function render() {
   else if (h.startsWith('questoes')) { k = 'questoes'; html = questoesView(h.slice(9)); }
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
   else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
+  else if (h == 'guia-pratico') { k = 'guia-pratico'; html = guiaPraticoView(); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
   else if (h == 'monitoria' || h == 'anki') { k = 'monitoria'; html = ankiView(); }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
-  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos'];
+  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico'];
   const menuActive = MENU_OPEN || menuRoutes.includes(k);
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const L = [
@@ -4272,6 +4921,7 @@ function render() {
         <a href="#questoes" class="side-item ${k == 'questoes' ? 'on' : ''}"><span class="side-item-l">${ICO.layers}<span>Banco de questões</span></span><span>›</span></a>
         <a href="#revisar" class="side-item ${k == 'revisar' ? 'on' : ''}"><span class="side-item-l">${ICO.repeat}<span>Matérias para revisar</span></span>${revCount ? `<span class="nav-badge">${revCount}</span>` : '<span>›</span>'}</a>
         <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
+        <a href="#guia-pratico" class="side-item ${k == 'guia-pratico' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Guia prático</span></span><span>›</span></a>
         <a href="#monitoria" class="side-item ${k == 'monitoria' ? 'on' : ''}"><span class="side-item-l">${ICO.cards}<span>Monitoria</span></span><span>›</span></a>
         <button type="button" class="side-item" data-a="open-study" style="width:100%;text-align:left;cursor:pointer"><span class="side-item-l">${ICO.spark}<span>Estude comigo</span></span><span>›</span></button>
       </div>
@@ -4677,6 +5327,30 @@ document.addEventListener('click', e => {
     WO = !WO;
   } else if (a == 'eo') {
     EO = !EO;
+  } else if (a == 'gp-mod') {
+    GP_STATE.mod = d.m;
+    GP_STATE.target = 'Todos';
+    GP_STATE.cls = GP_DATA[d.m].classes[0].id;
+    GP_STATE.q = '';
+    render();
+    return;
+  } else if (a == 'gp-target') {
+    GP_STATE.target = d.t;
+    render();
+    return;
+  } else if (a == 'gp-cls') {
+    GP_STATE.cls = d.id;
+    GP_STATE.q = '';
+    render();
+    return;
+  } else if (a == 'gp-sus') {
+    GP_STATE.susOnly = !GP_STATE.susOnly;
+    render();
+    return;
+  } else if (a == 'gp-clear') {
+    GP_STATE.q = '';
+    render();
+    return;
   } else if (a == 'open-study') {
     STUDY_MODAL = true;
     MENU_OPEN = false;
@@ -4746,6 +5420,11 @@ document.addEventListener('input', e => {
     const i = $('#qgsq');
     i.focus();
     i.setSelectionRange(QF.gq.length, QF.gq.length);
+  } else if (e.target.id == 'gpq') {
+    GP_STATE.q = e.target.value;
+    render();
+    const i = $('#gpq');
+    if (i) { i.focus(); i.setSelectionRange(GP_STATE.q.length, GP_STATE.q.length); }
   } else if (e.target.id == 'rsq') {
     RF.q = e.target.value;
     render();
@@ -5296,17 +5975,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
