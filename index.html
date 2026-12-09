@@ -11,17 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -1196,18 +1185,22 @@
     @keyframes popUp { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card2);
-      color: var(--mut);
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(240, 96, 93, 0.55);
+      background: rgba(240, 96, 93, 0.16);
+      color: #FF7B78;
+      font-size: 1rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
+      box-shadow: 0 4px 12px rgba(240, 96, 93, 0.18);
+      transition: all 0.16s ease;
     }
-    .modal-close:hover { color: var(--ink); border-color: var(--line-strong); }
+    .modal-close:hover { background: #F0605D; border-color: #F0605D; color: #fff; transform: scale(1.05); }
     .social-links { display: grid; gap: 10px; margin-top: 18px; }
     .social-btn {
       display: flex;
@@ -2038,16 +2031,21 @@
       color: var(--ink);
     }
     .side-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--card2);
-      color: var(--mut);
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(240, 96, 93, 0.55);
+      background: rgba(240, 96, 93, 0.16);
+      color: #FF7B78;
+      font-size: 1rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(240, 96, 93, 0.18);
+      transition: all 0.16s ease;
     }
-    .side-close:hover { color: var(--ink); border-color: var(--line-strong); }
+    .side-close:hover { background: #F0605D; border-color: #F0605D; color: #fff; transform: scale(1.05); }
     .side-list { display: grid; gap: 8px; }
     .side-item {
       display: flex;
@@ -2393,25 +2391,27 @@
       color: var(--bad);
       text-align: center;
     }
-    .sp-sound {
-      position: absolute;
-      left: calc(18px + env(safe-area-inset-left, 0px));
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 3;
+    .side-support-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 14px;
       border: 1px solid rgba(103, 232, 249, 0.4);
-      background: rgba(13, 19, 33, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #E0F7FF;
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
+      background: linear-gradient(120deg, rgba(59, 155, 255, 0.24), rgba(139, 108, 255, 0.26));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(59, 155, 255, 0.22);
+      transition: all 0.16s ease;
     }
-    .sp-sound:hover { background: rgba(59, 155, 255, 0.28); border-color: rgba(103, 232, 249, 0.75); }
+    .side-support-btn:hover { transform: translateY(-1px); border-color: rgba(103, 232, 249, 0.75); box-shadow: 0 8px 22px rgba(59, 155, 255, 0.34); }
+    .social-ico.wa { background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; }
+    .notif-backdrop { top: 66px; align-items: flex-start; padding-top: 22px; }
   </style>
 </head>
 <body>
@@ -2446,7 +2446,6 @@
     <div class="sp-credit">Desenvolvido por <strong>Israel Ferreira</strong></div>
     <div class="sp-bar" aria-hidden="true"><i></i></div>
   </div>
-  <button type="button" class="sp-sound" id="spSoundBtn" style="display:none" aria-label="Ativar som da abertura">🔊 Ativar som</button>
   <button type="button" class="sp-skip" id="spSkipBtn" aria-label="Pular abertura">Pular</button>
 </div>
 <script>
@@ -2543,7 +2542,6 @@
     var closed = false;
     var audioCtx = null;
     var soundPlayed = false;
-    var soundBtn = node.querySelector('#spSoundBtn');
     var skipBtn = node.querySelector('#spSkipBtn');
     var closeTimer = null;
 
@@ -2557,13 +2555,11 @@
           audioCtx.resume().then(function () {
             if (!soundPlayed && !closed) {
               soundPlayed = true;
-              if (soundBtn) soundBtn.style.display = 'none';
               playSplashSound(audioCtx);
             }
           }).catch(function () {});
         } else {
           soundPlayed = true;
-          if (soundBtn) soundBtn.style.display = 'none';
           playSplashSound(audioCtx);
         }
       } catch (e) {}
@@ -2574,10 +2570,8 @@
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         audioCtx = new AC();
-        if (audioCtx.state === 'running' || forcePlay) {
-          triggerAudio();
-        } else {
-          if (soundBtn) soundBtn.style.display = 'inline-flex';
+        triggerAudio();
+        if (audioCtx.state === 'suspended') {
           var unlock = function (ev) {
             if (skipBtn && ev && skipBtn.contains(ev.target)) return;
             triggerAudio();
@@ -2603,7 +2597,6 @@
       setTimeout(function () { if (node && node.parentNode) node.parentNode.removeChild(node); }, 580);
     }
 
-    if (soundBtn) soundBtn.addEventListener('click', function (ev) { ev.stopPropagation(); triggerAudio(); });
     if (skipBtn) skipBtn.addEventListener('click', function (ev) { ev.stopPropagation(); closeSplash(); });
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2846,6 +2839,7 @@ const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
 
 let MENU_OPEN = false;
 let NOTIF_MODAL = false;
+let SHARE_MODAL = false;
 let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
 const MONITORIA_PASS = '12345';
@@ -3473,9 +3467,9 @@ function dash() {
       <div class="kpi-top"><span class="kpi-ico">${ICO.book}</span><span class="kpi-tag">Abrir buscador ›</span></div>
       <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Pesquisar resumo</b><small>${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo' : 'resumos'} · ${RESUMOS.filter(r => RES_DONE[r.slug]).length} concluído${RESUMOS.filter(r => RES_DONE[r.slug]).length === 1 ? '' : 's'}</small></div>
     </a>
-    <div class="card kpi b" role="button" tabindex="0" data-a="open-study" style="cursor:pointer">
-      <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">Saiba mais ›</span></div>
-      <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Quer ir além? Estude comigo.</b><small>Dicas, ferramentas e rotina</small></div>
+    <div class="card kpi b" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">Compartilhar ›</span></div>
+      <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Apoie o VSR1</b><small>Indique o app no WhatsApp e Instagram</small></div>
     </div>
     <a class="card kpi d" href="#revisar">
       <div class="kpi-top"><span class="kpi-ico">${ICO.repeat}</span><span class="kpi-tag">Ver lista ›</span></div>
@@ -4007,14 +4001,13 @@ function ankiView() {
       <div>
         <div class="lv-pill">${ICO.cards} Monitoria · Métodos de Estudo</div>
         <h1>Métodos de Estudo para a Residência</h1>
-        <p>Aulas práticas com os métodos de estudo que eu utilizo na rotina de preparação — começando pelo domínio completo do Anki, com novas trilhas sendo adicionadas aqui no aplicativo.</p>
+        <p style="max-width:70ch">Minha virada de chave nos estudos começou em 2019, bem longe da Medicina: na faculdade de História, durante uma matéria chamada Metodologias de Estudo.<br><br>Descobrir que existem técnicas cientificamente comprovadas para aprender melhor me deixou obcecado pelo tema. Passei a estudar a rotina de aprovados no ITA, IME, Auditor Fiscal, Juiz, PF, PRF e EFOMM — e percebi que os mesmos padrões se repetiam no topo.<br><br>Testei método por método na pele. Hoje, coloco todo esse arsenal em prática na minha preparação para a Residência Médica, exatamente na mesma jornada que você. Bora evoluir juntos!</p>
       </div>
-      <button type="button" class="btn" data-a="anki-open-course">${ICO.play} Aprender a usar o Anki</button>
     </section>
     <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <article class="card">
-        <h3 style="font-size:1rem;margin-bottom:6px">Trilha 1 · Aprender a usar o Anki</h3>
-        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">8 aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
+        <h3 style="font-size:1rem;margin-bottom:6px">Aprender a usar o ANKI</h3>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
         <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} Abrir aulas</button>
       </article>
       <article class="card">
@@ -4117,10 +4110,10 @@ function render() {
   const modalHtml = STUDY_MODAL ? `<div class="modal-backdrop" data-a="close-study" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
     <div class="modal-card">
       <button class="modal-close" data-a="close-study" aria-label="Fechar">✕</button>
-      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Comunidade & Estudos</div>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Estude comigo</div>
       <h2 id="studyModalTitle" style="margin:0 0 10px;font-size:1.35rem">Melhore sua preparação estudando comigo!</h2>
       <p style="margin:0;color:var(--mut);font-size:.93rem;line-height:1.55">
-        Oi, sou o Israel Ferreira e é um prazer ter você aqui. Há mais de 15 anos eu pesquiso, testo e anoto estratégias de aprovação com quem já passou em concursos como ITA, EFOMM, PRF, Auditor Fiscal e Juiz de Direito. Nas minhas redes sociais você acompanha o que eu utilizo na minha rotina de estudo. Me mande uma mensagem e <strong style="color:var(--ink)">VEM SER R1</strong> comigo!
+        Oi, eu sou o Israel Ferreira! Depois de anos como concurseiro desde os 18 e de deixar um cargo público para trás, recomecei na Medicina depois dos 30. Nas minhas redes sociais eu compartilho minha rotina real de preparação para a residência e dicas práticas de estudo, vai ser um prazer trocar ideia com você. <strong style="color:var(--ink)">Vem ser R1 comigo!</strong>
       </p>
       <div class="social-links">
         <a class="social-btn" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer">
@@ -4212,12 +4205,49 @@ function render() {
         <a href="#questoes" class="side-item ${k == 'questoes' ? 'on' : ''}"><span class="side-item-l">${ICO.layers}<span>Banco de questões</span></span><span>›</span></a>
         <a href="#revisar" class="side-item ${k == 'revisar' ? 'on' : ''}"><span class="side-item-l">${ICO.repeat}<span>Matérias para revisar</span></span>${revCount ? `<span class="nav-badge">${revCount}</span>` : '<span>›</span>'}</a>
         <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
+        <a href="#monitoria" class="side-item ${k == 'monitoria' ? 'on' : ''}"><span class="side-item-l">${ICO.cards}<span>Monitoria</span></span><span>›</span></a>
+        <button type="button" class="side-item" data-a="open-study" style="width:100%;text-align:left;cursor:pointer"><span class="side-item-l">${ICO.spark}<span>Estude comigo</span></span><span>›</span></button>
       </div>
       <div class="side-foot">
+        <button type="button" class="side-support-btn" data-a="open-share"><span class="side-item-l">${ICO.spark}<span>Apoie o VSR1</span></span><span>↗</span></button>
         <button type="button" class="side-replay-btn" data-a="replay-splash">${ICO.play} Rever vinheta com som</button>
         Vem ser R1 · Menos achismo. Mais aprovação.
       </div>
     </aside>
+  </div>` : '';
+  const shareModalHtml = SHARE_MODAL ? `<div class="modal-backdrop" data-a="close-share" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-a="close-share" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Apoie o VSR1</div>
+      <h2 id="shareModalTitle" style="margin:0 0 8px;font-size:1.35rem">Compartilhe o Vem ser R1!</h2>
+      <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.55">Ajude o projeto a crescer compartilhando o aplicativo com outros estudantes de Medicina. A mensagem já vai pronta com o link do app e o Instagram <strong style="color:var(--ink)">@israel.gferreira</strong>.</p>
+      <div class="social-links">
+        <button type="button" class="social-btn" data-a="share-wa" style="width:100%;text-align:left;cursor:pointer">
+          <div class="social-btn-l">
+            <span class="social-ico wa" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <div>
+              <div style="font-size:.95rem">Compartilhar no WhatsApp</div>
+              <small style="color:var(--mut);font-weight:500">Envia o link do app + @israel.gferreira</small>
+            </div>
+          </div>
+          <span style="color:var(--blue);font-size:.85rem">Enviar ↗</span>
+        </button>
+        <button type="button" class="social-btn" data-a="share-ig" style="width:100%;text-align:left;cursor:pointer">
+          <div class="social-btn-l">
+            <span class="social-ico ig" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </span>
+            <div>
+              <div style="font-size:.95rem">Compartilhar no Instagram</div>
+              <small style="color:var(--mut);font-weight:500">Copia link + @israel.gferreira para colar no Direct ou Stories</small>
+            </div>
+          </div>
+          <span style="color:var(--blue);font-size:.85rem">Copiar ↗</span>
+        </button>
+      </div>
+    </div>
   </div>` : '';
   const monLockModalHtml = MONITORIA_LOCK_MODAL ? `<div class="modal-backdrop" data-a="mon-close-lock" role="dialog" aria-modal="true" aria-labelledby="monLockTitle">
     <div class="modal-card" style="max-width:400px">
@@ -4234,7 +4264,7 @@ function render() {
     </div>
   </div>` : '';
   const sysList = activeSysNotifs();
-  const notifModalHtml = NOTIF_MODAL ? `<div class="modal-backdrop" data-a="close-notifs" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
+  const notifModalHtml = NOTIF_MODAL ? `<div class="modal-backdrop notif-backdrop" data-a="close-notifs" role="dialog" aria-modal="true" aria-labelledby="notifModalTitle">
     <div class="modal-card">
       <button type="button" class="modal-close" data-a="close-notifs" aria-label="Fechar">✕</button>
       <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">${ICO.bell} Central do Sistema</div>
@@ -4257,7 +4287,7 @@ function render() {
       </div>
     </div>
   </div>` : '';
-  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
+  $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>` + sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
 }
 
@@ -4298,13 +4328,45 @@ document.addEventListener('click', e => {
     render();
     return;
   } else if (a == 'open-notifs') {
-    NOTIF_MODAL = true;
-    MENU_OPEN = false;
-    render();
+    if (NOTIF_MODAL) {
+      NOTIF_MODAL = false;
+      go('painel');
+    } else {
+      NOTIF_MODAL = true;
+      MENU_OPEN = false;
+      render();
+    }
     return;
   } else if (a == 'close-notifs') {
     NOTIF_MODAL = false;
+    go('painel');
+    return;
+  } else if (a == 'open-share') {
+    SHARE_MODAL = true;
+    MENU_OPEN = false;
     render();
+    return;
+  } else if (a == 'close-share') {
+    SHARE_MODAL = false;
+    render();
+    return;
+  } else if (a == 'share-wa') {
+    const appUrl = location.href.split('#')[0];
+    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ' — e siga o criador no Instagram: @israel.gferreira';
+    if (navigator.share) {
+      navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => { location.href = 'whatsapp://send?text=' + encodeURIComponent(txt); });
+    } else {
+      location.href = 'whatsapp://send?text=' + encodeURIComponent(txt);
+    }
+    return;
+  } else if (a == 'share-ig') {
+    const appUrl = location.href.split('#')[0];
+    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ' — e siga o criador no Instagram: @israel.gferreira';
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(() => {}); }
+    if (navigator.share) {
+      navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => {});
+    }
+    toast('Link do app + @israel.gferreira copiados! Cole no Instagram.');
     return;
   } else if (a == 'dismiss-notif') {
     DISMISSED_NOTIFS[d.id] = 1;
@@ -4543,6 +4605,7 @@ document.addEventListener('click', e => {
     EO = !EO;
   } else if (a == 'open-study') {
     STUDY_MODAL = true;
+    MENU_OPEN = false;
   } else if (a == 'close-study') {
     STUDY_MODAL = false;
   } else if (a == 'fs') {
@@ -5159,40 +5222,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
