@@ -12,18 +12,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -4343,7 +4331,10 @@ function applyTheme(t) {
 }
 applyTheme(localStorage.getItem('vemserr1_theme') || 'dark');
 
-let NOTIF_ON = localStorage.getItem('vemserr1_notif') === '1';
+let NOTIF_ON = localStorage.getItem('vemserr1_notif') !== '0';
+const REM_LOG_KEY = 'vemserr1_rem_log_v1';
+const REM_COOLDOWN_MS = 3 * 60 * 60 * 1000; // mínimo de 3h entre lembretes
+const REM_MAX_PER_DAY = 2; // no máximo 2 lembretes por dia
 const FUNNY_MSGS = [
   '🩺 Atenção plantonista! Sua meta diária entrou em choque hipovolêmico de estudos. Bora hidratar com questões!',
   '💉 Prescrição do dia: 1 dose de videoaula + 20 questões VO agora mesmo. Não deixe o R1 escapar!',
@@ -4353,7 +4344,21 @@ const FUNNY_MSGS = [
   '📋 Passagem de plantão: faltam matérias na sua meta de hoje. Não deixe para revisar na véspera da prova!',
   '🏆 A vaga de R1 não vai se conquistar sozinha! Bora dar check nas matérias de hoje e evoluir seu avatar!'
 ];
-const randomFunny = () => FUNNY_MSGS[Math.floor(Math.random() * FUNNY_MSGS.length)];
+function getRemLog() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(REM_LOG_KEY) || '{}');
+    if (raw && raw.day === TD) return raw;
+  } catch (e) {}
+  return { day: TD, count: 0, lastAt: 0, lastIdx: -1 };
+}
+function saveRemLog(log) {
+  try { localStorage.setItem(REM_LOG_KEY, JSON.stringify(log)); } catch (e) {}
+}
+function randomFunny(avoidIdx = -1) {
+  let idx = Math.floor(Math.random() * FUNNY_MSGS.length);
+  if (FUNNY_MSGS.length > 1 && idx === avoidIdx) idx = (idx + 1) % FUNNY_MSGS.length;
+  return { idx, msg: FUNNY_MSGS[idx] };
+}
 function updateNotifBtn() {
   const nb = $('#notifBtn');
   if (!nb) return;
@@ -4367,11 +4372,29 @@ updateNotifBtn();
 function fireDailyReminder(force = false) {
   const td = (S.pl[TD] || []).filter(x => M[x]);
   const pend = td.filter(x => !mk(x).c).length;
-  if (!force && td.length > 0 && pend === 0) return;
-  const msg = randomFunny();
-  toast(msg);
+  if (!force) {
+    if (!NOTIF_ON || document.hidden) return;
+    const gate = $('#authGate');
+    if (gate && !gate.classList.contains('hidden')) return;
+    const hr = new Date().getHours();
+    if (hr < 8 || hr >= 22) return;
+    if (td.length > 0 && pend === 0) return;
+    const log = getRemLog();
+    if (log.count >= REM_MAX_PER_DAY) return;
+    if (log.lastAt && (Date.now() - log.lastAt) < REM_COOLDOWN_MS) return;
+    const pick = randomFunny(log.lastIdx);
+    saveRemLog({ day: TD, count: log.count + 1, lastAt: Date.now(), lastIdx: pick.idx });
+    toast(pick.msg);
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification('Vem ser R1 · Lembrete de Plantão', { body: pick.msg }); } catch (e) {}
+    }
+    return;
+  }
+  const log = getRemLog();
+  const pick = randomFunny(log.lastIdx);
+  toast(pick.msg);
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification('Vem ser R1 · Lembrete de Plantão', { body: msg }); } catch (e) {}
+    try { new Notification('Vem ser R1 · Lembrete de Plantão', { body: pick.msg }); } catch (e) {}
   }
 }
 
@@ -4385,7 +4408,7 @@ async function toggleNotifications(testNow = false) {
   }
   if (Notification.permission === 'default') {
     const perm = await Notification.requestPermission();
-    if (perm !== 'granted') toast('Permissão bloqueada no navegador, mas enviaremos lembretes aqui na tela!');
+    if (perm !== 'granted') toast('Permissão bloqueada no navegador, mas enviaremos lembretes discretos aqui na tela!');
   }
   if (testNow) {
     NOTIF_ON = true;
@@ -4397,12 +4420,12 @@ async function toggleNotifications(testNow = false) {
   NOTIF_ON = !NOTIF_ON;
   localStorage.setItem('vemserr1_notif', NOTIF_ON ? '1' : '0');
   updateNotifBtn();
-  if (NOTIF_ON) fireDailyReminder(true);
-  else toast('Notificações de meta diária pausadas.');
+  if (NOTIF_ON) toast('Lembretes discretos de meta diária ativados!');
+  else toast('Lembretes de meta diária pausados.');
 }
 
-setInterval(() => { if (NOTIF_ON) fireDailyReminder(false); }, 45 * 60 * 1000);
-setTimeout(() => { if (NOTIF_ON) fireDailyReminder(false); }, 4000);
+setInterval(() => { if (NOTIF_ON) fireDailyReminder(false); }, 30 * 60 * 1000);
+setTimeout(() => { if (NOTIF_ON) fireDailyReminder(false); }, 12000);
 
 const mk = id => S.mk[id] || {};
 const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
@@ -4508,11 +4531,45 @@ const ENAMED_TOPICS = [
   't73','t167','t184','t90','t27','t74','t163','t175','t102','t14'
 ];
 
+const PLAN_SIM_TYPES = {
+  geral: 'Simulado Geral / Prova na íntegra (100 questões)',
+  enamed: 'Simulado ENAMED / INEP',
+  enare: 'Simulado ENARE',
+  bloco50: 'Simulado Bloco Rápido (50 questões)',
+  correcao: 'Simulado com Correção de Erros'
+};
+
 function registerPlanActivities() {
   for (const k in S.pl) {
     (S.pl[k] || []).forEach(id => {
-      if (M[id] || !String(id).startsWith('act_')) return;
-      const parts = String(id).split('_');
+      const sid = String(id);
+      if (M[id] || !sid.startsWith('act_')) return;
+      if (sid.startsWith('act_simc|')) {
+        const [, , tipo] = sid.split('|');
+        const lbl = PLAN_SIM_TYPES[tipo] || 'Simulado';
+        M[id] = { id, n: lbl, isAct: true, actType: 'sim', goRoute: 'questoes', a: { id: '_sim', name: 'Simulado', _hue: 155 } };
+        return;
+      }
+      if (sid.startsWith('act_revt|')) {
+        const [, , tid] = sid.split('|');
+        const ref = M[tid];
+        const tName = ref ? ref.n : 'Matéria para revisão';
+        const aName = ref && ref.a ? ref.a.name : '';
+        const qTarget = ref && ref.a ? findQBankTarget(ref.a.name, ref.n) : { route: 'questoes' };
+        const res = ref && ref.a ? findResumoTarget(ref.a.name, ref.n) : null;
+        M[id] = { id, n: aName ? `${tName} (${aName})` : tName, isAct: true, actType: 'rev', goRoute: qTarget.route, resSlug: res ? res.slug : '', a: { id: '_rev', name: 'Revisão', _hue: 38 } };
+        return;
+      }
+      if (sid.startsWith('act_qb|')) {
+        const [, , specSlug, matSlug] = sid.split('|');
+        const sp = QBANK.find(s => s.slug === specSlug);
+        const mt = sp ? sp.materias.find(m => m.slug === matSlug) : null;
+        const lbl = mt ? `${mt.name} (${sp.name})` : (sp ? `Questões de ${sp.name}` : 'Fazer questões');
+        const route = mt ? `questoes-${sp.slug}/${mt.slug}` : (sp ? `questoes-${sp.slug}` : 'questoes');
+        M[id] = { id, n: lbl, isAct: true, actType: 'q', goRoute: route, a: { id: '_q', name: 'Fazer questões', _hue: 265 } };
+        return;
+      }
+      const parts = sid.split('_');
       const kind = parts[1];
       const num = parts[2] || '';
       const qn = parts[3] || '40';
@@ -4618,14 +4675,17 @@ const row = (id, k) => {
   const t = M[id];
   if (t.isAct) {
     const h = t.a._hue || 220;
-    const goQBtn = (t.actType === 'q' || t.actType === 'sim') ? `<button class="q" data-a="goq" data-route="questoes" title="Abrir Banco de Questões">${ICO.help}Banco</button>` : '';
-    return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm"><span class="pill" style="--h:${h}">${E(t.a.name)}</span><b>${E(t.n)}</b></div><div class="tg">${goQBtn}<button class="c ${mk(id).c ? 'on' : ''}" data-a="t" data-id="${id}" data-f="c" aria-pressed="${!!mk(id).c}">${ICO.done}Concluído</button></div>${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
+    const resBtn = t.resSlug ? `<button class="res ${RES_DONE[t.resSlug] ? 'on' : ''}" data-a="gores" data-slug="${t.resSlug}" title="Abrir resumo">${ICO.book}Resumo</button>` : '';
+    const qRoute = t.goRoute || 'questoes';
+    const goQBtn = (t.actType === 'q' || t.actType === 'sim' || t.goRoute) ? `<button class="q" data-a="goq" data-route="${qRoute}" title="Abrir no Banco de Questões">${ICO.help}${t.actType === 'q' ? 'Questões' : 'Banco'}</button>` : '';
+    return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm"><span class="pill" style="--h:${h}">${E(t.a.name)}</span><b>${E(t.n)}</b></div><div class="tg">${resBtn}${goQBtn}<button class="c ${mk(id).c ? 'on' : ''}" data-a="t" data-id="${id}" data-f="c" aria-pressed="${!!mk(id).c}">${ICO.done}Concluído</button></div>${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
   }
   return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm">${pill(t.a)}<b>${E(t.n)}</b></div>${tgEsp(id, t.a.name, t.n)}${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
 };
 const allT = () => S.areas.flatMap(a => a.topics);
 
 const PK = {};
+const PK_QB = {};
 let WO = false;
 let EO = false;
 let STUDY_MODAL = false;
@@ -4643,7 +4703,8 @@ const ST = [
   [950, 'Residente em Formação', 'Conhecimento sólido em várias áreas.'],
   [1300, 'Especialista Brilhante', 'Seu conhecimento já brilha em cada plantão.'],
   [1700, 'Mestre Clínico', 'Poucos temas escapam de você.'],
-  [2000, 'Titã do Conhecimento', 'Uma força da natureza. A aprovação é questão de tempo.']
+  [2000, 'Titã do Conhecimento', 'Uma força da natureza. A aprovação é questão de tempo.'],
+  [2500, 'Papa Residência', 'Ao invés de fazer a prova, é a prova que consulta ele para saber a resposta da pergunta.']
 ];
 const stage = P => { let i = 0; ST.forEach((s, k) => { if (P >= s[0]) i = k; }); return i; };
 const nC = () => allT().filter(t => mk(t.id).c).length;
@@ -4938,22 +4999,22 @@ function lojinhaView() {
 
 function avatar(i) {
   const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
-  const X = 100, G = 224, ll = 12 + i * 3.2, hip = G - ll, th = 40 + i * 2.4, top = hip - th, r = 43 - i * 1.7, cy = top - r + 10, tw = 46 + i * 2.3, L = X - tw / 2, R = X + tw / 2, gold = i == 9, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
-  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#F2C14E'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#B8862B'][i];
+  const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, gold = i == 9, papa = i == 10, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
+  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#F2C14E', '#FFFFFF'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#B8862B', '#B91C1C'][i];
   const star = (x, y, c) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="${c}"/>`;
   let d = '', ch = '';
-  if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + i * 4}" fill="url(#au)"/>`;
-  if (gold) for (let k = 0; k < 12; k++) d += `<path d="M100 125 L${100 + Math.cos(k * Math.PI / 6) * 98} ${125 + Math.sin(k * Math.PI / 6) * 98}" stroke="#F5B642" stroke-opacity=".3" stroke-width="8"/>`;
-  d += `<ellipse cx="100" cy="${G + 2}" rx="${32 + i * 3.5}" ry="6" fill="rgba(0,0,0,.35)"/>`;
+  if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + g * 4 + (papa ? 6 : 0)}" fill="url(#au)"/>`;
+  if (gold || papa) for (let k = 0; k < (papa ? 16 : 12); k++) d += `<path d="M100 125 L${100 + Math.cos(k * Math.PI / (papa ? 8 : 6)) * 98} ${125 + Math.sin(k * Math.PI / (papa ? 8 : 6)) * 98}" stroke="${papa && k % 2 ? '#FEF3C7' : '#F5B642'}" stroke-opacity="${papa ? '.34' : '.3'}" stroke-width="${papa ? '6' : '8'}"/>`;
+  d += `<ellipse cx="100" cy="${G + 2}" rx="${32 + g * 3.5}" ry="6" fill="rgba(0,0,0,.35)"/>`;
   if (avStyle === 'f' && i >= 1) {
     ch += `<path d="M${X - r * 1.1} ${cy - r * 0.25} C${X - r * 1.32} ${cy + r * 0.75} ${X - r * 1.24} ${top + th * 0.55} ${X - r * 0.85} ${top + th * 0.62} L${X + r * 0.85} ${top + th * 0.62} C${X + r * 1.24} ${top + th * 0.55} ${X + r * 1.32} ${cy + r * 0.75} ${X + r * 1.1} ${cy - r * 0.25} Z" fill="${hair}"/>`;
   }
-  if (i >= 8) ch += `<path d="M${L - 4} ${top + 6} Q100 ${top - 8} ${R + 4} ${top + 6} L${R + 28} ${G - 2} Q100 ${G + 10} ${L - 28} ${G - 2}Z" fill="${gold ? '#C8372D' : '#4E32B0'}" stroke="${lin}"/>` + (gold ? `<path d="M${L - 28} ${G - 2} Q100 ${G + 10} ${R + 28} ${G - 2}" stroke="#F5B642" stroke-width="4" fill="none"/>` : '');
+  if (i >= 8) ch += `<path d="M${L - 4} ${top + 6} Q100 ${top - 8} ${R + 4} ${top + 6} L${R + 28} ${G - 2} Q100 ${G + 10} ${L - 28} ${G - 2}Z" fill="${papa ? '#B91C1C' : gold ? '#C8372D' : '#4E32B0'}" stroke="${lin}"/>` + ((gold || papa) ? `<path d="M${L - 28} ${G - 2} Q100 ${G + 10} ${R + 28} ${G - 2}" stroke="#F5B642" stroke-width="4.5" fill="none"/>` : '');
   const lw = tw * 0.36;
-  [X - lw * 0.62, X + lw * 0.62].forEach(x => { ch += `<rect x="${x - lw / 2}" y="${hip - 4}" width="${lw}" height="${ll + 4}" rx="${lw / 2.4}" fill="${i < 2 ? sk : i == 3 ? '#B79B6B' : P}" stroke="${lin}"/><ellipse cx="${x}" cy="${G - 3}" rx="${lw * 0.68}" ry="5.5" fill="${i < 2 ? '#fff' : i < 4 ? '#E8E8EE' : gold ? '#B8862B' : '#1B2236'}" stroke="${lin}"/>`; });
-  const sl = i == 3 ? '#2B3A67' : C, aw = 13 + i * 0.8;
+  [X - lw * 0.62, X + lw * 0.62].forEach(x => { ch += `<rect x="${x - lw / 2}" y="${hip - 4}" width="${lw}" height="${ll + 4}" rx="${lw / 2.4}" fill="${i < 2 ? sk : i == 3 ? '#B79B6B' : papa ? '#FFFFFF' : P}" stroke="${lin}"/><ellipse cx="${x}" cy="${G - 3}" rx="${lw * 0.68}" ry="5.5" fill="${i < 2 ? '#fff' : i < 4 ? '#E8E8EE' : papa ? '#B91C1C' : gold ? '#B8862B' : '#1B2236'}" stroke="${lin}"/>`; });
+  const sl = i == 3 ? '#2B3A67' : C, aw = 13 + g * 0.8;
   ch += `<line x1="${L + 5}" y1="${top + 14}" x2="${L - 9}" y2="${top + th * 0.72}" stroke="${sl}" stroke-width="${aw}" stroke-linecap="round"/><line x1="${R - 5}" y1="${top + 14}" x2="${R + 9}" y2="${top + th * 0.72}" stroke="${sl}" stroke-width="${aw}" stroke-linecap="round"/>`;
-  ch += `<rect x="${L}" y="${top}" width="${tw}" height="${th + 6}" rx="${14 + i}" fill="${C}" stroke="${lin}" stroke-width="1.5"/>`;
+  ch += `<rect x="${L}" y="${top}" width="${tw}" height="${th + 6}" rx="${14 + g}" fill="${C}" stroke="${lin}" stroke-width="1.5"/>`;
   if (i == 0) ch += `<rect x="${L + 2}" y="${hip - 6}" width="${tw - 4}" height="17" rx="8" fill="#fff" stroke="${lin}"/><circle cx="${X}" cy="${top + 16}" r="5" fill="#FFD166"/>`;
   if (i == 1) ch += `<rect x="${L + 2}" y="${hip - 8}" width="${tw - 4}" height="${ll * 0.55 + 8}" rx="8" fill="#E85D75" stroke="${lin}"/><path d="M${X - 8} ${top + 8} L${X} ${top + 20} L${X + 8} ${top + 8}" stroke="#E0A800" stroke-width="3" fill="none"/>`;
   if (i == 2) ch += `<path d="M${L + 8} ${top + 2} L${L + 10} ${hip}M${R - 8} ${top + 2} L${R - 10} ${hip}" stroke="#E85D75" stroke-width="6" stroke-linecap="round"/>`;
@@ -4966,6 +5027,7 @@ function avatar(i) {
   if (i >= 4 && i <= 7) ch += `<path d="M${X - 13} ${top + 1} Q${X - 20} ${top + 30} ${X} ${top + 36} Q${X + 20} ${top + 30} ${X + 13} ${top + 1}" stroke="#5B6B85" stroke-width="3.5" fill="none"/><circle cx="${X}" cy="${top + 37}" r="5" fill="#C9D6EA" stroke="${lin}"/>`;
   if (i == 8) ch += `<rect x="${X - 5}" y="${top + 2}" width="10" height="${th + 2}" fill="#F2C14E"/>` + star(X, top + 30, '#fff');
   if (gold) ch += `<path d="M${L + 6} ${top + 6} L${X} ${top + 22} L${R - 6} ${top + 6}" stroke="#8A5F12" stroke-width="3" fill="none"/><path d="M${L + 4} ${top + 36} Q${X} ${top + 44} ${R - 4} ${top + 36}" stroke="#8A5F12" stroke-width="3" fill="none"/><circle cx="${X}" cy="${top + 28}" r="7" fill="#3B9BFF" stroke="#fff" stroke-width="2"/><circle cx="${L - 1}" cy="${top + 8}" r="11" fill="#F7D774" stroke="#8A5F12" stroke-width="2"/><circle cx="${R + 1}" cy="${top + 8}" r="11" fill="#F7D774" stroke="#8A5F12" stroke-width="2"/>`;
+  if (papa) ch += `<path d="M${L - 2} ${top + 2} Q${X} ${top + 26} ${R + 2} ${top + 2} L${R + 4} ${top + 22} Q${X} ${top + 34} ${L - 4} ${top + 22} Z" fill="#B91C1C" stroke="#F5B642" stroke-width="1.8"/><rect x="${X - 14}" y="${top + 18}" width="9" height="${th - 10}" rx="2" fill="#B91C1C" stroke="#F5B642" stroke-width="1.4"/><rect x="${X + 5}" y="${top + 18}" width="9" height="${th - 10}" rx="2" fill="#B91C1C" stroke="#F5B642" stroke-width="1.4"/><rect x="${L + 2}" y="${top + 38}" width="${tw - 4}" height="7" rx="3" fill="#F5B642" stroke="#8A5F12" stroke-width="1.2"/><path d="M${X - 11} ${top + 3} Q${X - 16} ${top + 24} ${X} ${top + 29} Q${X + 16} ${top + 24} ${X + 11} ${top + 3}" stroke="#F5B642" stroke-width="3" fill="none"/><circle cx="${X}" cy="${top + 30}" r="5.5" fill="#FEF08A" stroke="#8A5F12" stroke-width="1.4"/><path d="M${X} ${top + 27} v6 M${X - 3} ${top + 30} h6" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/>`;
   const hx = R + 9, hy = top + th * 0.72;
   const ex = r * 0.38, ey = cy + 3;
   ch += `<circle cx="${L - 9}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>`;
@@ -4979,7 +5041,8 @@ function avatar(i) {
     `<rect x="${hx - 9}" y="${hy - 26}" width="26" height="34" rx="4" fill="#1B2236" stroke="#9FB3D1" stroke-width="1.5"/><rect x="${hx - 6}" y="${hy - 22}" width="20" height="26" rx="2" fill="#3B9BFF"/><path d="M${hx + 4} ${hy - 14} v10 M${hx - 1} ${hy - 9} h10" stroke="#fff" stroke-width="3"/>`,
     `<circle cx="${hx + 6}" cy="${hy - 18}" r="9" fill="#9BD1FF" opacity=".85"/>`,
     `<rect x="${hx - 4}" y="${hy - 26}" width="24" height="18" rx="3" fill="#F5B642" stroke="${lin}" transform="rotate(-12 ${hx} ${hy})"/><circle cx="${hx + 8}" cy="${hy - 32}" r="8" fill="#C4B2FF" opacity=".9"/>`,
-    `<circle cx="${hx + 6}" cy="${hy - 22}" r="14" fill="url(#orb)"/>`
+    `<circle cx="${hx + 6}" cy="${hy - 22}" r="14" fill="url(#orb)"/>`,
+    `<line x1="${hx + 3}" y1="${hy + 22}" x2="${hx + 3}" y2="${hy - 46}" stroke="#F5B642" stroke-width="4" stroke-linecap="round"/><circle cx="${hx + 3}" cy="${hy - 50}" r="8.5" fill="#FEF08A" stroke="#B45309" stroke-width="2"/><path d="M${hx + 3} ${hy - 55} v10 M${hx - 2} ${hy - 50} h10" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${hx + 12} ${hy - 26}) rotate(6)"><rect x="-9" y="-13" width="20" height="25" rx="3" fill="#FFFFFF" stroke="#F5B642" stroke-width="1.6"/><path d="M-5 -6 l2 2 l4 -4 M-5 1 l2 2 l4 -4 M-5 8 l2 2 l4 -4" stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6 h5 M3 1 h5 M3 8 h5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/></g>`
   ][i];
   const eqHandSvg = (SHOP && SHOP.equipped && SHOP.equipped.hand) ? renderShopAccessory(SHOP.equipped.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
   ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + (eqHandSvg || prop);
@@ -4994,14 +5057,14 @@ function avatar(i) {
   } else {
     ch += `<path d="M${X - r} ${cy - 2} C${X - r * 1.05} ${cy - r * 1.3} ${X + r * 1.05} ${cy - r * 1.3} ${X + r} ${cy - 2} C${X + r * 0.7} ${cy - r * 0.5} ${X - r * 0.1} ${cy - r * 0.8} ${X - r} ${cy - 2}Z" fill="${hair}"/>`;
   }
-  if (gold) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/>`;
+  if (gold || papa) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/>`;
   [-1, 1].forEach(s => {
     ch += `<ellipse cx="${X + s * ex}" cy="${ey}" rx="${r * 0.13}" ry="${r * 0.17}" fill="#1B2236"/><circle cx="${X + s * ex + r * 0.04}" cy="${ey - r * 0.06}" r="${r * 0.05}" fill="#fff"/><ellipse cx="${X + s * r * 0.64}" cy="${cy + r * 0.33}" rx="${r * 0.13}" ry="${r * 0.08}" fill="#F7A6A6" opacity=".65"/>`;
     if (avStyle === 'f') ch += `<path d="M${X + s * (ex + r * 0.1)} ${ey - r * 0.08} L${X + s * (ex + r * 0.21)} ${ey - r * 0.16}" stroke="#1B2236" stroke-width="1.8" stroke-linecap="round"/>`;
     if (i >= 2) ch += `<path d="M${X + s * ex - r * 0.15} ${ey - r * 0.26} L${X + s * ex + r * 0.15} ${ey - r * 0.3}" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>`;
   });
   ch += `<path d="M${X - 1.5} ${cy + r * 0.12} q1.5 3 3 0" stroke="rgba(120,60,40,.5)" stroke-width="1.6" fill="none"/>`;
-  ch += i < 2 ? `<path d="M${X - r * 0.22} ${cy + r * 0.42} Q${X} ${cy + r * 0.62} ${X + r * 0.22} ${cy + r * 0.42}" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : gold ? `<path d="M${X - r * 0.28} ${cy + r * 0.44} Q${X + r * 0.05} ${cy + r * 0.62} ${X + r * 0.3} ${cy + r * 0.36}" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<path d="M${X - r * 0.3} ${cy + r * 0.38} Q${X} ${cy + r * 0.74} ${X + r * 0.3} ${cy + r * 0.38}Z" fill="#8A2F36" stroke="#7a3b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M${X - r * 0.2} ${cy + r * 0.42} Q${X} ${cy + r * 0.5} ${X + r * 0.2} ${cy + r * 0.42}" stroke="#fff" stroke-width="2.4" fill="none"/>`;
+  ch += i < 2 ? `<path d="M${X - r * 0.22} ${cy + r * 0.42} Q${X} ${cy + r * 0.62} ${X + r * 0.22} ${cy + r * 0.42}" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : (gold || papa) ? `<path d="M${X - r * 0.28} ${cy + r * 0.44} Q${X + r * 0.05} ${cy + r * 0.62} ${X + r * 0.3} ${cy + r * 0.36}" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<path d="M${X - r * 0.3} ${cy + r * 0.38} Q${X} ${cy + r * 0.74} ${X + r * 0.3} ${cy + r * 0.38}Z" fill="#8A2F36" stroke="#7a3b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M${X - r * 0.2} ${cy + r * 0.42} Q${X} ${cy + r * 0.5} ${X + r * 0.2} ${cy + r * 0.42}" stroke="#fff" stroke-width="2.4" fill="none"/>`;
   if (i == 0) ch += `<circle cx="${X}" cy="${cy + r * 0.5}" r="5" fill="#FFD166" stroke="#E0A800" stroke-width="1.6"/><circle cx="${X}" cy="${cy + r * 0.5 + 8}" r="3" fill="none" stroke="#E0A800" stroke-width="1.6"/>`;
   if (i == 2 || i == 4 || i == 7) ch += `<circle cx="${X - ex}" cy="${ey}" r="${r * 0.24}" fill="rgba(180,220,255,.18)" stroke="#1E2B45" stroke-width="2.2"/><circle cx="${X + ex}" cy="${ey}" r="${r * 0.24}" fill="rgba(180,220,255,.18)" stroke="#1E2B45" stroke-width="2.2"/><path d="M${X - ex + r * 0.24} ${ey} L${X + ex - r * 0.24} ${ey}" stroke="#1E2B45" stroke-width="2.2"/>`;
   if (i == 3 || i == 8) {
@@ -5011,9 +5074,10 @@ function avatar(i) {
   if (i == 4) ch += `<path d="M${X - r * 1.02} ${cy - r * 0.2} C${X - r} ${cy - r * 1.35} ${X + r} ${cy - r * 1.35} ${X + r * 1.02} ${cy - r * 0.2} C${X + r * 0.6} ${cy - r * 0.6} ${X - r * 0.6} ${cy - r * 0.6} ${X - r * 1.02} ${cy - r * 0.2}Z" fill="#19A7A0" stroke="${lin}"/>`;
   if (i == 5) ch += `<path d="M${X - r * 0.62} ${cy - r * 0.58} Q${X} ${cy - r * 0.9} ${X + r * 0.62} ${cy - r * 0.58}" stroke="#9FB3D1" stroke-width="3.2" fill="none"/><circle cx="${X}" cy="${cy - r * 0.66}" r="${r * 0.15}" fill="#EAF3FF" stroke="${lin}"/>`;
   if (gold) ch += [...Array(7).keys()].map(k => { const a = Math.PI * (1.12 + k * 0.13), x = X + Math.cos(a) * r * 1.04, y = cy + Math.sin(a) * r * 1.04; return `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#F5B642" stroke="#8A5F12" transform="rotate(${a * 180 / Math.PI + 90} ${x} ${y})"/>`; }).join('') + `<circle cx="${X}" cy="${cy - r * 1.08}" r="5" fill="#3B9BFF" stroke="#fff" stroke-width="1.5"/>`;
+  if (papa) ch += `<path d="M${X - r * 0.94} ${cy - r * 0.52} L${X - r * 0.78} ${cy - r * 1.56} Q${X} ${cy - r * 2.15} ${X + r * 0.78} ${cy - r * 1.56} L${X + r * 0.94} ${cy - r * 0.52} Q${X} ${cy - r * 0.34} ${X - r * 0.94} ${cy - r * 0.52} Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><path d="M${X - r * 0.92} ${cy - r * 0.56} Q${X} ${cy - r * 0.38} ${X + r * 0.92} ${cy - r * 0.56}" stroke="#F5B642" stroke-width="5.5" fill="none"/><path d="M${X} ${cy - r * 1.88} v${r * 1.3}" stroke="#F5B642" stroke-width="3.2"/><path d="M${X - r * 0.36} ${cy - r * 1.36} h${r * 0.72}" stroke="#F5B642" stroke-width="3.2" stroke-linecap="round"/><circle cx="${X}" cy="${cy - r * 1.36}" r="4.5" fill="#B91C1C" stroke="#FEF08A" stroke-width="1.4"/><text x="${X}" y="${cy - r * 0.8}" font-size="8.5" font-weight="900" fill="#1D4ED8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (SHOP && SHOP.equipped && SHOP.equipped.head) ch += renderShopAccessory(SHOP.equipped.head, 'head', { hx, hy, X, cy, r, ex, ey, lin });
-  if (i >= 7) d += star(30, 60, gold ? '#F5B642' : '#9BD1FF') + star(172, 48, gold ? '#fff' : '#C4B2FF') + star(168, 150, gold ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '');
-  const ac = gold ? '#F5B642' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + i * 0.022;
+  if (i >= 7) d += star(30, 60, (gold || papa) ? '#F5B642' : '#9BD1FF') + star(172, 48, (gold || papa) ? '#fff' : '#C4B2FF') + star(168, 150, (gold || papa) ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '') + (papa ? star(100, 38, '#FEF08A') : '');
+  const ac = papa ? '#FBBF24' : gold ? '#F5B642' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + g * 0.022;
   return `<svg viewBox="0 28 200 212" width="100%" role="img" aria-label="Seu avatar: ${ST[i][1]}"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0C2"/><stop offset="1" stop-color="#F2B98C"/></linearGradient><radialGradient id="au"><stop offset="35%" stop-color="${ac}" stop-opacity=".5"/><stop offset="100%" stop-color="${ac}" stop-opacity="0"/></radialGradient><radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset="45%" stop-color="#F7D774"/><stop offset="100%" stop-color="#F5B642" stop-opacity=".2"/></radialGradient></defs>${d}<g transform="translate(100 ${G}) scale(${s}) translate(-100 ${-G})">${ch}</g></svg>`;
 }
 
@@ -5146,19 +5210,7 @@ function dash() {
     </section>`;
   })()}
 
-  <div class="notif-bar">
-    <div class="notif-info">
-      <div class="notif-ico">${ICO.bell}</div>
-      <div>
-        <strong style="display:block;font-size:.92rem">Lembretes divertidos da meta diária</strong>
-        <small style="color:var(--mut)">${NOTIF_ON ? 'Ativo! Receba alertas bem-humorados para não deixar a meta acumular.' : 'Ative para receber notificações engraçadas lembrando de concluir o dia.'}</small>
-      </div>
-    </div>
-    <div class="notif-actions">
-      <button class="${NOTIF_ON ? 'on' : ''}" data-a="notif">${NOTIF_ON ? '✓ Lembretes ativos' : 'Ativar lembretes'}</button>
-      <button data-a="notif-test">Testar mensagem agora</button>
-    </div>
-  </div>
+
 
   ${td.length ? `<h2><span class="h2-l">${ICO.cal} Estudos de hoje</span><small>${wd}/${td.length} concluídas</small></h2><section class="card day today">${td.map(x => row(x)).join('')}</section>` : ''}
 
@@ -5836,16 +5888,55 @@ function rev() {
 }
 
 function adder(k, ids) {
-  const p = S.areas.find(a => a.id == PK[k]);
-  return `<div class="add">
-    <select data-a="pa" data-k="${k}" aria-label="Especialidade">
-      <option value="">+ Escolha a especialidade</option>
-      ${S.areas.map(a => `<option value="${a.id}" ${p && p.id == a.id ? 'selected' : ''}>${E(a.name)}</option>`).join('')}
-    </select>
-    ${p ? `<select data-a="add" data-k="${k}" aria-label="Matéria">
+  const sel = PK[k] || '';
+  const p = S.areas.find(a => a.id == sel);
+  let secondHtml = '';
+  if (sel === '__sim__') {
+    const simOpts = Object.entries(PLAN_SIM_TYPES)
+      .map(([code, lbl]) => ({ id: `act_simc|${k}|${code}`, lbl }))
+      .filter(x => !ids.includes(x.id));
+    secondHtml = `<select data-a="add" data-k="${k}" aria-label="Tipo de simulado">
+      <option value="">Escolha o tipo de simulado</option>
+      ${simOpts.length ? simOpts.map(x => `<option value="${E(x.id)}">${E(x.lbl)}</option>`).join('') : '<option value="" disabled>Todos os simulados já adicionados neste dia</option>'}
+    </select>`;
+  } else if (sel === '__rev__') {
+    const revTopics = allT().filter(t => mk(t.id).r && !ids.includes(`act_revt|${k}|${t.id}`));
+    secondHtml = `<select data-a="add" data-k="${k}" aria-label="Matéria para revisar">
+      <option value="">${revTopics.length ? `Escolha uma matéria de Para revisar (${revTopics.length})` : 'Nenhuma matéria marcada em Para revisar'}</option>
+      ${revTopics.map(t => {
+        const aName = M[t.id] && M[t.id].a ? M[t.id].a.name : '';
+        return `<option value="${E(`act_revt|${k}|${t.id}`)}">${E(aName ? `${aName} · ${t.n}` : t.n)}</option>`;
+      }).join('')}
+    </select>`;
+  } else if (sel === '__qb__') {
+    const qbSpecs = [...QBANK].sort((a, b) => cmpPt(a.name, b.name));
+    const qbSpec = qbSpecs.find(s => s.slug === PK_QB[k]);
+    secondHtml = `<select data-a="pa-qb" data-k="${k}" aria-label="Especialidade no Banco de Questões">
+      <option value="">Escolha a especialidade (Banco de Questões)</option>
+      ${qbSpecs.map(s => `<option value="${E(s.slug)}" ${qbSpec && qbSpec.slug === s.slug ? 'selected' : ''}>${E(s.name)} (${s.materias.length} matérias)</option>`).join('')}
+    </select>${qbSpec ? `<select data-a="add" data-k="${k}" aria-label="Matéria do Banco de Questões">
+      <option value="">Escolha a matéria de ${E(qbSpec.name)}</option>
+      ${qbSpec.materias.filter(m => !ids.includes(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)).map(m => `<option value="${E(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)}">${E(m.name)} (${m.questions.length} q)</option>`).join('')}
+    </select>` : ''}`;
+  } else if (p) {
+    secondHtml = `<select data-a="add" data-k="${k}" aria-label="Matéria">
       <option value="">Escolha a matéria de ${E(p.name)}</option>
       ${p.topics.filter(t => !ids.includes(t.id)).map(t => `<option value="${t.id}">${E(t.n)}</option>`).join('')}
-    </select>` : ''}
+    </select>`;
+  }
+  return `<div class="add">
+    <select data-a="pa" data-k="${k}" aria-label="Especialidade ou atividade">
+      <option value="">+ Escolha a especialidade ou atividade</option>
+      <optgroup label="Atividades de Estudo">
+        <option value="__sim__" ${sel === '__sim__' ? 'selected' : ''}>📝 Simulado</option>
+        <option value="__rev__" ${sel === '__rev__' ? 'selected' : ''}>🔁 Revisão (de Para revisar)</option>
+        <option value="__qb__" ${sel === '__qb__' ? 'selected' : ''}>❓ Fazer questões (Banco de Questões)</option>
+      </optgroup>
+      <optgroup label="Especialidades">
+        ${S.areas.map(a => `<option value="${a.id}" ${p && p.id == a.id ? 'selected' : ''}>${E(a.name)}</option>`).join('')}
+      </optgroup>
+    </select>
+    ${secondHtml}
   </div>`;
 }
 
@@ -8712,8 +8803,12 @@ document.addEventListener('change', e => {
   const s = e.target;
   if (s.tagName != 'SELECT') return;
   if (s.dataset.a == 'rfa') { RF.a = s.value; render(); return; }
-  if (s.dataset.a == 'pa') PK[s.dataset.k] = s.value;
-  else if (s.dataset.a == 'add' && s.value) (S.pl[s.dataset.k] = S.pl[s.dataset.k] || []).push(s.value);
+  if (s.dataset.a == 'pa') { PK[s.dataset.k] = s.value; if (s.value !== '__qb__') delete PK_QB[s.dataset.k]; }
+  else if (s.dataset.a == 'pa-qb') { PK_QB[s.dataset.k] = s.value; }
+  else if (s.dataset.a == 'add' && s.value) {
+    const arr = (S.pl[s.dataset.k] = S.pl[s.dataset.k] || []);
+    if (!arr.includes(s.value)) arr.push(s.value);
+  }
   else return;
   save();
   render();
@@ -9305,41 +9400,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
