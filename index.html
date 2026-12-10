@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -2625,8 +2613,124 @@
     .gp-res-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .84rem; color: var(--mut); margin-bottom: 12px; }
     .gp-empty { text-align: center; padding: 36px 16px; color: var(--mut); background: var(--card); border: 1px dashed var(--line-strong); border-radius: 16px; font-size: .88rem; }
     .gp-wrap mark { background: var(--warn); color: #060911; border-radius: 3px; padding: 0 2px; }
+    .gp-intro-card {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .gp-intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+    .gp-intro-card h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .gp-intro-card p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--mut); }
+    .gp-intro-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 2px; }
+    .gp-intro-tag {
+      font-size: .76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .gp-hub-stack { display: flex; flex-direction: column; gap: 12px; }
+    .gp-hub-card {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+    }
+    .gp-hub-card:hover {
+      border-color: var(--blue);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .gp-hub-l { display: flex; align-items: flex-start; gap: 14px; min-width: 0; flex: 1; }
+    .gp-hub-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(59, 155, 255, .28);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .gp-hub-ico.psiq { background: var(--vio-soft); border-color: rgba(139, 108, 255, .3); }
+    .gp-hub-body { min-width: 0; flex: 1; }
+    .gp-hub-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .gp-hub-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.12rem; font-weight: 800; line-height: 1.2; }
+    .gp-hub-count {
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      color: var(--mut);
+    }
+    .gp-hub-desc { margin: 0; font-size: .86rem; line-height: 1.48; color: var(--mut); }
+    .gp-hub-cta {
+      padding: 8px 14px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gp-back-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .gp-back-btn {
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 7px 13px;
+      font-size: .84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all .14s;
+    }
+    .gp-back-btn:hover { border-color: var(--blue); color: var(--blue); }
 
     @media (max-width: 860px) {
+      .gp-intro-card { padding: 16px; }
+      .gp-intro-card h1 { font-size: 1.25rem; }
+      .gp-hub-card { padding: 15px; flex-direction: column; align-items: stretch; gap: 12px; }
+      .gp-hub-ico { width: 42px; height: 42px; font-size: 20px; }
+      .gp-hub-cta { text-align: center; }
       .gp-hero { padding: 14px; gap: 12px; }
       .gp-mod-tabs { gap: 8px; }
       .gp-mod-btn { padding: 10px 11px; gap: 8px; }
@@ -2660,6 +2764,182 @@
       .gp-info-grid { grid-template-columns: 1fr; gap: 10px; }
       .gp-drugs { grid-template-columns: 1fr; }
       .gp-drug-top { flex-wrap: wrap; }
+    }
+    /* ===== ENAMED CRONOGRAMA, VISÃO MENSAL & ANKI CARD ===== */
+    .kpis-3 { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 900px) { .kpis-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .kpis-3 { grid-template-columns: 1fr; } }
+
+    .enamed-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 20px;
+      margin: 14px 0 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(59, 155, 255, 0.12), rgba(139, 108, 255, 0.12));
+      border: 1px solid rgba(59, 155, 255, 0.34);
+      box-shadow: var(--shadow-sm);
+    }
+    .enamed-banner.custom {
+      background: var(--card);
+      border-color: var(--line);
+    }
+    .enamed-banner-l { display: flex; align-items: flex-start; gap: 13px; flex: 1 1 280px; min-width: 0; }
+    .enamed-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue), var(--vio));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .enamed-banner-l strong { display: block; font-size: .98rem; line-height: 1.28; color: var(--ink); }
+    .enamed-banner-l p { margin: 4px 0 0; font-size: .84rem; line-height: 1.48; color: var(--mut); }
+    .enamed-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .plan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .plan-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn.danger { background: var(--bad2); border: 1px solid rgba(240, 96, 93, 0.4); color: var(--bad); box-shadow: none; padding: 9px 14px; font-size: .84rem; }
+    .btn.danger:hover { background: var(--bad); color: #fff; }
+
+    .enamed-opts { display: grid; gap: 9px; margin: 12px 0; }
+    .enamed-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all .15s;
+    }
+    .enamed-opt:hover { border-color: var(--blue); }
+    .enamed-opt.on { background: var(--blue-soft); border-color: var(--blue); box-shadow: 0 4px 14px rgba(59, 155, 255, .18); }
+    .enamed-opt b { display: block; font-size: .94rem; }
+    .enamed-opt small { display: block; color: var(--mut); font-size: .78rem; margin-top: 2px; line-height: 1.38; }
+    .enamed-opt-hrs {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      font-size: .76rem;
+      font-weight: 800;
+      color: var(--blue);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .enamed-alert-box {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--warn2);
+      border: 1.5px solid rgba(245, 182, 66, .45);
+      color: var(--ink);
+    }
+    .enamed-alert-box .hrs-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--warn);
+      margin: 6px 0;
+    }
+    .enamed-alert-meta { display: grid; gap: 5px; margin-top: 10px; font-size: .83rem; color: var(--mut); }
+    .enamed-alert-meta strong { color: var(--ink); }
+
+    /* Calendário Mensal */
+    .mcal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mcal-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.18rem; font-weight: 800; text-transform: capitalize; }
+    .mcal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mcal-dow {
+      text-align: center;
+      font-size: .74rem;
+      font-weight: 700;
+      color: var(--mut);
+      padding: 4px 0 6px;
+      text-transform: uppercase;
+    }
+    .mcal-cell {
+      min-height: 68px;
+      padding: 7px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+      color: var(--ink);
+      transition: all .14s;
+    }
+    .mcal-cell:hover { border-color: var(--blue); background: var(--card2); }
+    .mcal-cell.out { opacity: .35; }
+    .mcal-cell.today { border-color: var(--vio); box-shadow: inset 0 0 0 1px var(--vio); }
+    .mcal-cell.sel { background: var(--blue-soft); border-color: var(--blue); }
+    .mcal-cell.done-all { background: var(--ok2); border-color: rgba(16, 185, 129, .4); }
+    .mcal-num { font-size: .82rem; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; width: 100%; justify-content: space-between; align-items: center; }
+    .mcal-dots { display: flex; flex-wrap: wrap; gap: 3px; width: 100%; }
+    .mcal-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .mcal-dot.done { background: var(--ok); }
+    .mcal-dot.rev { background: var(--warn); }
+    .mcal-dot.sim { background: var(--vio); }
+    .mcal-cnt { font-size: .68rem; font-weight: 700; color: var(--mut); }
+
+    /* Anki Card Logo */
+    .anki-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .anki-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #1E293B, #0F172A);
+      border: 1px solid rgba(56, 189, 248, .35);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(14, 165, 233, .22);
+    }
+
+    @media (max-width: 720px) {
+      .enamed-banner { padding: 15px; }
+      .enamed-banner-actions { width: 100%; }
+      .enamed-banner-actions .btn { flex: 1 1 auto; }
+      .plan-toolbar { flex-direction: column; align-items: stretch; }
+      .plan-actions { width: 100%; }
+      .plan-actions .btn { flex: 1 1 auto; justify-content: center; }
+      .mcal-cell { min-height: 54px; padding: 5px 4px; border-radius: 10px; }
+      .mcal-cnt { display: none; }
     }
   </style>
 </head>
@@ -3526,13 +3806,17 @@ const pill = a => `<span class="pill" style="--h:${hue(a)}">${E(a.name)}</span>`
 const Y = new Date().getFullYear();
 const WD = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parseIso = s => { const p = String(s || '').split('-').map(Number); return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : new Date(); };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const fd = d => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace('.', '');
+const fmtDateBr = s => { const d = parseIso(s); return d.toLocaleDateString('pt-BR'); };
+const tomorrowIso = () => iso(addDays(new Date(), 1));
 const WK = (() => {
   const j = new Date(Y, 0, 4), o = [];
   for (let d = new Date(Y, 0, 4 - ((j.getDay() + 6) % 7)); ; d.setDate(d.getDate() + 7)) {
     const t = new Date(d);
     t.setDate(t.getDate() + 3);
-    if (t.getFullYear() != Y) break;
+    if (t.getFullYear() > Y + 2) break;
     o.push(new Date(d));
   }
   return o;
@@ -3543,6 +3827,10 @@ const CUR = (() => {
   const n = WK.findIndex(m => TD >= iso(m) && TD < iso(dayOf(m, 7)));
   return n < 0 ? 0 : n;
 })();
+const weekIdxOf = isoStr => {
+  const n = WK.findIndex(m => isoStr >= iso(m) && isoStr < iso(dayOf(m, 7)));
+  return n < 0 ? CUR : n;
+};
 const wstat = n => {
   let t = 0, d = 0;
   for (let i = 0; i < 7; i++) {
@@ -3553,6 +3841,151 @@ const wstat = n => {
   }
   return { t, d };
 };
+
+/* ================= CRONOGRAMA PRÉ-DEFINIDO ENAMED (20 / 40 / 90 SEMANAS) ================= */
+const ENAMED_PRESETS = {
+  20: {
+    weeks: 20,
+    title: 'Intensivo · 20 semanas',
+    hours: '4h30 a 5h00 por dia',
+    hoursShort: '~4h45/dia',
+    perWeek: 8,
+    qCount: 50,
+    simEvery: 2,
+    desc: '1 a 2 temas/dia (Seg–Sex), revisão + 50 questões no sábado e prova na íntegra a cada 2 semanas.'
+  },
+  40: {
+    weeks: 40,
+    title: 'Padrão ENAMED · 40 semanas',
+    hours: '2h15 a 2h45 por dia',
+    hoursShort: '~2h30/dia',
+    perWeek: 4,
+    qCount: 40,
+    simEvery: 4,
+    desc: '1 tema/dia (Seg–Qui), bloco de 40 questões na sexta, revisão semanal no sábado e prova na íntegra a cada 4 semanas.'
+  },
+  90: {
+    weeks: 90,
+    title: 'Estendido · 90 semanas',
+    hours: '1h00 a 1h20 por dia',
+    hoursShort: '~1h15/dia',
+    perWeek: 2,
+    qCount: 30,
+    simEvery: 6,
+    desc: '2 temas/semana (Seg e Qua), bloco de 30 questões na quinta, revisão no sábado e prova na íntegra a cada 6 semanas.'
+  }
+};
+
+// 160 temas de maior incidência no ENAMED (INEP) intercalados entre as 5 grandes áreas + Saúde Mental
+const ENAMED_TOPICS = [
+  // Bloco 1 — Núcleo de altíssima incidência ENAMED
+  't155','t108','t10','t65','t45','t169','t135','t103','t0','t49',
+  't40','t144','t123','t115','t12','t69','t37','t143','t124','t113',
+  't1','t50','t32','t153','t126','t114','t11','t51','t33','t142',
+  't127','t109','t2','t52','t39','t170','t134','t107','t4','t60',
+  // Bloco 2 — Alta prevalência em provas INEP/ENARE
+  't42','t145','t130','t91','t3','t58','t43','t154','t131','t92',
+  't7','t72','t48','t164','t129','t95','t8','t75','t34','t171',
+  't125','t96','t17','t62','t46','t152','t128','t99','t13','t71',
+  't38','t173','t133','t87','t16','t70','t44','t165','t132','t88',
+  // Bloco 3 — Especialidades clínicas, cirúrgicas, GO, Pediatria e Saúde Mental
+  't6','t68','t47','t140','t199','t89','t5','t78','t35','t137',
+  't202','t83','t20','t79','t41','t139','t203','t101','t159','t80',
+  't36','t138','t198','t110','t21','t66','t136','t195','t117','t29',
+  't59','t141','t201','t119','t28','t63','t193','t179','t120','t31',
+  // Bloco 4 — Complementação estratégica do edital ENAMED
+  't57','t174','t181','t118','t19','t76','t157','t182','t106','t15',
+  't77','t160','t208','t97','t18','t56','t161','t205','t85','t25',
+  't53','t187','t200','t81','t22','t54','t188','t206','t82','t30',
+  't73','t167','t184','t90','t27','t74','t163','t175','t102','t14'
+];
+
+function registerPlanActivities() {
+  for (const k in S.pl) {
+    (S.pl[k] || []).forEach(id => {
+      if (M[id] || !String(id).startsWith('act_')) return;
+      const parts = String(id).split('_');
+      const kind = parts[1];
+      const num = parts[2] || '';
+      const qn = parts[3] || '40';
+      if (kind === 'rev') {
+        M[id] = { id, n: `Revisão espaçada da Semana ${num} (resumo de erros e flashcards)`, isAct: true, actType: 'rev', a: { id: '_rev', name: 'Revisão', _hue: 38 } };
+      } else if (kind === 'q') {
+        M[id] = { id, n: `Bloco de ${qn} questões ENAMED dos temas da Semana ${num}`, isAct: true, actType: 'q', a: { id: '_q', name: 'Questões', _hue: 265 } };
+      } else if (kind === 'sim') {
+        M[id] = { id, n: `Prova na íntegra ENAMED #${num} (100 questões + correção)`, isAct: true, actType: 'sim', a: { id: '_sim', name: 'Prova na íntegra', _hue: 155 } };
+      }
+    });
+  }
+}
+
+function buildEnamedSchedule(startIso, weeks) {
+  const wTotal = [20, 40, 90].includes(+weeks) ? +weeks : 40;
+  const preset = ENAMED_PRESETS[wTotal];
+  const validIds = ENAMED_TOPICS.filter(id => S.areas.some(a => a.topics.some(t => t.id === id)));
+  const startD = parseIso(startIso || tomorrowIso());
+  const pl = {};
+  const add = (d, id) => {
+    const k = iso(d);
+    if (!pl[k]) pl[k] = [];
+    if (!pl[k].includes(id)) pl[k].push(id);
+  };
+  let simCount = 0;
+  const totalTopics = validIds.length;
+  for (let w = 0; w < wTotal; w++) {
+    const wStart = addDays(startD, w * 7);
+    const wNum = w + 1;
+    // Distribui temas proporcionalmente ao longo de todas as semanas sem sobrar nem faltar
+    const i0 = Math.floor((w * totalTopics) / wTotal);
+    const i1 = Math.floor(((w + 1) * totalTopics) / wTotal);
+    const wTopics = validIds.slice(i0, i1);
+
+    if (wTotal === 20) {
+      // Intensivo: Seg–Sex (dias 0..4), 1-2 temas/dia; Sáb (dia 5) revisão + 50q; Dom (dia 6) prova na íntegra a cada 2 sem
+      wTopics.forEach((tid, idx) => add(addDays(wStart, idx % 5), tid));
+      add(addDays(wStart, 5), `act_q_${wNum}_${preset.qCount}`);
+      add(addDays(wStart, 5), `act_rev_${wNum}`);
+    } else if (wTotal === 40) {
+      // Padrão 40 sem: 1 tema/dia (dias 0..3), Sex (dia 4) questões, Sáb (dia 5) revisão, Dom (dia 6) prova a cada 4 sem
+      wTopics.forEach((tid, idx) => add(addDays(wStart, idx % 4), tid));
+      add(addDays(wStart, 4), `act_q_${wNum}_${preset.qCount}`);
+      add(addDays(wStart, 5), `act_rev_${wNum}`);
+    } else {
+      // Estendido 90 sem: dias 0 e 2 (1-2 temas/sem), dia 3 questões, dia 5 revisão, dia 6 prova a cada 6 sem
+      const slots = [0, 2, 4];
+      wTopics.forEach((tid, idx) => add(addDays(wStart, slots[idx % slots.length]), tid));
+      add(addDays(wStart, 3), `act_q_${wNum}_${preset.qCount}`);
+      add(addDays(wStart, 5), `act_rev_${wNum}`);
+    }
+
+    if (wNum % preset.simEvery === 0 || wNum === wTotal) {
+      simCount++;
+      add(addDays(wStart, 6), `act_sim_${simCount}`);
+    }
+  }
+  return { pl, start: iso(startD), weeks: wTotal, simCount, topicCount: totalTopics };
+}
+
+function applyEnamedSchedule(startIso, weeks, silent = false) {
+  const res = buildEnamedSchedule(startIso, weeks);
+  S.pl = res.pl;
+  S.enamed = { active: true, weeks: res.weeks, start: res.start, customCleared: false };
+  save();
+  if (!silent) toast(`Cronograma ENAMED (${res.weeks} semanas) aplicado a partir de ${fmtDateBr(res.start)}!`);
+  return res;
+}
+
+function clearScheduleAll(silent = false) {
+  S.pl = {};
+  S.enamed = { active: false, weeks: 0, start: '', customCleared: true };
+  save();
+  if (!silent) toast('Cronograma apagado. Agora você pode montar o seu do zero!');
+}
+
+// Aplica automaticamente o cronograma pré-definido ENAMED 40 semanas no primeiro acesso (iniciando no próximo dia)
+if (!S.enamed && Object.keys(S.pl || {}).length === 0) {
+  applyEnamedSchedule(tomorrowIso(), 40, true);
+}
 
 const TG = [
   ['v', 'Videoaula', ICO.play],
@@ -3575,6 +4008,11 @@ const tgEsp = (id, areaName, topicName) => {
 };
 const row = (id, k) => {
   const t = M[id];
+  if (t.isAct) {
+    const h = t.a._hue || 220;
+    const goQBtn = (t.actType === 'q' || t.actType === 'sim') ? `<button class="q" data-a="goq" data-route="questoes" title="Abrir Banco de Questões">${ICO.help}Banco</button>` : '';
+    return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm"><span class="pill" style="--h:${h}">${E(t.a.name)}</span><b>${E(t.n)}</b></div><div class="tg">${goQBtn}<button class="c ${mk(id).c ? 'on' : ''}" data-a="t" data-id="${id}" data-f="c" aria-pressed="${!!mk(id).c}">${ICO.done}Concluído</button></div>${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
+  }
   return `<div class="tr ${mk(id).c ? 'ok' : ''}"><div class="nm">${pill(t.a)}<b>${E(t.n)}</b></div>${tgEsp(id, t.a.name, t.n)}${k ? `<button class="x" data-a="rm" data-k="${k}" data-id="${id}" title="Tirar deste dia" aria-label="Tirar deste dia">✕</button>` : ''}</div>`;
 };
 const allT = () => S.areas.flatMap(a => a.topics);
@@ -3583,6 +4021,10 @@ const PK = {};
 let WO = false;
 let EO = false;
 let STUDY_MODAL = false;
+let PLAN_VIEW = 'week';
+let PLAN_MONTH = { y: new Date().getFullYear(), m: new Date().getMonth() };
+let PLAN_SEL_DAY = tomorrowIso();
+let ENAMED_MODAL = null;
 const ST = [
   [0, 'Bebê Curioso', 'Acabou de nascer para a medicina e já quer saber de tudo.'],
   [40, 'Pequeno Explorador', 'Engatinhando pelos primeiros temas.'],
@@ -3749,15 +4191,11 @@ function dash() {
     <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
   </section>
 
-  <section class="grid kpis">
+  <section class="grid kpis kpis-3">
     <div class="card kpi a">
       <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${pc(C, L.length)}%</span></div>
       <div><b>${C}<small> / ${L.length}</small></b><small>matérias concluídas</small></div>
     </div>
-    <a class="card kpi c" href="#resumos">
-      <div class="kpi-top"><span class="kpi-ico">${ICO.book}</span><span class="kpi-tag">Abrir buscador ›</span></div>
-      <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Pesquisar resumo</b><small>${RESUMOS.length} ${RESUMOS.length === 1 ? 'resumo' : 'resumos'} · ${RESUMOS.filter(r => RES_DONE[r.slug]).length} concluído${RESUMOS.filter(r => RES_DONE[r.slug]).length === 1 ? '' : 's'}</small></div>
-    </a>
     <div class="card kpi b" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
       <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">Compartilhar ›</span></div>
       <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Apoie o VSR1</b><small>Indique o app no WhatsApp e Instagram</small></div>
@@ -3767,6 +4205,39 @@ function dash() {
       <div><b>${R}</b><small>marcadas para revisar</small></div>
     </a>
   </section>
+
+  ${(() => {
+    const en = S.enamed || {};
+    if (en.active) {
+      const pr = ENAMED_PRESETS[en.weeks] || ENAMED_PRESETS[40];
+      const startWk = weekIdxOf(en.start || tomorrowIso()) + 1;
+      return `<section class="enamed-banner">
+        <div class="enamed-banner-l">
+          <div class="enamed-ico">🎯</div>
+          <div>
+            <strong>Cronograma pré-definido: ENAMED em ${en.weeks} semanas</strong>
+            <p>Início em <b>${fmtDateBr(en.start || tomorrowIso())}</b> · Média de <b>${pr.hours}</b> · Temas de maior incidência, revisões semanais, blocos de questões e provas na íntegra.</p>
+          </div>
+        </div>
+        <div class="enamed-banner-actions">
+          <a class="btn p" style="padding:9px 15px;font-size:.84rem" href="#semana-${startWk}">Ver cronograma</a>
+          <button type="button" class="btn g" data-a="make-own-plan">${cf === 'OWN' ? 'Confirmar e apagar?' : 'Fazer meu próprio cronograma'}</button>
+        </div>
+      </section>`;
+    }
+    return `<section class="enamed-banner custom">
+      <div class="enamed-banner-l">
+        <div class="enamed-ico">🗓️</div>
+        <div>
+          <strong>Cronograma personalizado ativo</strong>
+          <p>Você optou por montar seu próprio cronograma. Se preferir, pode ativar o cronograma pré-definido do ENAMED (20, 40 ou 90 semanas) a qualquer momento.</p>
+        </div>
+      </div>
+      <div class="enamed-banner-actions">
+        <button type="button" class="btn p" style="padding:9px 15px;font-size:.84rem" data-a="open-enamed-modal">Usar cronograma ENAMED</button>
+      </div>
+    </section>`;
+  })()}
 
   <div class="notif-bar">
     <div class="notif-info">
@@ -3784,28 +4255,9 @@ function dash() {
 
   ${td.length ? `<h2><span class="h2-l">${ICO.cal} Estudos de hoje</span><small>${wd}/${td.length} concluídas</small></h2><section class="card day today">${td.map(x => row(x)).join('')}</section>` : ''}
 
-  ${none ? '' : `<h2><span class="h2-l">${ICO.grid} Especialidades</span><small>${S.areas.length} áreas cadastradas</small></h2>
-  <button class="card wtog" data-a="eo" aria-expanded="${EO}">
-    <span>${EO ? 'Ocultar as especialidades' : 'Ver todas as ' + S.areas.length + ' especialidades'}</span>
-    <span>${EO ? '▴' : '▾'}</span>
-  </button>
-  ${EO ? `<section class="grid spec">${S.areas.map(a => {
-    const c = a.topics.filter(t => mk(t.id).c).length;
-    const ap = pc(c, a.topics.length);
-    const doneAll = c && c == a.topics.length;
-    return `<a class="card" style="--h:${hue(a)}" href="#especialidades-${a.id}">
-      <div class="r">
-        <span class="spec-title"><i class="spec-dot"></i>${E(a.name)}</span>
-        <span class="spec-pct ${doneAll ? 'done' : ''}">${ap}%</span>
-      </div>
-      ${bar(ap, doneAll ? 'ok' : '')}
-      <div class="spec-ft"><span><b>${c}</b>/${a.topics.length} temas</span><span>${a.topics.length - c} faltam</span></div>
-    </a>`;
-  }).join('')}</section>` : ''}`}
-
-  <h2><span class="h2-l">${ICO.cal} Cronograma ${Y}</span><small>semana atual: ${CUR + 1}</small></h2>
+  <h2><span class="h2-l">${ICO.cal} Cronograma ${Y}–${Y + 2}</span><small>semana atual: ${CUR + 1}</small></h2>
   <button class="card wtog" data-a="wo" aria-expanded="${WO}">
-    <span>${WO ? 'Ocultar as semanas do ano' : 'Ver todas as ' + WK.length + ' semanas de ' + Y}</span>
+    <span>${WO ? 'Ocultar as semanas do cronograma' : 'Ver todas as semanas disponíveis'}</span>
     <span>${WO ? '▴' : '▾'}</span>
   </button>
   ${WO ? wgrid() : ''}
@@ -4224,11 +4676,96 @@ function adder(k, ids) {
   </div>`;
 }
 
+function monthView() {
+  const y = PLAN_MONTH.y, m = PLAN_MONTH.m;
+  const first = new Date(y, m, 1);
+  const label = first.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const startOffset = (first.getDay() + 6) % 7; // Seg=0..Dom=6
+  const startCell = new Date(y, m, 1 - startOffset);
+  const cells = [];
+  for (let i = 0; i < 42; i++) {
+    const d = addDays(startCell, i);
+    const k = iso(d);
+    const inMonth = d.getMonth() === m;
+    const ids = (S.pl[k] || []).filter(x => M[x]);
+    const dn = ids.filter(x => mk(x).c).length;
+    const doneAll = ids.length > 0 && dn === ids.length;
+    const dots = ids.slice(0, 6).map(id => {
+      const it = M[id];
+      const cls = mk(id).c ? 'done' : (it.isAct ? (it.actType === 'sim' ? 'sim' : 'rev') : '');
+      return `<span class="mcal-dot ${cls}"></span>`;
+    }).join('');
+    cells.push(`<button type="button" class="mcal-cell ${inMonth ? '' : 'out'} ${k === TD ? 'today' : ''} ${k === PLAN_SEL_DAY ? 'sel' : ''} ${doneAll ? 'done-all' : ''}" data-a="mcal-sel" data-k="${k}">
+      <span class="mcal-num"><span>${d.getDate()}</span>${ids.length ? `<span class="mcal-cnt">${dn}/${ids.length}</span>` : ''}</span>
+      ${dots ? `<span class="mcal-dots">${dots}</span>` : ''}
+    </button>`);
+  }
+  const selD = parseIso(PLAN_SEL_DAY);
+  const selDow = WD[(selD.getDay() + 6) % 7];
+  const selIds = (S.pl[PLAN_SEL_DAY] || []).filter(x => M[x]);
+  const selDn = selIds.filter(x => mk(x).c).length;
+  const selWk = weekIdxOf(PLAN_SEL_DAY) + 1;
+
+  return `<section class="card" style="padding:16px;margin-bottom:16px">
+    <div class="mcal-head">
+      <div class="nv">
+        <button type="button" class="btn g" style="padding:7px 12px" data-a="mcal-prev" aria-label="Mês anterior">‹</button>
+        <button type="button" class="btn g" style="padding:7px 12px" data-a="mcal-next" aria-label="Próximo mês">›</button>
+        <button type="button" class="btn g" style="padding:7px 12px" data-a="mcal-today">Hoje</button>
+      </div>
+      <div class="mcal-title">${E(label)}</div>
+    </div>
+    <div class="mcal-grid">
+      ${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d => `<div class="mcal-dow">${d}</div>`).join('')}
+      ${cells.join('')}
+    </div>
+    <div class="wk-legend" style="margin:12px 0 0">
+      <span><i style="background:var(--blue);border-radius:50%"></i> Matéria</span>
+      <span><i style="background:var(--warn);border-radius:50%"></i> Revisão / Questões</span>
+      <span><i style="background:var(--vio);border-radius:50%"></i> Prova na íntegra</span>
+      <span><i style="background:var(--ok);border-radius:50%"></i> Concluído</span>
+    </div>
+  </section>
+  <section class="card day ${PLAN_SEL_DAY === TD ? 'today' : ''}">
+    <div class="dh">
+      <div><h3>${selDow}</h3><small>${fd(selD)} de ${selD.getFullYear()}</small></div>
+      ${PLAN_SEL_DAY === TD ? '<span class="badge">Hoje</span>' : ''}
+      <span class="cnt">${selDn}/${selIds.length}</span>
+      <button type="button" class="btn g" style="padding:5px 10px;font-size:.78rem" data-a="mcal-open-wk" data-w="${selWk}">Abrir semana ›</button>
+    </div>
+    ${selIds.map(y => row(y, PLAN_SEL_DAY)).join('') || '<p class="empty">Nenhuma matéria planejada para este dia.</p>'}
+    ${S.areas.length ? adder(PLAN_SEL_DAY, selIds) : ''}
+  </section>`;
+}
+
 function week(n) {
   if (n < 1 || n > WK.length) n = CUR + 1;
+  const toolbar = `<div class="plan-toolbar">
+    <div class="seg" role="tablist" aria-label="Modo de visualização do cronograma">
+      <button type="button" class="${PLAN_VIEW === 'week' ? 'on' : ''}" data-a="plan-view" data-v="week">Semana</button>
+      <button type="button" class="${PLAN_VIEW === 'month' ? 'on' : ''}" data-a="plan-view" data-v="month">Mês</button>
+    </div>
+    <div class="plan-actions">
+      <button type="button" class="btn p" style="padding:9px 14px;font-size:.84rem" data-a="open-enamed-modal">🎯 Cronograma ENAMED</button>
+      <button type="button" class="btn danger" data-a="clear-plan">${cf === 'CLR' ? 'Confirmar limpar tudo?' : 'Deixar em branco'}</button>
+    </div>
+  </div>`;
+
+  if (PLAN_VIEW === 'month') {
+    return `${toolbar}${monthView()}`;
+  }
+
   const m = WK[n - 1], x = wstat(n - 1);
   const ti = n - 1 == CUR ? (new Date().getDay() + 6) % 7 : -1;
   const ord = ti < 0 ? [0, 1, 2, 3, 4, 5, 6] : [ti, ...[...Array(6 - ti).keys()].map(j => ti + 1 + j), ...[...Array(ti).keys()].map(j => ti - 1 - j)];
+  let enamedTag = '';
+  if (S.enamed && S.enamed.active && S.enamed.start) {
+    const startWk = weekIdxOf(S.enamed.start) + 1;
+    const diffW = n - startWk + 1;
+    if (diffW >= 1 && diffW <= S.enamed.weeks) {
+      enamedTag = ` · ENAMED ${diffW}/${S.enamed.weeks}`;
+    }
+  }
   let days = '';
   for (const i of ord) {
     const d = dayOf(m, i), k = iso(d), ids = (S.pl[k] || []).filter(y => M[y]), dn = ids.filter(y => mk(y).c).length;
@@ -4238,9 +4775,9 @@ function week(n) {
       ${S.areas.length ? adder(k, ids) : '<p class="empty"><a href="#especialidades" style="color:var(--blue)">Crie suas especialidades</a> para planejar este dia.</p>'}
     </section>`;
   }
-  return `<div class="bar2">
+  return `${toolbar}<div class="bar2">
     <div class="nv"><a href="#semana-${Math.max(1, n - 1)}" aria-label="Semana anterior">‹</a><a href="#semana-${Math.min(WK.length, n + 1)}" aria-label="Próxima semana">›</a><a href="#semana-${CUR + 1}">Hoje</a></div>
-    <div><h1>Semana ${n} de ${WK.length}</h1><small style="color:var(--mut)">${fd(m)} a ${fd(dayOf(m, 6))} · ${x.d} de ${x.t} concluídas</small></div>
+    <div><h1>Semana ${n}${enamedTag}</h1><small style="color:var(--mut)">${fd(m)} a ${fd(dayOf(m, 6))} de ${dayOf(m, 6).getFullYear()} · ${x.d} de ${x.t} concluídas</small></div>
   </div>
   <div style="margin-bottom:18px">${bar(pc(x.d, x.t), x.t && x.d == x.t ? 'ok' : '')}</div>${days}`;
 }
@@ -4287,17 +4824,21 @@ function esp(aid) {
 
 function ankiView() {
   const unlocked = isMonitoriaUnlocked();
+  const ankiSvg = `<svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ankiStarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><path d="M32 6l7.2 15.6L56 24l-12.2 11.4 3.1 16.8L32 44.2 17.1 52.2l3.1-16.8L8 24l16.8-2.4z" fill="url(#ankiStarG)" stroke="#E0F2FE" stroke-width="3" stroke-linejoin="round"/></svg>`;
   if (!ANKI_SHOW_COURSE) {
     return `<section class="anki-hero">
       <div>
-        <div class="lv-pill">${ICO.cards} Monitoria · Métodos de Estudo</div>
+        <div class="lv-pill">${ICO.cards} Monitoria</div>
         <h1>Métodos de Estudo para a Residência</h1>
         <p style="max-width:70ch">Minha virada de chave nos estudos começou em 2019, bem longe da Medicina: na faculdade de História, durante uma matéria chamada Metodologias de Estudo.<br><br>Descobrir que existem técnicas cientificamente comprovadas para aprender melhor me deixou obcecado pelo tema. Passei a estudar a rotina e a conversar com aprovados no ITA, IME, Auditor Fiscal, Juiz, PF, PRF e EFOMM, e percebi que os mesmos padrões se repetiam no topo.<br><br>Testei método por método na pele. Hoje, coloco todo esse arsenal em prática na minha preparação para a Residência Médica, exatamente na mesma jornada que você. Bora evoluir juntos!</p>
       </div>
     </section>
     <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <article class="card">
-        <h3 style="font-size:1rem;margin-bottom:6px">Aprender a usar o ANKI</h3>
+        <div class="anki-card-head">
+          <div class="anki-logo-box">${ankiSvg}</div>
+          <h3 style="font-size:1.02rem;margin:0">Aprenda a usar o ANKI</h3>
+        </div>
         <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
         <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} Abrir aulas</button>
       </article>
@@ -4313,7 +4854,7 @@ function ankiView() {
   return `<div class="bar2">
     <div class="nv"><button type="button" class="btn g" data-a="anki-back">‹ Voltar para Monitoria</button></div>
     <div>
-      <h1>Aprender a usar o Anki</h1>
+      <h1>Aprenda a usar o ANKI</h1>
       <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · ${unlocked ? 'Acesso liberado' : '🔒 Requer senha de acesso'}</small>
     </div>
   </div>
@@ -4358,7 +4899,7 @@ function ankiView() {
 }
 
 // ===== GUIA PRÁTICO (Antibióticos & Psiquiatria · Brasil / RENAME 2024) =====
-const GP_STATE = { mod: 'atb', target: 'Todos', cls: 'penicilinas', susOnly: false, q: '' };
+const GP_STATE = { mod: null, target: 'Todos', cls: 'penicilinas', susOnly: false, q: '' };
 const GP_DATA = {
   atb: {
     title: 'Antibióticos',
@@ -4543,7 +5084,7 @@ const GP_DATA = {
     ]
   },
   psiq: {
-    title: 'Psiquiatria',
+    title: 'Psicofármacos',
     ico: '🧠',
     sub: '10 classes · SUS + Privado',
     placeholder: 'Buscar classe, psicofármaco, transtorno ou sintoma (ex: depressão, TAB, TDAH, insônia, álcool)...',
@@ -4780,7 +5321,51 @@ function gpRenderCard(c, box3Title, q) {
   </article>`;
 }
 function guiaPraticoView() {
-  const mod = GP_DATA[GP_STATE.mod] || GP_DATA.atb;
+  if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod]) {
+    const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
+    const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
+    return `<section class="gp-wrap">
+      <article class="gp-intro-card">
+        <span class="gp-intro-badge">🩺 Consulta rápida · Farmacologia</span>
+        <h1>Guia prático</h1>
+        <p>Feito para consulta direta nos estudos e no plantão: escolha um tema abaixo para encontrar a classe terapêutica, entender como ela age, suas principais indicações e conferir quais medicamentos estão disponíveis no SUS (RENAME 2024) ou como 1ª linha na rede privada.</p>
+        <div class="gp-intro-tags">
+          <span class="gp-intro-tag">⚙️ Mecanismo objetivo</span>
+          <span class="gp-intro-tag">🏥 Selos SUS (RENAME 2024) + Privado</span>
+          <span class="gp-intro-tag">💡 Dicas de prova e prática</span>
+        </div>
+      </article>
+      <div class="gp-hub-stack">
+        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="atb">
+          <div class="gp-hub-l">
+            <div class="gp-hub-ico">💊</div>
+            <div class="gp-hub-body">
+              <div class="gp-hub-top">
+                <span class="gp-hub-title">Antibióticos</span>
+                <span class="gp-hub-count">${GP_DATA.atb.classes.length} classes · ${atbDrugs} fármacos</span>
+              </div>
+              <p class="gp-hub-desc">Penicilinas, cefalosporinas, carbapenêmicos, glicopeptídeos, macrolídeos, quinolonas, anaeróbios, antissépticos urinários e reserva hospitalar (MDR).</p>
+            </div>
+          </div>
+          <span class="gp-hub-cta">Abrir guia ›</span>
+        </button>
+        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="psiq">
+          <div class="gp-hub-l">
+            <div class="gp-hub-ico psiq">🧠</div>
+            <div class="gp-hub-body">
+              <div class="gp-hub-top">
+                <span class="gp-hub-title">Psicofármacos</span>
+                <span class="gp-hub-count">${GP_DATA.psiq.classes.length} classes · ${psiqDrugs} fármacos</span>
+              </div>
+              <p class="gp-hub-desc">Antidepressivos (ISRS, duais, novos e ADT), antipsicóticos (1ª, 2ª e 3ª ger.), estabilizadores do humor, ansiolíticos/hipnóticos, TDAH e dependência química.</p>
+            </div>
+          </div>
+          <span class="gp-hub-cta">Abrir guia ›</span>
+        </button>
+      </div>
+    </section>`;
+  }
+  const mod = GP_DATA[GP_STATE.mod];
   const list = mod.classes.filter(c => GP_STATE.target == 'Todos' || c.target == GP_STATE.target);
   if (list.length && !list.some(c => c.id == GP_STATE.cls)) GP_STATE.cls = list[0].id;
   const qRaw = GP_STATE.q.trim();
@@ -4797,21 +5382,15 @@ function guiaPraticoView() {
   }
   return `<section class="gp-wrap">
     <div class="gp-hero">
+      <div class="gp-back-row">
+        <button type="button" class="gp-back-btn" data-a="gp-home">‹ Voltar ao Guia prático</button>
+        <span class="gp-hub-count">${mod.ico} ${E(mod.title)} · ${E(mod.sub)}</span>
+      </div>
       <div class="gp-head-row">
         <div>
-          <h1>Guia prático de Farmacologia</h1>
-          <p>Classes, mecanismo, indicações e disponibilidade no SUS (RENAME 2024)</p>
+          <h1>${mod.ico} ${E(mod.title)}</h1>
+          <p>Classes, mecanismo, indicações e disponibilidade no SUS (RENAME 2024) e privado</p>
         </div>
-      </div>
-      <div class="gp-mod-tabs">
-        <button type="button" class="gp-mod-btn ${GP_STATE.mod == 'atb' ? 'on' : ''}" data-a="gp-mod" data-m="atb">
-          <span class="gp-mod-ico">💊</span>
-          <span><span class="gp-mod-title">Antibióticos</span><span class="gp-mod-sub">${GP_DATA.atb.sub}</span></span>
-        </button>
-        <button type="button" class="gp-mod-btn ${GP_STATE.mod == 'psiq' ? 'on' : ''}" data-a="gp-mod" data-m="psiq">
-          <span class="gp-mod-ico">🧠</span>
-          <span><span class="gp-mod-title">Psiquiatria</span><span class="gp-mod-sub">${GP_DATA.psiq.sub}</span></span>
-        </button>
       </div>
       <div class="gp-controls">
         <div class="gp-search"><span>🔍</span><input id="gpq" type="search" value="${E(GP_STATE.q)}" placeholder="${E(mod.placeholder)}"></div>
@@ -4839,6 +5418,7 @@ function guiaPraticoView() {
 let ROUTE = (location.hash && location.hash.slice(1)) || 'painel';
 const go = r => {
   if (!r || !r.startsWith('questoes-')) QF.mq = '';
+  if (r === 'guia-pratico') { GP_STATE.mod = null; GP_STATE.q = ''; }
   ROUTE = r || 'painel';
   MENU_OPEN = false;
   cf = '';
@@ -4850,6 +5430,7 @@ const go = r => {
 function render() {
   M = {};
   S.areas.forEach(a => a.topics.forEach(t => M[t.id] = Object.assign({ a }, t)));
+  registerPlanActivities();
   const h = ROUTE || 'painel', m = h.match(/^semana-(\d+)$/);
   let k = 'painel', html;
   if (m || h == 'semana') { k = 'semana'; html = week(m ? +m[1] : CUR + 1); }
@@ -5048,8 +5629,64 @@ function render() {
   const hdEl = document.querySelector('header');
   if (hdEl) document.documentElement.style.setProperty('--hd-h', hdEl.offsetHeight + 'px');
   $('#app').innerHTML = html + `<div class="foot"><button class="btn g" data-a="reset">${cf == 'R' ? 'Clique novamente para restaurar (apaga seu progresso)' : 'Restaurar dados originais'}</button></div>`;
+  const enamedModalHtml = ENAMED_MODAL ? (() => {
+    const m = ENAMED_MODAL;
+    const pr = ENAMED_PRESETS[m.weeks] || ENAMED_PRESETS[40];
+    const endD = addDays(parseIso(m.start), m.weeks * 7 - 1);
+    const simTotal = Math.ceil(m.weeks / pr.simEvery);
+    if (m.step === 'alert') {
+      return `<div class="modal-backdrop" data-a="close-enamed-modal" role="dialog" aria-modal="true" aria-labelledby="enamedAlertTitle">
+        <div class="modal-card" style="max-width:460px">
+          <button type="button" class="modal-close" data-a="close-enamed-modal" aria-label="Fechar">✕</button>
+          <div class="lv-pill" style="background:var(--warn2);border-color:rgba(245,182,66,.4);color:var(--warn);margin-bottom:10px">⚠️ Alerta de Carga Diária</div>
+          <h2 id="enamedAlertTitle" style="margin:0 0 6px;font-size:1.25rem">Antes de aplicar o cronograma</h2>
+          <p style="margin:0;color:var(--mut);font-size:.88rem">Para concluir o cronograma <strong>ENAMED em ${m.weeks} semanas</strong> com qualidade (teoria, revisões, questões e provas na íntegra), você precisará estudar em média:</p>
+          <div class="enamed-alert-box">
+            <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)">Dedicação diária estimada</div>
+            <div class="hrs-big">⏱️ ${pr.hours}</div>
+            <div class="enamed-alert-meta">
+              <span>• <strong>Início:</strong> ${fmtDateBr(m.start)} · <strong>Término:</strong> ${endD.toLocaleDateString('pt-BR')}</span>
+              <span>• <strong>Distribuição:</strong> ${pr.desc}</span>
+              <span>• <strong>Provas na íntegra:</strong> ~${simTotal} simulados completos no ciclo</span>
+              <span>• <strong>Atenção:</strong> o cronograma atual será substituído por este plano.</span>
+            </div>
+          </div>
+          <div class="rep-actions" style="justify-content:flex-end">
+            <button type="button" class="btn g" data-a="enamed-back">‹ Ajustar prazo</button>
+            <button type="button" class="btn p" data-a="enamed-confirm">Confirmar e atualizar cronograma</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="modal-backdrop" data-a="close-enamed-modal" role="dialog" aria-modal="true" aria-labelledby="enamedCfgTitle">
+      <div class="modal-card" style="max-width:490px;max-height:90dvh;overflow-y:auto">
+        <button type="button" class="modal-close" data-a="close-enamed-modal" aria-label="Fechar">✕</button>
+        <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">🎯 Cronograma Pré-definido ENAMED</div>
+        <h2 id="enamedCfgTitle" style="margin:0 0 6px;font-size:1.28rem">Configure seu cronograma</h2>
+        <p style="margin:0 0 14px;color:var(--mut);font-size:.86rem">Os temas de maior incidência no ENAMED são reajustados automaticamente no prazo escolhido, com revisões, blocos de questões e provas na íntegra.</p>
+        <div style="margin-bottom:12px">
+          <label for="enamedStart" style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:5px">Quando você quer começar? (padrão: próximo dia)</label>
+          <input type="date" id="enamedStart" value="${E(m.start)}" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px">
+        </div>
+        <label style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:6px">Em quantas semanas quer cumprir o cronograma?</label>
+        <div class="enamed-opts">
+          ${[20, 40, 90].map(w => {
+            const p = ENAMED_PRESETS[w];
+            return `<button type="button" class="enamed-opt ${m.weeks === w ? 'on' : ''}" data-a="enamed-pick-w" data-w="${w}">
+              <div><b>${p.title}</b><small>${p.desc}</small></div>
+              <span class="enamed-opt-hrs">${p.hoursShort}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="rep-actions" style="justify-content:flex-end;margin-top:12px">
+          <button type="button" class="btn g" data-a="close-enamed-modal">Cancelar</button>
+          <button type="button" class="btn p" data-a="enamed-next">Continuar ›</button>
+        </div>
+      </div>
+    </div>`;
+  })() : '';
   const ovEl = $('#overlays');
-  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml;
+  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
 }
 window.addEventListener('resize', () => {
@@ -5369,12 +6006,108 @@ document.addEventListener('click', e => {
     WO = !WO;
   } else if (a == 'eo') {
     EO = !EO;
+  } else if (a == 'open-enamed-modal') {
+    const defW = (S.enamed && [20, 40, 90].includes(S.enamed.weeks)) ? S.enamed.weeks : 40;
+    const defS = (S.enamed && S.enamed.start) ? S.enamed.start : tomorrowIso();
+    ENAMED_MODAL = { weeks: defW, start: defS, step: 'config' };
+    render();
+    return;
+  } else if (a == 'close-enamed-modal') {
+    if (e.target.classList.contains('modal-backdrop') || b.classList.contains('modal-close') || b.classList.contains('btn')) {
+      ENAMED_MODAL = null;
+      render();
+    }
+    return;
+  } else if (a == 'enamed-pick-w') {
+    if (ENAMED_MODAL) {
+      const inp = $('#enamedStart');
+      if (inp && inp.value) ENAMED_MODAL.start = inp.value;
+      ENAMED_MODAL.weeks = +d.w || 40;
+      render();
+    }
+    return;
+  } else if (a == 'enamed-next') {
+    if (ENAMED_MODAL) {
+      const inp = $('#enamedStart');
+      if (inp && inp.value) ENAMED_MODAL.start = inp.value;
+      ENAMED_MODAL.step = 'alert';
+      render();
+    }
+    return;
+  } else if (a == 'enamed-back') {
+    if (ENAMED_MODAL) {
+      ENAMED_MODAL.step = 'config';
+      render();
+    }
+    return;
+  } else if (a == 'enamed-confirm') {
+    if (ENAMED_MODAL) {
+      const st = ENAMED_MODAL.start || tomorrowIso();
+      const wk = ENAMED_MODAL.weeks || 40;
+      ENAMED_MODAL = null;
+      applyEnamedSchedule(st, wk);
+      const sd = parseIso(st);
+      PLAN_MONTH = { y: sd.getFullYear(), m: sd.getMonth() };
+      PLAN_SEL_DAY = st;
+      go('semana-' + (weekIdxOf(st) + 1));
+    }
+    return;
+  } else if (a == 'make-own-plan') {
+    if (cf != 'OWN') { cf = 'OWN'; render(); return; }
+    cf = '';
+    clearScheduleAll();
+    render();
+    return;
+  } else if (a == 'clear-plan') {
+    if (cf != 'CLR') { cf = 'CLR'; render(); return; }
+    cf = '';
+    clearScheduleAll();
+    render();
+    return;
+  } else if (a == 'plan-view') {
+    PLAN_VIEW = d.v === 'month' ? 'month' : 'week';
+    if (PLAN_VIEW === 'month' && !PLAN_SEL_DAY) PLAN_SEL_DAY = TD;
+    render();
+    return;
+  } else if (a == 'mcal-prev') {
+    const dt = new Date(PLAN_MONTH.y, PLAN_MONTH.m - 1, 1);
+    PLAN_MONTH = { y: dt.getFullYear(), m: dt.getMonth() };
+    render();
+    return;
+  } else if (a == 'mcal-next') {
+    const dt = new Date(PLAN_MONTH.y, PLAN_MONTH.m + 1, 1);
+    PLAN_MONTH = { y: dt.getFullYear(), m: dt.getMonth() };
+    render();
+    return;
+  } else if (a == 'mcal-today') {
+    const now = new Date();
+    PLAN_MONTH = { y: now.getFullYear(), m: now.getMonth() };
+    PLAN_SEL_DAY = TD;
+    render();
+    return;
+  } else if (a == 'mcal-sel') {
+    PLAN_SEL_DAY = d.k;
+    const sd = parseIso(d.k);
+    PLAN_MONTH = { y: sd.getFullYear(), m: sd.getMonth() };
+    render();
+    return;
+  } else if (a == 'mcal-open-wk') {
+    PLAN_VIEW = 'week';
+    go('semana-' + (+d.w || (CUR + 1)));
+    return;
+  } else if (a == 'gp-home') {
+    GP_STATE.mod = null;
+    GP_STATE.q = '';
+    render();
+    window.scrollTo(0, 0);
+    return;
   } else if (a == 'gp-mod') {
     GP_STATE.mod = d.m;
     GP_STATE.target = 'Todos';
     GP_STATE.cls = GP_DATA[d.m].classes[0].id;
     GP_STATE.q = '';
     render();
+    window.scrollTo(0, 0);
     return;
   } else if (a == 'gp-target') {
     GP_STATE.target = d.t;
@@ -6017,41 +6750,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
