@@ -12,18 +12,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -3191,6 +3179,75 @@
     }
     .ausc-card.playing .ausc-tag { background: var(--blue); border-color: transparent; color: #fff; }
     @media (max-width: 720px) { .ausc-grid { grid-template-columns: 1fr; gap: 8px; } .ausc-card { padding: 12px 13px; } }
+
+    /* Anamnese do Estado Mental (Guia Prático) */
+    .gp-hub-ico.eem { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.38); }
+    .eem-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .eem-tab {
+      border: 1.5px solid var(--line); background: var(--card2); color: var(--mut);
+      border-radius: 12px; padding: 10px 12px; font-size: .84rem; font-weight: 800;
+      cursor: pointer; text-align: center; transition: all .15s ease;
+    }
+    .eem-tab:hover { border-color: var(--blue); color: var(--ink); }
+    .eem-tab.on { background: linear-gradient(115deg, var(--blue), var(--vio)); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(59, 155, 255, .28); }
+    .eem-num-badge {
+      display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px;
+      border-radius: 9px; font-size: .8rem; font-weight: 900; color: #fff; flex-shrink: 0;
+    }
+    .eem-q-banner {
+      padding: 13px 16px; border-radius: 14px; margin-bottom: 14px;
+      background: linear-gradient(125deg, rgba(59, 155, 255, .13), rgba(139, 108, 255, .12));
+      border: 1px solid rgba(59, 155, 255, .32);
+    }
+    .eem-q-lbl { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--blue); margin-bottom: 3px; }
+    .eem-q-txt { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.06rem; font-weight: 800; color: var(--ink); line-height: 1.32; }
+    .eem-explain { margin: 0 0 14px; font-size: .88rem; line-height: 1.56; color: var(--ink); }
+    .eem-sub-hd { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); margin: 12px 0 8px; }
+    .eem-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 9px; margin-bottom: 14px; }
+    .eem-term {
+      background: var(--card2); border: 1px solid var(--line); border-radius: 13px;
+      padding: 11px 13px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .eem-term b { font-size: .88rem; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .eem-term span { font-size: .81rem; color: var(--mut); line-height: 1.44; text-align: justify; text-justify: inter-word; hyphens: auto; }
+    .eem-chart {
+      margin-top: 12px; padding: 12px 14px; border-radius: 13px;
+      background: var(--ok2); border: 1px solid rgba(16, 185, 129, .36);
+      font-size: .83rem; line-height: 1.48; color: var(--ink);
+    }
+    .eem-chart strong { color: var(--ok); display: block; margin-bottom: 3px; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+    .eem-nav-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .eem-map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 11px; }
+    .eem-map-card {
+      width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--line);
+      border-radius: 16px; padding: 14px; cursor: pointer; color: var(--ink);
+      display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .eem-map-card:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+    .eem-map-top { display: flex; align-items: center; gap: 9px; }
+    .eem-map-top b { font-family: "Plus Jakarta Sans", sans-serif; font-size: .95rem; font-weight: 800; }
+    .eem-map-q { font-size: .82rem; font-weight: 700; color: var(--blue); line-height: 1.32; }
+    .eem-map-tip { font-size: .79rem; color: var(--mut); line-height: 1.42; background: var(--card2); border-radius: 10px; padding: 8px 10px; }
+    .eem-quiz-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 20px; max-width: 720px; margin: 0 auto; box-shadow: var(--shadow-sm); }
+    .eem-quiz-q { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.4; color: var(--ink); margin: 10px 0 14px; }
+    .eem-quiz-opts { display: grid; gap: 9px; }
+    .eem-opt {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
+      border: 1.5px solid var(--line); background: var(--card2); color: var(--ink);
+      font-size: .88rem; font-weight: 600; cursor: pointer; transition: all .14s ease;
+    }
+    .eem-opt:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); }
+    .eem-opt.ok { border-color: var(--ok); background: var(--ok2); color: var(--ink); font-weight: 800; }
+    .eem-opt.bad { border-color: var(--bad); background: var(--bad2); color: var(--ink); }
+    @media (max-width: 720px) {
+      .eem-tabs { grid-template-columns: 1fr; gap: 6px; }
+      .eem-terms, .eem-map-grid { grid-template-columns: 1fr; }
+      .eem-quiz-box { padding: 15px; }
+    }
 
     /* Lojinha de Acessórios do Avatar */
     .av-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
@@ -6585,8 +6642,404 @@ function auscView() {
     }).join('')}</div>` : `<div class="gp-empty">Nenhum som encontrado para "<strong>${E(qRaw)}</strong>".</div>`}
   </section>`;
 }
+
+const EEM_STATE = { tab: 'learn', group: 'Todos', dom: 1, quizIdx: 0, quizPick: -1, quizScore: 0, quizDone: 0 };
+const EEM_GROUPS = [
+  { id: 'Todos', label: 'Todos (15)' },
+  { id: 'contato', label: '1. Contato inicial (1–5)' },
+  { id: 'mente', label: '2. Mente e fala (6–8)' },
+  { id: 'acao', label: '3. Ação e rotina (9, 10, 14)' },
+  { id: 'emocao', label: '4. Emoção, memória e crítica (11–13, 15)' }
+];
+const EEM_DOMAINS = [
+  {
+    num: 1, name: 'Consciência', group: 'contato', color: '#EF4444',
+    question: 'Está consciente e em que nível?',
+    explain: 'É o primeiro item do exame porque altera todo o resto. Avalia o grau de lucidez e de despertar do paciente frente aos estímulos do ambiente.',
+    terms: [
+      ['Vigil', 'Desperto, alerta e com contato adequado ao ambiente.'],
+      ['Sonolento', 'Tende a adormecer facilmente, mas desperta ao chamado verbal.'],
+      ['Obnubilado', 'Redução do nível de consciência com lentidão para responder e menor clareza.'],
+      ['Estupor', 'Responde apenas a estímulos intensos e repetidos (como estímulo doloroso).'],
+      ['Coma', 'Ausência de resposta consciente mesmo a estímulos vigorosos.']
+    ],
+    tip: 'Consciência = nível de despertar (do vigil ao coma). Se o nível de consciência oscila agudamente ao longo do dia, pense em Delirium!',
+    chart: 'Consciente, vigil, lúcido e contactuante.'
+  },
+  {
+    num: 2, name: 'Aparência', group: 'contato', color: '#0EA5E9',
+    question: 'Como se apresenta?',
+    explain: 'É a fotografia inicial do paciente antes mesmo da primeira resposta. Muitas pistas clínicas aparecem só observando cuidado pessoal e vestimenta.',
+    terms: [
+      ['Higiene e cuidados pessoais', 'Observar asseio corporal, cabelos, unhas, barba e odor (autocuidado preservado ou descuidado).'],
+      ['Vestimenta', 'Roupas adequadas ao clima e ao contexto, ou extravagantes, desalinhadas ou bizarras.'],
+      ['Postura', 'Relaxada, tensa, encurvada, rígida ou defensiva durante a entrevista.'],
+      ['Aparência geral', 'Idade aparente compatível ou não com a cronológica, estado nutricional e expressão facial.'],
+      ['Adequação ao ambiente', 'Se o modo de se apresentar condiz com o local (ambulatório, pronto-socorro, enfermaria).'],
+      ['Características físicas relevantes', 'Cicatrizes de autoagressão, tatuagens, tremores visíveis, sinais de intoxicação ou abstinência.']
+    ],
+    tip: 'Descreva o que você vê de forma objetiva, sem julgamento moral: ex. "trajes desalinhados e higiene prejudicada" em vez de "desleixado".',
+    chart: 'Apresentação cuidada, higiene preservada, vestes adequadas ao clima e postura colaborativa.'
+  },
+  {
+    num: 3, name: 'Atitude', group: 'contato', color: '#F59E0B',
+    question: 'Como se relaciona com o examinador?',
+    explain: 'Avalia a postura interpessoal do paciente diante de você durante a consulta — se facilita a entrevista ou se impõe barreiras.',
+    terms: [
+      ['Cooperativo / Colaborativo', 'Responde às perguntas, mantém vínculo e facilita a avaliação.'],
+      ['Desconfiado', 'Cauteloso, questiona intenções, comum em quadros paranoides.'],
+      ['Hostil', 'Irritado, agressivo verbalmente ou intimidador com a equipe.'],
+      ['Evasivo', 'Desvia das perguntas, muda de assunto ou omite informações.'],
+      ['Indiferente', 'Pouco envolvido emocionalmente com a entrevista ou com a própria situação.'],
+      ['Negativista', 'Resiste ativamente ou passivamente às solicitações do examinador.']
+    ],
+    tip: 'Aparência é o visual; Atitude é o comportamento relacional com você na entrevista.',
+    chart: 'Atitude cooperativa, cordial e colaborativa durante toda a entrevista.'
+  },
+  {
+    num: 4, name: 'Atenção', group: 'contato', color: '#22C55E',
+    question: 'Consegue concentrar-se?',
+    explain: 'Mede a capacidade de focar (tenacidade) e de alternar o foco quando necessário (vigilância) ao longo da conversa ou de testes simples.',
+    terms: [
+      ['Euprosexia', 'Atenção normal — mantém o foco e acompanha a entrevista sem dificuldade.'],
+      ['Hipoprosexia', 'Diminuição global da atenção (comum na depressão, fadiga e delirium).'],
+      ['Aprosexia', 'Ausência de atenção — não consegue fixar o foco em nenhum estímulo.'],
+      ['Hiperprosexia', 'Atenção aumentada ou excessivamente fixa em um foco específico (ex.: ansiedade intensa).'],
+      ['Distraibilidade', 'Atenção facilmente desviada por qualquer estímulo externo irrelevante (clássica na mania e TDAH).']
+    ],
+    tip: 'Prosexia = atenção. Prefixo fácil: Eu (normal), Hipo (reduzida), A (ausente), Hiper (aumentada).',
+    chart: 'Atenção globalmente preservada (euprosexia), sem distraibilidade.'
+  },
+  {
+    num: 5, name: 'Orientação', group: 'contato', color: '#A855F7',
+    question: 'Sabe quem, onde e quando?',
+    explain: 'Verifica se o paciente consegue se situar em relação a si mesmo e ao mundo ao redor. Em quadros orgânicos, a orientação temporal costuma ser a primeira a falhar.',
+    terms: [
+      ['Autopsíquica', 'Orientação em relação à própria pessoa: sabe quem é, nome, idade e dados básicos de sua história.'],
+      ['Alopsíquica — Tempo', 'Sabe o dia da semana, dia do mês, mês, ano e período do dia.'],
+      ['Alopsíquica — Espaço', 'Sabe onde está (hospital, consultório, cidade) e reconhece o ambiente.']
+    ],
+    tip: 'Pessoa = autopsíquica (auto = eu mesmo). Tempo e espaço = alopsíquica (alo = o outro / mundo externo).',
+    chart: 'Orientado autopsiquicamente e alopsiquicamente (no tempo e no espaço).'
+  },
+  {
+    num: 6, name: 'Sensopercepção', group: 'contato_hide', realGroup: 'mente', color: '#10B981',
+    question: 'Como percebe o mundo?',
+    explain: 'Avalia se os sentidos (audição, visão, tato, olfato, paladar e percepção corporal) estão interpretando a realidade sem distorções.',
+    terms: [
+      ['Ilusão', 'Há um estímulo real no ambiente, mas o cérebro o interpreta de forma equivocada (ex.: ver um casaco pendurado e achar que é uma pessoa).'],
+      ['Alucinação', 'Percepção clara SEM estímulo externo real. Pode ser auditiva (mais comum na esquizofrenia), visual (pensar em causa orgânica/delirium), tátil, olfativa, gustativa ou cenestésica.'],
+      ['Pseudopercepção', 'Alterações da experiência perceptiva (como pseudoalucinações vivenciadas no espaço interno da mente, sem projeção real no ambiente externo).']
+    ],
+    tip: 'Ilusão = TEM estímulo real (distorcido). Alucinação = NÃO TEM estímulo externo. Essa é uma das diferenças mais cobradas em prova!',
+    chart: 'Sem alterações da sensopercepção (nega alucinações ou ilusões no momento).'
+  },
+  {
+    num: 7, name: 'Pensamento', group: 'mente', color: '#EC4899',
+    question: 'Como e o que pensa?',
+    explain: 'É avaliado em 3 pilares obrigatórios: Forma (como as ideias se organizam), Curso (velocidade e fluidez) e Conteúdo (sobre o que o paciente pensa).',
+    groups: [
+      {
+        title: 'Forma (como as ideias se organizam?)',
+        items: [
+          ['Afrouxamento associativo', 'As ideias perdem a conexão lógica clara entre uma frase e outra.'],
+          ['Descarrilamento', 'O pensamento sai dos trilhos para assuntos sem relação direta.'],
+          ['Tangencialidade', 'Responde de forma oblíqua, passando perto do tema sem nunca chegar ao ponto central.'],
+          ['Circunstancialidade', 'Dá voltas excessivas com muitos detalhes desnecessários, mas no fim chega à resposta.'],
+          ['Perseveração', 'Repete persistentemente a mesma ideia ou resposta mesmo quando o assunto muda.'],
+          ['Incoerência / Desagregação', 'Perda grave da estrutura lógica e gramatical — o discurso vira uma "salada de palavras".']
+        ]
+      },
+      {
+        title: 'Curso (como o pensamento flui?)',
+        items: [
+          ['Taquipsiquismo', 'Pensamento acelerado, ideias vêm muito rápido (típico da mania; no extremo, fuga de ideias).'],
+          ['Bradipsiquismo', 'Pensamento lentificado, demora para elaborar respostas (típico da depressão grave).'],
+          ['Bloqueio de pensamento', 'Interrupção súbita do fluxo do pensamento no meio da frase, como se a mente "apagasse".']
+        ]
+      },
+      {
+        title: 'Conteúdo (o que o paciente pensa?)',
+        items: [
+          ['Ideias obsessivas', 'Pensamentos intrusivos, repetitivos e egodistônicos (o paciente reconhece que são exagerados, mas não consegue afastar).'],
+          ['Ideias sobrevaloradas', 'Crenças muito intensas e carregadas de emoção, mas sem rigidez absoluta de delírio.'],
+          ['Ideias delirantes', 'Crenças falsas, fixas e irredutíveis à argumentação lógica (persecutório, grandeza, místico, ciúme, somático).'],
+          ['Preocupações e fobias', 'Medos desproporcionais, ruminações ou ideias de morte/suicídio (sempre investigar risco!).']
+        ]
+      }
+    ],
+    tip: 'Decore a tríade F-C-C do Pensamento: Forma (organização), Curso (velocidade/fluxo) e Conteúdo (tema/delírios). Circunstancial chega ao ponto; Tangencial nunca chega.',
+    chart: 'Pensamento de curso preservado, forma lógica e coerente, sem ideias delirantes ou obsessivas; nega ideação suicida.'
+  },
+  {
+    num: 8, name: 'Discurso', group: 'mente', color: '#38BDF8',
+    question: 'Como expressa verbalmente o pensamento?',
+    explain: 'É a tradução falada do pensamento. Avalia como a fala sai: ritmo, volume, quantidade, clareza e espontaneidade.',
+    terms: [
+      ['Parâmetros avaliados', 'Velocidade, volume, quantidade, fluência, articulação, espontaneidade e coerência da fala.'],
+      ['Logorreia', 'Fala excessiva, contínua e difícil de interromper.'],
+      ['Pressão de fala', 'Fala muito rápida e com urgência, como se o paciente precisasse soltar as palavras sem parar (clássico na mania).'],
+      ['Pobreza do discurso', 'Respostas muito curtas, lacônicas e com pouco conteúdo espontâneo.'],
+      ['Mutismo', 'Ausência total de fala mesmo com capacidade física preservada para falar.']
+    ],
+    tip: 'Pensamento é o que está na mente; Discurso é o que sai pela boca e você consegue ouvir.',
+    chart: 'Discurso espontâneo, fluente, coerente, com velocidade, volume e articulação normais.'
+  },
+  {
+    num: 9, name: 'Pragmatismo', group: 'acao', color: '#F59E0B',
+    question: 'Como funciona na vida prática?',
+    explain: 'Avalia se o paciente consegue manter suas atividades reais do dia a dia e cumprir seus papéis sociais, acadêmicos e profissionais.',
+    terms: [
+      ['Autocuidado', 'Capacidade de manter higiene, alimentação, sono e uso correto das medicações.'],
+      ['Trabalho e Estudo', 'Consegue manter rendimento, assiduidade e prazos habituais?'],
+      ['Relações sociais', 'Mantém convívio com família, amigos e atividades de lazer ou está isolado?'],
+      ['Organização da rotina', 'Planeja e executa tarefas cotidianas (contas, casa, compromissos).'],
+      ['Capacidade funcional', 'Visão global do quanto o transtorno está trazendo prejuízo real à independência.']
+    ],
+    tip: 'Pragmatismo = funcionalidade prática. Em psiquiatria, o prejuízo funcional costuma separar um traço leve de um transtorno clínico.',
+    chart: 'Pragmatismo preservado, mantendo autocuidado, trabalho e relações sociais habituais.'
+  },
+  {
+    num: 10, name: 'Psicomotricidade', group: 'acao', color: '#6366F1',
+    question: 'Como se movimenta?',
+    explain: 'Observa o corpo em movimento (ou parado): velocidade, quantidade de gestos, postura e presença de movimentos involuntários ou anormais.',
+    terms: [
+      ['O que observar', 'Velocidade, quantidade de movimentos, postura, agitação, lentificação e movimentos anormais (tiques, tremores, acatisia).'],
+      ['Agitação psicomotora', 'Inquietação intensa, andar de um lado para o outro, incapacidade de ficar parado.'],
+      ['Retardo / Lentificação', 'Movimentos lentos, gestos escassos, fala e reação motora arrastadas (comum na depressão grave).'],
+      ['Estupor', 'Imobilidade acentuada com redução extrema da resposta ao ambiente.'],
+      ['Catatonia', 'Síndrome psicomotora marcada por imobilidade, rigidez, flexibilidade cérea, mutismo, ecolalia ou agitação sem propósito.']
+    ],
+    tip: 'Psicomotricidade vai do extremo parado (estupor/retardo/catatonia) ao extremo acelerado (agitação psicomotora).',
+    chart: 'Psicomotricidade preservada (normocinesia), sem agitação, lentificação ou movimentos anormais.'
+  },
+  {
+    num: 11, name: 'Humor', group: 'emocao', color: '#0284C7',
+    question: 'Como se sente internamente?',
+    explain: 'É o estado emocional sustentado e subjetivo — ou seja, como o próprio paciente relata estar se sentindo por dentro ao longo dos últimos dias.',
+    terms: [
+      ['Eutímico', 'Humor normal, equilibrado e sem extremos patológicos.'],
+      ['Depressivo', 'Tristeza persistente, vazio, desânimo ou perda de prazer.'],
+      ['Ansioso', 'Apreensão, tensão interna, sensação constante de preocupação ou ameaça.'],
+      ['Eufórico', 'Alegria exagerada, sensação de bem-estar desproporcional e expansividade (mania).'],
+      ['Irritável', 'Facilidade para raiva, impaciência ou explosões diante de pequenos estímulos.'],
+      ['Disfórico', 'Mal-estar emocional desagradável, mistura de tristeza, inquietação e irritação.']
+    ],
+    tip: 'Humor = experiência SUBJETIVA, relatada pelo paciente (analogia clássica: Humor é o CLIMA da estação; Afeto é o TEMPO de hoje).',
+    chart: 'Humor eutímico (relata sentir-se bem e estável).'
+  },
+  {
+    num: 12, name: 'Afeto', group: 'emocao', color: '#EAB308',
+    question: 'Como demonstra o que sente?',
+    explain: 'É a expressão emocional que o examinador observa na hora (expressão facial, tom de voz, gestos). Avaliado por 5 características:',
+    terms: [
+      ['Amplitude', 'Amplo (varia bem as expressões) ou restrito/embotado (pouca variação emocional).'],
+      ['Intensidade', 'Intenso (exacerbado) ou reduzido/hipomodulado.'],
+      ['Reatividade', 'Presente (reage emocionalmente ao assunto da conversa) ou ausente.'],
+      ['Estabilidade', 'Estável ou lábil (muda bruscamente do choro para o riso em segundos).'],
+      ['Congruência', 'Compatível com o humor/conteúdo falado (congruente) ou incompatível (incongruente, ex.: rir ao relatar uma tragédia).']
+    ],
+    tip: 'Afeto = expressão OBSERVÁVEL pelo médico. Lembre dos 5 pilares: Amplitude, Intensidade, Reatividade, Estabilidade e Congruência.',
+    chart: 'Afeto eutímico/normomodulado, amplo, reativo, estável e congruente com o humor.'
+  },
+  {
+    num: 13, name: 'Memória', group: 'emocao', color: '#C084FC',
+    question: 'O que lembra?',
+    explain: 'Avalia a capacidade de registrar, armazenar e evocar informações em três janelas de tempo: imediata, recente e remota.',
+    terms: [
+      ['Memória imediata', 'Retenção de segundos (ex.: repetir 3 palavras logo após ouvir).'],
+      ['Memória recente', 'Fatos de minutos a dias (ex.: lembrar as 3 palavras após 5 minutos ou o que comeu ontem).'],
+      ['Memória remota', 'Fatos antigos da biografia (infância, escola, casamentos, datas históricas).'],
+      ['Hipomnésia / Hipermnésia', 'Redução ou aumento anormal da capacidade de recordar.'],
+      ['Amnésia anterógrada', 'Não consegue formar NOVAS memórias após o evento (esquece o que acontece daqui para frente).'],
+      ['Amnésia retrógrada', 'Perde memórias ANTERIORES ao evento (esquece o passado).'],
+      ['Confabulação', 'Preenche lacunas de memória com falsas lembranças SEM intenção de mentir (clássico na Síndrome de Korsakoff).']
+    ],
+    tip: 'Anterógrada = pra frente (não grava novas). Retrógrada = pra trás (apaga antigas). Confabulação NÃO é mentira intencional!',
+    chart: 'Memória imediata, recente e remota globalmente preservadas.'
+  },
+  {
+    num: 14, name: 'Volição', group: 'acao', color: '#10B981',
+    question: 'Consegue querer e iniciar ações?',
+    explain: 'Relacionada à força de vontade e à capacidade de decidir, iniciar e direcionar comportamentos voluntários no dia a dia.',
+    terms: [
+      ['Normobulia', 'Vontade e iniciativa preservadas.'],
+      ['Hipobulia', 'Redução da vontade e da iniciativa (muito comum na depressão e nos sintomas negativos da esquizofrenia).'],
+      ['Abulia', 'Ausência de iniciativa — o paciente não consegue dar o primeiro passo para agir.'],
+      ['Hiperbulia', 'Aumento exagerado da iniciativa e do impulso para iniciar múltiplos projetos (comum na mania).'],
+      ['Negativismo', 'Resistência involuntária ou oposição às solicitações e comandos.']
+    ],
+    tip: 'Bulia = vontade. Se o paciente diz "eu sei que preciso levantar, mas não tenho força nem vontade", pense em Hipobulia/Abulia.',
+    chart: 'Volição preservada (normobulia), com iniciativa adequada.'
+  },
+  {
+    num: 15, name: 'Crítica', group: 'emocao', color: '#F43F5E',
+    question: 'Reconhece que existe um problema?',
+    explain: 'Avalia o grau de consciência que o paciente tem sobre estar passando por uma alteração ou doença psíquica e sobre a necessidade de tratamento.',
+    terms: [
+      ['Preservada', 'Reconhece a própria condição, percebe os sintomas e entende a importância do cuidado.'],
+      ['Parcialmente preservada', 'Reconhece alguma alteração ou sofrimento, mas não compreende completamente a natureza clínica do quadro.'],
+      ['Ausente', 'Não reconhece a natureza patológica da experiência (ex.: paciente delirante convencido de que está sendo perseguido de fato).']
+    ],
+    tip: 'Crítica = consciência da própria doença (insight). NÃO confundir com juízo crítico (capacidade de avaliar situações sociais e tomar decisões seguras).',
+    chart: 'Crítica da morbidade (insight) preservada.'
+  }
+];
+EEM_DOMAINS.forEach(d => { if (d.realGroup) d.group = d.realGroup; });
+
+const EEM_QUIZ = [
+  { q: 'Paciente olha para um casaco pendurado no quarto escuro e vê uma pessoa parada. Que alteração da sensopercepção é essa?', opts: ['Alucinação visual', 'Ilusão', 'Delírio persecutório', 'Confabulação'], ans: 1, exp: 'Na ILUSÃO há um estímulo real (o casaco), mas interpretado de forma equivocada. Na alucinação não existe estímulo externo.' },
+  { q: 'Paciente ouve vozes comentando seus atos em um quarto totalmente silencioso. Isso corresponde a:', opts: ['Ilusão auditiva', 'Alucinação auditiva', 'Tangencialidade', 'Logorreia'], ans: 1, exp: 'ALUCINAÇÃO é a percepção clara SEM estímulo externo real. A auditiva é a mais clássica na esquizofrenia.' },
+  { q: 'Qual é a diferença clássica entre Humor e Afeto no Exame do Estado Mental?', opts: ['Humor é observável e Afeto é subjetivo', 'Humor é a experiência subjetiva relatada pelo paciente; Afeto é a expressão observável pelo examinador', 'Ambos significam exatamente a mesma coisa', 'Afeto avalia apenas tristeza e Humor apenas alegria'], ans: 1, exp: 'Humor = experiência subjetiva relatada pelo paciente (clima). Afeto = expressão emocional observada pelo médico na entrevista (tempo atual).' },
+  { q: 'Um paciente sabe seu nome e idade, mas não sabe o dia, o mês nem onde está. Como descrever a orientação?', opts: ['Desorientado autopsiquicamente e orientado alopsiquicamente', 'Orientado autopsiquicamente e desorientado alopsiquicamente', 'Aprosexia global', 'Amnésia retrógrada'], ans: 1, exp: 'Autopsíquica = pessoa (sabe quem é). Alopsíquica = tempo e espaço (não sabe quando nem onde está).' },
+  { q: 'Durante a entrevista, o paciente fala muito rápido, com ideias aceleradas e difícil de acompanhar. Qual alteração do CURSO do pensamento está presente?', opts: ['Bradipsiquismo', 'Bloqueio de pensamento', 'Taquipsiquismo', 'Perseveração'], ans: 2, exp: 'TAQUIPSIQUISMO é a aceleração do curso (velocidade) do pensamento, muito típico da mania.' },
+  { q: 'Paciente dá muitas voltas e detalhes irrelevantes ao responder, mas no final chega à resposta da pergunta. Qual alteração da FORMA do pensamento é essa?', opts: ['Tangencialidade', 'Circunstancialidade', 'Descarrilamento', 'Bloqueio'], ans: 1, exp: 'Na CIRCUNSTANCIALIDADE o paciente faz rodeios mas chega ao ponto; na tangencialidade ele passa perto e nunca responde.' },
+  { q: 'Qual termo define a atenção normal no Exame do Estado Mental?', opts: ['Hipoprosexia', 'Aprosexia', 'Euprosexia', 'Hiperbulia'], ans: 2, exp: 'Prosexia = atenção. EUPROSEXIA significa atenção normal.' },
+  { q: 'Paciente com Síndrome de Korsakoff preenche falhas de memória inventando histórias detalhadas, sem intenção de enganar o médico. Esse fenômeno é:', opts: ['Mentira patológica', 'Delírio de grandeza', 'Confabulação', 'Ideia obsessiva'], ans: 2, exp: 'CONFABULAÇÃO consiste em falsas lembranças para preencher lacunas de memória, sem intenção consciente de mentir.' },
+  { q: 'Após um trauma craniano, o paciente lembra da infância perfeitamente, mas não consegue gravar nada do que aconteceu depois do acidente. Trata-se de:', opts: ['Amnésia retrógrada', 'Amnésia anterógrada', 'Hipermnésia', 'Hipobulia'], ans: 1, exp: 'AMNÉSIA ANTERÓGRADA é a incapacidade de formar novas memórias após o evento (para frente).' },
+  { q: 'Paciente deprimido relata que não sente vontade nem consegue iniciar atividades básicas do dia. Qual domínio está alterado e como se chama?', opts: ['Volição — Hipobulia / Abulia', 'Atenção — Distraibilidade', 'Discurso — Logorreia', 'Crítica — Ausente'], ans: 0, exp: 'VOLIÇÃO avalia a vontade e a iniciativa. Hipobulia é a redução da vontade e Abulia é a ausência de iniciativa.' },
+  { q: 'Qual das opções abaixo descreve corretamente o domínio CRÍTICA (insight)?', opts: ['Capacidade de resolver problemas matemáticos', 'Consciência da própria doença/alteração e da necessidade de tratamento', 'Velocidade com que o paciente fala', 'Nível de despertar entre vigil e coma'], ans: 1, exp: 'CRÍTICA é a consciência da própria doença (insight): preservada, parcialmente preservada ou ausente. Não confundir com juízo crítico.' },
+  { q: 'Paciente ri alegremente enquanto relata o falecimento recente de um familiar querido. Qual característica do AFETO está alterada?', opts: ['Congruência (afeto incongruente)', 'Amplitude (afeto amplo)', 'Orientação autopsíquica', 'Pragmatismo'], ans: 0, exp: 'A CONGRUÊNCIA avalia se a expressão emocional observada é compatível com o humor/conteúdo relatado.' },
+  { q: 'No domínio Consciência, um paciente que só responde a estímulos intensos e repetidos encontra-se em:', opts: ['Vigil', 'Sonolento', 'Estupor', 'Eutímico'], ans: 2, exp: 'Na escala do nível de despertar: Vigil → Sonolento → Obnubilado → Estupor (responde só a estímulos intensos) → Coma.' },
+  { q: 'O paciente consegue manter trabalho, autocuidado, estudos e rotina doméstica normalmente. Qual domínio do EEM avalia isso?', opts: ['Pragmatismo', 'Sensopercepção', 'Atitude', 'Discurso'], ans: 0, exp: 'PRAGMATISMO avalia o desempenho prático nas atividades cotidianas, autocuidado e papéis sociais.' },
+  { q: 'Qual dos itens abaixo faz parte do CONTEÚDO do pensamento (e não da forma ou do curso)?', opts: ['Taquipsiquismo', 'Ideias delirantes e ideias obsessivas', 'Afrouxamento associativo', 'Bloqueio de pensamento'], ans: 1, exp: 'Conteúdo = O QUE o paciente pensa (ideias delirantes, obsessivas, sobrevaloradas, fobias). Curso = velocidade/fluxo; Forma = organização.' }
+];
+
+function eemView() {
+  const qRaw = GP_STATE.q.trim();
+  const q = qRaw.toLowerCase();
+  const tab = EEM_STATE.tab || 'learn';
+  const grpList = EEM_DOMAINS.filter(d => EEM_STATE.group === 'Todos' || d.group === EEM_STATE.group);
+  if (grpList.length && !grpList.some(d => d.num === EEM_STATE.dom)) EEM_STATE.dom = grpList[0].num;
+
+  const renderDomainDetail = d => {
+    const prev = EEM_DOMAINS.find(x => x.num === d.num - 1);
+    const next = EEM_DOMAINS.find(x => x.num === d.num + 1);
+    const termsHtml = d.groups
+      ? d.groups.map(g => `<div class="eem-sub-hd">${E(g.title)}</div><div class="eem-terms">${g.items.map(([k, v]) => `<div class="eem-term"><b>${gpHl(k, qRaw)}</b><span>${gpHl(v, qRaw)}</span></div>`).join('')}</div>`).join('')
+      : `<div class="eem-terms">${d.terms.map(([k, v]) => `<div class="eem-term"><b>${gpHl(k, qRaw)}</b><span>${gpHl(v, qRaw)}</span></div>`).join('')}</div>`;
+    return `<article class="gp-card">
+      <div class="gp-card-hd">
+        <div>
+          <h2><span class="eem-num-badge" style="background:${d.color}">${d.num}</span>${gpHl(d.name, qRaw)}</h2>
+          <p class="gp-card-sum">Domínio ${d.num} de 15 do Exame do Estado Mental (EEM)</p>
+        </div>
+        <div class="gp-card-hd-meta">
+          <button type="button" class="gp-jump-cls" data-a="gp-top-cls">↑ Ver domínios</button>
+        </div>
+      </div>
+      <div class="eem-q-banner">
+        <div class="eem-q-lbl">Pergunta-chave para lembrar na entrevista</div>
+        <div class="eem-q-txt">“${E(d.question)}”</div>
+      </div>
+      <p class="eem-explain">${gpHl(d.explain, qRaw)}</p>
+      ${termsHtml}
+      <div class="gp-pearl"><span>💡</span><div><strong>Macete de prova:</strong> ${gpHl(d.tip, qRaw)}</div></div>
+      <div class="eem-chart"><strong>📝 Exemplo de redação normal no prontuário</strong>“${E(d.chart)}”</div>
+      ${!q ? `<div class="eem-nav-row">
+        <button type="button" class="btn g" ${prev ? `data-a="eem-dom" data-n="${prev.num}"` : 'disabled'}>‹ ${prev ? `${prev.num}. ${E(prev.name)}` : 'Início'}</button>
+        <button type="button" class="btn p" ${next ? `data-a="eem-dom" data-n="${next.num}"` : 'disabled'}>${next ? `${next.num}. ${E(next.name)}` : 'Fim dos 15'} ›</button>
+      </div>` : ''}
+    </article>`;
+  };
+
+  let bodyHtml = '';
+  if (tab === 'learn') {
+    if (q) {
+      const hits = EEM_DOMAINS.filter(d => {
+        const blob = [d.name, d.question, d.explain, d.tip, d.chart,
+          ...(d.terms ? d.terms.flat() : []),
+          ...(d.groups ? d.groups.flatMap(g => [g.title, ...g.items.flat()]) : [])
+        ].join(' ').toLowerCase();
+        return blob.includes(q);
+      });
+      bodyHtml = `<div class="gp-res-bar"><span><strong>${hits.length}</strong> ${hits.length === 1 ? 'domínio encontrado' : 'domínios encontrados'} para "<strong>${E(qRaw)}</strong>"</span><button type="button" class="btn g" style="padding:6px 12px;font-size:.78rem" data-a="gp-clear">Limpar busca</button></div>` +
+        (hits.length ? `<div style="display:grid;gap:14px">${hits.map(renderDomainDetail).join('')}</div>` : `<div class="gp-empty">Nenhum termo encontrado para "<strong>${E(qRaw)}</strong>". Tente buscar por <em>alucinação</em>, <em>prosexia</em>, <em>humor</em>, <em>afeto</em> ou <em>insight</em>.</div>`);
+    } else {
+      const cur = EEM_DOMAINS.find(d => d.num === EEM_STATE.dom) || EEM_DOMAINS[0];
+      bodyHtml = `<div class="gp-grid">
+        <aside class="gp-side" id="gp-classes">
+          <div class="gp-side-lbl"><span>15 Domínios do EEM (${grpList.length})</span><span class="gp-side-hint">Toque para estudar ↓</span></div>
+          ${grpList.map(d => `<button type="button" class="gp-cls-btn ${d.num === cur.num ? 'on' : ''}" data-a="eem-dom" data-n="${d.num}">
+            <span class="gp-cls-l"><span class="gp-dot" style="background:${d.color}"></span><span><span class="gp-cls-name">${d.num}. ${E(d.name)}</span><span class="gp-cls-sub">${E(d.question)}</span></span></span>
+          </button>`).join('')}
+        </aside>
+        <div id="gp-detail">${renderDomainDetail(cur)}</div>
+      </div>`;
+    }
+  } else if (tab === 'map') {
+    bodyHtml = `<div class="eem-map-grid">${EEM_DOMAINS.map(d => `<button type="button" class="eem-map-card" data-a="eem-map-open" data-n="${d.num}">
+      <div class="eem-map-top"><span class="eem-num-badge" style="background:${d.color}">${d.num}</span><b>${E(d.name)}</b></div>
+      <div class="eem-map-q">“${E(d.question)}”</div>
+      <div class="eem-map-tip">💡 ${E(d.tip)}</div>
+    </button>`).join('')}</div>`;
+  } else {
+    const total = EEM_QUIZ.length;
+    const done = EEM_STATE.quizIdx >= total;
+    if (done) {
+      const pct = Math.round((EEM_STATE.quizScore / total) * 100);
+      bodyHtml = `<div class="eem-quiz-box" style="text-align:center">
+        <div class="lv-pill" style="background:var(--ok2);border-color:rgba(16,185,129,.4);color:var(--ok);margin-bottom:10px">🏆 Treino Concluído</div>
+        <h2 style="justify-content:center;margin:0 0 8px">Você acertou ${EEM_STATE.quizScore} de ${total} (${pct}%)</h2>
+        <p style="color:var(--mut);margin:0 0 16px;text-align:center">${pct >= 80 ? 'Excelente domínio do Exame do Estado Mental! Já está afiado para a prova e o plantão.' : 'Bom treino! Revise os domínios que errou no Mapa Resumo e tente novamente.'}</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="btn p" data-a="eem-quiz-reset">🔄 Refazer Quiz</button>
+          <button type="button" class="btn g" data-a="eem-tab" data-t="map">🗺️ Ver Mapa Resumo</button>
+        </div>
+      </div>`;
+    } else {
+      const item = EEM_QUIZ[EEM_STATE.quizIdx];
+      const picked = EEM_STATE.quizPick;
+      const answered = picked >= 0;
+      bodyHtml = `<div class="eem-quiz-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span class="gp-target-tag">Pergunta ${EEM_STATE.quizIdx + 1} de ${total}</span>
+          <span style="font-size:.82rem;font-weight:700;color:var(--ok)">Acertos: ${EEM_STATE.quizScore}/${EEM_STATE.quizDone}</span>
+        </div>
+        <div class="eem-quiz-q">${E(item.q)}</div>
+        <div class="eem-quiz-opts">${item.opts.map((opt, idx) => {
+          let cls = '';
+          if (answered) {
+            if (idx === item.ans) cls = 'ok';
+            else if (idx === picked) cls = 'bad';
+          }
+          return `<button type="button" class="eem-opt ${cls}" data-a="eem-quiz-pick" data-i="${idx}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}) ${E(opt)}</button>`;
+        }).join('')}</div>
+        ${answered ? `<div class="gp-pearl" style="margin-top:14px"><span>${picked === item.ans ? '✅' : '💡'}</span><div><strong>${picked === item.ans ? 'Acertou!' : 'Fique ligado:'}</strong> ${E(item.exp)}</div></div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end"><button type="button" class="btn p" data-a="eem-quiz-next">${EEM_STATE.quizIdx + 1 < total ? 'Próxima pergunta ›' : 'Ver resultado 🏆'}</button></div>` : ''}
+      </div>`;
+    }
+  }
+
+  return `<section class="gp-wrap">
+    <div class="gp-hero">
+      <div class="gp-back-row">
+        <button type="button" class="gp-back-btn" data-a="gp-home">‹ Voltar aos guias</button>
+        <span class="gp-target-tag">Psiquiatria · Semiologia</span>
+      </div>
+      <div class="gp-head-row">
+        <div>
+          <h1>🧩 Anamnese do Estado Mental</h1>
+          <p>Os 15 domínios do Exame do Estado Mental (EEM) explicados de forma simples, com pergunta-chave, macetes de prova e exemplo de prontuário.</p>
+        </div>
+      </div>
+      <div class="eem-tabs">
+        <button type="button" class="eem-tab ${tab === 'learn' ? 'on' : ''}" data-a="eem-tab" data-t="learn">📚 Aprender (15 domínios)</button>
+        <button type="button" class="eem-tab ${tab === 'map' ? 'on' : ''}" data-a="eem-tab" data-t="map">🗺️ Mapa Resumo (1–15)</button>
+        <button type="button" class="eem-tab ${tab === 'quiz' ? 'on' : ''}" data-a="eem-tab" data-t="quiz">⚡ Treino Rápido (Quiz)</button>
+      </div>
+      ${tab === 'learn' ? `<div class="gp-controls">
+        <div class="gp-search"><span>🔍</span><input id="gpq" type="search" value="${E(GP_STATE.q)}" placeholder="Buscar termo (ex.: alucinação, prosexia, humor, afeto, insight)..."></div>
+      </div>
+      <div class="gp-chips">${EEM_GROUPS.map(g => `<button type="button" class="gp-chip ${EEM_STATE.group === g.id ? 'on' : ''}" data-a="eem-group" data-g="${g.id}">${E(g.label)}</button>`).join('')}</div>` : ''}
+    </div>
+    ${bodyHtml}
+  </section>`;
+}
+
 function guiaPraticoView() {
   if (GP_STATE.mod === 'ausc') return auscView();
+  if (GP_STATE.mod === 'eem') return eemView();
   if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod] || (GP_STATE.mod === 'atb' && !isAtbUnlocked())) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
@@ -6597,14 +7050,28 @@ function guiaPraticoView() {
       <article class="gp-intro-card">
         <span class="gp-intro-badge">🩺 Consulta rápida · Prática Clínica</span>
         <h1>Guia prático</h1>
-        <p>Feito para consulta direta nos estudos e no plantão: escolha um tema abaixo para revisar farmacologia com selos SUS (RENAME 2024) ou treinar os sons reais de ausculta clínica.</p>
+        <p>Feito para consulta direta nos estudos e no plantão: escolha um tema abaixo para revisar farmacologia com selos SUS (RENAME 2024), treinar os sons reais de ausculta clínica ou dominar a Anamnese do Estado Mental.</p>
         <div class="gp-intro-tags">
           <span class="gp-intro-tag">⚙️ Mecanismo objetivo</span>
           <span class="gp-intro-tag">🏥 Selos SUS (RENAME 2024) + Privado</span>
           <span class="gp-intro-tag">🫀 Áudios reais de ausculta</span>
+          <span class="gp-intro-tag">🧩 15 domínios do EEM + Quiz</span>
         </div>
       </article>
       <div class="gp-hub-stack">
+        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="eem">
+          <div class="gp-hub-l">
+            <div class="gp-hub-ico eem">🧩</div>
+            <div class="gp-hub-body">
+              <div class="gp-hub-top">
+                <span class="gp-hub-title">Anamnese do Estado Mental</span>
+                <span class="gp-hub-count">15 domínios · Mapa + Quiz</span>
+              </div>
+              <p class="gp-hub-desc">Aprenda o Exame do Estado Mental (EEM) de forma fácil: Consciência até Crítica com pergunta-chave, termos explicados, macetes de prova, exemplo de prontuário e treino rápido.</p>
+            </div>
+          </div>
+          <span class="gp-hub-cta">Abrir guia ›</span>
+        </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="ausc">
           <div class="gp-hub-l">
             <div class="gp-hub-ico ausc">🫀</div>
@@ -8087,6 +8554,13 @@ document.addEventListener('click', e => {
       return;
     }
     auscStop();
+    if (d.m === 'eem') {
+      GP_STATE.mod = 'eem';
+      GP_STATE.q = '';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
     if (d.m === 'atb' && !isAtbUnlocked()) {
       MONITORIA_LOCK_TARGET = 'atb';
       MONITORIA_ERR = '';
@@ -8100,6 +8574,54 @@ document.addEventListener('click', e => {
     GP_STATE.q = '';
     render();
     window.scrollTo(0, 0);
+    return;
+  } else if (a == 'eem-tab') {
+    EEM_STATE.tab = d.t || 'learn';
+    GP_STATE.q = '';
+    render();
+    return;
+  } else if (a == 'eem-group') {
+    EEM_STATE.group = d.g || 'Todos';
+    render();
+    return;
+  } else if (a == 'eem-dom') {
+    EEM_STATE.dom = +d.n || 1;
+    GP_STATE.q = '';
+    render();
+    if (window.innerWidth <= 860) {
+      const det = $('#gp-detail');
+      if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  } else if (a == 'eem-map-open') {
+    EEM_STATE.dom = +d.n || 1;
+    EEM_STATE.tab = 'learn';
+    EEM_STATE.group = 'Todos';
+    GP_STATE.q = '';
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'eem-quiz-pick') {
+    if (EEM_STATE.quizPick >= 0) return;
+    const idx = +d.i;
+    const item = EEM_QUIZ[EEM_STATE.quizIdx];
+    if (!item) return;
+    EEM_STATE.quizPick = idx;
+    EEM_STATE.quizDone++;
+    if (idx === item.ans) EEM_STATE.quizScore++;
+    render();
+    return;
+  } else if (a == 'eem-quiz-next') {
+    EEM_STATE.quizIdx++;
+    EEM_STATE.quizPick = -1;
+    render();
+    return;
+  } else if (a == 'eem-quiz-reset') {
+    EEM_STATE.quizIdx = 0;
+    EEM_STATE.quizPick = -1;
+    EEM_STATE.quizScore = 0;
+    EEM_STATE.quizDone = 0;
+    render();
     return;
   } else if (a == 'ausc-play') {
     auscPlay(d.id);
@@ -8771,41 +9293,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
