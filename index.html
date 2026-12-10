@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vem ser R1">
   <meta name="theme-color" id="meta-theme" content="#060911">
@@ -11,18 +12,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -3311,6 +3300,59 @@
       hyphens: none;
       -webkit-hyphens: none;
     }
+
+    /* Sabe ou não sabe? (Treino rápido ENAMED) */
+    .sabe-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 15px 18px; border-radius: 18px; margin-bottom: 14px;
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.14), rgba(59, 155, 255, 0.14));
+      border: 1.5px solid rgba(52, 211, 153, 0.36); box-shadow: var(--shadow-sm);
+    }
+    .sabe-cta-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px;
+      background: linear-gradient(115deg, #10B981, #0EA5E9); color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: .88rem;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28); transition: transform .15s ease, filter .15s ease;
+      white-space: nowrap;
+    }
+    .sabe-cta-btn:hover { transform: translateY(-1px); filter: brightness(1.06); color: #fff; }
+    .sabe-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+      padding: 24px 22px; box-shadow: var(--shadow-md); max-width: 760px; margin: 14px auto 0;
+    }
+    .sabe-top-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sabe-topic-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px;
+      background: var(--blue-soft); border: 1px solid rgba(59, 155, 255, 0.35); color: var(--blue);
+      font-size: .78rem; font-weight: 800;
+    }
+    .sabe-q {
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.24rem; font-weight: 800;
+      line-height: 1.38; color: var(--ink); margin: 6px 0 18px;
+    }
+    .sabe-a-box {
+      padding: 16px 18px; border-radius: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(59, 155, 255, 0.10));
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    .sabe-a-lbl { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #34D399; margin-bottom: 5px; }
+    .sabe-a-txt { font-size: 1.02rem; font-weight: 700; line-height: 1.5; color: var(--ink); }
+    .sabe-tip {
+      padding: 11px 14px; border-radius: 12px; margin-bottom: 16px;
+      background: rgba(245, 182, 66, 0.11); border: 1px solid rgba(245, 182, 66, 0.32);
+      font-size: .86rem; line-height: 1.45; color: var(--ink);
+    }
+    .sabe-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sabe-btn {
+      padding: 13px 16px; border-radius: 14px; border: none; cursor: pointer;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: .92rem;
+      transition: transform .14s ease, filter .14s ease;
+    }
+    .sabe-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .sabe-btn.reveal { width: 100%; background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; }
+    .sabe-btn.miss { background: rgba(239, 68, 68, 0.15); border: 1.5px solid rgba(239, 68, 68, 0.48); color: #F87171; }
+    .sabe-btn.know { background: linear-gradient(115deg, #10B981, #059669); color: #fff; }
+    @media (max-width: 640px) { .sabe-card { padding: 18px 16px; } .sabe-q { font-size: 1.08rem; } .sabe-actions { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -3729,6 +3771,7 @@
 <script src="qbank-data.js"></script>
 <script src="qbank-exp.js"></script>
 <script src="resumos-data.js"></script>
+<script src="sabe-data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const E = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3761,6 +3804,11 @@ const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo 
 
 /* ================= BANCO DE QUESTÕES (Preview: 10 questões de HIV em Infectologia) ================= */
 const QBANK = window.QBANK || [];
+const SABE_BANK = window.SABE_BANK || [];
+const SABE_KEY = 'vemserr1_sabe_v1';
+let SABE_PROG = (() => { try { return JSON.parse(localStorage.getItem(SABE_KEY) || '{}') || {}; } catch { return {}; } })();
+const saveSabe = () => { try { localStorage.setItem(SABE_KEY, JSON.stringify(SABE_PROG)); } catch {} };
+let SABE_STATE = { slug: '', q: '', filter: 'pending', cardId: '', revealed: false };
 
 let QS = null;
 try { QS = JSON.parse(localStorage.getItem('vemserr1_questoes_v1')); } catch (e) {}
@@ -4569,6 +4617,7 @@ const SHOP_SPECIALS = [
 const allShopCatalog = () => [...SHOP_SPECIALS, ...SHOP_ITEMS];
 const findShopItem = id => allShopCatalog().find(x => x.id === id) || null;
 const shopBalance = () => Math.max(0, nC() * 10 - (SHOP.spent || 0));
+const fmtPlantao = n => `${n} ${n === 1 ? 'plantão' : 'plantões'}`;
 const isShopItemOwned = id => !!(SHOP.owned[id] || SHOP.missions[id]);
 
 function getSpecialMissionStatus(sp) {
@@ -4733,9 +4782,9 @@ function lojinhaView() {
         ? `<button type="button" class="shop-btn on" data-a="shop-unequip" data-slot="${it.slot}">✓ Equipado (Remover)</button>`
         : `<button type="button" class="shop-btn equip" data-a="shop-equip" data-id="${it.id}">Equipar no avatar</button>`;
     } else if (canBuy) {
-      actionHtml = `<button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar por ${it.price} pts</button>`;
+      actionHtml = `<button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar por ${fmtPlantao(it.price)}</button>`;
     } else {
-      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Faltam ${it.price - bal} pts</button>`;
+      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Faltam ${fmtPlantao(it.price - bal)}</button>`;
     }
     return `<article class="shop-card ${owned ? (eq ? 'equipped' : 'owned') : ''}">
       <div>
@@ -4743,7 +4792,7 @@ function lojinhaView() {
           <div class="shop-ico">${it.emoji}</div>
           <div class="shop-tags">
             <span class="shop-spec-tag">${E(it.spec)} · ${it.slot === 'head' ? 'Cabeça' : 'Mão'}</span>
-            <span class="shop-price">${owned ? '✓ Seu item' : '🪙 ' + it.price + ' pts'}</span>
+            <span class="shop-price">${owned ? '✓ Seu item' : '🏥 ' + fmtPlantao(it.price)}</span>
           </div>
         </div>
         <h3>${E(it.name)}</h3>
@@ -4769,8 +4818,8 @@ function lojinhaView() {
       <div class="lv-pill">${ICO.spark} Prévia ao vivo do seu avatar</div>
       <h2 style="margin:0;color:#fff;font-size:1.35rem;display:block">Vista seu futuro R1 com estilo</h2>
       <div class="shop-bal-row">
-        <span class="shop-bal-pill">🪙 Saldo: ${bal} pts</span>
-        <span style="font-size:.82rem;color:rgba(232,240,255,.85)">Gastar pontos na Lojinha <b>não reduz seu nível</b>!</span>
+        <span class="shop-bal-pill">🏥 Saldo: ${fmtPlantao(bal)}</span>
+        <span style="font-size:.82rem;color:rgba(232,240,255,.85)">Cada <b>1 ponto</b> gera <b>1 plantão</b> · Seus <b>${P} pontos</b> e seu nível nunca diminuem!</span>
       </div>
       <div class="shop-eq-pills">
         ${eqHand ? `<span class="shop-eq-pill">${eqHand.emoji} Mão: ${E(eqHand.name)} <button type="button" data-a="shop-unequip" data-slot="hand" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">✋ Mão: item padrão do nível</span>`}
@@ -4781,15 +4830,15 @@ function lojinhaView() {
 
   <div class="flt" style="margin-bottom:14px">
     <div class="seg">
-      ${[['all', 'Todos'], ['special', '✨ Especiais'], ['shop', '🪙 Com pontos'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
+      ${[['all', 'Todos'], ['special', '✨ Especiais'], ['shop', '🏥 Com plantões'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
     </div>
   </div>
 
   ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>Sem preço — exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
 
-  ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>Suba de nível para liberar itens mais raros</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
+  ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>Troque seus plantões por itens cada vez mais raros</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
 
-  ${SHOP_TAB === 'owned' && !spList.length && !pdList.length ? `<section class="card"><p class="empty">Você ainda não desbloqueou nenhum acessório. Siga @israel.gferreira para resgatar a <b>Caneta de Mounjaro</b> ou compre seu primeiro item com pontos!</p></section>` : ''}`;
+  ${SHOP_TAB === 'owned' && !spList.length && !pdList.length ? `<section class="card"><p class="empty">Você ainda não desbloqueou nenhum acessório. Siga @israel.gferreira para resgatar a <b>Caneta de Mounjaro</b> ou compre seu primeiro item com plantões!</p></section>` : ''}`;
 }
 
 function avatar(i) {
@@ -5160,6 +5209,14 @@ function questoesView(sub) {
       </div>
     </div>
 
+    <div class="sabe-cta">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.02rem;color:var(--ink)">⚡ Sabe ou não sabe? · Modo ENAMED</div>
+        <small style="color:var(--mut)">Perguntas e respostas curtas e diretas dos temas que mais caem para você dominar a matéria</small>
+      </div>
+      <a class="sabe-cta-btn" href="#sabe-ou-nao-sabe">⚡ Sabe ou não sabe?</a>
+    </div>
+
     <div class="flt">
       <input type="text" id="qgsq" value="${E(QF.gq)}" placeholder="Buscar matéria em todas as especialidades (ex.: HIV, Colangite, Asma)..." aria-label="Buscar matéria">
       ${gqRaw ? `<button class="btn g" data-a="qclear-gq">Limpar</button>` : ''}
@@ -5340,6 +5397,133 @@ function questoesView(sub) {
   </div>
 
   ${bodyHtml}`;
+}
+
+function sabeDeckFor(slug) {
+  if (slug === 'aleatorio') {
+    return SABE_BANK.flatMap(sp => sp.cards.map(c => ({ ...c, specName: sp.name })));
+  }
+  const sp = SABE_BANK.find(s => s.slug === slug);
+  return sp ? sp.cards.map(c => ({ ...c, specName: sp.name })) : [];
+}
+
+function sabePickCard(cards) {
+  const f = SABE_STATE.filter;
+  let pool = cards;
+  if (f === 'pending') pool = cards.filter(c => SABE_PROG[c.id] !== 'know');
+  else if (f === 'miss') pool = cards.filter(c => SABE_PROG[c.id] === 'miss');
+  if (!pool.length) return { pool, card: null };
+  const cur = pool.find(c => c.id === SABE_STATE.cardId);
+  return { pool, card: cur || pool[0] };
+}
+
+function sabeView(slug) {
+  if (!slug) {
+    const qRaw = SABE_STATE.q.trim();
+    const qNorm = qRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const allCards = SABE_BANK.flatMap(s => s.cards);
+    const totalKnow = allCards.filter(c => SABE_PROG[c.id] === 'know').length;
+    const totalMiss = allCards.filter(c => SABE_PROG[c.id] === 'miss').length;
+    const list = SABE_BANK.filter(sp => {
+      if (!qNorm) return true;
+      const n = sp.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      return n.includes(qNorm) || sp.cards.some(c => c.topic.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(qNorm));
+    });
+    return `<div class="bar2">
+      <div class="nv"><a href="#questoes">‹ Banco de Questões</a></div>
+      <div>
+        <h1>⚡ Sabe ou não sabe?</h1>
+        <small style="color:var(--mut)">Perguntas e respostas curtas e diretas · Foco total no ENAMED (${totalKnow}/${allCards.length} dominadas)</small>
+      </div>
+    </div>
+
+    <div class="sabe-cta">
+      <div>
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1rem;color:var(--ink)">🎲 Treino Geral ENAMED (${allCards.length} cards)</div>
+        <small style="color:var(--mut)">Misture todas as matérias · ${totalMiss ? totalMiss + ' marcadas como "Não sei" para revisar' : 'Domine os pontos-chave de prova'}</small>
+      </div>
+      <a class="sabe-cta-btn" href="#sabe-ou-nao-sabe-aleatorio">Treinar tudo ›</a>
+    </div>
+
+    <div class="flt">
+      <input type="text" id="sabeq" value="${E(SABE_STATE.q)}" placeholder="Filtrar matéria ou tema (ex.: Pré-eclâmpsia, Dengue, Asma)..." aria-label="Filtrar matéria">
+      ${qRaw ? `<button class="btn g" data-a="sabe-clear-q">Limpar</button>` : ''}
+    </div>
+
+    <section class="grid spec">${list.map((sp, idx) => {
+      const tot = sp.cards.length;
+      const know = sp.cards.filter(c => SABE_PROG[c.id] === 'know').length;
+      const miss = sp.cards.filter(c => SABE_PROG[c.id] === 'miss').length;
+      const p = pc(know, tot);
+      return `<a class="card" style="--h:${qHue(idx)}" href="#sabe-ou-nao-sabe-${sp.slug}">
+        <div class="r">
+          <span class="spec-title"><i class="spec-dot"></i>${E(sp.name)}</span>
+          <span class="spec-pct ${know === tot ? 'done' : ''}">${p}%</span>
+        </div>
+        <div class="bar"><i class="ok" style="width:${tot ? (know / tot) * 100 : 0}%"></i><i class="bad" style="width:${tot ? (miss / tot) * 100 : 0}%"></i></div>
+        <div class="spec-ft"><span><b>${know}</b>/${tot} dominadas${miss ? ` · ${miss} revisar` : ''}</span><span>Treinar ›</span></div>
+      </a>`;
+    }).join('')}</section>`;
+  }
+
+  if (SABE_STATE.slug !== slug) {
+    SABE_STATE.slug = slug;
+    SABE_STATE.cardId = '';
+    SABE_STATE.revealed = false;
+  }
+  const cards = sabeDeckFor(slug);
+  if (!cards.length) return sabeView('');
+  const title = slug === 'aleatorio' ? 'Treino Geral ENAMED' : (SABE_BANK.find(s => s.slug === slug)?.name || slug);
+  const knowCount = cards.filter(c => SABE_PROG[c.id] === 'know').length;
+  const missCount = cards.filter(c => SABE_PROG[c.id] === 'miss').length;
+  const { pool, card } = sabePickCard(cards);
+
+  return `<div class="bar2">
+    <div class="nv"><a href="#sabe-ou-nao-sabe">‹ Matérias</a></div>
+    <div>
+      <h1>⚡ ${E(title)}</h1>
+      <small style="color:var(--mut)">${knowCount}/${cards.length} dominadas${missCount ? ` · ${missCount} para revisar` : ''}</small>
+    </div>
+    <div style="margin-left:auto">
+      <button class="btn g" data-a="sabe-reset" data-slug="${E(slug)}">↺ Resetar</button>
+    </div>
+  </div>
+
+  <div class="flt" style="justify-content:space-between;align-items:center">
+    <div class="seg">
+      ${[['pending', '🎯 Pendentes (' + (cards.length - knowCount) + ')'], ['miss', '❌ Não sei (' + missCount + ')'], ['all', '📚 Todas (' + cards.length + ')']].map(([k, lbl]) => `<button type="button" class="${SABE_STATE.filter === k ? 'on' : ''}" data-a="sabe-filter" data-f="${k}">${lbl}</button>`).join('')}
+    </div>
+  </div>
+
+  ${card ? `<article class="sabe-card">
+    <div class="sabe-top-meta">
+      <span class="sabe-topic-pill">🎯 ENAMED · ${E(card.specName)} · ${E(card.topic)}</span>
+      <span style="font-size:.78rem;color:var(--mut);font-weight:700">Restam ${pool.length} no filtro</span>
+    </div>
+    <div class="bar" style="margin-bottom:16px"><i class="ok" style="width:${pc(knowCount, cards.length)}%"></i></div>
+    <div class="sabe-q">${E(card.q)}</div>
+    ${SABE_STATE.revealed ? `
+      <div class="sabe-a-box">
+        <div class="sabe-a-lbl">Resposta direta</div>
+        <div class="sabe-a-txt">${E(card.a)}</div>
+      </div>
+      ${card.tip ? `<div class="sabe-tip"><b>💡 Ponto de prova:</b> ${E(card.tip)}</div>` : ''}
+      <div class="sabe-actions">
+        <button type="button" class="sabe-btn miss" data-a="sabe-miss" data-id="${E(card.id)}">❌ Não sei (revisar)</button>
+        <button type="button" class="sabe-btn know" data-a="sabe-know" data-id="${E(card.id)}">✅ Sei! (dominado)</button>
+      </div>
+    ` : `
+      <button type="button" class="sabe-btn reveal" data-a="sabe-reveal">👁️ Ver resposta</button>
+    `}
+  </article>` : `<section class="sabe-card" style="text-align:center">
+    <div style="font-size:2.4rem;margin-bottom:8px">${SABE_STATE.filter === 'miss' ? '✨' : '🏆'}</div>
+    <h2 style="justify-content:center;margin-bottom:6px">${SABE_STATE.filter === 'miss' ? 'Nenhuma pendente em "Não sei"!' : 'Você dominou ' + E(title) + '!'}</h2>
+    <p style="color:var(--mut);text-align:center;margin-bottom:16px">${knowCount}/${cards.length} perguntas marcadas como dominadas.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="btn" data-a="sabe-filter" data-f="all">📚 Revisar todas</button>
+      <a class="btn g" href="#sabe-ou-nao-sabe">Escolher outra matéria</a>
+    </div>
+  </section>`}`;
 }
 
 function resumosListView() {
@@ -6448,6 +6632,8 @@ function render() {
   if (m || h == 'semana') { k = 'semana'; html = week(m ? +m[1] : CUR + 1); }
   else if (h.startsWith('especialidades')) { k = 'especialidades'; html = esp(h.slice(15)); }
   else if (h.startsWith('questoes')) { k = 'questoes'; html = questoesView(h.slice(9)); }
+  else if (h == 'sabe-ou-nao-sabe') { k = 'questoes'; html = sabeView(''); }
+  else if (h.startsWith('sabe-ou-nao-sabe-')) { k = 'questoes'; html = sabeView(h.slice(17)); }
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
   else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'guia-pratico') { k = 'guia-pratico'; html = guiaPraticoView(); }
@@ -7337,12 +7523,12 @@ document.addEventListener('click', e => {
     if (!it) return;
     if (isShopItemOwned(it.id)) { toast('Você já possui este acessório!'); return; }
     const bal = shopBalance();
-    if (bal < it.price) { toast(`Faltam ${it.price - bal} pontos para comprar ${it.name}.`); return; }
+    if (bal < it.price) { toast(`Faltam ${fmtPlantao(it.price - bal)} para comprar ${it.name}.`); return; }
     SHOP.owned[it.id] = true;
     SHOP.spent = (SHOP.spent || 0) + it.price;
     SHOP.equipped[it.slot] = it.id;
     saveShop();
-    toast(`${it.emoji} ${it.name} comprado e equipado no seu avatar!`);
+    toast(`${it.emoji} ${it.name} comprado por ${fmtPlantao(it.price)} e equipado no seu avatar!`);
     render();
     return;
   } else if (a == 'shop-equip') {
@@ -7645,6 +7831,43 @@ document.addEventListener('click', e => {
     render();
     const i = $('#qgsq');
     if (i) i.focus();
+    return;
+  } else if (a == 'sabe-clear-q') {
+    SABE_STATE.q = '';
+    render();
+    const i = $('#sabeq');
+    if (i) i.focus();
+    return;
+  } else if (a == 'sabe-filter') {
+    SABE_STATE.filter = d.f || 'pending';
+    SABE_STATE.cardId = '';
+    SABE_STATE.revealed = false;
+    render();
+    return;
+  } else if (a == 'sabe-reveal') {
+    SABE_STATE.revealed = true;
+    render();
+    return;
+  } else if (a == 'sabe-know' || a == 'sabe-miss') {
+    const cards = sabeDeckFor(SABE_STATE.slug);
+    const { pool } = sabePickCard(cards);
+    const curIdx = pool.findIndex(c => c.id === d.id);
+    const nextInPool = pool.find((c, i) => i > curIdx) || pool.find(c => c.id !== d.id);
+    SABE_PROG[d.id] = (a === 'sabe-know') ? 'know' : 'miss';
+    saveSabe();
+    SABE_STATE.cardId = nextInPool ? nextInPool.id : '';
+    SABE_STATE.revealed = false;
+    render();
+    return;
+  } else if (a == 'sabe-reset') {
+    const cards = sabeDeckFor(d.slug || SABE_STATE.slug);
+    cards.forEach(c => { delete SABE_PROG[c.id]; });
+    saveSabe();
+    SABE_STATE.filter = 'pending';
+    SABE_STATE.cardId = '';
+    SABE_STATE.revealed = false;
+    toast('Progresso da matéria reiniciado.');
+    render();
     return;
   } else if (a == 'gores') {
     go('resumo-' + d.slug);
@@ -7954,6 +8177,11 @@ document.addEventListener('input', e => {
     const i = $('#qgsq');
     i.focus();
     i.setSelectionRange(QF.gq.length, QF.gq.length);
+  } else if (e.target.id == 'sabeq') {
+    SABE_STATE.q = e.target.value;
+    render();
+    const i = $('#sabeq');
+    if (i) { i.focus(); i.setSelectionRange(SABE_STATE.q.length, SABE_STATE.q.length); }
   } else if (e.target.id == 'gpq') {
     GP_STATE.q = e.target.value;
     render();
@@ -8509,41 +8737,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
