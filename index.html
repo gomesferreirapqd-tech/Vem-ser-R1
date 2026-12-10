@@ -6158,7 +6158,7 @@ function ankiView() {
   const unlocked = isMonitoriaUnlocked();
   const ankiSvg = `<svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ankiStarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><path d="M32 6l7.2 15.6L56 24l-12.2 11.4 3.1 16.8L32 44.2 17.1 52.2l3.1-16.8L8 24l16.8-2.4z" fill="url(#ankiStarG)" stroke="#E0F2FE" stroke-width="3" stroke-linejoin="round"/></svg>`;
   const spId = '66HCK7YjI60QdK2eDFD8Ia';
-  const spEmbed = ['https://', 'open.spotify.com/embed/playlist/', spId, '?utm_source=generator&theme=0'].join('');
+  const spEmbed = ['https://', 'open.spotify.com/embed/playlist/', spId, '?utm_source=generator&theme=0&v=202612101938'].join('');
   const spLink = ['https://', 'open.spotify.com/playlist/', spId, '?si=4bda26485f3f4afc'].join('');
   const spotifySvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.33a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.936.936 0 1 1-.543-1.792c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.954 1.611z"/></svg>`;
   if (!ANKI_SHOW_COURSE) {
@@ -9400,6 +9400,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   }
 
   const commentInFlight = new Set();
+  const commentErrMsg = {};
   function findCommentNodes(qid) {
     const all = document.querySelectorAll('[data-qexp]');
     const res = [];
@@ -9413,7 +9414,8 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
       if (data && data !== '__err__' && data.t) {
         box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(data.ref || 'Protocolos MS / Sociedades Brasileiras')}</span></div><p>${E(data.t)}</p>`;
       } else if (data === '__err__') {
-        box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${E(qid)}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p>`;
+        const det = commentErrMsg[qid] ? ` <span style="opacity:.75;font-size:.82em">(${E(commentErrMsg[qid])})</span>` : '';
+        box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${E(qid)}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.${det}</p>`;
       }
     });
   }
@@ -9427,6 +9429,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     }
     if (commentInFlight.has(qid)) return;
     commentInFlight.add(qid);
+    delete commentErrMsg[qid];
     window.QEXP[qid] = '__loading__';
     try {
       // 1) Tenta primeiro o cache compartilhado no Firestore (grátis e instantâneo)
@@ -9466,10 +9469,14 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           answer: q.answer
         })
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      if (!resp.ok) {
+        let bodyTxt = '';
+        try { bodyTxt = (await resp.text()).slice(0, 120); } catch (e) {}
+        throw new Error('HTTP ' + resp.status + (bodyTxt ? ' · ' + bodyTxt : ''));
+      }
       const out = await resp.json();
       const outText = out && (out.t || out.comment || out.text || out.explanation || '');
-      if (!outText) throw new Error('Empty comment');
+      if (!outText) throw new Error('Resposta vazia do Worker');
       const entry = { t: String(outText).trim(), ref: String((out && (out.ref || out.reference)) || 'Protocolos MS / Sociedades Brasileiras').trim() };
       window.QEXP[qid] = entry;
       saveLocalComment(qid, entry);
@@ -9489,6 +9496,8 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
         } catch (e) {}
       }
     } catch (e) {
+      commentErrMsg[qid] = (e && e.message) ? String(e.message) : 'Erro de rede/CORS';
+      console.warn('[VSR_COMMENT]', qid, commentErrMsg[qid]);
       window.QEXP[qid] = '__err__';
       renderCommentNode(qid, '__err__');
     } finally {
