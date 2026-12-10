@@ -2,6 +2,17 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PQ0S8QEM5N');
+    window.addEventListener('hashchange', function() {
+      gtag('event', 'page_view', { page_path: location.pathname + location.hash });
+    });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,18 +23,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -4707,19 +4706,32 @@ let PLAN_SEL_DAY = tomorrowIso();
 let ENAMED_MODAL = null;
 const ST = [
   [0, 'Bebê Curioso', 'Acabou de nascer para a medicina e já quer saber de tudo.'],
-  [40, 'Pequeno Explorador', 'Engatinhando pelos primeiros temas.'],
-  [120, 'Calouro Aplicado', 'Pegou o jeito dos estudos.'],
-  [250, 'Acadêmico Focado', 'Já domina o ritmo da rotina.'],
-  [420, 'Interno Determinado', 'A prática começa a aparecer.'],
-  [650, 'Plantonista Afiado', 'Raciocínio clínico em alta.'],
-  [950, 'Residente em Formação', 'Conhecimento sólido em várias áreas.'],
-  [1300, 'Especialista Brilhante', 'Seu conhecimento já brilha em cada plantão.'],
-  [1700, 'Mestre Clínico', 'Poucos temas escapam de você.'],
-  [2000, 'Titã do Conhecimento', 'Uma força da natureza. A aprovação é questão de tempo.'],
-  [2500, 'Papa Residência', 'Ao invés de fazer a prova, é a prova que consulta ele para saber a resposta da pergunta.']
+  [100, 'Pequeno Explorador', 'Engatinhando pelos primeiros temas.'],
+  [280, 'Calouro Aplicado', 'Pegou o jeito dos estudos.'],
+  [550, 'Acadêmico Focado', 'Já domina o ritmo da rotina.'],
+  [950, 'Interno Determinado', 'A prática começa a aparecer.'],
+  [1500, 'Plantonista Afiado', 'Raciocínio clínico em alta.'],
+  [2200, 'Residente em Formação', 'Conhecimento sólido em várias áreas.'],
+  [3100, 'Especialista Brilhante', 'Seu conhecimento já brilha em cada plantão.'],
+  [4200, 'Mestre Clínico', 'Poucos temas escapam de você.'],
+  [5600, 'Terror dos Picaretas', 'Conhecimento tão vasto que desmascara toda picaretagem da medicina.'],
+  [7200, 'R1', 'Nome na lista! Aprovado na residência, o sonho virou realidade.'],
+  [9000, 'Papa da Residência', 'É a prova que consulta ele para saber o gabarito.']
 ];
 const stage = P => { let i = 0; ST.forEach((s, k) => { if (P >= s[0]) i = k; }); return i; };
 const nC = () => allT().filter(t => mk(t.id).c).length;
+const Q_ANS_MAP = (() => {
+  const m = {};
+  QBANK.forEach(s => (s.materias || []).forEach(mat => (mat.questions || []).forEach(q => { m[q.id] = q.answer; })));
+  return m;
+})();
+const nQOk = () => {
+  let ok = 0;
+  const ans = (QS && QS.answers) || {};
+  for (const k in ans) if (ans[k] && Q_ANS_MAP[k] && ans[k] === Q_ANS_MAP[k]) ok++;
+  return ok;
+};
+const totalPts = () => nC() * 10 + nQOk();
 const toast = m => {
   const t = $('#ts');
   if (!t) return;
@@ -4744,31 +4756,31 @@ const saveShop = () => { try { localStorage.setItem('vemserr1_shop_v1', JSON.str
 let SHOP_TAB = 'all';
 
 const SHOP_ITEMS = [
-  { id: 'orto_martelo', name: 'Martelo de Obra 5kg', spec: 'Ortopedia', slot: 'hand', price: 20, emoji: '🔨', desc: 'Se quebrou, parafusa; se não quebrou, engessa. Se tiver ECG no prontuário, chama a clínica.' },
-  { id: 'clinica_saleiro', name: 'Saleiro de Sódio 3%', spec: 'Clínica Médica', slot: 'hand', price: 30, emoji: '🧂', desc: 'Passou 4 horas na visita discutindo se o sódio caiu de 133 pra 132.' },
-  { id: 'cir_tesoura', name: 'Tesoura "Abre pra Ver"', spec: 'Cirurgia Geral', slot: 'hand', price: 40, emoji: '✂️', desc: 'Resolve tudo no centro cirúrgico e tem alergia comprovada a evoluir prontuário.' },
-  { id: 'anest_celular', name: 'Celular no Sudoku / Candy Crush', spec: 'Anestesiologia', slot: 'hand', price: 50, emoji: '📱', desc: 'Paciente intubado, monitor em sinusal e fase 4.820 do joguinho atrás do campo.' },
-  { id: 'ped_galao', name: 'Galão 5L de Soro Nasal', spec: 'Pediatria', slot: 'hand', price: 60, emoji: '💧', desc: 'Tosse? Soro. Febre? Soro. Otite? Soro fisiológico + dipirona + reza braba.' },
-  { id: 'radio_vampiro', name: 'Óculos Vampiro da Sala Escura', spec: 'Radiologia', slot: 'head', price: 70, emoji: '🦇', desc: 'Alergia grave à luz solar. Último contato com um paciente acordado: 2019.' },
-  { id: 'dermato_guardasol', name: 'Guarda-Sol UV + FPS 10.000', spec: 'Dermatologia', slot: 'hand', price: 85, emoji: '☂️', desc: 'Atravessou a rua sem protetor? O dermato já abriu processo ético no CRM.' },
-  { id: 'psiq_bola', name: 'Bola de Cristal "E Como Se Sente?"', spec: 'Psiquiatria', slot: 'hand', price: 100, emoji: '🔮', desc: 'Responde qualquer pergunta com outra pergunta olhando fundo na sua alma.' },
-  { id: 'clinica_prontuario', name: 'Prontuário de 18 Páginas', spec: 'Clínica Médica', slot: 'hand', price: 120, emoji: '📜', desc: '40 hipóteses diagnósticas, 3 citações do Harrison e nenhuma conduta fechada ainda.' },
-  { id: 'go_alarme', name: 'Bip "CORRE QUE TÁ COROANDO!"', spec: 'Obstetrícia', slot: 'hand', price: 140, emoji: '🚨', desc: 'Deitou 8 minutos no conforto médico e o bip já tocou em modo emergência.' },
-  { id: 'cir_oculos', name: 'Óculos de Ego Inflado', spec: 'Cirurgia Geral', slot: 'head', price: 160, emoji: '😎', desc: 'Entra no bloco de braços cruzados perguntando "quem foi o gênio que pediu esse parecer?"' },
-  { id: 'ped_dino', name: 'Touca de Dinossauro Suborno', spec: 'Pediatria', slot: 'head', price: 190, emoji: '🦖', desc: 'Único jeito de fazer a criança parar de berrar e deixar auscultar o pulmão.' },
-  { id: 'anest_travesseiro', name: 'Travesseiro de Pescoço VIP', spec: 'Anestesiologia', slot: 'head', price: 220, emoji: '🛏️', desc: 'Acessório oficial para "vigiar o capnógrafo" numa cirurgia de 8 horas.' },
-  { id: 'cir_coxinha', name: 'Coxinha Comida em 12 Segundos', spec: 'Cirurgia Geral', slot: 'hand', price: 260, emoji: '🍗', desc: 'Almoço gourmet engolido em pé entre uma apendicectomia e um trauma.' },
-  { id: 'radio_mic', name: 'Microfone "Correlacionar Clínica"', spec: 'Radiologia', slot: 'hand', price: 290, emoji: '🎙️', desc: 'Vem com 1 único botão que dita automático: "Sugiro correlação com a clínica".' },
-  { id: 'psiq_cha', name: 'Caneca de Camomila em Câmera Lenta', spec: 'Psiquiatria', slot: 'hand', price: 320, emoji: '🍵', desc: 'Enquanto o pronto-socorro pega fogo, o psiquiatra toma chá respirando em 4 tempos.' },
-  { id: 'orto_makita', name: 'Parafusadeira Makita 20V + Cimento', spec: 'Ortopedia', slot: 'hand', price: 360, emoji: '🔧', desc: 'Kit básico de centro cirúrgico da Ortopedia: furadeira sem fio e massa corrida.' },
-  { id: 'dermato_maleta', name: 'Maleta de Ácidos de R$ 2.500', spec: 'Dermatologia', slot: 'hand', price: 420, emoji: '🧴', desc: 'Receitou 14 séruns importados e 3 lasers pra uma espinha no queixo.' },
-  { id: 'dermato_chapeu', name: 'Chapéu UV Anti-Fóton', spec: 'Dermatologia', slot: 'head', price: 480, emoji: '👒', desc: 'Aprovado pra ir da garagem até a padaria sem tomar 1 segundo de sol.' },
-  { id: 'cardio_raquete', name: 'Raquete de Choque + Régua de ECG', spec: 'Cardiologia', slot: 'hand', price: 560, emoji: '⚡', desc: 'Paciente chegou com o dedo quebrado? Pede troponina e ECG antes de olhar.' },
-  { id: 'anest_nespresso', name: 'Nespresso Portátil de Bloco', spec: 'Anestesiologia', slot: 'hand', price: 650, emoji: '☕', desc: 'Se o cirurgião reclamar do relaxamento, o anestesista só tira mais um espresso.' },
-  { id: 'uti_nora', name: 'Bomba de Noradrenalina de Bolso', spec: 'Medicina Intensiva', slot: 'hand', price: 760, emoji: '🧪', desc: 'PAM de 64? Liga a nora, pede uma gaso e avisa o nefro que o rim já chorou.' },
-  { id: 'orto_halter', name: 'Halter de 40kg no Plantão', spec: 'Ortopedia R3', slot: 'hand', price: 920, emoji: '💪', desc: 'Antes de reduzir a luxação de ombro, tem que bater a meta de bíceps no conforto.' },
-  { id: 'neuro_lupa', name: 'Lupa de Reflexo de Babinski', spec: 'Neurologia', slot: 'hand', price: 1150, emoji: '🔍', desc: 'Passou 40 minutos testando nervo craniano pra fechar uma doença sem tratamento.' },
-  { id: 'oftalmo_leque', name: 'Leque de Notas do Particular', spec: 'Oftalmologia', slot: 'hand', price: 1500, emoji: '💵', desc: 'Plantão de madrugada? Não escuta essa palavra desde o R1 de Oftalmo.' }
+  { id: 'orto_martelo', name: 'Martelo de Obra 5kg', spec: 'Ortopedia', slot: 'hand', price: 50, emoji: '🔨', desc: 'Se quebrou, parafusa; se não quebrou, engessa. Se tiver ECG no prontuário, chama a clínica.' },
+  { id: 'clinica_saleiro', name: 'Saleiro de Sódio 3%', spec: 'Clínica Médica', slot: 'hand', price: 75, emoji: '🧂', desc: 'Passou 4 horas na visita discutindo se o sódio caiu de 133 pra 132.' },
+  { id: 'cir_tesoura', name: 'Tesoura "Abre pra Ver"', spec: 'Cirurgia Geral', slot: 'hand', price: 100, emoji: '✂️', desc: 'Resolve tudo no centro cirúrgico e tem alergia comprovada a evoluir prontuário.' },
+  { id: 'anest_celular', name: 'Celular no Sudoku / Candy Crush', spec: 'Anestesiologia', slot: 'hand', price: 125, emoji: '📱', desc: 'Paciente intubado, monitor em sinusal e fase 4.820 do joguinho atrás do campo.' },
+  { id: 'ped_galao', name: 'Galão 5L de Soro Nasal', spec: 'Pediatria', slot: 'hand', price: 150, emoji: '💧', desc: 'Tosse? Soro. Febre? Soro. Otite? Soro fisiológico + dipirona + reza braba.' },
+  { id: 'radio_vampiro', name: 'Óculos Vampiro da Sala Escura', spec: 'Radiologia', slot: 'head', price: 180, emoji: '🦇', desc: 'Alergia grave à luz solar. Último contato com um paciente acordado: 2019.' },
+  { id: 'dermato_guardasol', name: 'Guarda-Sol UV + FPS 10.000', spec: 'Dermatologia', slot: 'hand', price: 220, emoji: '☂️', desc: 'Atravessou a rua sem protetor? O dermato já abriu processo ético no CRM.' },
+  { id: 'psiq_bola', name: 'Bola de Cristal "E Como Se Sente?"', spec: 'Psiquiatria', slot: 'hand', price: 260, emoji: '🔮', desc: 'Responde qualquer pergunta com outra pergunta olhando fundo na sua alma.' },
+  { id: 'clinica_prontuario', name: 'Prontuário de 18 Páginas', spec: 'Clínica Médica', slot: 'hand', price: 320, emoji: '📜', desc: '40 hipóteses diagnósticas, 3 citações do Harrison e nenhuma conduta fechada ainda.' },
+  { id: 'go_alarme', name: 'Bip "CORRE QUE TÁ COROANDO!"', spec: 'Obstetrícia', slot: 'hand', price: 380, emoji: '🚨', desc: 'Deitou 8 minutos no conforto médico e o bip já tocou em modo emergência.' },
+  { id: 'cir_oculos', name: 'Óculos de Ego Inflado', spec: 'Cirurgia Geral', slot: 'head', price: 440, emoji: '😎', desc: 'Entra no bloco de braços cruzados perguntando "quem foi o gênio que pediu esse parecer?"' },
+  { id: 'ped_dino', name: 'Touca de Dinossauro Suborno', spec: 'Pediatria', slot: 'head', price: 520, emoji: '🦖', desc: 'Único jeito de fazer a criança parar de berrar e deixar auscultar o pulmão.' },
+  { id: 'anest_travesseiro', name: 'Travesseiro de Pescoço VIP', spec: 'Anestesiologia', slot: 'head', price: 600, emoji: '🛏️', desc: 'Acessório oficial para "vigiar o capnógrafo" numa cirurgia de 8 horas.' },
+  { id: 'cir_coxinha', name: 'Coxinha Comida em 12 Segundos', spec: 'Cirurgia Geral', slot: 'hand', price: 700, emoji: '🍗', desc: 'Almoço gourmet engolido em pé entre uma apendicectomia e um trauma.' },
+  { id: 'radio_mic', name: 'Microfone "Correlacionar Clínica"', spec: 'Radiologia', slot: 'hand', price: 800, emoji: '🎙️', desc: 'Vem com 1 único botão que dita automático: "Sugiro correlação com a clínica".' },
+  { id: 'psiq_cha', name: 'Caneca de Camomila em Câmera Lenta', spec: 'Psiquiatria', slot: 'hand', price: 900, emoji: '🍵', desc: 'Enquanto o pronto-socorro pega fogo, o psiquiatra toma chá respirando em 4 tempos.' },
+  { id: 'orto_makita', name: 'Parafusadeira Makita 20V + Cimento', spec: 'Ortopedia', slot: 'hand', price: 1000, emoji: '🔧', desc: 'Kit básico de centro cirúrgico da Ortopedia: furadeira sem fio e massa corrida.' },
+  { id: 'dermato_maleta', name: 'Maleta de Ácidos de R$ 2.500', spec: 'Dermatologia', slot: 'hand', price: 1150, emoji: '🧴', desc: 'Receitou 14 séruns importados e 3 lasers pra uma espinha no queixo.' },
+  { id: 'dermato_chapeu', name: 'Chapéu UV Anti-Fóton', spec: 'Dermatologia', slot: 'head', price: 1300, emoji: '👒', desc: 'Aprovado pra ir da garagem até a padaria sem tomar 1 segundo de sol.' },
+  { id: 'cardio_raquete', name: 'Raquete de Choque + Régua de ECG', spec: 'Cardiologia', slot: 'hand', price: 1500, emoji: '⚡', desc: 'Paciente chegou com o dedo quebrado? Pede troponina e ECG antes de olhar.' },
+  { id: 'anest_nespresso', name: 'Nespresso Portátil de Bloco', spec: 'Anestesiologia', slot: 'hand', price: 1750, emoji: '☕', desc: 'Se o cirurgião reclamar do relaxamento, o anestesista só tira mais um espresso.' },
+  { id: 'uti_nora', name: 'Bomba de Noradrenalina de Bolso', spec: 'Medicina Intensiva', slot: 'hand', price: 2000, emoji: '🧪', desc: 'PAM de 64? Liga a nora, pede uma gaso e avisa o nefro que o rim já chorou.' },
+  { id: 'orto_halter', name: 'Halter de 40kg no Plantão', spec: 'Ortopedia R3', slot: 'hand', price: 2400, emoji: '💪', desc: 'Antes de reduzir a luxação de ombro, tem que bater a meta de bíceps no conforto.' },
+  { id: 'neuro_lupa', name: 'Lupa de Reflexo de Babinski', spec: 'Neurologia', slot: 'hand', price: 2900, emoji: '🔍', desc: 'Passou 40 minutos testando nervo craniano pra fechar uma doença sem tratamento.' },
+  { id: 'oftalmo_leque', name: 'Leque de Notas do Particular', spec: 'Oftalmologia', slot: 'hand', price: 3500, emoji: '💵', desc: 'Plantão de madrugada? Não escuta essa palavra desde o R1 de Oftalmo.' }
 ];
 
 const SHOP_SPECIALS = [
@@ -4784,7 +4796,7 @@ const SHOP_SPECIALS = [
 
 const allShopCatalog = () => [...SHOP_SPECIALS, ...SHOP_ITEMS];
 const findShopItem = id => allShopCatalog().find(x => x.id === id) || null;
-const shopBalance = () => Math.max(0, nC() * 10 - (SHOP.spent || 0));
+const shopBalance = () => Math.max(0, totalPts() - (SHOP.spent || 0));
 const fmtPlantao = n => `${n} ${n === 1 ? 'plantão' : 'plantões'}`;
 const isShopItemOwned = id => !!(SHOP.owned[id] || SHOP.missions[id]);
 
@@ -4807,7 +4819,7 @@ function getSpecialMissionStatus(sp) {
     return { done: p >= sp.target, claimed: false, prog: `${Math.min(p, sp.target)}% / ${sp.target}% do edital` };
   }
   if (sp.type === 'level') {
-    const lv = stage(nC() * 10) + 1;
+    const lv = stage(totalPts()) + 1;
     return { done: lv >= sp.target, claimed: false, prog: `Nível ${Math.min(lv, sp.target)} / ${sp.target}` };
   }
   if (sp.type === 'legend') {
@@ -4899,7 +4911,7 @@ function renderShopAccessory(id, slot, p) {
 }
 
 function lojinhaView() {
-  const P = nC() * 10, si = stage(P), bal = shopBalance();
+  const P = totalPts(), si = stage(P), bal = shopBalance();
   const eqHand = findShopItem(SHOP.equipped.hand);
   const eqHead = findShopItem(SHOP.equipped.head);
 
@@ -5011,19 +5023,19 @@ function lojinhaView() {
 
 function avatar(i) {
   const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
-  const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, gold = i == 9, papa = i == 10, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
-  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#F2C14E', '#FFFFFF'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#B8862B', '#B91C1C'][i];
+  const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, terror = i == 9, r1 = i == 10, papa = i == 11, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
+  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#0F172A', '#F8FAFC', '#FFFFFF'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#065F46', '#1D4ED8', '#B91C1C'][i];
   const star = (x, y, c) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="${c}"/>`;
   let d = '', ch = '';
-  if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + g * 4 + (papa ? 6 : 0)}" fill="url(#au)"/>`;
-  if (gold || papa) for (let k = 0; k < (papa ? 16 : 12); k++) d += `<path d="M100 125 L${100 + Math.cos(k * Math.PI / (papa ? 8 : 6)) * 98} ${125 + Math.sin(k * Math.PI / (papa ? 8 : 6)) * 98}" stroke="${papa && k % 2 ? '#FEF3C7' : '#F5B642'}" stroke-opacity="${papa ? '.34' : '.3'}" stroke-width="${papa ? '6' : '8'}"/>`;
+  if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + g * 4 + (papa ? 6 : r1 ? 5 : terror ? 4 : 0)}" fill="url(#au)"/>`;
+  if (terror || r1 || papa) for (let k = 0; k < (papa ? 16 : 12); k++) d += `<path d="M100 125 L${100 + Math.cos(k * Math.PI / (papa ? 8 : 6)) * 98} ${125 + Math.sin(k * Math.PI / (papa ? 8 : 6)) * 98}" stroke="${terror ? (k % 2 ? '#34D399' : '#38BDF8') : r1 ? (k % 2 ? '#60A5FA' : '#F5B642') : papa && k % 2 ? '#FEF3C7' : '#F5B642'}" stroke-opacity="${papa ? '.34' : '.28'}" stroke-width="${papa ? '6' : '7'}"/>`;
   d += `<ellipse cx="100" cy="${G + 2}" rx="${32 + g * 3.5}" ry="6" fill="rgba(0,0,0,.35)"/>`;
   if (avStyle === 'f' && i >= 1) {
     ch += `<path d="M${X - r * 1.1} ${cy - r * 0.25} C${X - r * 1.32} ${cy + r * 0.75} ${X - r * 1.24} ${top + th * 0.55} ${X - r * 0.85} ${top + th * 0.62} L${X + r * 0.85} ${top + th * 0.62} C${X + r * 1.24} ${top + th * 0.55} ${X + r * 1.32} ${cy + r * 0.75} ${X + r * 1.1} ${cy - r * 0.25} Z" fill="${hair}"/>`;
   }
-  if (i >= 8) ch += `<path d="M${L - 4} ${top + 6} Q100 ${top - 8} ${R + 4} ${top + 6} L${R + 28} ${G - 2} Q100 ${G + 10} ${L - 28} ${G - 2}Z" fill="${papa ? '#B91C1C' : gold ? '#C8372D' : '#4E32B0'}" stroke="${lin}"/>` + ((gold || papa) ? `<path d="M${L - 28} ${G - 2} Q100 ${G + 10} ${R + 28} ${G - 2}" stroke="#F5B642" stroke-width="4.5" fill="none"/>` : '');
+  if (i >= 8) ch += `<path d="M${L - 4} ${top + 6} Q100 ${top - 8} ${R + 4} ${top + 6} L${R + 28} ${G - 2} Q100 ${G + 10} ${L - 28} ${G - 2}Z" fill="${papa ? '#B91C1C' : r1 ? '#1D4ED8' : terror ? '#064E3B' : '#4E32B0'}" stroke="${lin}"/>` + ((terror || r1 || papa) ? `<path d="M${L - 28} ${G - 2} Q100 ${G + 10} ${R + 28} ${G - 2}" stroke="${terror ? '#34D399' : '#F5B642'}" stroke-width="4.5" fill="none"/>` : '');
   const lw = tw * 0.36;
-  [X - lw * 0.62, X + lw * 0.62].forEach(x => { ch += `<rect x="${x - lw / 2}" y="${hip - 4}" width="${lw}" height="${ll + 4}" rx="${lw / 2.4}" fill="${i < 2 ? sk : i == 3 ? '#B79B6B' : papa ? '#FFFFFF' : P}" stroke="${lin}"/><ellipse cx="${x}" cy="${G - 3}" rx="${lw * 0.68}" ry="5.5" fill="${i < 2 ? '#fff' : i < 4 ? '#E8E8EE' : papa ? '#B91C1C' : gold ? '#B8862B' : '#1B2236'}" stroke="${lin}"/>`; });
+  [X - lw * 0.62, X + lw * 0.62].forEach(x => { ch += `<rect x="${x - lw / 2}" y="${hip - 4}" width="${lw}" height="${ll + 4}" rx="${lw / 2.4}" fill="${i < 2 ? sk : i == 3 ? '#B79B6B' : papa ? '#FFFFFF' : P}" stroke="${lin}"/><ellipse cx="${x}" cy="${G - 3}" rx="${lw * 0.68}" ry="5.5" fill="${i < 2 ? '#fff' : i < 4 ? '#E8E8EE' : papa ? '#B91C1C' : r1 ? '#F5B642' : terror ? '#10B981' : '#1B2236'}" stroke="${lin}"/>`; });
   const sl = i == 3 ? '#2B3A67' : C, aw = 13 + g * 0.8;
   ch += `<line x1="${L + 5}" y1="${top + 14}" x2="${L - 9}" y2="${top + th * 0.72}" stroke="${sl}" stroke-width="${aw}" stroke-linecap="round"/><line x1="${R - 5}" y1="${top + 14}" x2="${R + 9}" y2="${top + th * 0.72}" stroke="${sl}" stroke-width="${aw}" stroke-linecap="round"/>`;
   ch += `<rect x="${L}" y="${top}" width="${tw}" height="${th + 6}" rx="${14 + g}" fill="${C}" stroke="${lin}" stroke-width="1.5"/>`;
@@ -5038,7 +5050,8 @@ function avatar(i) {
   if (i >= 6 && i <= 7) ch += `<rect x="${R - 22}" y="${top + 14}" width="17" height="11" rx="2.5" fill="#1479F0"/><text x="${R - 13.5}" y="${top + 22.5}" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (i >= 4 && i <= 7) ch += `<path d="M${X - 13} ${top + 1} Q${X - 20} ${top + 30} ${X} ${top + 36} Q${X + 20} ${top + 30} ${X + 13} ${top + 1}" stroke="#5B6B85" stroke-width="3.5" fill="none"/><circle cx="${X}" cy="${top + 37}" r="5" fill="#C9D6EA" stroke="${lin}"/>`;
   if (i == 8) ch += `<rect x="${X - 5}" y="${top + 2}" width="10" height="${th + 2}" fill="#F2C14E"/>` + star(X, top + 30, '#fff');
-  if (gold) ch += `<path d="M${L + 6} ${top + 6} L${X} ${top + 22} L${R - 6} ${top + 6}" stroke="#8A5F12" stroke-width="3" fill="none"/><path d="M${L + 4} ${top + 36} Q${X} ${top + 44} ${R - 4} ${top + 36}" stroke="#8A5F12" stroke-width="3" fill="none"/><circle cx="${X}" cy="${top + 28}" r="7" fill="#3B9BFF" stroke="#fff" stroke-width="2"/><circle cx="${L - 1}" cy="${top + 8}" r="11" fill="#F7D774" stroke="#8A5F12" stroke-width="2"/><circle cx="${R + 1}" cy="${top + 8}" r="11" fill="#F7D774" stroke="#8A5F12" stroke-width="2"/>`;
+  if (terror) ch += `<path d="M${L + 5} ${top + 3} L${X} ${top + 24} L${R - 5} ${top + 3}" stroke="#34D399" stroke-width="3.2" fill="none"/><path d="M${X - 14} ${top + 18} L${X} ${top + 13} L${X + 14} ${top + 18} L${X + 12} ${top + 35} Q${X} ${top + 45} ${X - 12} ${top + 35} Z" fill="#10B981" stroke="#ECFDF5" stroke-width="1.6"/><text x="${X}" y="${top + 32}" font-size="8.2" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">MBE</text><rect x="${L + 3}" y="${top + 45}" width="${tw - 6}" height="5.5" rx="2.5" fill="#34D399"/>`;
+  if (r1) ch += `<path d="M${X - 14} ${top + 1} L${X} ${top + 34} L${X + 14} ${top + 1} Z" fill="#1D4ED8"/><path d="M${X - 14} ${top + 1} L${X - 3} ${top + 36} M${X + 14} ${top + 1} L${X + 3} ${top + 36}" stroke="#F5B642" stroke-width="3" fill="none"/><rect x="${R - 25}" y="${top + 14}" width="21" height="13" rx="3.5" fill="#1D4ED8" stroke="#F5B642" stroke-width="1.5"/><text x="${R - 14.5}" y="${top + 23.5}" font-size="8.5" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text><path d="M${X - 13} ${top + 2} Q${X - 19} ${top + 29} ${X} ${top + 36} Q${X + 19} ${top + 29} ${X + 13} ${top + 2}" stroke="#F5B642" stroke-width="3.5" fill="none"/><circle cx="${X}" cy="${top + 37}" r="5.5" fill="#FEF08A" stroke="#B45309" stroke-width="1.6"/>`;
   if (papa) ch += `<path d="M${L - 2} ${top + 2} Q${X} ${top + 26} ${R + 2} ${top + 2} L${R + 4} ${top + 22} Q${X} ${top + 34} ${L - 4} ${top + 22} Z" fill="#B91C1C" stroke="#F5B642" stroke-width="1.8"/><rect x="${X - 14}" y="${top + 18}" width="9" height="${th - 10}" rx="2" fill="#B91C1C" stroke="#F5B642" stroke-width="1.4"/><rect x="${X + 5}" y="${top + 18}" width="9" height="${th - 10}" rx="2" fill="#B91C1C" stroke="#F5B642" stroke-width="1.4"/><rect x="${L + 2}" y="${top + 38}" width="${tw - 4}" height="7" rx="3" fill="#F5B642" stroke="#8A5F12" stroke-width="1.2"/><path d="M${X - 11} ${top + 3} Q${X - 16} ${top + 24} ${X} ${top + 29} Q${X + 16} ${top + 24} ${X + 11} ${top + 3}" stroke="#F5B642" stroke-width="3" fill="none"/><circle cx="${X}" cy="${top + 30}" r="5.5" fill="#FEF08A" stroke="#8A5F12" stroke-width="1.4"/><path d="M${X} ${top + 27} v6 M${X - 3} ${top + 30} h6" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"/>`;
   const hx = R + 9, hy = top + th * 0.72;
   const ex = r * 0.38, ey = cy + 3;
@@ -5053,7 +5066,8 @@ function avatar(i) {
     `<rect x="${hx - 9}" y="${hy - 26}" width="26" height="34" rx="4" fill="#1B2236" stroke="#9FB3D1" stroke-width="1.5"/><rect x="${hx - 6}" y="${hy - 22}" width="20" height="26" rx="2" fill="#3B9BFF"/><path d="M${hx + 4} ${hy - 14} v10 M${hx - 1} ${hy - 9} h10" stroke="#fff" stroke-width="3"/>`,
     `<circle cx="${hx + 6}" cy="${hy - 18}" r="9" fill="#9BD1FF" opacity=".85"/>`,
     `<rect x="${hx - 4}" y="${hy - 26}" width="24" height="18" rx="3" fill="#F5B642" stroke="${lin}" transform="rotate(-12 ${hx} ${hy})"/><circle cx="${hx + 8}" cy="${hy - 32}" r="8" fill="#C4B2FF" opacity=".9"/>`,
-    `<circle cx="${hx + 6}" cy="${hy - 22}" r="14" fill="url(#orb)"/>`,
+    `<line x1="${hx}" y1="${hy + 2}" x2="${hx + 6}" y2="${hy - 16}" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/><circle cx="${hx + 10}" cy="${hy - 29}" r="14" fill="rgba(52,211,153,0.22)" stroke="#10B981" stroke-width="3.4"/><circle cx="${hx + 10}" cy="${hy - 29}" r="9" fill="none" stroke="#EF4444" stroke-width="2.2"/><line x1="${hx + 4}" y1="${hy - 35}" x2="${hx + 16}" y2="${hy - 23}" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><text x="${hx + 10}" y="${hy - 26.5}" font-size="5.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">FAKE</text>`,
+    `<g transform="translate(${hx + 4} ${hy - 24}) rotate(-8)"><rect x="-10" y="-16" width="24" height="30" rx="3.5" fill="#FFFFFF" stroke="#F5B642" stroke-width="2"/><rect x="-6" y="-11" width="16" height="7" rx="2" fill="#1D4ED8"/><text x="2" y="-5.5" font-size="6.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text><path d="M-5 2 h14 M-5 7 h10" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="4.5" fill="#F5B642" stroke="#B45309" stroke-width="1.2"/></g>`,
     `<line x1="${hx + 3}" y1="${hy + 22}" x2="${hx + 3}" y2="${hy - 46}" stroke="#F5B642" stroke-width="4" stroke-linecap="round"/><circle cx="${hx + 3}" cy="${hy - 50}" r="8.5" fill="#FEF08A" stroke="#B45309" stroke-width="2"/><path d="M${hx + 3} ${hy - 55} v10 M${hx - 2} ${hy - 50} h10" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${hx + 12} ${hy - 26}) rotate(6)"><rect x="-9" y="-13" width="20" height="25" rx="3" fill="#FFFFFF" stroke="#F5B642" stroke-width="1.6"/><path d="M-5 -6 l2 2 l4 -4 M-5 1 l2 2 l4 -4 M-5 8 l2 2 l4 -4" stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6 h5 M3 1 h5 M3 8 h5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/></g>`
   ][i];
   const eqHandSvg = (SHOP && SHOP.equipped && SHOP.equipped.hand) ? renderShopAccessory(SHOP.equipped.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
@@ -5069,14 +5083,15 @@ function avatar(i) {
   } else {
     ch += `<path d="M${X - r} ${cy - 2} C${X - r * 1.05} ${cy - r * 1.3} ${X + r * 1.05} ${cy - r * 1.3} ${X + r} ${cy - 2} C${X + r * 0.7} ${cy - r * 0.5} ${X - r * 0.1} ${cy - r * 0.8} ${X - r} ${cy - 2}Z" fill="${hair}"/>`;
   }
-  if (gold || papa) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/>`;
+  if (r1 || papa) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(255,225,120,.55)"/>`;
+  if (terror) ch += `<ellipse cx="${X - ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(52,211,153,.42)"/><ellipse cx="${X + ex}" cy="${ey}" rx="${r * 0.26}" ry="${r * 0.3}" fill="rgba(52,211,153,.42)"/>`;
   [-1, 1].forEach(s => {
     ch += `<ellipse cx="${X + s * ex}" cy="${ey}" rx="${r * 0.13}" ry="${r * 0.17}" fill="#1B2236"/><circle cx="${X + s * ex + r * 0.04}" cy="${ey - r * 0.06}" r="${r * 0.05}" fill="#fff"/><ellipse cx="${X + s * r * 0.64}" cy="${cy + r * 0.33}" rx="${r * 0.13}" ry="${r * 0.08}" fill="#F7A6A6" opacity=".65"/>`;
     if (avStyle === 'f') ch += `<path d="M${X + s * (ex + r * 0.1)} ${ey - r * 0.08} L${X + s * (ex + r * 0.21)} ${ey - r * 0.16}" stroke="#1B2236" stroke-width="1.8" stroke-linecap="round"/>`;
     if (i >= 2) ch += `<path d="M${X + s * ex - r * 0.15} ${ey - r * 0.26} L${X + s * ex + r * 0.15} ${ey - r * 0.3}" stroke="${hair}" stroke-width="2.4" stroke-linecap="round"/>`;
   });
   ch += `<path d="M${X - 1.5} ${cy + r * 0.12} q1.5 3 3 0" stroke="rgba(120,60,40,.5)" stroke-width="1.6" fill="none"/>`;
-  ch += i < 2 ? `<path d="M${X - r * 0.22} ${cy + r * 0.42} Q${X} ${cy + r * 0.62} ${X + r * 0.22} ${cy + r * 0.42}" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : (gold || papa) ? `<path d="M${X - r * 0.28} ${cy + r * 0.44} Q${X + r * 0.05} ${cy + r * 0.62} ${X + r * 0.3} ${cy + r * 0.36}" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<path d="M${X - r * 0.3} ${cy + r * 0.38} Q${X} ${cy + r * 0.74} ${X + r * 0.3} ${cy + r * 0.38}Z" fill="#8A2F36" stroke="#7a3b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M${X - r * 0.2} ${cy + r * 0.42} Q${X} ${cy + r * 0.5} ${X + r * 0.2} ${cy + r * 0.42}" stroke="#fff" stroke-width="2.4" fill="none"/>`;
+  ch += i < 2 ? `<path d="M${X - r * 0.22} ${cy + r * 0.42} Q${X} ${cy + r * 0.62} ${X + r * 0.22} ${cy + r * 0.42}" stroke="#7a3b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : (terror || r1 || papa) ? `<path d="M${X - r * 0.28} ${cy + r * 0.44} Q${X + r * 0.05} ${cy + r * 0.62} ${X + r * 0.3} ${cy + r * 0.36}" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>` : `<path d="M${X - r * 0.3} ${cy + r * 0.38} Q${X} ${cy + r * 0.74} ${X + r * 0.3} ${cy + r * 0.38}Z" fill="#8A2F36" stroke="#7a3b2e" stroke-width="1.6" stroke-linejoin="round"/><path d="M${X - r * 0.2} ${cy + r * 0.42} Q${X} ${cy + r * 0.5} ${X + r * 0.2} ${cy + r * 0.42}" stroke="#fff" stroke-width="2.4" fill="none"/>`;
   if (i == 0) ch += `<circle cx="${X}" cy="${cy + r * 0.5}" r="5" fill="#FFD166" stroke="#E0A800" stroke-width="1.6"/><circle cx="${X}" cy="${cy + r * 0.5 + 8}" r="3" fill="none" stroke="#E0A800" stroke-width="1.6"/>`;
   if (i == 2 || i == 4 || i == 7) ch += `<circle cx="${X - ex}" cy="${ey}" r="${r * 0.24}" fill="rgba(180,220,255,.18)" stroke="#1E2B45" stroke-width="2.2"/><circle cx="${X + ex}" cy="${ey}" r="${r * 0.24}" fill="rgba(180,220,255,.18)" stroke="#1E2B45" stroke-width="2.2"/><path d="M${X - ex + r * 0.24} ${ey} L${X + ex - r * 0.24} ${ey}" stroke="#1E2B45" stroke-width="2.2"/>`;
   if (i == 3 || i == 8) {
@@ -5085,16 +5100,17 @@ function avatar(i) {
   }
   if (i == 4) ch += `<path d="M${X - r * 1.02} ${cy - r * 0.2} C${X - r} ${cy - r * 1.35} ${X + r} ${cy - r * 1.35} ${X + r * 1.02} ${cy - r * 0.2} C${X + r * 0.6} ${cy - r * 0.6} ${X - r * 0.6} ${cy - r * 0.6} ${X - r * 1.02} ${cy - r * 0.2}Z" fill="#19A7A0" stroke="${lin}"/>`;
   if (i == 5) ch += `<path d="M${X - r * 0.62} ${cy - r * 0.58} Q${X} ${cy - r * 0.9} ${X + r * 0.62} ${cy - r * 0.58}" stroke="#9FB3D1" stroke-width="3.2" fill="none"/><circle cx="${X}" cy="${cy - r * 0.66}" r="${r * 0.15}" fill="#EAF3FF" stroke="${lin}"/>`;
-  if (gold) ch += [...Array(7).keys()].map(k => { const a = Math.PI * (1.12 + k * 0.13), x = X + Math.cos(a) * r * 1.04, y = cy + Math.sin(a) * r * 1.04; return `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#F5B642" stroke="#8A5F12" transform="rotate(${a * 180 / Math.PI + 90} ${x} ${y})"/>`; }).join('') + `<circle cx="${X}" cy="${cy - r * 1.08}" r="5" fill="#3B9BFF" stroke="#fff" stroke-width="1.5"/>`;
+  if (terror) ch += `<rect x="${X - ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="4" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/><rect x="${X + ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="4" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/><line x1="${X - ex + r * 0.28}" y1="${ey - 2}" x2="${X + ex - r * 0.28}" y2="${ey - 2}" stroke="#34D399" stroke-width="2.4"/><path d="M${X - r * 0.98} ${cy - r * 0.56} Q${X} ${cy - r * 0.88} ${X + r * 0.98} ${cy - r * 0.56}" stroke="#10B981" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="${X}" cy="${cy - r * 0.72}" r="5.5" fill="#38BDF8" stroke="#ECFDF5" stroke-width="1.6"/>`;
+  if (r1) ch += `<path d="M${X - r * 1.02} ${cy - r * 0.22} C${X - r} ${cy - r * 1.32} ${X + r} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 0.22} C${X + r * 0.58} ${cy - r * 0.58} ${X - r * 0.58} ${cy - r * 0.58} ${X - r * 1.02} ${cy - r * 0.22} Z" fill="#1D4ED8" stroke="#F5B642" stroke-width="2"/><text x="${X}" y="${cy - r * 0.72}" font-size="9.5" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (papa) ch += `<path d="M${X - r * 0.94} ${cy - r * 0.52} L${X - r * 0.78} ${cy - r * 1.56} Q${X} ${cy - r * 2.15} ${X + r * 0.78} ${cy - r * 1.56} L${X + r * 0.94} ${cy - r * 0.52} Q${X} ${cy - r * 0.34} ${X - r * 0.94} ${cy - r * 0.52} Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><path d="M${X - r * 0.92} ${cy - r * 0.56} Q${X} ${cy - r * 0.38} ${X + r * 0.92} ${cy - r * 0.56}" stroke="#F5B642" stroke-width="5.5" fill="none"/><path d="M${X} ${cy - r * 1.88} v${r * 1.3}" stroke="#F5B642" stroke-width="3.2"/><path d="M${X - r * 0.36} ${cy - r * 1.36} h${r * 0.72}" stroke="#F5B642" stroke-width="3.2" stroke-linecap="round"/><circle cx="${X}" cy="${cy - r * 1.36}" r="4.5" fill="#B91C1C" stroke="#FEF08A" stroke-width="1.4"/><text x="${X}" y="${cy - r * 0.8}" font-size="8.5" font-weight="900" fill="#1D4ED8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (SHOP && SHOP.equipped && SHOP.equipped.head) ch += renderShopAccessory(SHOP.equipped.head, 'head', { hx, hy, X, cy, r, ex, ey, lin });
-  if (i >= 7) d += star(30, 60, (gold || papa) ? '#F5B642' : '#9BD1FF') + star(172, 48, (gold || papa) ? '#fff' : '#C4B2FF') + star(168, 150, (gold || papa) ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '') + (papa ? star(100, 38, '#FEF08A') : '');
-  const ac = papa ? '#FBBF24' : gold ? '#F5B642' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + g * 0.022;
+  if (i >= 7) d += star(30, 60, terror ? '#34D399' : (r1 || papa) ? '#F5B642' : '#9BD1FF') + star(172, 48, terror ? '#38BDF8' : (r1 || papa) ? '#fff' : '#C4B2FF') + star(168, 150, terror ? '#34D399' : (r1 || papa) ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '') + (papa ? star(100, 38, '#FEF08A') : r1 ? star(100, 40, '#93C5FD') : terror ? star(100, 42, '#6EE7B7') : '');
+  const ac = papa ? '#FBBF24' : r1 ? '#3B9BFF' : terror ? '#10B981' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + g * 0.022;
   return `<svg viewBox="0 28 200 212" width="100%" role="img" aria-label="Seu avatar: ${ST[i][1]}"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0C2"/><stop offset="1" stop-color="#F2B98C"/></linearGradient><radialGradient id="au"><stop offset="35%" stop-color="${ac}" stop-opacity=".5"/><stop offset="100%" stop-color="${ac}" stop-opacity="0"/></radialGradient><radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset="45%" stop-color="#F7D774"/><stop offset="100%" stop-color="#F5B642" stop-opacity=".2"/></radialGradient></defs>${d}<g transform="translate(100 ${G}) scale(${s}) translate(-100 ${-G})">${ch}</g></svg>`;
 }
 
 function dash() {
-  const P = nC() * 10, si = stage(P), sg = ST[si], nx = ST[si + 1];
+  const P = totalPts(), si = stage(P), sg = ST[si], nx = ST[si + 1];
   const L = allT(), C = L.filter(t => mk(t.id).c).length, R = L.filter(t => mk(t.id).r).length, none = !S.areas.length;
   const td = (S.pl[TD] || []).filter(x => M[x]), wd = td.filter(x => mk(x).c).length;
   const xpPct = nx ? pc(P - sg[0], nx[0] - sg[0]) : 100;
@@ -5846,7 +5862,7 @@ function resumoDetailView(slug) {
 }
 
 function conquistas() {
-  const P = nC() * 10, si = stage(P), qTot = totalQuestionsAnswered();
+  const P = totalPts(), si = stage(P), qTot = totalQuestionsAnswered();
   return `<div class="bar2">
     <div class="nv"><a href="#painel">‹ Painel</a></div>
     <div><h1>Evolução & Conquistas</h1><small style="color:var(--mut)">${si + 1} de ${ST.length} níveis · ${qTot} questões respondidas · ${P} pts</small></div>
@@ -7707,7 +7723,7 @@ function drawStoryCard(ach) {
     // Gather live user accomplishments (ONLY positive metrics — never show what's missing!)
     const L = allT();
     const C = L.filter(t => mk(t.id).c).length;
-    const P = nC() * 10;
+    const P = totalPts();
     const si = stage(P);
     const sg = ST[si] || [0, 'Futuro R1', ''];
     const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
@@ -8382,9 +8398,16 @@ document.addEventListener('click', e => {
     go(d.route);
     return;
   } else if (a == 'qans') {
+    const b4 = totalPts();
     QS.answers[d.qid] = d.opt;
     saveQS();
-    checkQuestionMilestone();
+    const p1 = totalPts(), s0 = stage(b4), s1 = stage(p1);
+    if (s1 > s0) {
+      toast(`Subiu de nível! Agora você é ${ST[s1][1]}`);
+      openAchievementStory({ kind: 'level', badge: '🚀 SUBIU DE NÍVEL · NÍVEL ' + (s1 + 1), emoji: s1 >= 8 ? '👑' : s1 >= 5 ? '🩺' : '⭐', title: ST[s1][1], sub: ST[s1][2], accent: '#F59E0B', accent2: '#8B5CF6' }, 'lvl_' + s1);
+    } else if (!checkQuestionMilestone() && p1 > b4) {
+      toast('+1 ponto! Questão certa!');
+    }
     render();
     return;
   } else if (a == 'qexp-retry') {
@@ -8547,11 +8570,11 @@ document.addEventListener('click', e => {
     toast('Relato aberto no seu aplicativo de e-mail para ' + REPORT_EMAIL);
     return;
   } else if (a == 't') {
-    const b4 = nC(), o = Object.assign({}, mk(d.id));
+    const b4 = totalPts(), o = Object.assign({}, mk(d.id));
     o[d.f] = !o[d.f];
     S.mk[d.id] = o;
     if (d.f == 'c' && o.c) {
-      const s0 = stage(b4 * 10), s1 = stage(nC() * 10);
+      const s0 = stage(b4), s1 = stage(totalPts());
       if (s1 > s0) {
         toast(`Subiu de nível! Agora você é ${ST[s1][1]}`);
         openAchievementStory({ kind: 'level', badge: '🚀 SUBIU DE NÍVEL · NÍVEL ' + (s1 + 1), emoji: s1 >= 8 ? '👑' : s1 >= 5 ? '🩺' : '⭐', title: ST[s1][1], sub: ST[s1][2], accent: '#F59E0B', accent2: '#8B5CF6' }, 'lvl_' + s1);
@@ -9412,6 +9435,7 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
+<!-- FIREBASE_CONFIG_AQUI -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
   import {
@@ -9422,9 +9446,7 @@ if ('serviceWorker' in navigator) {
   import {
     getFirestore, doc, getDoc, setDoc
   } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
   window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
   const firebaseConfig = {
     apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
     authDomain: "vem-ser-r1.firebaseapp.com",
@@ -9434,11 +9456,9 @@ if ('serviceWorker' in navigator) {
     appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
     measurementId: "G-D1YCQ7XTZ9"
   };
-
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
-
   if (window.VSR_CLOUD) {
     window.VSR_CLOUD.init({
       auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
@@ -9447,6 +9467,5 @@ if ('serviceWorker' in navigator) {
     });
   }
 </script>
-
 </body>
 </html>
