@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -2574,7 +2562,23 @@
       display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
       gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
     }
-    .gp-card-hd h2 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 9px; letter-spacing: -0.02em; }
+    .gp-card-hd h2 { margin: 0; font-size: 1.3rem; display: flex; align-items: center; justify-content: flex-start; gap: 9px; letter-spacing: -0.02em; text-align: left; }
+    .gp-card-hd-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .gp-jump-cls {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: .72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .gp-side-hint { display: none; font-size: .68rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--mut); opacity: .85; }
+    #gp-detail { scroll-margin-top: 84px; }
+    #gp-classes { scroll-margin-top: 84px; }
     .gp-card-sum { margin: 6px 0 0; font-size: .88rem; color: var(--mut); line-height: 1.5; }
     .gp-target-tag { font-size: .75rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); white-space: nowrap; }
     .gp-info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
@@ -2738,49 +2742,140 @@
     .gp-back-btn:hover { border-color: var(--blue); color: var(--blue); }
 
     @media (max-width: 860px) {
-      .gp-intro-card { padding: 16px; }
-      .gp-intro-card h1 { font-size: 1.25rem; }
-      .gp-hub-card { padding: 15px; flex-direction: column; align-items: stretch; gap: 12px; }
-      .gp-hub-ico { width: 42px; height: 42px; font-size: 20px; }
-      .gp-hub-cta { text-align: center; }
-      .gp-hero { padding: 14px; gap: 12px; }
+      .gp-wrap { gap: 12px; }
+      .gp-intro-card { padding: 14px; border-radius: 16px; }
+      .gp-intro-badge { font-size: .72rem; padding: 3px 9px; margin-bottom: 8px; }
+      .gp-intro-card h1 { font-size: 1.18rem; margin-bottom: 6px; }
+      .gp-intro-card p { font-size: .84rem; line-height: 1.5; }
+      .gp-intro-tags { gap: 6px; margin-top: 10px; }
+      .gp-intro-tag { font-size: .72rem; padding: 4px 9px; }
+      .gp-hub-stack { gap: 10px; }
+      .gp-hub-card { padding: 14px; border-radius: 16px; flex-direction: column; align-items: stretch; gap: 10px; }
+      .gp-hub-l { gap: 11px; }
+      .gp-hub-ico { width: 38px; height: 38px; border-radius: 11px; font-size: 18px; }
+      .gp-hub-title { font-size: .98rem; }
+      .gp-hub-count { font-size: .71rem; padding: 2px 8px; }
+      .gp-hub-desc { font-size: .81rem; line-height: 1.44; margin-top: 4px; }
+      .gp-hub-cta { text-align: center; padding: 9px 12px; font-size: .82rem; border-radius: 10px; }
+      .gp-hero { padding: 13px; border-radius: 16px; gap: 10px; }
+      .gp-back-row { gap: 6px; }
+      .gp-back-btn { padding: 6px 10px; font-size: .78rem; border-radius: 9px; }
+      .gp-head-row h1 { font-size: 1.14rem; }
+      .gp-head-row p { font-size: .8rem; line-height: 1.42; margin-top: 3px; }
       .gp-mod-tabs { gap: 8px; }
       .gp-mod-btn { padding: 10px 11px; gap: 8px; }
       .gp-mod-ico { width: 32px; height: 32px; font-size: 16px; }
-      .gp-controls { flex-direction: column; align-items: stretch; }
-      .gp-search { min-width: 0; width: 100%; }
-      .gp-sus-btn { width: 100%; text-align: center; }
+      .gp-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+      .gp-search { min-width: 0; width: 100%; padding: 8px 11px; border-radius: 11px; }
+      .gp-search input { font-size: .84rem; }
+      .gp-sus-btn { width: 100%; text-align: center; padding: 8px 12px; font-size: .8rem; border-radius: 11px; }
+      .gp-chips { flex-wrap: wrap; overflow-x: visible; gap: 6px; padding-bottom: 0; }
+      .gp-chip { padding: 5px 10px; font-size: .74rem; }
       .gp-grid { grid-template-columns: 1fr; gap: 12px; }
       .gp-side {
         position: static;
         max-height: none;
-        flex-direction: row;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding: 8px;
-        gap: 7px;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px;
+        border-radius: 15px;
+        overflow: visible;
       }
-      .gp-side::-webkit-scrollbar { display: none; }
-      .gp-side-lbl { display: none; }
+      .gp-side-lbl {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2px 3px 4px;
+        font-size: .69rem;
+      }
+      .gp-side-hint { display: inline; }
       .gp-cls-btn {
-        width: auto;
-        flex-shrink: 0;
+        width: 100%;
+        min-height: 44px;
         background: var(--card2);
         border-color: var(--line);
-        padding: 8px 12px;
+        padding: 7px 9px;
+        border-radius: 10px;
+        gap: 6px;
       }
+      .gp-cls-l { gap: 7px; }
+      .gp-dot { width: 8px; height: 8px; }
+      .gp-cls-name { font-size: .77rem; line-height: 1.22; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .gp-cls-sub { display: none; }
-      .gp-card { padding: 15px; }
-      .gp-card-hd h2 { font-size: 1.15rem; }
-      .gp-info-grid { grid-template-columns: 1fr; gap: 10px; }
-      .gp-drugs { grid-template-columns: 1fr; }
-      .gp-drug-top { flex-wrap: wrap; }
+      .gp-cls-cnt { font-size: .68rem; padding: 1px 6px; }
+      .gp-card { padding: 14px; border-radius: 16px; }
+      .gp-card-hd { padding-bottom: 11px; margin-bottom: 12px; gap: 8px; }
+      .gp-card-hd h2 { font-size: 1.1rem; gap: 8px; }
+      .gp-card-sum { font-size: .82rem; line-height: 1.46; margin-top: 5px; }
+      .gp-target-tag { font-size: .71rem; padding: 4px 9px; }
+      .gp-jump-cls { display: inline-flex; align-items: center; gap: 4px; }
+      .gp-info-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
+      .gp-info-box { padding: 11px 12px; border-radius: 12px; }
+      .gp-info-box h3 { font-size: .69rem; margin-bottom: 5px; }
+      .gp-info-box p { font-size: .81rem; line-height: 1.46; }
+      .gp-use-ul { gap: 4px; }
+      .gp-use-ul li { font-size: .8rem; line-height: 1.4; }
+      .gp-pills { gap: 5px; }
+      .gp-pill { font-size: .72rem; padding: 3px 8px; border-radius: 7px; }
+      .gp-sec-hd { margin-bottom: 9px; gap: 6px; }
+      .gp-sec-hd h3 { font-size: .88rem; }
+      .gp-drugs { grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
+      .gp-drug { padding: 11px 12px; border-radius: 12px; gap: 5px; }
+      .gp-drug-top { flex-wrap: nowrap; align-items: flex-start; gap: 6px; }
+      .gp-drug-name { font-size: .86rem; line-height: 1.24; }
+      .gp-drug-sub { font-size: .71rem; }
+      .gp-drug-use { font-size: .79rem; line-height: 1.42; }
+      .gp-sus { font-size: .66rem; padding: 2px 7px; }
+      .gp-pearl { padding: 10px 12px; border-radius: 12px; font-size: .79rem; line-height: 1.44; gap: 8px; }
     }
     /* ===== ENAMED CRONOGRAMA, VISÃO MENSAL & ANKI CARD ===== */
-    .kpis-3 { grid-template-columns: repeat(3, 1fr); }
-    @media (max-width: 900px) { .kpis-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 540px) { .kpis-3 { grid-template-columns: 1fr; } }
+    .kpis-3 { grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 14px 0 8px; }
+    .kpis-3 .kpi { padding: 13px 15px; border-radius: 15px; }
+    .kpis-3 .kpi-top { margin-bottom: 8px; }
+    .kpis-3 .kpi-ico { width: 32px; height: 32px; border-radius: 10px; }
+    .kpis-3 .kpi-ico svg { width: 16px; height: 16px; }
+    .kpis-3 .kpi-tag { font-size: .7rem; padding: 2px 8px; }
+    .kpis-3 .kpi b { font-size: 1.48rem; line-height: 1.1; }
+    .kpis-3 .kpi b small { font-size: .86rem; }
+    .kpis-3 .kpi > div > small { font-size: .78rem; margin-top: 2px; line-height: 1.3; }
+    .kpis-3 .kpi.kpi-share { gap: 8px; }
+    .kpis-3 .kpi.kpi-share .kpi-share-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .kpis-3 .kpi.kpi-share .kpi-ico { flex-shrink: 0; }
+    .kpis-3 .kpi.kpi-share small { display: block; color: var(--mut); font-size: .76rem; line-height: 1.3; margin-top: 2px; }
+    .kpis-3 .kpi.kpi-share .kpi-tag { align-self: flex-start; }
+    .kpis-3 .kpi-share-title { font-size: 1.02rem; line-height: 1.2; margin-bottom: 1px; }
+    @media (max-width: 900px) { .kpis-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .kpis-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 6px; }
+      .kpis-3 .kpi { padding: 10px 12px; border-radius: 14px; }
+      .kpis-3 .kpi-top { margin-bottom: 6px; }
+      .kpis-3 .kpi-ico { width: 28px; height: 28px; border-radius: 9px; }
+      .kpis-3 .kpi-ico svg { width: 14px; height: 14px; }
+      .kpis-3 .kpi-tag { font-size: .67rem; padding: 2px 7px; }
+      .kpis-3 .kpi b { font-size: 1.32rem; }
+      .kpis-3 .kpi b small { font-size: .8rem; }
+      .kpis-3 .kpi > div > small { font-size: .73rem; margin-top: 2px; }
+      .kpis-3 .kpi.a { order: 1; }
+      .kpis-3 .kpi.d { order: 2; }
+      .kpis-3 .kpi.kpi-share {
+        order: 3;
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+      }
+      .kpis-3 .kpi.kpi-share .kpi-share-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .kpis-3 .kpi.kpi-share .kpi-share-title { font-size: .9rem; line-height: 1.2; margin: 0; }
+      .kpis-3 .kpi.kpi-share small { font-size: .73rem; margin-top: 1px; }
+      .kpis-3 .kpi.kpi-share .kpi-tag { flex-shrink: 0; }
+      .enamed-banner { padding: 13px 14px; gap: 10px; }
+      .enamed-banner h3 { font-size: .95rem; }
+      .enamed-banner p { font-size: .8rem; line-height: 1.44; }
+    }
 
     .enamed-banner {
       display: flex;
@@ -3427,10 +3522,13 @@ let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
 const MONITORIA_PASS = '12345';
 let MONITORIA_LOCK_MODAL = false;
+let MONITORIA_LOCK_TARGET = 'monitoria';
 let MONITORIA_PENDING_IDX = null;
 let MONITORIA_ERR = '';
 const isMonitoriaUnlocked = () => { try { return localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); } catch (e) {} };
+const isAtbUnlocked = () => { try { return localStorage.getItem('vemserr1_atb_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
 let DISMISSED_NOTIFS = {};
 try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismissed_v1')) || {}; } catch (e) { DISMISSED_NOTIFS = {}; }
 const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
@@ -4208,13 +4306,16 @@ function dash() {
       <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${pc(C, L.length)}%</span></div>
       <div><b>${C}<small> / ${L.length}</small></b><small>matérias concluídas</small></div>
     </div>
-    <div class="card kpi b" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
-      <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">Compartilhar ›</span></div>
-      <div><b style="font-size:1.2rem;line-height:1.25;margin-bottom:2px">Apoie o VSR1</b><small>Indique o app no WhatsApp e Instagram</small></div>
+    <div class="card kpi b kpi-share" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
+      <div class="kpi-share-l">
+        <span class="kpi-ico">${ICO.spark}</span>
+        <div><b class="kpi-share-title">Apoie o VSR1</b><small>Indique no WhatsApp e Instagram</small></div>
+      </div>
+      <span class="kpi-tag">Compartilhar ›</span>
     </div>
     <a class="card kpi d" href="#revisar">
       <div class="kpi-top"><span class="kpi-ico">${ICO.repeat}</span><span class="kpi-tag">Ver lista ›</span></div>
-      <div><b>${R}</b><small>marcadas para revisar</small></div>
+      <div><b>${R}</b><small>para revisar</small></div>
     </a>
   </section>
 
@@ -4917,7 +5018,7 @@ const GP_DATA = {
     title: 'Antibióticos',
     ico: '💊',
     sub: '13 classes · RENAME 2024',
-    placeholder: 'Buscar classe, fármaco, bactéria ou doença (ex: MRSA, ITU, Amoxicilina)...',
+    placeholder: 'Buscar classe, fármaco ou bactéria...', 
     box3Title: '🦠 Principais Microrganismos',
     targets: ['Todos', 'Parede celular', 'Síntese proteica', 'DNA / Folato', 'Membrana'],
     classes: [
@@ -5099,7 +5200,7 @@ const GP_DATA = {
     title: 'Psicofármacos',
     ico: '🧠',
     sub: '10 classes · SUS + Privado',
-    placeholder: 'Buscar classe, psicofármaco, transtorno ou sintoma (ex: depressão, TAB, TDAH, insônia, álcool)...',
+    placeholder: 'Buscar classe, fármaco ou transtorno...', 
     box3Title: '🧬 Alvos e Neurotransmissores',
     targets: ['Todos', 'Antidepressivos', 'Antipsicóticos', 'Estabilizadores', 'Ansiedade / Sono', 'TDAH', 'Dependência Química'],
     classes: [
@@ -5292,10 +5393,13 @@ function gpRenderCard(c, box3Title, q) {
   return `<article class="gp-card">
     <div class="gp-card-hd">
       <div>
-        <h2><span class="gp-dot" style="background:${c.color};width:11px;height:11px"></span>${gpHi(c.name, q)}</h2>
+        <h2><span class="gp-dot" style="background:${c.color};width:11px;height:11px"></span><span>${gpHi(c.name, q)}</span></h2>
         <p class="gp-card-sum">${gpHi(c.summary, q)}</p>
       </div>
-      <span class="gp-target-tag">${E(c.target)} · ${E(c.effect)}</span>
+      <div class="gp-card-hd-meta">
+        <span class="gp-target-tag">${E(c.target)} · ${E(c.effect)}</span>
+        <button type="button" class="gp-jump-cls" data-a="gp-top-cls">↑ Classes</button>
+      </div>
     </div>
     <div class="gp-info-grid">
       <div class="gp-info-box">
@@ -5333,9 +5437,10 @@ function gpRenderCard(c, box3Title, q) {
   </article>`;
 }
 function guiaPraticoView() {
-  if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod]) {
+  if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod] || (GP_STATE.mod === 'atb' && !isAtbUnlocked())) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
+    const atbUnlocked = isAtbUnlocked();
     return `<section class="gp-wrap">
       <article class="gp-intro-card">
         <span class="gp-intro-badge">🩺 Consulta rápida · Farmacologia</span>
@@ -5355,11 +5460,12 @@ function guiaPraticoView() {
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Antibióticos</span>
                 <span class="gp-hub-count">${GP_DATA.atb.classes.length} classes · ${atbDrugs} fármacos</span>
+                ${atbUnlocked ? '' : '<span class="anki-lock-pill">🔒 Senha</span>'}
               </div>
               <p class="gp-hub-desc">Penicilinas, cefalosporinas, carbapenêmicos, glicopeptídeos, macrolídeos, quinolonas, anaeróbios, antissépticos urinários e reserva hospitalar (MDR).</p>
             </div>
           </div>
-          <span class="gp-hub-cta">Abrir guia ›</span>
+          <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : '🔒 Desbloquear ›'}</span>
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="psiq">
           <div class="gp-hub-l">
@@ -5411,8 +5517,8 @@ function guiaPraticoView() {
       <div class="gp-chips">${mod.targets.map(t => `<button type="button" class="gp-chip ${GP_STATE.target == t ? 'on' : ''}" data-a="gp-target" data-t="${E(t)}">${E(t)}</button>`).join('')}</div>
     </div>
     <div class="gp-grid">
-      <aside class="gp-side">
-        <div class="gp-side-lbl">Classes (${list.length})</div>
+      <aside class="gp-side" id="gp-classes">
+        <div class="gp-side-lbl"><span>Classes (${list.length})</span><span class="gp-side-hint">Toque para abrir</span></div>
         ${list.map(c => {
           const cnt = GP_STATE.susOnly ? c.drugs.filter(d => d.sus != 'no').length : c.drugs.length;
           return `<button type="button" class="gp-cls-btn ${!q && c.id == GP_STATE.cls ? 'on' : ''}" data-a="gp-cls" data-id="${c.id}">
@@ -5421,7 +5527,7 @@ function guiaPraticoView() {
           </button>`;
         }).join('')}
       </aside>
-      <div>${mainHtml}</div>
+      <div id="gp-detail">${mainHtml}</div>
     </div>
   </section>`;
 }
@@ -5603,9 +5709,9 @@ function render() {
   const monLockModalHtml = MONITORIA_LOCK_MODAL ? `<div class="modal-backdrop" data-a="mon-close-lock" role="dialog" aria-modal="true" aria-labelledby="monLockTitle">
     <div class="modal-card" style="max-width:400px">
       <button type="button" class="modal-close" data-a="mon-close-lock" aria-label="Fechar">✕</button>
-      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">🔒 Acesso à Monitoria</div>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">${MONITORIA_LOCK_TARGET === 'atb' ? '🔒 Guia de Antibióticos' : '🔒 Acesso à Monitoria'}</div>
       <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.25rem">Digite a senha de acesso</h2>
-      <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem;line-height:1.45">Informe a senha para liberar todos os vídeos da aba Monitoria.</p>
+      <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem;line-height:1.45">${MONITORIA_LOCK_TARGET === 'atb' ? 'Informe a senha para liberar o Guia prático de Antibióticos.' : 'Informe a senha para liberar todos os vídeos da aba Monitoria.'}</p>
       <input type="password" id="monPassInput" class="mon-pass-input" inputmode="numeric" autocomplete="off" placeholder="•••••" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
       ${MONITORIA_ERR ? `<div class="mon-pass-err">${E(MONITORIA_ERR)}</div>` : ''}
       <div class="rep-actions" style="margin-top:14px">
@@ -5806,6 +5912,7 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
     return;
   } else if (a == 'mon-open-lock') {
+    MONITORIA_LOCK_TARGET = 'monitoria';
     MONITORIA_PENDING_IDX = d.idx !== undefined ? Number(d.idx) : ANKI_IDX;
     MONITORIA_ERR = '';
     MONITORIA_LOCK_MODAL = true;
@@ -5820,12 +5927,22 @@ document.addEventListener('click', e => {
     const inp = $('#monPassInput');
     const val = (inp && inp.value ? inp.value : '').trim();
     if (val === MONITORIA_PASS) {
-      unlockMonitoria();
+      const target = MONITORIA_LOCK_TARGET;
       MONITORIA_LOCK_MODAL = false;
       MONITORIA_ERR = '';
-      if (MONITORIA_PENDING_IDX !== null && !isNaN(MONITORIA_PENDING_IDX)) ANKI_IDX = MONITORIA_PENDING_IDX;
-      MONITORIA_PENDING_IDX = null;
-      toast('Acesso à Monitoria liberado!');
+      if (target === 'atb') {
+        unlockAtb();
+        GP_STATE.mod = 'atb';
+        GP_STATE.target = 'Todos';
+        GP_STATE.cls = GP_DATA.atb.classes[0].id;
+        GP_STATE.q = '';
+        toast('Guia de Antibióticos liberado!');
+      } else {
+        unlockMonitoria();
+        if (MONITORIA_PENDING_IDX !== null && !isNaN(MONITORIA_PENDING_IDX)) ANKI_IDX = MONITORIA_PENDING_IDX;
+        MONITORIA_PENDING_IDX = null;
+        toast('Acesso à Monitoria liberado!');
+      }
       render();
       window.scrollTo(0, 0);
     } else {
@@ -6114,6 +6231,13 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
     return;
   } else if (a == 'gp-mod') {
+    if (d.m === 'atb' && !isAtbUnlocked()) {
+      MONITORIA_LOCK_TARGET = 'atb';
+      MONITORIA_ERR = '';
+      MONITORIA_LOCK_MODAL = true;
+      render();
+      return;
+    }
     GP_STATE.mod = d.m;
     GP_STATE.target = 'Todos';
     GP_STATE.cls = GP_DATA[d.m].classes[0].id;
@@ -6129,6 +6253,14 @@ document.addEventListener('click', e => {
     GP_STATE.cls = d.id;
     GP_STATE.q = '';
     render();
+    if (window.innerWidth <= 860) {
+      const det = $('#gp-detail');
+      if (det) det.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  } else if (a == 'gp-top-cls') {
+    const clsBox = $('#gp-classes');
+    if (clsBox) clsBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   } else if (a == 'gp-sus') {
     GP_STATE.susOnly = !GP_STATE.susOnly;
@@ -6762,41 +6894,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
