@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -3191,6 +3179,90 @@
     .ausc-card.playing .ausc-tag { background: var(--blue); border-color: transparent; color: #fff; }
     @media (max-width: 720px) { .ausc-grid { grid-template-columns: 1fr; gap: 8px; } .ausc-card { padding: 12px 13px; } }
 
+    /* Lojinha de Acessórios do Avatar */
+    .av-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; }
+    .av-shop-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 14px; border-radius: 99px;
+      background: linear-gradient(120deg, rgba(245, 182, 66, 0.28), rgba(139, 108, 255, 0.34));
+      border: 1px solid rgba(253, 230, 138, 0.52);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #FEF3C7; font-size: 0.8rem; font-weight: 800; white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .av-shop-btn:hover { background: linear-gradient(120deg, rgba(245, 182, 66, 0.42), rgba(139, 108, 255, 0.48)); transform: translateY(-1px); color: #fff; }
+    .shop-hero {
+      display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center;
+      padding: 22px 24px; border-radius: 24px;
+      background: var(--hero-bg); border: 1px solid var(--hero-border); color: #fff;
+      box-shadow: var(--shadow-lg); margin-bottom: 18px;
+    }
+    .shop-av-box { width: 155px; display: grid; place-items: center; }
+    .shop-bal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 8px; }
+    .shop-bal-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 99px;
+      background: rgba(245, 182, 66, 0.22); border: 1px solid rgba(253, 230, 138, 0.5);
+      color: #FEF08A; font-weight: 800; font-size: 0.95rem; font-variant-numeric: tabular-nums;
+    }
+    .shop-eq-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .shop-eq-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #fff; font-size: 0.78rem; font-weight: 700;
+    }
+    .shop-eq-pill button {
+      border: 0; background: rgba(0, 0, 0, 0.28); color: #fff;
+      width: 18px; height: 18px; border-radius: 50%; font-size: 0.68rem; font-weight: 800;
+      display: inline-grid; place-items: center; padding: 0;
+    }
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; margin-bottom: 12px; }
+    .shop-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow-sm); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .shop-card:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+    .shop-card.owned { border-color: rgba(16, 185, 129, 0.42); }
+    .shop-card.equipped { border-color: var(--blue); background: linear-gradient(175deg, rgba(59, 155, 255, 0.12), var(--card)); box-shadow: 0 8px 24px rgba(59, 155, 255, 0.18); }
+    .shop-card.special { border-color: rgba(245, 182, 66, 0.42); background: linear-gradient(175deg, rgba(245, 182, 66, 0.08), var(--card)); }
+    .shop-card.special.locked-sp { opacity: .88; }
+    .shop-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .shop-ico {
+      width: 52px; height: 52px; border-radius: 15px;
+      background: var(--card2); border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 27px; flex-shrink: 0;
+    }
+    .shop-card.special .shop-ico { background: linear-gradient(135deg, rgba(245, 182, 66, 0.2), rgba(139, 108, 255, 0.2)); border-color: rgba(245, 182, 66, 0.4); }
+    .shop-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .shop-spec-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--card2); border: 1px solid var(--line); color: var(--mut); }
+    .shop-price { font-size: 0.78rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--warn2); color: var(--warn); font-variant-numeric: tabular-nums; }
+    .shop-price.sp { background: linear-gradient(115deg, rgba(245, 182, 66, 0.24), rgba(139, 108, 255, 0.24)); color: #FDE68A; border: 1px solid rgba(245, 182, 66, 0.4); }
+    .shop-card h3 { font-size: 1rem; margin: 2px 0 4px; color: var(--ink); }
+    .shop-desc { margin: 0; font-size: 0.82rem; color: var(--mut); line-height: 1.44; text-align: left !important; hyphens: none !important; }
+    .shop-mission { font-size: 0.78rem; font-weight: 700; color: var(--blue); background: var(--blue-soft); border: 1px solid rgba(59, 155, 255, 0.28); padding: 7px 10px; border-radius: 11px; line-height: 1.38; }
+    .shop-btn {
+      width: 100%; border: 0; border-radius: 12px; padding: 10px 12px;
+      font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all .15s ease;
+    }
+    .shop-btn.buy { background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; }
+    .shop-btn.buy:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .shop-btn.cant { background: var(--card2); border: 1px solid var(--line); color: var(--mut); cursor: not-allowed; }
+    .shop-btn.equip { background: var(--ok2); border: 1px solid rgba(16, 185, 129, 0.45); color: var(--ok); }
+    .shop-btn.equip:hover { background: var(--ok); color: #fff; }
+    .shop-btn.on { background: var(--blue-soft); border: 1px solid rgba(59, 155, 255, 0.5); color: var(--blue); }
+    .shop-btn.ig { background: linear-gradient(135deg, #f09433 0%, #dc2743 50%, #bc1888 100%); color: #fff; }
+    .shop-btn.ig:hover { transform: translateY(-1px); filter: brightness(1.07); }
+    .shop-btn.claim { background: linear-gradient(115deg, #10B981, #059669); color: #fff; }
+    @media (max-width: 720px) {
+      .shop-hero { grid-template-columns: 1fr; text-align: center; padding: 18px 16px; gap: 14px; }
+      .shop-av-box { margin: 0 auto; width: 135px; }
+      .shop-bal-row, .shop-eq-pills { justify-content: center; }
+      .shop-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+
     /* Justificação global de textos (computador, tablet e celular) */
     main p,
     main li,
@@ -4429,6 +4501,240 @@ const toast = m => {
   toast.h = setTimeout(() => t.className = 'toast', 3200);
 };
 
+/* ================= LOJINHA DE ACESSÓRIOS DO AVATAR ================= */
+let SHOP = { owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {} };
+try {
+  const _sh = JSON.parse(localStorage.getItem('vemserr1_shop_v1'));
+  if (_sh && typeof _sh === 'object') {
+    SHOP = Object.assign({ owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {} }, _sh);
+    if (!SHOP.owned) SHOP.owned = {};
+    if (!SHOP.equipped) SHOP.equipped = { hand: '', head: '' };
+    if (!SHOP.missions) SHOP.missions = {};
+  }
+} catch (e) {}
+const saveShop = () => { try { localStorage.setItem('vemserr1_shop_v1', JSON.stringify(SHOP)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
+let SHOP_TAB = 'all';
+
+const SHOP_ITEMS = [
+  { id: 'orto_martelo', name: 'Martelo do Ortopedista', spec: 'Ortopedia', slot: 'hand', price: 20, emoji: '🔨', desc: 'Um martelo de obra 5kg raiz. Se quebrou, parafusa; se não quebrou, engessa.' },
+  { id: 'dermato_fps', name: 'Protetor Solar FPS 9000', spec: 'Dermatologia', slot: 'hand', price: 40, emoji: '🧴', desc: 'Se não for FPS 9000 reaplicado a cada 2h, o dermato já te olha torto.' },
+  { id: 'radio_oculos', name: 'Óculos Escuros no Plantão', spec: 'Radiologia', slot: 'head', price: 60, emoji: '🕶️', desc: 'Proteção obrigatória contra a luz do sol ao sair da sala escura de laudos.' },
+  { id: 'clinica_stanley', name: 'Copo Stanley de Café Preto', spec: 'Clínica Médica', slot: 'hand', price: 90, emoji: '🧋', desc: 'Indispensável para 3 horas de visita na enfermaria discutindo hiponatremia.' },
+  { id: 'go_trena', name: 'Fita Métrica + Sonar', spec: 'Obstetrícia', slot: 'hand', price: 140, emoji: '📏', desc: 'Altura uterina, BCF e café frio na madrugada da sala de pré-parto.' },
+  { id: 'dermato_chapeu', name: 'Chapéu UV Gigante', spec: 'Dermatologia', slot: 'head', price: 180, emoji: '👒', desc: 'Aprovado para atravessar a rua até a padaria sem pegar 1 fóton de UV.' },
+  { id: 'ped_pirulito', name: 'Pirulito Suborno Oficial', spec: 'Pediatria', slot: 'hand', price: 240, emoji: '🍭', desc: 'Kit diplomático secreto para conseguir auscultar criança chorando.' },
+  { id: 'cir_touca', name: 'Touca Cirúrgica de Dino', spec: 'Cirurgia', slot: 'head', price: 320, emoji: '🦖', desc: 'Estilo +100 no bloco cirúrgico (e ainda impõe respeito no R1).' },
+  { id: 'anest_cafe', name: 'Espresso + Palavras Cruzadas', spec: 'Anestesiologia', slot: 'hand', price: 450, emoji: '☕', desc: 'Monitor apitando bonito, paciente estável e café quentinho atrás do campo.' },
+  { id: 'radio_fone', name: 'Fone Anti-Ruído de Laudo', spec: 'Radiologia', slot: 'head', price: 600, emoji: '🎧', desc: 'Não ouve bip, não ouve plantão — só dita "correlacionar com a clínica".' },
+  { id: 'cardio_dea', name: 'Desfibrilador de Bolso', spec: 'Cardiologia', slot: 'hand', price: 850, emoji: '⚡', desc: 'Choca primeiro, discute o ECG depois (brincadeira, checa o pulso!).' },
+  { id: 'orto_serra', name: 'Serrote Elétrico 20V Pro', spec: 'Ortopedia R3', slot: 'hand', price: 1200, emoji: '🪚', desc: 'Upgrade definitivo do martelo de obra: agora sem fio e com bateria turbo.' }
+];
+
+const SHOP_SPECIALS = [
+  { id: 'spec_mounjaro', name: 'Caneta de Mounjaro', spec: 'Endocrinologia', slot: 'hand', emoji: '💉', desc: 'A caneta mais disputada dos ambulatórios! Exclusiva para quem acompanha o VSR1 no Instagram.', missionLabel: 'Seguir @israel.gferreira no Instagram', type: 'ig' },
+  { id: 'spec_iv_cafe', name: 'Soro de Café na Veia', spec: 'Medicina Intensiva', slot: 'hand', emoji: '☕', desc: 'Bomba de infusão contínua de café coado às 3h da manhã no plantão de UTI.', missionLabel: 'Resolver 500 questões no Banco de Questões', type: 'questions', target: 500 },
+  { id: 'spec_visao_noturna', name: 'Óculos Visão Noturna', spec: 'Radiologia', slot: 'head', emoji: '🥽', desc: 'Não vê o sol desde o R1, mas encontra nódulo de 2 mm na TC sem contraste.', missionLabel: 'Concluir 50 resumos no app', type: 'resumos', target: 50 },
+  { id: 'spec_bisturi_ouro', name: 'Bisturi de Ouro Maciço', spec: 'Cirurgia Plástica', slot: 'hand', emoji: '✨', desc: 'Brilha mais que o ego no centro cirúrgico.', missionLabel: 'Concluir 50% das matérias do Edital', type: 'edital', target: 50 },
+  { id: 'spec_diva_psiq', name: 'Divã Portátil do Psiquiatra', spec: 'Psiquiatria', slot: 'hand', emoji: '🛋️', desc: '"E como essa questão da prova faz você se sentir?"', missionLabel: 'Alcançar o Nível 7 (Residente em Formação)', type: 'level', target: 7 },
+  { id: 'spec_coroa_r1', name: 'Coroa Suprema do R1', spec: 'Aprovado R1', slot: 'head', emoji: '👑', desc: 'O item mais lendário do Vem ser R1. Só quem zerou a preparação usa.', missionLabel: 'Resolver 2.500 questões ou zerar 100% do Edital', type: 'legend' }
+];
+
+const allShopCatalog = () => [...SHOP_SPECIALS, ...SHOP_ITEMS];
+const findShopItem = id => allShopCatalog().find(x => x.id === id) || null;
+const shopBalance = () => Math.max(0, nC() * 10 - (SHOP.spent || 0));
+const isShopItemOwned = id => !!(SHOP.owned[id] || SHOP.missions[id]);
+
+function getSpecialMissionStatus(sp) {
+  if (SHOP.missions[sp.id]) return { done: true, claimed: true, prog: 'Missão concluída!' };
+  if (sp.type === 'ig') {
+    return { done: !!SHOP.igClicked, claimed: false, prog: SHOP.igClicked ? 'Clique para confirmar e resgatar!' : 'Siga @israel.gferreira para liberar' };
+  }
+  if (sp.type === 'questions') {
+    const q = totalQuestionsAnswered();
+    return { done: q >= sp.target, claimed: false, prog: `${Math.min(q, sp.target)} / ${sp.target} questões` };
+  }
+  if (sp.type === 'resumos') {
+    const r = Object.keys(RES_DONE || {}).filter(k => RES_DONE[k]).length;
+    return { done: r >= sp.target, claimed: false, prog: `${Math.min(r, sp.target)} / ${sp.target} resumos` };
+  }
+  if (sp.type === 'edital') {
+    const L = allT(), C = L.filter(t => mk(t.id).c).length;
+    const p = L.length ? Math.round((C / L.length) * 100) : 0;
+    return { done: p >= sp.target, claimed: false, prog: `${Math.min(p, sp.target)}% / ${sp.target}% do edital` };
+  }
+  if (sp.type === 'level') {
+    const lv = stage(nC() * 10) + 1;
+    return { done: lv >= sp.target, claimed: false, prog: `Nível ${Math.min(lv, sp.target)} / ${sp.target}` };
+  }
+  if (sp.type === 'legend') {
+    const q = totalQuestionsAnswered();
+    const L = allT(), C = L.filter(t => mk(t.id).c).length;
+    const p = L.length ? Math.round((C / L.length) * 100) : 0;
+    return { done: q >= 2500 || p >= 100, claimed: false, prog: `${q}/2.500 questões · ${p}% edital` };
+  }
+  return { done: false, claimed: false, prog: '' };
+}
+
+function renderShopAccessory(id, slot, p) {
+  if (!id) return '';
+  const { hx, hy, X, cy, r, ex, ey, lin } = p;
+  if (slot === 'hand') {
+    switch (id) {
+      case 'orto_martelo': // Martelo de obra 5kg!
+        return `<g transform="translate(${hx} ${hy}) rotate(-18)"><rect x="-3.5" y="-36" width="7" height="40" rx="2.5" fill="#B45309" stroke="${lin}" stroke-width="1.2"/><rect x="-15" y="-44" width="28" height="12" rx="2.5" fill="#64748B" stroke="${lin}" stroke-width="1.4"/><path d="M12 -44 L22 -41 L18 -34 L12 -36 Z" fill="#475569" stroke="${lin}" stroke-width="1.2"/><rect x="-15" y="-44" width="6" height="12" rx="1.5" fill="#94A3B8"/></g>`;
+      case 'dermato_fps': // Protetor solar FPS 9000
+        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-30" width="20" height="30" rx="4" fill="#FACC15" stroke="${lin}" stroke-width="1.3"/><rect x="-4" y="-35" width="10" height="6" rx="1.5" fill="#FFFFFF" stroke="${lin}"/><text x="1" y="-12" font-size="6.2" font-weight="900" fill="#92400E" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">9000</text><text x="1" y="-20" font-size="5" font-weight="800" fill="#B45309" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">FPS</text></g>`;
+      case 'clinica_stanley': // Copo Stanley gigante de café
+        return `<g transform="translate(${hx} ${hy})"><path d="M-9 -34 L11 -34 L8 2 L-6 2 Z" fill="#0F766E" stroke="${lin}" stroke-width="1.3"/><rect x="-10" y="-38" width="22" height="5" rx="2" fill="#E2E8F0" stroke="${lin}"/><line x1="2" y1="-38" x2="5" y2="-48" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/><path d="M10 -28 C18 -28 18 -10 9 -10" fill="none" stroke="#115E59" stroke-width="3.5" stroke-linecap="round"/></g>`;
+      case 'go_trena': // Fita métrica + sonar
+        return `<g transform="translate(${hx} ${hy})"><circle cx="2" cy="-16" r="13" fill="#F472B6" stroke="${lin}" stroke-width="1.4"/><circle cx="2" cy="-16" r="6" fill="#FDF2F8"/><path d="M13 -12 Q24 -4 18 8" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/></g>`;
+      case 'ped_pirulito': // Pirulito suborno colorido
+        return `<g transform="translate(${hx} ${hy}) rotate(10)"><line x1="2" y1="2" x2="2" y2="-22" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/><circle cx="2" cy="-32" r="12" fill="#FB7185" stroke="${lin}" stroke-width="1.3"/><path d="M2 -32 m-7 0 a7 7 0 1 1 14 0 a5 5 0 1 1 -10 0 a3 3 0 1 1 6 0" fill="none" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      case 'anest_cafe': // Espresso + palavras cruzadas
+        return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-22" width="18" height="20" rx="3" fill="#FFFFFF" stroke="${lin}" stroke-width="1.3"/><path d="M7 -17 C13 -17 13 -7 7 -7" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><path d="M-6 -26 q3 -5 0 -9 M0 -26 q3 -5 0 -9" stroke="#CBD5E1" stroke-width="1.8" fill="none"/></g>`;
+      case 'cardio_dea': // Desfibrilador de bolso com raio
+        return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-28" width="24" height="24" rx="5" fill="#EF4444" stroke="${lin}" stroke-width="1.4"/><path d="M3 -24 L-4 -15 L2 -15 L-1 -7 L8 -17 L2 -17 Z" fill="#FDE047"/></g>`;
+      case 'orto_serra': // Serrote elétrico 20V Pro
+        return `<g transform="translate(${hx} ${hy}) rotate(-15)"><rect x="-10" y="-14" width="20" height="14" rx="3" fill="#F59E0B" stroke="${lin}" stroke-width="1.3"/><path d="M10 -10 L32 -12 L30 -6 L26 -8 L23 -4 L19 -7 L15 -4 L10 -5 Z" fill="#CBD5E1" stroke="${lin}" stroke-width="1.1"/><rect x="-10" y="-2" width="12" height="6" rx="1.5" fill="#1E293B"/></g>`;
+      case 'spec_mounjaro': // Caneta de Mounjaro (Especial Instagram!)
+        return `<g transform="translate(${hx} ${hy}) rotate(-28)"><rect x="-5" y="-44" width="11" height="44" rx="4" fill="#F8FAFC" stroke="${lin}" stroke-width="1.3"/><rect x="-5" y="-36" width="11" height="14" fill="#7C3AED"/><rect x="-4" y="-49" width="9" height="6" rx="2" fill="#A78BFA" stroke="${lin}"/><line x1="0.5" y1="0" x2="0.5" y2="9" stroke="#CBD5E1" stroke-width="2"/><circle cx="0.5" cy="-29" r="2.2" fill="#67E8F9"/></g>`;
+      case 'spec_iv_cafe': // Soro de Café na Veia
+        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-40" width="20" height="28" rx="6" fill="#E2E8F0" stroke="${lin}" stroke-width="1.3"/><rect x="-7" y="-26" width="16" height="12" rx="3" fill="#78350F"/><line x1="1" y1="-12" x2="1" y2="6" stroke="#94A3B8" stroke-width="2"/><circle cx="1" cy="-42" r="3" fill="none" stroke="#94A3B8" stroke-width="2"/></g>`;
+      case 'spec_bisturi_ouro': // Bisturi de Ouro Maciço
+        return `<g transform="translate(${hx} ${hy}) rotate(-32)"><rect x="-3" y="-32" width="6" height="34" rx="2" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/><path d="M-2 -32 L3 -32 L4 -46 C-1 -44 -3 -38 -2 -32 Z" fill="#FEF08A" stroke="#92400E" stroke-width="1.1"/></g>`;
+      case 'spec_diva_psiq': // Divã portátil
+        return `<g transform="translate(${hx} ${hy})"><rect x="-12" y="-16" width="28" height="12" rx="4" fill="#9333EA" stroke="${lin}" stroke-width="1.3"/><path d="M-12 -16 C-12 -26 -2 -26 -2 -16" fill="#A855F7" stroke="${lin}"/><line x1="-9" y1="-4" x2="-9" y2="2" stroke="#78350F" stroke-width="2.5"/><line x1="13" y1="-4" x2="13" y2="2" stroke="#78350F" stroke-width="2.5"/></g>`;
+    }
+  } else if (slot === 'head') {
+    switch (id) {
+      case 'radio_oculos': // Óculos escuros estilosos
+        return `<g><rect x="${X - ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><rect x="${X + ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><line x1="${X - ex + r * 0.28}" y1="${ey - 2}" x2="${X + ex - r * 0.28}" y2="${ey - 2}" stroke="#38BDF8" stroke-width="2.4"/></g>`;
+      case 'dermato_chapeu': // Chapéu UV Gigante
+        return `<g><ellipse cx="${X}" cy="${cy - r * 0.62}" rx="${r * 1.55}" ry="${r * 0.28}" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.72} ${cy - r * 0.65} C${X - r * 0.65} ${cy - r * 1.35} ${X + r * 0.65} ${cy - r * 1.35} ${X + r * 0.72} ${cy - r * 0.65} Z" fill="#FCD34D" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.7} ${cy - r * 0.7} Q${X} ${cy - r * 0.58} ${X + r * 0.7} ${cy - r * 0.7}" stroke="#EC4899" stroke-width="4" fill="none"/></g>`;
+      case 'cir_touca': // Touca cirúrgica de dinossauro
+        return `<g><path d="M${X - r * 1.03} ${cy - r * 0.22} C${X - r * 1.02} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 1.32} ${X + r * 1.03} ${cy - r * 0.22} C${X + r * 0.55} ${cy - r * 0.56} ${X - r * 0.55} ${cy - r * 0.56} ${X - r * 1.03} ${cy - r * 0.22} Z" fill="#10B981" stroke="${lin}" stroke-width="1.5"/><path d="M${X - 10} ${cy - r * 0.92} L${X - 4} ${cy - r * 1.18} L${X + 2} ${cy - r * 0.94} L${X + 8} ${cy - r * 1.16} L${X + 14} ${cy - r * 0.9}" fill="#FDE047" stroke="#065F46" stroke-width="1.2"/></g>`;
+      case 'radio_fone': // Fone anti-ruído gigante
+        return `<g><path d="M${X - r * 1.04} ${cy + 2} C${X - r * 1.08} ${cy - r * 1.35} ${X + r * 1.08} ${cy - r * 1.35} ${X + r * 1.04} ${cy + 2}" fill="none" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/><rect x="${X - r * 1.22}" y="${cy - 8}" width="11" height="24" rx="5" fill="#3B9BFF" stroke="${lin}" stroke-width="1.5"/><rect x="${X + r * 1.22 - 11}" y="${cy - 8}" width="11" height="24" rx="5" fill="#3B9BFF" stroke="${lin}" stroke-width="1.5"/></g>`;
+      case 'spec_visao_noturna': // Óculos visão noturna verde neon
+        return `<g><rect x="${X - r * 0.92}" y="${ey - r * 0.24}" width="${r * 1.84}" height="${r * 0.44}" rx="9" fill="#0F172A" stroke="#10B981" stroke-width="2"/><circle cx="${X - ex}" cy="${ey}" r="${r * 0.2}" fill="#34D399"/><circle cx="${X + ex}" cy="${ey}" r="${r * 0.2}" fill="#34D399"/></g>`;
+      case 'spec_coroa_r1': // Coroa Suprema do R1
+        return `<g><path d="M${X - r * 0.72} ${cy - r * 0.72} L${X - r * 0.56} ${cy - r * 1.32} L${X - r * 0.2} ${cy - r * 0.98} L${X} ${cy - r * 1.44} L${X + r * 0.2} ${cy - r * 0.98} L${X + r * 0.56} ${cy - r * 1.32} L${X + r * 0.72} ${cy - r * 0.72} Z" fill="#FBBF24" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${X}" cy="${cy - r * 0.95}" r="4.2" fill="#38BDF8" stroke="#fff" stroke-width="1.2"/></g>`;
+    }
+  }
+  return '';
+}
+
+function lojinhaView() {
+  const P = nC() * 10, si = stage(P), bal = shopBalance();
+  const eqHand = findShopItem(SHOP.equipped.hand);
+  const eqHead = findShopItem(SHOP.equipped.head);
+
+  const renderSpecialCard = sp => {
+    const owned = isShopItemOwned(sp.id);
+    const eq = SHOP.equipped[sp.slot] === sp.id;
+    const ms = getSpecialMissionStatus(sp);
+    let actionHtml = '';
+    if (owned) {
+      actionHtml = eq
+        ? `<button type="button" class="shop-btn on" data-a="shop-unequip" data-slot="${sp.slot}">✓ Equipado (Remover)</button>`
+        : `<button type="button" class="shop-btn equip" data-a="shop-equip" data-id="${sp.id}">Equipar no avatar</button>`;
+    } else if (sp.type === 'ig') {
+      actionHtml = SHOP.igClicked
+        ? `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">✅ Já segui! Resgatar 💉</button>`
+        : `<button type="button" class="shop-btn ig" data-a="shop-ig-go">📲 Seguir @israel.gferreira e liberar</button>`;
+    } else if (ms.done) {
+      actionHtml = `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">🎁 Resgatar acessório especial</button>`;
+    } else {
+      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Bloqueado · Complete a missão</button>`;
+    }
+    return `<article class="shop-card special ${owned ? (eq ? 'equipped' : 'owned') : 'locked-sp'}">
+      <div>
+        <div class="shop-top">
+          <div class="shop-ico">${sp.emoji}</div>
+          <div class="shop-tags">
+            <span class="shop-spec-tag">${E(sp.spec)}</span>
+            <span class="shop-price sp">${owned ? '★ Desbloqueado' : '🔒 Especial'}</span>
+          </div>
+        </div>
+        <h3>${E(sp.name)}</h3>
+        <p class="shop-desc">${E(sp.desc)}</p>
+      </div>
+      <div style="display:grid;gap:8px">
+        <div class="shop-mission">🎯 ${E(sp.missionLabel)}<div style="margin-top:2px;font-weight:600;opacity:.88">${E(ms.prog)}</div></div>
+        ${actionHtml}
+      </div>
+    </article>`;
+  };
+
+  const renderPaidCard = it => {
+    const owned = isShopItemOwned(it.id);
+    const eq = SHOP.equipped[it.slot] === it.id;
+    const canBuy = bal >= it.price;
+    let actionHtml = '';
+    if (owned) {
+      actionHtml = eq
+        ? `<button type="button" class="shop-btn on" data-a="shop-unequip" data-slot="${it.slot}">✓ Equipado (Remover)</button>`
+        : `<button type="button" class="shop-btn equip" data-a="shop-equip" data-id="${it.id}">Equipar no avatar</button>`;
+    } else if (canBuy) {
+      actionHtml = `<button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar por ${it.price} pts</button>`;
+    } else {
+      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Faltam ${it.price - bal} pts</button>`;
+    }
+    return `<article class="shop-card ${owned ? (eq ? 'equipped' : 'owned') : ''}">
+      <div>
+        <div class="shop-top">
+          <div class="shop-ico">${it.emoji}</div>
+          <div class="shop-tags">
+            <span class="shop-spec-tag">${E(it.spec)} · ${it.slot === 'head' ? 'Cabeça' : 'Mão'}</span>
+            <span class="shop-price">${owned ? '✓ Seu item' : '🪙 ' + it.price + ' pts'}</span>
+          </div>
+        </div>
+        <h3>${E(it.name)}</h3>
+        <p class="shop-desc">${E(it.desc)}</p>
+      </div>
+      ${actionHtml}
+    </article>`;
+  };
+
+  const showSpecial = SHOP_TAB === 'all' || SHOP_TAB === 'special' || SHOP_TAB === 'owned';
+  const showPaid = SHOP_TAB === 'all' || SHOP_TAB === 'shop' || SHOP_TAB === 'owned';
+  const spList = SHOP_TAB === 'owned' ? SHOP_SPECIALS.filter(x => isShopItemOwned(x.id)) : SHOP_SPECIALS;
+  const pdList = SHOP_TAB === 'owned' ? SHOP_ITEMS.filter(x => isShopItemOwned(x.id)) : SHOP_ITEMS;
+
+  return `<div class="bar2">
+    <div class="nv"><a href="#painel">‹ Painel geral</a></div>
+    <div><h1>🛍️ Lojinha do R1</h1><small style="color:var(--mut)">Personalize seu avatar com acessórios das especialidades</small></div>
+  </div>
+
+  <section class="shop-hero">
+    <div class="shop-av-box">${avatar(si)}</div>
+    <div>
+      <div class="lv-pill">${ICO.spark} Prévia ao vivo do seu avatar</div>
+      <h2 style="margin:0;color:#fff;font-size:1.35rem;display:block">Vista seu futuro R1 com estilo</h2>
+      <div class="shop-bal-row">
+        <span class="shop-bal-pill">🪙 Saldo: ${bal} pts</span>
+        <span style="font-size:.82rem;color:rgba(232,240,255,.85)">Gastar pontos na Lojinha <b>não reduz seu nível</b>!</span>
+      </div>
+      <div class="shop-eq-pills">
+        ${eqHand ? `<span class="shop-eq-pill">${eqHand.emoji} Mão: ${E(eqHand.name)} <button type="button" data-a="shop-unequip" data-slot="hand" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">✋ Mão: item padrão do nível</span>`}
+        ${eqHead ? `<span class="shop-eq-pill">${eqHead.emoji} Cabeça: ${E(eqHead.name)} <button type="button" data-a="shop-unequip" data-slot="head" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">🧢 Cabeça: visual padrão</span>`}
+      </div>
+    </div>
+  </section>
+
+  <div class="flt" style="margin-bottom:14px">
+    <div class="seg">
+      ${[['all', 'Todos'], ['special', '✨ Especiais'], ['shop', '🪙 Com pontos'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
+    </div>
+  </div>
+
+  ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>Sem preço — exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
+
+  ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>Suba de nível para liberar itens mais raros</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
+
+  ${SHOP_TAB === 'owned' && !spList.length && !pdList.length ? `<section class="card"><p class="empty">Você ainda não desbloqueou nenhum acessório. Siga @israel.gferreira para resgatar a <b>Caneta de Mounjaro</b> ou compre seu primeiro item com pontos!</p></section>` : ''}`;
+}
+
 function avatar(i) {
   const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
   const X = 100, G = 224, ll = 12 + i * 3.2, hip = G - ll, th = 40 + i * 2.4, top = hip - th, r = 43 - i * 1.7, cy = top - r + 10, tw = 46 + i * 2.3, L = X - tw / 2, R = X + tw / 2, gold = i == 9, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
@@ -4473,7 +4779,8 @@ function avatar(i) {
     `<rect x="${hx - 4}" y="${hy - 26}" width="24" height="18" rx="3" fill="#F5B642" stroke="${lin}" transform="rotate(-12 ${hx} ${hy})"/><circle cx="${hx + 8}" cy="${hy - 32}" r="8" fill="#C4B2FF" opacity=".9"/>`,
     `<circle cx="${hx + 6}" cy="${hy - 22}" r="14" fill="url(#orb)"/>`
   ][i];
-  ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + prop;
+  const eqHandSvg = (SHOP && SHOP.equipped && SHOP.equipped.hand) ? renderShopAccessory(SHOP.equipped.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
+  ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + (eqHandSvg || prop);
   ch += `<circle cx="${X - r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X + r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X}" cy="${cy}" r="${r}" fill="${sk}" stroke="${lin}" stroke-width="1.5"/>`;
   if (i == 0) {
     ch += `<path d="M${X} ${cy - r + 1} q-9 -14 4 -17 q11 3 -1 15" fill="none" stroke="${hair}" stroke-width="3.5" stroke-linecap="round"/>`;
@@ -4503,6 +4810,7 @@ function avatar(i) {
   if (i == 4) ch += `<path d="M${X - r * 1.02} ${cy - r * 0.2} C${X - r} ${cy - r * 1.35} ${X + r} ${cy - r * 1.35} ${X + r * 1.02} ${cy - r * 0.2} C${X + r * 0.6} ${cy - r * 0.6} ${X - r * 0.6} ${cy - r * 0.6} ${X - r * 1.02} ${cy - r * 0.2}Z" fill="#19A7A0" stroke="${lin}"/>`;
   if (i == 5) ch += `<path d="M${X - r * 0.62} ${cy - r * 0.58} Q${X} ${cy - r * 0.9} ${X + r * 0.62} ${cy - r * 0.58}" stroke="#9FB3D1" stroke-width="3.2" fill="none"/><circle cx="${X}" cy="${cy - r * 0.66}" r="${r * 0.15}" fill="#EAF3FF" stroke="${lin}"/>`;
   if (gold) ch += [...Array(7).keys()].map(k => { const a = Math.PI * (1.12 + k * 0.13), x = X + Math.cos(a) * r * 1.04, y = cy + Math.sin(a) * r * 1.04; return `<ellipse cx="${x}" cy="${y}" rx="8" ry="4" fill="#F5B642" stroke="#8A5F12" transform="rotate(${a * 180 / Math.PI + 90} ${x} ${y})"/>`; }).join('') + `<circle cx="${X}" cy="${cy - r * 1.08}" r="5" fill="#3B9BFF" stroke="#fff" stroke-width="1.5"/>`;
+  if (SHOP && SHOP.equipped && SHOP.equipped.head) ch += renderShopAccessory(SHOP.equipped.head, 'head', { hx, hy, X, cy, r, ex, ey, lin });
   if (i >= 7) d += star(30, 60, gold ? '#F5B642' : '#9BD1FF') + star(172, 48, gold ? '#fff' : '#C4B2FF') + star(168, 150, gold ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '');
   const ac = gold ? '#F5B642' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + i * 0.022;
   return `<svg viewBox="0 28 200 212" width="100%" role="img" aria-label="Seu avatar: ${ST[i][1]}"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0C2"/><stop offset="1" stop-color="#F2B98C"/></linearGradient><radialGradient id="au"><stop offset="35%" stop-color="${ac}" stop-opacity=".5"/><stop offset="100%" stop-color="${ac}" stop-opacity="0"/></radialGradient><radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset="45%" stop-color="#F7D774"/><stop offset="100%" stop-color="#F5B642" stop-opacity=".2"/></radialGradient></defs>${d}<g transform="translate(100 ${G}) scale(${s}) translate(-100 ${-G})">${ch}</g></svg>`;
@@ -4554,7 +4862,10 @@ function dash() {
   return `${greetHtml}<section class="card hero grid">
     <div class="av-col">
       <div class="av">${avatar(si)}</div>
-      <a class="av-ach-btn" href="#conquistas">${ICO.trophy} Ver conquistas</a>
+      <div class="av-btns">
+        <a class="av-ach-btn" href="#conquistas">${ICO.trophy} Conquistas</a>
+        <a class="av-shop-btn" href="#lojinha">🛍️ Lojinha</a>
+      </div>
     </div>
     <div>
       <div class="lv-pill">${ICO.spark} Nível ${si + 1} de ${ST.length}</div>
@@ -6062,6 +6373,7 @@ function render() {
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
   else if (h == 'monitoria' || h == 'anki') { k = 'monitoria'; html = ankiView(); }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
+  else if (h == 'lojinha') { k = 'painel'; html = lojinhaView(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
@@ -6642,12 +6954,142 @@ function drawStoryCard(ach) {
     ctx.fillStyle = mGrad;
     ctx.fill();
     ctx.lineWidth = 6;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
     ctx.stroke();
 
-    ctx.font = '118px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(heroEmoji, mx, my + 40);
+    // Inner specular shine on medal
+    const shine = ctx.createRadialGradient(mx - 42, my - 48, 8, mx - 25, my - 30, 120);
+    shine.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+    shine.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.beginPath();
+    ctx.arc(mx, my, 128, 0, Math.PI * 2);
+    ctx.fillStyle = shine;
+    ctx.fill();
+
+    // Crisp vector emblem inside the medal circle (100% immune to iOS/Safari emoji+gradient canvas bugs)
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.shadowColor = 'rgba(7, 13, 36, 0.45)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 8;
+    const goldG = ctx.createLinearGradient(-60, -70, 60, 75);
+    goldG.addColorStop(0, '#FFFBEB');
+    goldG.addColorStop(0.35, '#FDE047');
+    goldG.addColorStop(0.75, '#F59E0B');
+    goldG.addColorStop(1, '#D97706');
+    const achKind = (ach && ach.kind) || 'general';
+    if (achKind === 'question') {
+      // Glowing Flame + Lightning Bolt
+      ctx.beginPath();
+      ctx.moveTo(4, -76);
+      ctx.bezierCurveTo(46, -42, 66, -2, 54, 42);
+      ctx.bezierCurveTo(45, 72, 22, 82, 0, 82);
+      ctx.bezierCurveTo(-28, 82, -56, 62, -56, 28);
+      ctx.bezierCurveTo(-56, -4, -36, -26, -22, -46);
+      ctx.bezierCurveTo(-18, -28, -8, -24, -6, -34);
+      ctx.bezierCurveTo(-2, -52, -4, -64, 4, -76);
+      ctx.closePath();
+      ctx.fillStyle = goldG;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.stroke();
+      // Inner flame core
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.beginPath();
+      ctx.moveTo(2, -16);
+      ctx.bezierCurveTo(22, 4, 28, 26, 20, 48);
+      ctx.bezierCurveTo(14, 62, -14, 62, -20, 46);
+      ctx.bezierCurveTo(-26, 26, -12, 6, 2, -16);
+      ctx.closePath();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+    } else if (achKind === 'resumo') {
+      // Open Book + Sparkle Star
+      ctx.fillStyle = goldG;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.quadraticCurveTo(-36, -46, -68, -32);
+      ctx.lineTo(-68, 44);
+      ctx.quadraticCurveTo(-36, 30, 0, 48);
+      ctx.quadraticCurveTo(36, 30, 68, 44);
+      ctx.lineTo(68, -32);
+      ctx.quadraticCurveTo(36, -46, 0, -28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, -28);
+      ctx.lineTo(0, 48);
+      ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      // Floating sparkle star above book
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const rad = k % 2 === 0 ? 22 : 8;
+        const ang = (k * Math.PI) / 4 - Math.PI / 2;
+        const sx = Math.cos(ang) * rad, sy = -58 + Math.sin(ang) * rad;
+        if (k === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      // Classic Championship Trophy + Shining Star (levels, edital, general)
+      // Left & right handles
+      ctx.strokeStyle = goldG;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-42, -46);
+      ctx.bezierCurveTo(-78, -46, -78, 4, -36, 10);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(42, -46);
+      ctx.bezierCurveTo(78, -46, 78, 4, 36, 10);
+      ctx.stroke();
+      // Cup body
+      ctx.beginPath();
+      ctx.moveTo(-46, -60);
+      ctx.lineTo(46, -60);
+      ctx.lineTo(40, -6);
+      ctx.quadraticCurveTo(34, 30, 0, 34);
+      ctx.quadraticCurveTo(-34, 30, -40, -6);
+      ctx.closePath();
+      ctx.fillStyle = goldG;
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+      ctx.stroke();
+      // Stem & pedestal
+      ctx.fillStyle = goldG;
+      rrect(-10, 32, 20, 26, 4);
+      ctx.fill();
+      rrect(-34, 54, 68, 16, 7);
+      ctx.fill();
+      rrect(-46, 66, 92, 14, 7);
+      ctx.fill();
+      // Crisp white star inside cup
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const rad = k % 2 === 0 ? 22 : 9.5;
+        const ang = (k * Math.PI) / 5 - Math.PI / 2;
+        const sx = Math.cos(ang) * rad, sy = -18 + Math.sin(ang) * rad;
+        if (k === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
 
     // 6. Giant Celebratory Headline & Subtitle
     ctx.fillStyle = '#FFFFFF';
@@ -6706,7 +7148,8 @@ function drawStoryCard(ach) {
       ctx.stroke();
 
       ctx.textAlign = 'center';
-      ctx.font = '44px sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
       ctx.fillText(t.ico, tx + tileW / 2, tileY + 58);
       ctx.fillStyle = t.col;
       ctx.font = '800 54px "Plus Jakarta Sans", Inter, sans-serif';
@@ -6802,6 +7245,58 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'close-share') {
     SHARE_MODAL = false;
+    render();
+    return;
+  } else if (a == 'shop-tab') {
+    SHOP_TAB = el.dataset.tab || 'all';
+    render();
+    return;
+  } else if (a == 'shop-buy') {
+    const it = SHOP_ITEMS.find(x => x.id === el.dataset.id);
+    if (!it) return;
+    if (isShopItemOwned(it.id)) { toast('Você já possui este acessório!'); return; }
+    const bal = shopBalance();
+    if (bal < it.price) { toast(`Faltam ${it.price - bal} pontos para comprar ${it.name}.`); return; }
+    SHOP.owned[it.id] = true;
+    SHOP.spent = (SHOP.spent || 0) + it.price;
+    SHOP.equipped[it.slot] = it.id;
+    saveShop();
+    toast(`${it.emoji} ${it.name} comprado e equipado no seu avatar!`);
+    render();
+    return;
+  } else if (a == 'shop-equip') {
+    const it = findShopItem(el.dataset.id);
+    if (!it || !isShopItemOwned(it.id)) return;
+    SHOP.equipped[it.slot] = it.id;
+    saveShop();
+    toast(`${it.emoji} ${it.name} equipado!`);
+    render();
+    return;
+  } else if (a == 'shop-unequip') {
+    const sl = el.dataset.slot;
+    if (sl && SHOP.equipped[sl]) {
+      SHOP.equipped[sl] = '';
+      saveShop();
+      toast('Acessório removido do avatar.');
+      render();
+    }
+    return;
+  } else if (a == 'shop-ig-go') {
+    SHOP.igClicked = true;
+    saveShop();
+    window.open('https://instagram.com/israel.gferreira', '_blank', 'noopener,noreferrer');
+    toast('Siga @israel.gferreira e volte aqui para resgatar a Caneta de Mounjaro! 💉');
+    render();
+    return;
+  } else if (a == 'shop-claim') {
+    const sp = SHOP_SPECIALS.find(x => x.id === el.dataset.id);
+    if (!sp) return;
+    const ms = getSpecialMissionStatus(sp);
+    if (!ms.done) { toast('Complete a missão primeiro para liberar este acessório!'); return; }
+    SHOP.missions[sp.id] = true;
+    SHOP.equipped[sp.slot] = sp.id;
+    saveShop();
+    toast(`🎉 ${sp.emoji} ${sp.name} desbloqueado e equipado no avatar!`);
     render();
     return;
   } else if (a == 'open-story') {
@@ -7933,41 +8428,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
