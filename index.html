@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -4528,27 +4516,42 @@ const saveShop = () => { try { localStorage.setItem('vemserr1_shop_v1', JSON.str
 let SHOP_TAB = 'all';
 
 const SHOP_ITEMS = [
-  { id: 'orto_martelo', name: 'Martelo do Ortopedista', spec: 'Ortopedia', slot: 'hand', price: 20, emoji: '🔨', desc: 'Um martelo de obra 5kg raiz. Se quebrou, parafusa; se não quebrou, engessa.' },
-  { id: 'dermato_fps', name: 'Protetor Solar FPS 9000', spec: 'Dermatologia', slot: 'hand', price: 40, emoji: '🧴', desc: 'Se não for FPS 9000 reaplicado a cada 2h, o dermato já te olha torto.' },
-  { id: 'radio_oculos', name: 'Óculos Escuros no Plantão', spec: 'Radiologia', slot: 'head', price: 60, emoji: '🕶️', desc: 'Proteção obrigatória contra a luz do sol ao sair da sala escura de laudos.' },
-  { id: 'clinica_stanley', name: 'Copo Stanley de Café Preto', spec: 'Clínica Médica', slot: 'hand', price: 90, emoji: '🧋', desc: 'Indispensável para 3 horas de visita na enfermaria discutindo hiponatremia.' },
-  { id: 'go_trena', name: 'Fita Métrica + Sonar', spec: 'Obstetrícia', slot: 'hand', price: 140, emoji: '📏', desc: 'Altura uterina, BCF e café frio na madrugada da sala de pré-parto.' },
-  { id: 'dermato_chapeu', name: 'Chapéu UV Gigante', spec: 'Dermatologia', slot: 'head', price: 180, emoji: '👒', desc: 'Aprovado para atravessar a rua até a padaria sem pegar 1 fóton de UV.' },
-  { id: 'ped_pirulito', name: 'Pirulito Suborno Oficial', spec: 'Pediatria', slot: 'hand', price: 240, emoji: '🍭', desc: 'Kit diplomático secreto para conseguir auscultar criança chorando.' },
-  { id: 'cir_touca', name: 'Touca Cirúrgica de Dino', spec: 'Cirurgia', slot: 'head', price: 320, emoji: '🦖', desc: 'Estilo +100 no bloco cirúrgico (e ainda impõe respeito no R1).' },
-  { id: 'anest_cafe', name: 'Espresso + Palavras Cruzadas', spec: 'Anestesiologia', slot: 'hand', price: 450, emoji: '☕', desc: 'Monitor apitando bonito, paciente estável e café quentinho atrás do campo.' },
-  { id: 'radio_fone', name: 'Fone Anti-Ruído de Laudo', spec: 'Radiologia', slot: 'head', price: 600, emoji: '🎧', desc: 'Não ouve bip, não ouve plantão — só dita "correlacionar com a clínica".' },
-  { id: 'cardio_dea', name: 'Desfibrilador de Bolso', spec: 'Cardiologia', slot: 'hand', price: 850, emoji: '⚡', desc: 'Choca primeiro, discute o ECG depois (brincadeira, checa o pulso!).' },
-  { id: 'orto_serra', name: 'Serrote Elétrico 20V Pro', spec: 'Ortopedia R3', slot: 'hand', price: 1200, emoji: '🪚', desc: 'Upgrade definitivo do martelo de obra: agora sem fio e com bateria turbo.' }
+  { id: 'orto_martelo', name: 'Martelo de Obra 5kg', spec: 'Ortopedia', slot: 'hand', price: 20, emoji: '🔨', desc: 'Se quebrou, parafusa; se não quebrou, engessa. Se tiver ECG no prontuário, chama a clínica.' },
+  { id: 'clinica_saleiro', name: 'Saleiro de Sódio 3%', spec: 'Clínica Médica', slot: 'hand', price: 30, emoji: '🧂', desc: 'Passou 4 horas na visita discutindo se o sódio caiu de 133 pra 132.' },
+  { id: 'cir_tesoura', name: 'Tesoura "Abre pra Ver"', spec: 'Cirurgia Geral', slot: 'hand', price: 40, emoji: '✂️', desc: 'Resolve tudo no centro cirúrgico e tem alergia comprovada a evoluir prontuário.' },
+  { id: 'anest_celular', name: 'Celular no Sudoku / Candy Crush', spec: 'Anestesiologia', slot: 'hand', price: 50, emoji: '📱', desc: 'Paciente intubado, monitor em sinusal e fase 4.820 do joguinho atrás do campo.' },
+  { id: 'ped_galao', name: 'Galão 5L de Soro Nasal', spec: 'Pediatria', slot: 'hand', price: 60, emoji: '💧', desc: 'Tosse? Soro. Febre? Soro. Otite? Soro fisiológico + dipirona + reza braba.' },
+  { id: 'radio_vampiro', name: 'Óculos Vampiro da Sala Escura', spec: 'Radiologia', slot: 'head', price: 70, emoji: '🦇', desc: 'Alergia grave à luz solar. Último contato com um paciente acordado: 2019.' },
+  { id: 'dermato_guardasol', name: 'Guarda-Sol UV + FPS 10.000', spec: 'Dermatologia', slot: 'hand', price: 85, emoji: '☂️', desc: 'Atravessou a rua sem protetor? O dermato já abriu processo ético no CRM.' },
+  { id: 'psiq_bola', name: 'Bola de Cristal "E Como Se Sente?"', spec: 'Psiquiatria', slot: 'hand', price: 100, emoji: '🔮', desc: 'Responde qualquer pergunta com outra pergunta olhando fundo na sua alma.' },
+  { id: 'clinica_prontuario', name: 'Prontuário de 18 Páginas', spec: 'Clínica Médica', slot: 'hand', price: 120, emoji: '📜', desc: '40 hipóteses diagnósticas, 3 citações do Harrison e nenhuma conduta fechada ainda.' },
+  { id: 'go_alarme', name: 'Bip "CORRE QUE TÁ COROANDO!"', spec: 'Obstetrícia', slot: 'hand', price: 140, emoji: '🚨', desc: 'Deitou 8 minutos no conforto médico e o bip já tocou em modo emergência.' },
+  { id: 'cir_oculos', name: 'Óculos de Ego Inflado', spec: 'Cirurgia Geral', slot: 'head', price: 160, emoji: '😎', desc: 'Entra no bloco de braços cruzados perguntando "quem foi o gênio que pediu esse parecer?"' },
+  { id: 'ped_dino', name: 'Touca de Dinossauro Suborno', spec: 'Pediatria', slot: 'head', price: 190, emoji: '🦖', desc: 'Único jeito de fazer a criança parar de berrar e deixar auscultar o pulmão.' },
+  { id: 'anest_travesseiro', name: 'Travesseiro de Pescoço VIP', spec: 'Anestesiologia', slot: 'head', price: 220, emoji: '🛏️', desc: 'Acessório oficial para "vigiar o capnógrafo" numa cirurgia de 8 horas.' },
+  { id: 'cir_coxinha', name: 'Coxinha Comida em 12 Segundos', spec: 'Cirurgia Geral', slot: 'hand', price: 260, emoji: '🍗', desc: 'Almoço gourmet engolido em pé entre uma apendicectomia e um trauma.' },
+  { id: 'radio_mic', name: 'Microfone "Correlacionar Clínica"', spec: 'Radiologia', slot: 'hand', price: 290, emoji: '🎙️', desc: 'Vem com 1 único botão que dita automático: "Sugiro correlação com a clínica".' },
+  { id: 'psiq_cha', name: 'Caneca de Camomila em Câmera Lenta', spec: 'Psiquiatria', slot: 'hand', price: 320, emoji: '🍵', desc: 'Enquanto o pronto-socorro pega fogo, o psiquiatra toma chá respirando em 4 tempos.' },
+  { id: 'orto_makita', name: 'Parafusadeira Makita 20V + Cimento', spec: 'Ortopedia', slot: 'hand', price: 360, emoji: '🔧', desc: 'Kit básico de centro cirúrgico da Ortopedia: furadeira sem fio e massa corrida.' },
+  { id: 'dermato_maleta', name: 'Maleta de Ácidos de R$ 2.500', spec: 'Dermatologia', slot: 'hand', price: 420, emoji: '🧴', desc: 'Receitou 14 séruns importados e 3 lasers pra uma espinha no queixo.' },
+  { id: 'dermato_chapeu', name: 'Chapéu UV Anti-Fóton', spec: 'Dermatologia', slot: 'head', price: 480, emoji: '👒', desc: 'Aprovado pra ir da garagem até a padaria sem tomar 1 segundo de sol.' },
+  { id: 'cardio_raquete', name: 'Raquete de Choque + Régua de ECG', spec: 'Cardiologia', slot: 'hand', price: 560, emoji: '⚡', desc: 'Paciente chegou com o dedo quebrado? Pede troponina e ECG antes de olhar.' },
+  { id: 'anest_nespresso', name: 'Nespresso Portátil de Bloco', spec: 'Anestesiologia', slot: 'hand', price: 650, emoji: '☕', desc: 'Se o cirurgião reclamar do relaxamento, o anestesista só tira mais um espresso.' },
+  { id: 'uti_nora', name: 'Bomba de Noradrenalina de Bolso', spec: 'Medicina Intensiva', slot: 'hand', price: 760, emoji: '🧪', desc: 'PAM de 64? Liga a nora, pede uma gaso e avisa o nefro que o rim já chorou.' },
+  { id: 'orto_halter', name: 'Halter de 40kg no Plantão', spec: 'Ortopedia R3', slot: 'hand', price: 920, emoji: '💪', desc: 'Antes de reduzir a luxação de ombro, tem que bater a meta de bíceps no conforto.' },
+  { id: 'neuro_lupa', name: 'Lupa de Reflexo de Babinski', spec: 'Neurologia', slot: 'hand', price: 1150, emoji: '🔍', desc: 'Passou 40 minutos testando nervo craniano pra fechar uma doença sem tratamento.' },
+  { id: 'oftalmo_leque', name: 'Leque de Notas do Particular', spec: 'Oftalmologia', slot: 'hand', price: 1500, emoji: '💵', desc: 'Plantão de madrugada? Não escuta essa palavra desde o R1 de Oftalmo.' }
 ];
 
 const SHOP_SPECIALS = [
-  { id: 'spec_mounjaro', name: 'Caneta de Mounjaro', spec: 'Endocrinologia', slot: 'hand', emoji: '💉', desc: 'A caneta mais disputada dos ambulatórios! Exclusiva para quem acompanha o VSR1 no Instagram.', missionLabel: 'Seguir @israel.gferreira no Instagram', type: 'ig' },
-  { id: 'spec_iv_cafe', name: 'Soro de Café na Veia', spec: 'Medicina Intensiva', slot: 'hand', emoji: '☕', desc: 'Bomba de infusão contínua de café coado às 3h da manhã no plantão de UTI.', missionLabel: 'Resolver 500 questões no Banco de Questões', type: 'questions', target: 500 },
-  { id: 'spec_visao_noturna', name: 'Óculos Visão Noturna', spec: 'Radiologia', slot: 'head', emoji: '🥽', desc: 'Não vê o sol desde o R1, mas encontra nódulo de 2 mm na TC sem contraste.', missionLabel: 'Concluir 50 resumos no app', type: 'resumos', target: 50 },
-  { id: 'spec_bisturi_ouro', name: 'Bisturi de Ouro Maciço', spec: 'Cirurgia Plástica', slot: 'hand', emoji: '✨', desc: 'Brilha mais que o ego no centro cirúrgico.', missionLabel: 'Concluir 50% das matérias do Edital', type: 'edital', target: 50 },
-  { id: 'spec_diva_psiq', name: 'Divã Portátil do Psiquiatra', spec: 'Psiquiatria', slot: 'hand', emoji: '🛋️', desc: '"E como essa questão da prova faz você se sentir?"', missionLabel: 'Alcançar o Nível 7 (Residente em Formação)', type: 'level', target: 7 },
-  { id: 'spec_coroa_r1', name: 'Coroa Suprema do R1', spec: 'Aprovado R1', slot: 'head', emoji: '👑', desc: 'O item mais lendário do Vem ser R1. Só quem zerou a preparação usa.', missionLabel: 'Resolver 2.500 questões ou zerar 100% do Edital', type: 'legend' }
+  { id: 'spec_mounjaro', name: 'Caneta de Mounjaro', spec: 'Endocrinologia', slot: 'hand', emoji: '💉', desc: 'A caneta mais cobiçada do Brasil! O endócrino até chora de emoção quando vê.', missionLabel: 'Seguir @israel.gferreira no Instagram', type: 'ig' },
+  { id: 'spec_monster_iv', name: 'Energético 2L na Veia (IV)', spec: 'Plantonista Raiz', slot: 'hand', emoji: '⚡', desc: 'Mistura proibida de café frio + energético em bomba de infusão pro plantão de 24h.', missionLabel: 'Resolver 250 questões no Banco de Questões', type: 'questions', target: 250 },
+  { id: 'spec_laudo_rolo', name: 'Pergaminho "Correlacionar Clínica"', spec: 'Radiologia', slot: 'hand', emoji: '🧻', desc: 'Laudo oficial de 3 linhas impresso direto da sala de 16°C sem ver a luz do dia.', missionLabel: 'Concluir 30 resumos no app', type: 'resumos', target: 30 },
+  { id: 'spec_parafuso_orto', name: 'Parafuso de Titânio 20cm', spec: 'Ortopedia Lendária', slot: 'hand', emoji: '🔩', desc: 'O santo graal do bloco ortopédico: cabe em qualquer fêmur com fé e marreta.', missionLabel: 'Resolver 500 questões no Banco de Questões', type: 'questions', target: 500 },
+  { id: 'spec_capacete_otorrino', name: 'Capacete de Mineiro do Otorrino', spec: 'Otorrino / Neuro', slot: 'head', emoji: '🔦', desc: 'Ilumina até os pensamentos secretos do paciente pelo conduto auditivo.', missionLabel: 'Concluir 50% das matérias do Edital', type: 'edital', target: 50 },
+  { id: 'spec_littmann_ouro', name: 'Estetoscópio Littmann 24k', spec: 'Clínica / Cardio', slot: 'hand', emoji: '🩺', desc: 'Ouve B4 e sopro diastólico em paciente que ainda tá estacionando o carro.', missionLabel: 'Alcançar o Nível 6 (Plantonista Afiado)', type: 'level', target: 6 },
+  { id: 'spec_diva_psiq', name: 'Divã Inflável de Emergência', spec: 'Psiquiatria', slot: 'hand', emoji: '🛋️', desc: 'Abre em 3 segundos no meio do corredor pra perguntar da sua ansiedade pré-prova.', missionLabel: 'Concluir 80 resumos no app', type: 'resumos', target: 80 },
+  { id: 'spec_coroa_r1', name: 'Coroa Suprema do R1 Aprovado', spec: 'Aprovado R1', slot: 'head', emoji: '👑', desc: 'Passou em 1º lugar e nunca mais vai ouvir "cadê o hemograma, interno?".', missionLabel: 'Resolver 2.500 questões ou zerar 100% do Edital', type: 'legend' }
 ];
 
 const allShopCatalog = () => [...SHOP_SPECIALS, ...SHOP_ITEMS];
@@ -4592,44 +4595,74 @@ function renderShopAccessory(id, slot, p) {
   const { hx, hy, X, cy, r, ex, ey, lin } = p;
   if (slot === 'hand') {
     switch (id) {
-      case 'orto_martelo': // Martelo de obra 5kg!
-        return `<g transform="translate(${hx} ${hy}) rotate(-18)"><rect x="-3.5" y="-36" width="7" height="40" rx="2.5" fill="#B45309" stroke="${lin}" stroke-width="1.2"/><rect x="-15" y="-44" width="28" height="12" rx="2.5" fill="#64748B" stroke="${lin}" stroke-width="1.4"/><path d="M12 -44 L22 -41 L18 -34 L12 -36 Z" fill="#475569" stroke="${lin}" stroke-width="1.2"/><rect x="-15" y="-44" width="6" height="12" rx="1.5" fill="#94A3B8"/></g>`;
-      case 'dermato_fps': // Protetor solar FPS 9000
-        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-30" width="20" height="30" rx="4" fill="#FACC15" stroke="${lin}" stroke-width="1.3"/><rect x="-4" y="-35" width="10" height="6" rx="1.5" fill="#FFFFFF" stroke="${lin}"/><text x="1" y="-12" font-size="6.2" font-weight="900" fill="#92400E" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">9000</text><text x="1" y="-20" font-size="5" font-weight="800" fill="#B45309" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">FPS</text></g>`;
-      case 'clinica_stanley': // Copo Stanley gigante de café
-        return `<g transform="translate(${hx} ${hy})"><path d="M-9 -34 L11 -34 L8 2 L-6 2 Z" fill="#0F766E" stroke="${lin}" stroke-width="1.3"/><rect x="-10" y="-38" width="22" height="5" rx="2" fill="#E2E8F0" stroke="${lin}"/><line x1="2" y1="-38" x2="5" y2="-48" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/><path d="M10 -28 C18 -28 18 -10 9 -10" fill="none" stroke="#115E59" stroke-width="3.5" stroke-linecap="round"/></g>`;
-      case 'go_trena': // Fita métrica + sonar
-        return `<g transform="translate(${hx} ${hy})"><circle cx="2" cy="-16" r="13" fill="#F472B6" stroke="${lin}" stroke-width="1.4"/><circle cx="2" cy="-16" r="6" fill="#FDF2F8"/><path d="M13 -12 Q24 -4 18 8" fill="none" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/></g>`;
-      case 'ped_pirulito': // Pirulito suborno colorido
-        return `<g transform="translate(${hx} ${hy}) rotate(10)"><line x1="2" y1="2" x2="2" y2="-22" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/><circle cx="2" cy="-32" r="12" fill="#FB7185" stroke="${lin}" stroke-width="1.3"/><path d="M2 -32 m-7 0 a7 7 0 1 1 14 0 a5 5 0 1 1 -10 0 a3 3 0 1 1 6 0" fill="none" stroke="#FEF08A" stroke-width="2.4" stroke-linecap="round"/></g>`;
-      case 'anest_cafe': // Espresso + palavras cruzadas
-        return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-22" width="18" height="20" rx="3" fill="#FFFFFF" stroke="${lin}" stroke-width="1.3"/><path d="M7 -17 C13 -17 13 -7 7 -7" fill="none" stroke="#FFFFFF" stroke-width="2.6"/><path d="M-6 -26 q3 -5 0 -9 M0 -26 q3 -5 0 -9" stroke="#CBD5E1" stroke-width="1.8" fill="none"/></g>`;
-      case 'cardio_dea': // Desfibrilador de bolso com raio
+      case 'orto_martelo':
+        return `<g transform="translate(${hx} ${hy}) rotate(-18)"><rect x="-3.5" y="-38" width="7" height="42" rx="2.5" fill="#B45309" stroke="${lin}" stroke-width="1.2"/><rect x="-16" y="-46" width="30" height="13" rx="2.5" fill="#64748B" stroke="${lin}" stroke-width="1.4"/><path d="M13 -46 L23 -43 L19 -35 L13 -37 Z" fill="#475569" stroke="${lin}" stroke-width="1.2"/><rect x="-16" y="-46" width="6" height="13" rx="1.5" fill="#94A3B8"/></g>`;
+      case 'clinica_saleiro':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-26" width="19" height="24" rx="4" fill="#F8FAFC" stroke="${lin}" stroke-width="1.3"/><rect x="-8" y="-32" width="17" height="7" rx="3" fill="#94A3B8" stroke="${lin}"/><text x="0.5" y="-11" font-size="6.8" font-weight="900" fill="#1D4ED8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">Na+</text></g>`;
+      case 'cir_tesoura':
+        return `<g transform="translate(${hx} ${hy}) rotate(-22)"><line x1="-2" y1="-4" x2="10" y2="-36" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/><line x1="6" y1="-4" x2="-6" y2="-36" stroke="#CBD5E1" stroke-width="3.2" stroke-linecap="round"/><circle cx="-4" cy="2" r="5" fill="none" stroke="#94A3B8" stroke-width="2.4"/><circle cx="8" cy="2" r="5" fill="none" stroke="#94A3B8" stroke-width="2.4"/></g>`;
+      case 'anest_celular':
+        return `<g transform="translate(${hx} ${hy}) rotate(-10)"><rect x="-9" y="-30" width="20" height="32" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/><rect x="-6.5" y="-26" width="15" height="24" rx="2" fill="#38BDF8"/><circle cx="-2" cy="-19" r="2.2" fill="#F43F5E"/><circle cx="4" cy="-19" r="2.2" fill="#FACC15"/><circle cx="-2" cy="-12" r="2.2" fill="#4ADE80"/><circle cx="4" cy="-12" r="2.2" fill="#A855F7"/></g>`;
+      case 'ped_galao':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-32" width="24" height="30" rx="6" fill="#38BDF8" stroke="${lin}" stroke-width="1.3"/><rect x="-5" y="-37" width="12" height="6" rx="2" fill="#FFFFFF" stroke="${lin}"/><text x="1" y="-14" font-size="6" font-weight="900" fill="#FFFFFF" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">SF 5L</text></g>`;
+      case 'dermato_guardasol':
+        return `<g transform="translate(${hx} ${hy})"><line x1="2" y1="2" x2="2" y2="-34" stroke="#E2E8F0" stroke-width="2.6"/><path d="M-20 -32 Q2 -54 24 -32 Z" fill="#EC4899" stroke="${lin}" stroke-width="1.3"/><path d="M-8 -32 Q2 -50 12 -32 Z" fill="#FDE047"/></g>`;
+      case 'psiq_bola':
+        return `<g transform="translate(${hx} ${hy})"><circle cx="3" cy="-22" r="14" fill="#A855F7" stroke="#F3E8FF" stroke-width="1.6"/><circle cx="-1" cy="-26" r="4" fill="#FFFFFF" opacity=".65"/><rect x="-5" y="-9" width="16" height="6" rx="2" fill="#78350F" stroke="${lin}"/></g>`;
+      case 'clinica_prontuario':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-38" width="24" height="38" rx="3" fill="#FEF3C7" stroke="${lin}" stroke-width="1.3"/><path d="M-6 -31 h16 M-6 -25 h16 M-6 -19 h16 M-6 -13 h16 M-6 -7 h11" stroke="#92400E" stroke-width="1.7"/></g>`;
+      case 'go_alarme':
+        return `<g transform="translate(${hx} ${hy})"><path d="M-9 -8 L-7 -24 Q2 -34 11 -24 L13 -8 Z" fill="#EF4444" stroke="${lin}" stroke-width="1.4"/><rect x="-12" y="-9" width="28" height="7" rx="2.5" fill="#1E293B"/><path d="M-13 -28 L-18 -33 M2 -34 L2 -41 M17 -28 L22 -33" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      case 'cir_coxinha':
+        return `<g transform="translate(${hx} ${hy})"><path d="M2 -32 C12 -20 14 -6 2 -4 C-10 -6 -8 -20 2 -32 Z" fill="#D97706" stroke="#78350F" stroke-width="1.4"/><circle cx="-1" cy="-14" r="2" fill="#FDE68A" opacity=".7"/></g>`;
+      case 'radio_mic':
+        return `<g transform="translate(${hx} ${hy}) rotate(-14)"><rect x="-3" y="-18" width="7" height="22" rx="3" fill="#334155" stroke="${lin}"/><circle cx="0.5" cy="-24" r="9" fill="#94A3B8" stroke="${lin}" stroke-width="1.4"/><line x1="-8" y1="-24" x2="9" y2="-24" stroke="#475569" stroke-width="1.5"/></g>`;
+      case 'psiq_cha':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-20" width="19" height="18" rx="4" fill="#34D399" stroke="${lin}" stroke-width="1.3"/><path d="M9 -16 C15 -16 15 -6 9 -6" fill="none" stroke="#34D399" stroke-width="2.6"/><path d="M-4 -24 q3 -5 0 -9 M2 -24 q3 -5 0 -9" stroke="#E2E8F0" stroke-width="1.8" fill="none"/></g>`;
+      case 'orto_makita':
+        return `<g transform="translate(${hx} ${hy}) rotate(-10)"><rect x="-11" y="-26" width="24" height="13" rx="3" fill="#0D9488" stroke="${lin}" stroke-width="1.3"/><rect x="-4" y="-14" width="8" height="14" rx="2" fill="#1E293B"/><rect x="-7" y="-2" width="14" height="6" rx="1.5" fill="#F59E0B"/><rect x="13" y="-22" width="14" height="4" rx="1" fill="#CBD5E1" stroke="${lin}"/></g>`;
+      case 'dermato_maleta':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-12" y="-24" width="28" height="22" rx="4" fill="#F472B6" stroke="${lin}" stroke-width="1.3"/><path d="M-4 -24 v-5 h12 v5" fill="none" stroke="#F8FAFC" stroke-width="2.4"/><text x="2" y="-10" font-size="6.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">R$2.5k</text></g>`;
+      case 'cardio_raquete':
         return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-28" width="24" height="24" rx="5" fill="#EF4444" stroke="${lin}" stroke-width="1.4"/><path d="M3 -24 L-4 -15 L2 -15 L-1 -7 L8 -17 L2 -17 Z" fill="#FDE047"/></g>`;
-      case 'orto_serra': // Serrote elétrico 20V Pro
-        return `<g transform="translate(${hx} ${hy}) rotate(-15)"><rect x="-10" y="-14" width="20" height="14" rx="3" fill="#F59E0B" stroke="${lin}" stroke-width="1.3"/><path d="M10 -10 L32 -12 L30 -6 L26 -8 L23 -4 L19 -7 L15 -4 L10 -5 Z" fill="#CBD5E1" stroke="${lin}" stroke-width="1.1"/><rect x="-10" y="-2" width="12" height="6" rx="1.5" fill="#1E293B"/></g>`;
-      case 'spec_mounjaro': // Caneta de Mounjaro (Especial Instagram!)
+      case 'anest_nespresso':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-34" width="22" height="34" rx="4" fill="#1E293B" stroke="#94A3B8" stroke-width="1.3"/><rect x="-6" y="-14" width="14" height="10" rx="2" fill="#FFFFFF"/><circle cx="1" cy="-26" r="3" fill="#EF4444"/></g>`;
+      case 'uti_nora':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-11" y="-30" width="24" height="26" rx="4" fill="#0EA5E9" stroke="${lin}" stroke-width="1.3"/><rect x="-8" y="-26" width="18" height="10" rx="2" fill="#0F172A"/><text x="1" y="-19" font-size="5.5" font-weight="900" fill="#4ADE80" text-anchor="middle">NORA</text></g>`;
+      case 'orto_halter':
+        return `<g transform="translate(${hx} ${hy}) rotate(-20)"><rect x="-16" y="-20" width="36" height="5" rx="2" fill="#94A3B8" stroke="${lin}"/><rect x="-18" y="-28" width="8" height="21" rx="2.5" fill="#1E293B" stroke="${lin}"/><rect x="14" y="-28" width="8" height="21" rx="2.5" fill="#1E293B" stroke="${lin}"/></g>`;
+      case 'neuro_lupa':
+        return `<g transform="translate(${hx} ${hy})"><line x1="0" y1="2" x2="6" y2="-14" stroke="#78350F" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="-25" r="12" fill="rgba(186,230,253,0.45)" stroke="#F59E0B" stroke-width="3.2"/></g>`;
+      case 'oftalmo_leque':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-28" width="18" height="11" rx="2" fill="#22C55E" stroke="#14532D" transform="rotate(-24)"/><rect x="-4" y="-30" width="18" height="11" rx="2" fill="#16A34A" stroke="#14532D" transform="rotate(-4)"/><rect x="2" y="-28" width="18" height="11" rx="2" fill="#4ADE80" stroke="#14532D" transform="rotate(16)"/><text x="5" y="-19" font-size="7" font-weight="900" fill="#052E16" text-anchor="middle">$$$</text></g>`;
+      case 'spec_mounjaro':
         return `<g transform="translate(${hx} ${hy}) rotate(-28)"><rect x="-5" y="-44" width="11" height="44" rx="4" fill="#F8FAFC" stroke="${lin}" stroke-width="1.3"/><rect x="-5" y="-36" width="11" height="14" fill="#7C3AED"/><rect x="-4" y="-49" width="9" height="6" rx="2" fill="#A78BFA" stroke="${lin}"/><line x1="0.5" y1="0" x2="0.5" y2="9" stroke="#CBD5E1" stroke-width="2"/><circle cx="0.5" cy="-29" r="2.2" fill="#67E8F9"/></g>`;
-      case 'spec_iv_cafe': // Soro de Café na Veia
-        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-40" width="20" height="28" rx="6" fill="#E2E8F0" stroke="${lin}" stroke-width="1.3"/><rect x="-7" y="-26" width="16" height="12" rx="3" fill="#78350F"/><line x1="1" y1="-12" x2="1" y2="6" stroke="#94A3B8" stroke-width="2"/><circle cx="1" cy="-42" r="3" fill="none" stroke="#94A3B8" stroke-width="2"/></g>`;
-      case 'spec_bisturi_ouro': // Bisturi de Ouro Maciço
-        return `<g transform="translate(${hx} ${hy}) rotate(-32)"><rect x="-3" y="-32" width="6" height="34" rx="2" fill="#F59E0B" stroke="#92400E" stroke-width="1.2"/><path d="M-2 -32 L3 -32 L4 -46 C-1 -44 -3 -38 -2 -32 Z" fill="#FEF08A" stroke="#92400E" stroke-width="1.1"/></g>`;
-      case 'spec_diva_psiq': // Divã portátil
+      case 'spec_monster_iv':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-40" width="22" height="30" rx="6" fill="#0F172A" stroke="#4ADE80" stroke-width="1.6"/><path d="M-3 -33 L-1 -17 M2 -34 L3 -16 M7 -32 L6 -18" stroke="#4ADE80" stroke-width="2.4" stroke-linecap="round"/><line x1="1" y1="-10" x2="1" y2="8" stroke="#94A3B8" stroke-width="2"/></g>`;
+      case 'spec_laudo_rolo':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-10" y="-32" width="22" height="28" rx="4" fill="#F8FAFC" stroke="${lin}" stroke-width="1.3"/><ellipse cx="1" cy="-32" rx="11" ry="4" fill="#E2E8F0" stroke="${lin}"/><path d="M-6 -22 h14 M-6 -16 h14 M-6 -10 h10" stroke="#64748B" stroke-width="1.6"/></g>`;
+      case 'spec_parafuso_orto':
+        return `<g transform="translate(${hx} ${hy}) rotate(-24)"><rect x="-10" y="-44" width="22" height="7" rx="2.5" fill="#CBD5E1" stroke="${lin}" stroke-width="1.4"/><rect x="-4" y="-37" width="10" height="38" rx="2" fill="#94A3B8" stroke="${lin}" stroke-width="1.3"/><path d="M-4 -30 L6 -27 M-4 -22 L6 -19 M-4 -14 L6 -11 M-4 -6 L6 -3" stroke="#334155" stroke-width="2"/></g>`;
+      case 'spec_littmann_ouro':
+        return `<g transform="translate(${hx} ${hy})"><path d="M-8 -32 Q2 -6 12 -32" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/><circle cx="2" cy="-14" r="8" fill="#FDE047" stroke="#92400E" stroke-width="2"/><circle cx="2" cy="-14" r="3.2" fill="#FFFFFF"/></g>`;
+      case 'spec_diva_psiq':
         return `<g transform="translate(${hx} ${hy})"><rect x="-12" y="-16" width="28" height="12" rx="4" fill="#9333EA" stroke="${lin}" stroke-width="1.3"/><path d="M-12 -16 C-12 -26 -2 -26 -2 -16" fill="#A855F7" stroke="${lin}"/><line x1="-9" y1="-4" x2="-9" y2="2" stroke="#78350F" stroke-width="2.5"/><line x1="13" y1="-4" x2="13" y2="2" stroke="#78350F" stroke-width="2.5"/></g>`;
     }
   } else if (slot === 'head') {
     switch (id) {
-      case 'radio_oculos': // Óculos escuros estilosos
-        return `<g><rect x="${X - ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><rect x="${X + ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><line x1="${X - ex + r * 0.28}" y1="${ey - 2}" x2="${X + ex - r * 0.28}" y2="${ey - 2}" stroke="#38BDF8" stroke-width="2.4"/></g>`;
-      case 'dermato_chapeu': // Chapéu UV Gigante
-        return `<g><ellipse cx="${X}" cy="${cy - r * 0.62}" rx="${r * 1.55}" ry="${r * 0.28}" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.72} ${cy - r * 0.65} C${X - r * 0.65} ${cy - r * 1.35} ${X + r * 0.65} ${cy - r * 1.35} ${X + r * 0.72} ${cy - r * 0.65} Z" fill="#FCD34D" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.7} ${cy - r * 0.7} Q${X} ${cy - r * 0.58} ${X + r * 0.7} ${cy - r * 0.7}" stroke="#EC4899" stroke-width="4" fill="none"/></g>`;
-      case 'cir_touca': // Touca cirúrgica de dinossauro
-        return `<g><path d="M${X - r * 1.03} ${cy - r * 0.22} C${X - r * 1.02} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 1.32} ${X + r * 1.03} ${cy - r * 0.22} C${X + r * 0.55} ${cy - r * 0.56} ${X - r * 0.55} ${cy - r * 0.56} ${X - r * 1.03} ${cy - r * 0.22} Z" fill="#10B981" stroke="${lin}" stroke-width="1.5"/><path d="M${X - 10} ${cy - r * 0.92} L${X - 4} ${cy - r * 1.18} L${X + 2} ${cy - r * 0.94} L${X + 8} ${cy - r * 1.16} L${X + 14} ${cy - r * 0.9}" fill="#FDE047" stroke="#065F46" stroke-width="1.2"/></g>`;
-      case 'radio_fone': // Fone anti-ruído gigante
-        return `<g><path d="M${X - r * 1.04} ${cy + 2} C${X - r * 1.08} ${cy - r * 1.35} ${X + r * 1.08} ${cy - r * 1.35} ${X + r * 1.04} ${cy + 2}" fill="none" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/><rect x="${X - r * 1.22}" y="${cy - 8}" width="11" height="24" rx="5" fill="#3B9BFF" stroke="${lin}" stroke-width="1.5"/><rect x="${X + r * 1.22 - 11}" y="${cy - 8}" width="11" height="24" rx="5" fill="#3B9BFF" stroke="${lin}" stroke-width="1.5"/></g>`;
-      case 'spec_visao_noturna': // Óculos visão noturna verde neon
-        return `<g><rect x="${X - r * 0.92}" y="${ey - r * 0.24}" width="${r * 1.84}" height="${r * 0.44}" rx="9" fill="#0F172A" stroke="#10B981" stroke-width="2"/><circle cx="${X - ex}" cy="${ey}" r="${r * 0.2}" fill="#34D399"/><circle cx="${X + ex}" cy="${ey}" r="${r * 0.2}" fill="#34D399"/></g>`;
-      case 'spec_coroa_r1': // Coroa Suprema do R1
+      case 'radio_vampiro':
+        return `<g><rect x="${X - ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#A855F7" stroke-width="2"/><rect x="${X + ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="5" fill="#0F172A" stroke="#A855F7" stroke-width="2"/><line x1="${X - ex + r * 0.28}" y1="${ey - 2}" x2="${X + ex - r * 0.28}" y2="${ey - 2}" stroke="#A855F7" stroke-width="2.4"/></g>`;
+      case 'cir_oculos':
+        return `<g><path d="M${X - ex - r * 0.3} ${ey - r * 0.16} h${r * 0.6} l-3 ${r * 0.34} h-${r * 0.54} Z" fill="#020617" stroke="#FBBF24" stroke-width="2.2"/><path d="M${X + ex - r * 0.3} ${ey - r * 0.16} h${r * 0.6} l-3 ${r * 0.34} h-${r * 0.54} Z" fill="#020617" stroke="#FBBF24" stroke-width="2.2"/><line x1="${X - ex + r * 0.3}" y1="${ey - 3}" x2="${X + ex - r * 0.3}" y2="${ey - 3}" stroke="#FBBF24" stroke-width="2.6"/></g>`;
+      case 'ped_dino':
+        return `<g><path d="M${X - r * 1.03} ${cy - r * 0.22} C${X - r * 1.02} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 1.32} ${X + r * 1.03} ${cy - r * 0.22} C${X + r * 0.55} ${cy - r * 0.56} ${X - r * 0.55} ${cy - r * 0.56} ${X - r * 1.03} ${cy - r * 0.22} Z" fill="#10B981" stroke="${lin}" stroke-width="1.5"/><path d="M${X - 12} ${cy - r * 0.92} L${X - 5} ${cy - r * 1.24} L${X + 2} ${cy - r * 0.95} L${X + 9} ${cy - r * 1.22} L${X + 16} ${cy - r * 0.9}" fill="#FDE047" stroke="#065F46" stroke-width="1.3"/></g>`;
+      case 'anest_travesseiro':
+        return `<g><path d="M${X - r * 0.92} ${cy + r * 0.72} Q${X} ${cy + r * 1.25} ${X + r * 0.92} ${cy + r * 0.72}" fill="none" stroke="#38BDF8" stroke-width="13" stroke-linecap="round"/><path d="M${X - r * 0.92} ${cy + r * 0.72} Q${X} ${cy + r * 1.25} ${X + r * 0.92} ${cy + r * 0.72}" fill="none" stroke="#E0F2FE" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/></g>`;
+      case 'dermato_chapeu':
+        return `<g><ellipse cx="${X}" cy="${cy - r * 0.62}" rx="${r * 1.65}" ry="${r * 0.3}" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.72} ${cy - r * 0.65} C${X - r * 0.65} ${cy - r * 1.35} ${X + r * 0.65} ${cy - r * 1.35} ${X + r * 0.72} ${cy - r * 0.65} Z" fill="#FCD34D" stroke="#B45309" stroke-width="1.8"/><path d="M${X - r * 0.7} ${cy - r * 0.7} Q${X} ${cy - r * 0.58} ${X + r * 0.7} ${cy - r * 0.7}" stroke="#EC4899" stroke-width="4" fill="none"/></g>`;
+      case 'spec_capacete_otorrino':
+        return `<g><path d="M${X - r * 1.04} ${cy - r * 0.35} C${X - r * 1.02} ${cy - r * 1.38} ${X + r * 1.02} ${cy - r * 1.38} ${X + r * 1.04} ${cy - r * 0.35} Z" fill="#FACC15" stroke="#92400E" stroke-width="1.8"/><rect x="${X - r * 1.12}" y="${cy - r * 0.42}" width="${r * 2.24}" height="7" rx="3" fill="#EAB308" stroke="#92400E"/><circle cx="${X}" cy="${cy - r * 0.72}" r="9" fill="#FEF08A" stroke="#FFFFFF" stroke-width="2.5"/></g>`;
+      case 'spec_coroa_r1':
         return `<g><path d="M${X - r * 0.72} ${cy - r * 0.72} L${X - r * 0.56} ${cy - r * 1.32} L${X - r * 0.2} ${cy - r * 0.98} L${X} ${cy - r * 1.44} L${X + r * 0.2} ${cy - r * 0.98} L${X + r * 0.56} ${cy - r * 1.32} L${X + r * 0.72} ${cy - r * 0.72} Z" fill="#FBBF24" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${X}" cy="${cy - r * 0.95}" r="4.2" fill="#38BDF8" stroke="#fff" stroke-width="1.2"/></g>`;
     }
   }
@@ -5712,7 +5745,7 @@ const AUSC_SOUNDS = [
   { id: 'estridor-inspiratorio', cat: 'pulm', name: 'Estridor inspiratório', file: 'Estridor inspiratório.mp3', note: 'Obstrução de via aérea superior (laringite, corpo estranho, epiglotite).' },
   { id: 'atrito-pleural', cat: 'pulm', name: 'Atrito Pleural', file: 'Atrito Pleural.mp3', note: 'Som áspero em ranger de couro na inspiração e expiração · pleurite.' }
 ];
-const AUSC_STATE = { cat: 'card', activeId: null, playing: false, loop: true };
+const AUSC_STATE = { cat: 'all', activeId: null, playing: false, loop: true };
 let AUSC_AUDIO = null;
 function auscStop() {
   if (AUSC_AUDIO) { try { AUSC_AUDIO.pause(); AUSC_AUDIO.currentTime = 0; } catch (e) {} }
@@ -5724,6 +5757,8 @@ function auscPlay(id) {
   if (!item) return;
   if (!AUSC_AUDIO) {
     AUSC_AUDIO = new Audio();
+    AUSC_AUDIO.preload = 'auto';
+    AUSC_AUDIO.playsInline = true;
     AUSC_AUDIO.addEventListener('ended', () => {
       if (!AUSC_STATE.loop) { AUSC_STATE.playing = false; render(); }
     });
@@ -5736,29 +5771,51 @@ function auscPlay(id) {
   }
   if (AUSC_STATE.activeId === id && !AUSC_STATE.playing && AUSC_AUDIO.src) {
     AUSC_AUDIO.loop = AUSC_STATE.loop;
-    AUSC_AUDIO.play().then(() => { AUSC_STATE.playing = true; render(); }).catch(() => toast('Não foi possível reproduzir este áudio.'));
+    const rp = AUSC_AUDIO.play();
+    AUSC_STATE.playing = true;
+    render();
+    if (rp && rp.catch) rp.catch(() => { AUSC_STATE.playing = false; render(); toast('Não foi possível reproduzir este áudio.'); });
     return;
   }
-  const srcNfc = encodeURI('Sons DO Littman/' + item.file.normalize('NFC'));
-  const srcNfd = encodeURI('Sons DO Littman/' + item.file.normalize('NFD'));
-  let triedNfd = false;
-  AUSC_AUDIO.onerror = () => {
-    if (!triedNfd && srcNfd !== srcNfc) {
-      triedNfd = true;
-      AUSC_AUDIO.src = srcNfd;
-      AUSC_AUDIO.play().catch(() => { AUSC_STATE.playing = false; render(); toast('Arquivo de áudio não encontrado na pasta Sons DO Littman.'); });
+  const folder = encodeURIComponent('Sons DO Littman');
+  const candidates = [
+    folder + '/' + encodeURIComponent(item.file.normalize('NFC')),
+    folder + '/' + encodeURIComponent(item.file.normalize('NFD'))
+  ].filter((v, idx, arr) => arr.indexOf(v) === idx);
+  let cIdx = 0;
+  const tryNext = () => {
+    cIdx++;
+    if (cIdx < candidates.length) {
+      AUSC_AUDIO.src = candidates[cIdx];
+      AUSC_AUDIO.load();
+      const p2 = AUSC_AUDIO.play();
+      if (p2 && p2.catch) p2.catch(() => tryNext());
     } else {
       AUSC_STATE.playing = false;
       render();
-      toast('Arquivo de áudio não encontrado na pasta Sons DO Littman.');
+      toast('Áudio não encontrado. Verifique se a pasta "Sons DO Littman" foi enviada ao GitHub.');
     }
   };
+  AUSC_AUDIO.onerror = () => tryNext();
   AUSC_AUDIO.loop = AUSC_STATE.loop;
-  AUSC_AUDIO.src = srcNfc;
+  AUSC_AUDIO.src = candidates[0];
+  AUSC_AUDIO.load();
+  // Chama play() ANTES de render() para preservar o gesto do usuário no iOS Safari / Android
+  const p = AUSC_AUDIO.play();
   AUSC_STATE.activeId = id;
   AUSC_STATE.playing = true;
   render();
-  AUSC_AUDIO.play().catch(() => { AUSC_STATE.playing = false; render(); });
+  if (p && p.catch) {
+    p.catch(err => {
+      if (err && err.name === 'NotAllowedError') {
+        AUSC_STATE.playing = false;
+        render();
+        toast('Toque novamente no botão ▶ para liberar o som neste aparelho.');
+      } else {
+        tryNext();
+      }
+    });
+  }
 }
 const GP_DATA = {
   atb: {
@@ -6205,7 +6262,7 @@ function auscView() {
       </div>
       <div class="gp-head-row">
         <div>
-          <h1>🫀 Sons da Ausculta Cardíaca</h1>
+          <h1>🫀 Ausculta Cardíaca e Pulmonar</h1>
           <p>Clique em qualquer som para reproduzir o áudio original (Littmann). Use fones de ouvido para melhor percepção de B3, B4 e sopros.</p>
         </div>
       </div>
@@ -6270,7 +6327,7 @@ function guiaPraticoView() {
             <div class="gp-hub-ico ausc">🫀</div>
             <div class="gp-hub-body">
               <div class="gp-hub-top">
-                <span class="gp-hub-title">Sons da Ausculta Cardíaca</span>
+                <span class="gp-hub-title">Ausculta Cardíaca e Pulmonar</span>
                 <span class="gp-hub-count">${cardSounds} cardíacos · +${pulmSounds} pulmonares</span>
               </div>
               <p class="gp-hub-desc">Áudios reais de ausculta (Littmann): B1, B3, B4, click mesossistólico, sopros mitrais e aórticos, DSA, DSV e ruídos pulmonares. Clique para ouvir na hora.</p>
@@ -8427,7 +8484,7 @@ if ('serviceWorker' in navigator) {
       });
     },
     canFetchComment: function () {
-      return !!(fb && currentUser && (window.VSR_COMMENT_API || '').trim());
+      return !!((fb && currentUser) || (window.VSR_COMMENT_API || '').trim());
     },
     ensureComment: ensureComment,
     getFallbackName: getFallbackName,
@@ -8440,41 +8497,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
