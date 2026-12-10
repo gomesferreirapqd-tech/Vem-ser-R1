@@ -11,17 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -4544,142 +4533,172 @@ const GP_DATA = {
   psiq: {
     title: 'Psiquiatria',
     ico: '🧠',
-    sub: '9 classes · RENAME 2024',
-    placeholder: 'Buscar classe, psicofármaco, transtorno ou sintoma (ex: depressão, TAB, lítio, ansiedade)...',
+    sub: '10 classes · SUS + Privado',
+    placeholder: 'Buscar classe, psicofármaco, transtorno ou sintoma (ex: depressão, TAB, TDAH, insônia, álcool)...',
     box3Title: '🧬 Alvos e Neurotransmissores',
-    targets: ['Todos', 'Antidepressivos', 'Antipsicóticos', 'Humor', 'Ansiedade / Sono', 'TDAH / Dependência'],
+    targets: ['Todos', 'Antidepressivos', 'Antipsicóticos', 'Estabilizadores', 'Ansiedade / Sono', 'TDAH', 'Dependência Química'],
     classes: [
       {
-        id: 'isrs', name: 'ISRS', short: '1ª linha depressão e ansiedade', target: 'Antidepressivos', effect: 'Seletivo 5-HT', color: '#3b82f6',
-        summary: 'Primeira escolha para depressão maior e praticamente todos os transtornos de ansiedade por aliarem alta eficácia e ótimo perfil de segurança.',
-        mechanism: 'Inibem seletivamente o transportador de serotonina (SERT), aumentando a disponibilidade de 5-HT na fenda sináptica.',
-        uses: ['Transtorno depressivo maior (TDM)', 'TAG, síndrome do pânico, fobia social e TEPT', 'TOC (geralmente em doses mais altas)', 'Bulimia nervosa e transtorno disfórico pré-menstrual'],
+        id: 'isrs', name: 'Antidepressivos · ISRS', short: '1ª linha depressão e ansiedade', target: 'Antidepressivos', effect: 'Seletivo 5-HT', color: '#3b82f6',
+        summary: 'Primeira escolha tanto no SUS quanto no privado para depressão maior e transtornos de ansiedade por aliarem alta eficácia e excelente perfil de segurança.',
+        mechanism: 'Inibem seletivamente o transportador de serotonina (SERT), aumentando a disponibilidade de 5-HT na fenda sináptica sem bloqueio relevante de H1, α1 ou muscarínicos.',
+        uses: ['Transtorno depressivo maior (TDM)', 'TAG, síndrome do pânico, fobia social e TEPT', 'TOC (doses mais altas — destaque Fluvoxamina e Sertralina)', 'Bulimia nervosa e transtorno disfórico pré-menstrual'],
         microbes: [{ n: 'Bloqueio seletivo de SERT (↑ 5-HT)', k: 1 }, { n: 'Baixa afinidade H1 / α1 / M' }, { n: 'Efeito pleno em 2–6 semanas' }],
         drugs: [
           { name: 'Fluoxetina', sub: 'ISRS · VO (meia-vida longa)', sus: 'ubs', use: 'Único ISRS na RENAME nacional (UBS): TDM, ansiedade, bulimia e adolescentes. Menor síndrome de retirada.' },
-          { name: 'Sertralina', sub: 'ISRS · VO', sus: 'no', use: 'Preferida em cardiopatas, idosos e lactantes (pouca interação CYP). Fora da RENAME nacional (presente em algumas REMUMEs).' },
-          { name: 'Escitalopram', sub: 'ISRS · VO', sus: 'no', use: 'Mais seletivo e bem tolerado em TAG e TDM; atenção a prolongamento de QT em doses altas.' },
-          { name: 'Citalopram', sub: 'ISRS · VO', sus: 'no', use: 'Bom perfil de interações; limitar dose em idosos (risco de QT longo).' },
-          { name: 'Paroxetina', sub: 'ISRS · VO', sus: 'no', use: 'Mais sedativa e anticolinérgica; maior síndrome de descontinuação e evitar na gestação (risco cardíaco fetal).' }
+          { name: 'Sertralina', sub: 'ISRS · VO · 1ª linha privado', sus: 'no', use: '1ª escolha em cardiopatas, idosos, gestantes e lactantes (pouca interação CYP). Fora da RENAME nacional (presente em algumas REMUMEs).' },
+          { name: 'Escitalopram', sub: 'ISRS · VO · 1ª linha privado', sus: 'no', use: 'ISRS mais seletivo e um dos mais bem tolerados em TDM e TAG; atenção a prolongamento de QT em doses altas.' },
+          { name: 'Citalopram', sub: 'ISRS · VO', sus: 'no', use: 'Bom perfil de interações medicamentosas; limitar a 20 mg/dia em idosos pelo risco de QT longo.' },
+          { name: 'Paroxetina', sub: 'ISRS · VO', sus: 'no', use: 'Mais sedativa e anticolinérgica (boa em pânico e fobia social); maior síndrome de descontinuação e evitar na gestação.' },
+          { name: 'Fluvoxamina', sub: 'ISRS · VO · 1ª linha TOC', sus: 'no', use: 'Muito eficaz em TOC e depressão psicótica (associada a antipsicótico); forte inibidor de CYP1A2 (atenção a interações).' }
         ],
         pearl: 'Efeitos comuns: disfunção sexual, náuseas iniciais e hiponatremia (SIADH) em idosos. Nunca associar com IMAO ou Linezolida (síndrome serotoninérgica).'
       },
       {
-        id: 'irsn', name: 'IRSN (Duais)', short: 'Depressão, ansiedade e dor', target: 'Antidepressivos', effect: '5-HT + NE', color: '#6366f1',
-        summary: 'Atuam em serotonina e noradrenalina — excelentes na depressão moderada/grave, ansiedade e comorbidade com dor neuropática ou fibromialgia.',
-        mechanism: 'Inibem simultaneamente a recaptação de serotonina (SERT) e noradrenalina (NET) sem bloqueio relevante de receptores H1, α1 ou muscarínicos.',
-        uses: ['Depressão maior (especialmente com fadiga ou falha a ISRS)', 'TAG, pânico e fobia social', 'Dor neuropática diabética e fibromialgia (Duloxetina)', 'Fogachos da menopausa (Venlafaxina / Desvenlafaxina)'],
+        id: 'irsn', name: 'Antidepressivos · IRSN (Duais)', short: 'Depressão, ansiedade e dor', target: 'Antidepressivos', effect: '5-HT + NE', color: '#6366f1',
+        summary: 'Inibidores duais muito usados como 1ª linha no privado em depressão moderada/grave, ansiedade e quadros associados a dor neuropática ou fibromialgia.',
+        mechanism: 'Inibem simultaneamente a recaptação de serotonina (SERT) e noradrenalina (NET), ativando também vias descendentes inibitórias da dor.',
+        uses: ['Depressão maior (1ª linha privado ou falha a ISRS)', 'TAG, síndrome do pânico e fobia social', 'Dor neuropática diabética e fibromialgia (Duloxetina)', 'Sintomas vasomotores / fogachos da menopausa (Desvenlafaxina / Venlafaxina)'],
         microbes: [{ n: 'Bloqueio de SERT (↑ 5-HT)', k: 1 }, { n: 'Bloqueio de NET (↑ NE)', k: 1 }, { n: 'Via descendente da dor' }],
         drugs: [
-          { name: 'Venlafaxina', sub: 'IRSN · VO', sus: 'no', use: 'Em doses baixas age mais em 5-HT; em doses médias/altas ativa NE (pode elevar PA diastólica).' },
-          { name: 'Desvenlafaxina', sub: 'IRSN · VO', sus: 'no', use: 'Metabólito ativo da venlafaxina; menos interações hepáticas (CYP).' },
-          { name: 'Duloxetina', sub: 'IRSN · VO', sus: 'no', use: 'Referência em depressão associada a dor neuropática, fibromialgia ou lombalgia crônica.' }
+          { name: 'Venlafaxina', sub: 'IRSN · VO · 1ª linha privado', sus: 'no', use: 'Em doses baixas age mais em 5-HT; em doses médias/altas (≥150 mg) ativa NE — monitorar PA diastólica.' },
+          { name: 'Desvenlafaxina', sub: 'IRSN · VO · 1ª linha privado', sus: 'no', use: 'Metabólito ativo da venlafaxina; muito prescrita no privado pela menor interação hepática (CYP) e dose prática (50–100 mg).' },
+          { name: 'Duloxetina', sub: 'IRSN · VO · 1ª linha dor + TDM', sus: 'no', use: 'Referência em depressão ou TAG associados a dor neuropática diabética, fibromialgia ou lombalgia crônica.' }
         ],
-        pearl: 'Venlafaxina pode elevar a pressão arterial em doses altas e causa síndrome de descontinuação intensa se suspensa abruptamente (sempre desmamar!).'
+        pearl: 'Venlafaxina e Desvenlafaxina podem elevar a pressão arterial em doses altas e causam síndrome de descontinuação intensa se suspensas abruptamente (sempre desmamar!).'
       },
       {
-        id: 'adt', name: 'Tricíclicos (ADT)', short: 'Depressão, dor crônica e TOC', target: 'Antidepressivos', effect: '5-HT + NE + M/H1/α1', color: '#8b5cf6',
-        summary: 'Muito eficazes e disponíveis na UBS, hoje mais usados em dor neuropática, profilaxia de enxaqueca, TOC (clomipramina) e depressão refratária.',
-        mechanism: 'Inibem recaptação de 5-HT e NE (SERT/NET), mas também bloqueiam receptores H1, α1 e muscarínicos (gerando mais efeitos adversos).',
-        uses: ['Dor neuropática e fibromialgia (Amitriptilina / Nortriptilina)', 'Profilaxia de enxaqueca e cefaleia tensional', 'TOC refratário (Clomipramina = mais serotoninérgica)', 'Depressão maior e enurese noturna (Imipramina)'],
+        id: 'atipicos_ad', name: 'Antidepressivos · Atípicos e Novos', short: 'Multimodais, cognição e refratários', target: 'Antidepressivos', effect: 'Mecanismos únicos', color: '#0ea5e9',
+        summary: 'Antidepressivos com mecanismos diferenciados e opções mais modernas aprovadas pela ANVISA — destaque no privado para menor disfunção sexual, cognição, sono e depressão resistente.',
+        mechanism: 'Bupropiona inibe DAT/NET; Mirtazapina bloqueia α2 e 5-HT2/3; Vortioxetina é multimodal (SERT + 5-HT1A/3/7); Agomelatina ativa MT1/MT2; Vilazodona combina SERT + 5-HT1A; Escetamina antagoniza NMDA.',
+        uses: ['Depressão com fadiga/anedonia e tabagismo (Bupropiona)', 'Depressão com insônia e perda de peso (Mirtazapina)', 'Depressão com prejuízo cognitivo (Vortioxetina)', 'Depressão resistente grave / risco suicida agudo (Escetamina)'],
+        microbes: [{ n: 'DAT / NET (Bupropiona)', k: 1 }, { n: 'Multimodal 5-HT (Vortioxetina / Vilazodona)', k: 1 }, { n: 'MT1/MT2 (Agomelatina)' }, { n: 'Antagonista NMDA (Escetamina)', k: 1 }],
+        drugs: [
+          { name: 'Bupropiona', sub: 'IRND · VO · 1ª linha privado', sus: 'ubs', use: 'Gratuita no SUS pelo Programa de Tabagismo! Não causa disfunção sexual nem ganho de peso. Contraindicada em epilepsia e bulimia.' },
+          { name: 'Mirtazapina', sub: 'Tetracíclico · VO · 1ª linha privado', sus: 'no', use: 'Excelente em idosos ou oncologia com insônia e emagrecimento; menos disfunção sexual (causa sedação e ganho de peso).' },
+          { name: 'Trazodona', sub: 'Antagonista 5-HT2A · VO', sus: 'no', use: 'Muito prescrita em doses baixas (25–100 mg) para insônia crônica e em doses plenas na depressão; atenção a hipotensão e priapismo.' },
+          { name: 'Vortioxetina (Brintellix®)', sub: 'Multimodal · VO · 1ª linha privado', sus: 'no', use: 'Antidepressivo moderno com foco em sintomas cognitivos (atenção, memória, velocidade de processamento) e baixa disfunção sexual.' },
+          { name: 'Agomelatina (Valdoxan®)', sub: 'Melatoninérgico · VO', sus: 'no', use: 'Agonista MT1/MT2 + antagonista 5-HT2C: regula o ciclo sono-vigília sem disfunção sexual. Exige monitorar transaminases hepáticas.' },
+          { name: 'Vilazodona (Aymee®)', sub: 'SERT + 5-HT1A parcial · VO', sus: 'no', use: 'Opção moderna no Brasil para TDM com menor impacto sexual; ingerir sempre com alimento para melhor absorção.' },
+          { name: 'Escetamina (Spravato®)', sub: 'Antagonista NMDA · Spray nasal', sus: 'no', use: 'Ação antidepressiva rápida (horas) aprovada pela ANVISA para depressão resistente e ideação suicida aguda (uso supervisionado).' }
+        ],
+        pearl: 'Bupropiona reduz o limiar convulsivo (NUNCA usar em epilepsia, anorexia ou bulimia). Agomelatina exige controle de TGO/TGP antes e durante o tratamento.'
+      },
+      {
+        id: 'adt', name: 'Antidepressivos · Tricíclicos (ADT)', short: 'Dor crônica, enxaqueca e TOC', target: 'Antidepressivos', effect: '5-HT + NE + M/H1/α1', color: '#8b5cf6',
+        summary: 'Muito eficazes e disponíveis na UBS; hoje são 1ª linha em dor neuropática e profilaxia de enxaqueca, além de TOC refratário (clomipramina) e depressão grave.',
+        mechanism: 'Inibem recaptação de 5-HT e NE (SERT/NET), porém também bloqueiam receptores H1, α1 e muscarínicos (gerando mais efeitos adversos).',
+        uses: ['Dor neuropática e fibromialgia (Amitriptilina / Nortriptilina)', 'Profilaxia de enxaqueca e cefaleia tensional', 'TOC resistente a ISRS (Clomipramina = padrão-ouro ADT)', 'Depressão maior e enurese noturna (Imipramina)'],
         microbes: [{ n: '↑ 5-HT e NE (SERT/NET)', k: 1 }, { n: 'Block H1 (sono/peso)', k: 1 }, { n: 'Block α1 (hipotensão)', k: 1 }, { n: 'Block M (boca seca/constip.)', k: 1 }],
         drugs: [
-          { name: 'Amitriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: dor neuropática, profilaxia de enxaqueca, fibromialgia e depressão (mais sedativa).' },
-          { name: 'Nortriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: menos efeitos anticolinérgicos e hipotensão que a amitriptilina (preferida em idosos).' },
-          { name: 'Clomipramina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: altíssima potência serotoninérgica — referência em TOC resistente a ISRS.' },
+          { name: 'Amitriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: dor neuropática, profilaxia de enxaqueca, fibromialgia e depressão (mais sedativa e anticolinérgica).' },
+          { name: 'Nortriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: menos efeitos anticolinérgicos e hipotensão postural que a amitriptilina (preferida em idosos).' },
+          { name: 'Clomipramina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: altíssima potência serotoninérgica — referência clássica no TOC resistente a ISRS.' },
           { name: 'Imipramina', sub: 'ADT · VO', sus: 'no', use: 'Depressão, pânico e enurese noturna (fora da RENAME 2024).' }
         ],
         pearl: 'Intoxicação por ADT é emergência letal (bloqueio de canais de Na⁺ cardíacos → QRS alargado e arritmias): o antídoto de prova é Bicarbonato de Sódio IV!'
       },
       {
-        id: 'atipicos_ad', name: 'Atípicos e Moduladores', short: 'Tabagismo, insônia e refratários', target: 'Antidepressivos', effect: 'Mecanismos únicos', color: '#0ea5e9',
-        summary: 'Antidepressivos com mecanismos diferenciados, ideais para perfis específicos: tabagismo, insônia, perda de peso ou depressão resistente.',
-        mechanism: 'Bupropiona inibe DAT/NET; Mirtazapina antagoniza α2 e 5-HT2/5-HT3; Trazodona antagoniza 5-HT2A/H1; Escetamina antagoniza NMDA.',
-        uses: ['Cessação do tabagismo e depressão com fadiga (Bupropiona)', 'Depressão com insônia e perda de apetite/peso (Mirtazapina)', 'Insônia crônica em doses baixas (Trazodona)', 'Depressão resistente grave / risco suicida agudo (Escetamina)'],
-        microbes: [{ n: 'DAT / NET (Bupropiona)', k: 1 }, { n: 'Anti-α2 / 5-HT2 (Mirtazapina)', k: 1 }, { n: 'Anti-5-HT2A (Trazodona)' }, { n: 'Antagonista NMDA (Escetamina)', k: 1 }],
-        drugs: [
-          { name: 'Bupropiona', sub: 'Unicíclico · VO', sus: 'ubs', use: 'No SUS pelo Programa de Tabagismo! Não causa disfunção sexual nem ganho de peso. Contraindicada em epilepsia e bulimia.' },
-          { name: 'Mirtazapina', sub: 'Tetracíclico · VO', sus: 'no', use: 'Ótima em idosos com insônia e emagrecimento; menos disfunção sexual.' },
-          { name: 'Trazodona', sub: 'Modulador 5-HT · VO', sus: 'no', use: 'Muito usada em doses baixas (25–100mg) para insônia; atenção a priapismo.' },
-          { name: 'Escetamina', sub: 'Antagonista NMDA · Intranasal', sus: 'no', use: 'Ação antidepressiva rápida em depressão resistente (aplicação supervisionada).' }
-        ],
-        pearl: 'Bupropiona reduz o limiar convulsivo — NUNCA prescreva para pacientes com epilepsia, anorexia ou bulimia nervosa!'
-      },
-      {
-        id: 'ap_tipicos', name: 'Antipsicóticos Típicos (1ª Ger.)', short: 'Psicose e agitação aguda', target: 'Antipsicóticos', effect: 'Antagonista D2', color: '#e11d48',
-        summary: 'Potentes no controle de sintomas positivos (delírios, alucinações), delirium e agitação psicomotora aguda — amplamente disponíveis no SUS.',
+        id: 'ap_tipicos', name: 'Antipsicóticos · 1ª Geração (Típicos)', short: 'Psicose e agitação aguda', target: 'Antipsicóticos', effect: 'Antagonista D2', color: '#e11d48',
+        summary: 'Potentes no controle de sintomas positivos (delírios, alucinações), delirium e agitação psicomotora aguda — amplamente disponíveis na UBS e no pronto-socorro.',
         mechanism: 'Bloqueio potente de receptores dopaminérgicos D2 na via mesolímbica (melhora psicose) e nigroestriatal (gera sintomas extrapiramidais).',
-        uses: ['Esquizofrenia e surto psicótico agudo', 'Agitação psicomotora grave (Haloperidol IM ± Prometazina)', 'Delirium hiperativo no hospital (Haloperidol dose baixa)', 'Manutenção em baixa adesão (Haloperidol Decanoato IM mensal)'],
+        uses: ['Esquizofrenia e surto psicótico agudo', 'Agitação psicomotora grave (Haloperidol IM ± Prometazina)', 'Delirium hiperativo hospitalar (Haloperidol em dose baixa)', 'Manutenção em baixa adesão (Haloperidol Decanoato IM mensal)'],
         microbes: [{ n: 'Bloqueio D2 mesolímbico', k: 1 }, { n: '↑ SEP (alta potência: Haldol)', k: 1 }, { n: '↑ Sedação / H1 / α1 (baixa potência)' }],
         drugs: [
           { name: 'Haloperidol', sub: 'Alta potência · VO / IM / Decanoato', sus: 'ubs', use: 'Na UBS e pronto-socorro: psicose, agitação aguda e delirium. Pouca sedação, mas alto risco de SEP.' },
           { name: 'Clorpromazina', sub: 'Baixa potência · VO / IM', sus: 'ubs', use: 'Na UBS: mais sedação, hipotensão postural e efeitos anticolinérgicos; menor SEP que Haldol.' },
-          { name: 'Levomepromazina', sub: 'Baixa potência · VO', sus: 'no', use: 'Sedação intensa (fora da RENAME nacional, comum em algumas redes municipais).' },
+          { name: 'Levomepromazina', sub: 'Baixa potência · VO', sus: 'no', use: 'Sedação intensa (fora da RENAME nacional, comum em algumas redes municipais e pronto-atendimentos).' },
+          { name: 'Zuclopentixol', sub: 'Média potência · VO / IM depósito', sus: 'no', use: 'Muito útil em formulação depósito (acetato/decanoato) para agitação persistente ou baixa adesão.' },
           { name: 'Biperideno (adjuvante)', sub: 'Anticolinérgico · VO / IM', sus: 'ubs', use: 'Na UBS/PS: trata distonia aguda e parkinsonismo induzidos por antipsicóticos.' }
         ],
         pearl: 'Rigidez em cano de chumbo + febre alta + disautonomia + CPK elevada = Síndrome Neuroléptica Maligna (suspender antipsicótico + suporte + Dantroleno/Bromocriptina).'
       },
       {
-        id: 'ap_atipicos', name: 'Antipsicóticos Atípicos (2ª Ger.)', short: 'Menor SEP · Esquizofrenia e TAB', target: 'Antipsicóticos', effect: 'D2 + 5-HT2A', color: '#db2777',
-        summary: 'Menor risco de efeitos extrapiramidais e atuação em sintomas negativos e estabilização do humor — fornecidos pelo SUS via Componente Especializado.',
-        mechanism: 'Antagonismo combinado de receptores D2 e 5-HT2A (o bloqueio 5-HT2A libera dopamina na via nigroestriatal, reduzindo SEP).',
-        uses: ['Esquizofrenia (1ª linha e refratária com Clozapina)', 'Transtorno Afetivo Bipolar — mania e depressão bipolar (Quetiapina)', 'Irritabilidade no TEA (Risperidona / Aripiprazol)', 'Potencialização de antidepressivos na depressão refratária'],
-        microbes: [{ n: 'Antagonismo D2 + 5-HT2A', k: 1 }, { n: 'Menor SEP que 1ª geração', k: 1 }, { n: 'Maior risco metabólico (Olanzapina/Clozapina)' }],
+        id: 'ap_atipicos', name: 'Antipsicóticos · 2ª e 3ª Geração (Atípicos)', short: '1ª linha esquizofrenia e TAB', target: 'Antipsicóticos', effect: 'D2 + 5-HT2A / Parcial D2', color: '#db2777',
+        summary: 'Primeira linha atual na esquizofrenia e no transtorno bipolar por reduzirem sintomas extrapiramidais — inclui os agonistas parciais de 3ª geração e injetáveis de longa ação.',
+        mechanism: '2ª geração: antagonismo D2 + 5-HT2A (reduz SEP). 3ª geração (Aripiprazol, Brexpiprazol): agonismo parcial D2/5-HT1A, modulando a dopamina com baixo impacto metabólico.',
+        uses: ['Esquizofrenia (1ª linha e refratária com Clozapina)', 'Depressão bipolar (1ª linha: Quetiapina e Lurasidona) e mania aguda', 'Irritabilidade no TEA (Risperidona / Aripiprazol)', 'Potencialização de antidepressivos na depressão resistente (Aripiprazol / Brexpiprazol / Quetiapina)'],
+        microbes: [{ n: 'Antagonismo D2 + 5-HT2A (2ª ger.)', k: 1 }, { n: 'Agonista parcial D2/5-HT1A (3ª ger.)', k: 1 }, { n: 'Perfil metabólico neutro (Lurasidona / Aripiprazol / Brexpiprazol)' }],
         drugs: [
-          { name: 'Risperidona', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: esquizofrenia, TAB e TEA. Em doses altas pode causar SEP e hiperprolactinemia (galactorreia).' },
-          { name: 'Quetiapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: 1ª escolha na depressão bipolar, psicose no Parkinson (quase zero SEP) e esquizofrenia.' },
-          { name: 'Olanzapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: alta eficácia em mania e esquizofrenia, porém maior ganho de peso e síndrome metabólica.' },
-          { name: 'Clozapina', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: PADRÃO-OURO em esquizofrenia refratária (falha a 2 antipsicóticos) e reduz suicídio. Exige hemograma periódico (agranulocitose!).' },
-          { name: 'Ziprasidona', sub: 'Atípico · VO', sus: 'esp', use: 'SUS Especializado: baixo ganho de peso; atenção ao intervalo QT.' },
-          { name: 'Aripiprazol', sub: 'Agonista parcial D2 · VO', sus: 'no', use: 'Baixo ganho de peso e sem hiperprolactinemia; pode causar acatisia.' }
+          { name: 'Risperidona', sub: '2ª Ger. · VO', sus: 'esp', use: 'SUS Especializado: 1ª linha em esquizofrenia, mania e TEA. Em doses altas pode causar SEP e hiperprolactinemia.' },
+          { name: 'Quetiapina', sub: '2ª Ger. · VO', sus: 'esp', use: 'SUS Especializado: 1ª linha na depressão bipolar, psicose no Parkinson (quase zero SEP) e esquizofrenia.' },
+          { name: 'Olanzapina', sub: '2ª Ger. · VO', sus: 'esp', use: 'SUS Especializado: alta eficácia em mania e esquizofrenia, porém maior ganho de peso e síndrome metabólica.' },
+          { name: 'Clozapina', sub: '2ª Ger. · VO', sus: 'esp', use: 'SUS Especializado: PADRÃO-OURO em esquizofrenia refratária (falha a 2 antipsicóticos) e reduz suicídio. Exige hemograma periódico.' },
+          { name: 'Ziprasidona', sub: '2ª Ger. · VO', sus: 'esp', use: 'SUS Especializado: baixo ganho de peso; tomar com alimento e monitorar intervalo QT.' },
+          { name: 'Aripiprazol', sub: '3ª Ger. (parcial D2) · VO · 1ª linha privado', sus: 'no', use: '1ª linha no privado (esquizofrenia, mania, TEA e adjuvante na TDM): baixo ganho de peso e sem hiperprolactinemia; atenção a acatisia.' },
+          { name: 'Lurasidona (Latuda®)', sub: '2ª Ger. · VO · 1ª linha privado', sus: 'no', use: '1ª linha no privado para depressão bipolar e esquizofrenia com perfil metabólico neutro (ingerir com refeição ≥ 350 kcal).' },
+          { name: 'Brexpiprazol (Rexulti®)', sub: '3ª Ger. (parcial D2) · VO · Atual', sus: 'no', use: 'Opção moderna no Brasil para esquizofrenia e adjuvante na depressão maior, com menos acatisia que o aripiprazol.' },
+          { name: 'Paliperidona (Invega® / Sustenna®)', sub: '2ª Ger. · VO / IM mensal ou trimestral', sus: 'no', use: 'Metabólito ativo da risperidona (menor metabolização hepática); destaque nas formulações injetáveis de longa ação (LAI) para adesão.' }
         ],
-        pearl: 'Clozapina exige monitoramento rigoroso de neutrófilos no hemograma pelo risco de agranulocitose (além de miocardite e sialorreia).'
+        pearl: 'Clozapina exige monitoramento rigoroso de neutrófilos (agranulocitose), além de atenção a miocardite e sialorreia. Na depressão bipolar, lembre das 1ª linhas: Quetiapina, Lurasidona e Lítio.'
       },
       {
-        id: 'humor', name: 'Estabilizadores do Humor', short: 'Transtorno Afetivo Bipolar', target: 'Humor', effect: 'Antimaníaco / Profilaxia', color: '#f59e0b',
-        summary: 'Base do tratamento do Transtorno Afetivo Bipolar (mania aguda, depressão bipolar e prevenção de recaídas) — maioria disponível direto na UBS.',
-        mechanism: 'Modulam vias de sinalização intracelular (inositol/GSK-3β no Lítio), aumentam GABA e bloqueiam canais de Na⁺/Ca²⁺ (Valproato, Carbamazepina, Lamotrigina).',
-        uses: ['Mania aguda e manutenção no TAB (Lítio e Valproato)', 'Prevenção de comportamento suicida no TAB (Lítio)', 'Depressão bipolar e manutenção de polo depressivo (Lamotrigina)', 'Epilepsia e neuralgia do trigêmeo (Carbamazepina)'],
-        microbes: [{ n: 'Sinalização IP3 / GSK-3β (Lítio)', k: 1 }, { n: '↑ GABA e Block Na⁺/Ca²⁺ (Valproato)', k: 1 }, { n: 'Block Na⁺ (Carbamazepina / Lamotrigina)' }],
+        id: 'humor', name: 'Estabilizadores do Humor', short: 'Transtorno Afetivo Bipolar', target: 'Estabilizadores', effect: 'Antimaníaco / Profilaxia', color: '#f59e0b',
+        summary: 'Pilar do tratamento do Transtorno Afetivo Bipolar (mania aguda, depressão bipolar e prevenção de recaídas) — maioria disponível direto na UBS.',
+        mechanism: 'Modulam vias intracelulares (inositol/GSK-3β no Lítio), aumentam GABA e bloqueiam canais de Na⁺/Ca²⁺ (Valproato, Carbamazepina, Oxcarbazepina, Lamotrigina).',
+        uses: ['Mania aguda e manutenção no TAB (Lítio e Valproato/Divalproato)', 'Prevenção de comportamento suicida no TAB (Lítio)', 'Manutenção do polo depressivo no TAB (Lamotrigina)', 'Epilepsia e neuralgia do trigêmeo (Carbamazepina / Oxcarbazepina)'],
+        microbes: [{ n: 'Sinalização IP3 / GSK-3β (Lítio)', k: 1 }, { n: '↑ GABA e Block Na⁺/Ca²⁺ (Valproato)', k: 1 }, { n: 'Block Na⁺ (Lamotrigina / Carbamazepina)' }],
         drugs: [
-          { name: 'Carbonato de Lítio', sub: 'Estabilizador · VO', sus: 'ubs', use: 'Na UBS: padrão-ouro no TAB e único com forte evidência na redução de suicídio. Janela estreita (0,6–1,2 mEq/L); monitorar TSH e função renal.' },
-          { name: 'Ácido Valproico / Valproato', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS: excelente em mania aguda e cicladores rápidos. Contraindicado em mulheres em idade fértil (teratogênico: defeito de tubo neural!).' },
-          { name: 'Carbamazepina', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS: 2ª linha no TAB e 1ª em neuralgia do trigêmeo. Forte indutor enzimático CYP.' },
-          { name: 'Lamotrigina', sub: 'Anticonvulsivante · VO', sus: 'esp', use: 'SUS Especializado: excelente na depressão bipolar (pouco efeito em mania). Titular devagar pelo risco de Stevens-Johnson!' }
+          { name: 'Carbonato de Lítio', sub: 'Estabilizador · VO · Padrão-ouro', sus: 'ubs', use: 'Na UBS: padrão-ouro no TAB e único com forte evidência na redução de suicídio. Litemia 0,6–1,2 mEq/L; monitorar TSH, creatinina e cálcio.' },
+          { name: 'Ácido Valproico / Divalproato', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS (Divalproato tem melhor tolerância GI no privado): 1ª linha em mania aguda e cicladores rápidos. Contraindicado em mulheres em idade fértil (teratogênico!).' },
+          { name: 'Lamotrigina', sub: 'Anticonvulsivante · VO', sus: 'esp', use: 'SUS Especializado: 1ª linha na prevenção de depressão bipolar (pouca ação em mania aguda). Titulação lenta obrigatória (risco de Stevens-Johnson!).' },
+          { name: 'Carbamazepina', sub: 'Anticonvulsivante · VO', sus: 'ubs', use: 'Na UBS: 2ª linha no TAB (mania) e 1ª em neuralgia do trigêmeo. Forte indutor enzimático CYP.' },
+          { name: 'Oxcarbazepina', sub: 'Anticonvulsivante · VO', sus: 'no', use: 'Alternativa no privado à carbamazepina com menos interações hepáticas; atenção ao risco de hiponatremia.' }
         ],
         pearl: 'AINEs, tiazídicos e IECA aumentam o nível sérico de Lítio (risco de intoxicação!). Lítio causa diabetes insipidus nefrogênico, hipotireoidismo e anomalia de Ebstein na gestação.'
       },
       {
-        id: 'bzd', name: 'Benzodiazepínicos e Hipnóticos', short: 'Ansiedade aguda e insônia', target: 'Ansiedade / Sono', effect: 'Agonista GABAa', color: '#10b981',
-        summary: 'Ação rápida em crises de ansiedade, abstinência alcoólica e insônia de curto prazo — evitar uso crônico por risco de tolerância, dependência e quedas.',
-        mechanism: 'BZD aumentam a frequência de abertura do canal de Cl⁻ no receptor GABAa; Drogas Z (Zolpidem) ligam-se seletivamente à subunidade α1.',
-        uses: ['Crise aguda de ansiedade/pânico e ponte inicial com ISRS', 'Síndrome de abstinência alcoólica e delirium tremens (Diazepam)', 'Estado de mal epiléptico (Diazepam / Midazolam)', 'Insônia de curto prazo (Zolpidem — após higiene do sono)'],
-        microbes: [{ n: 'Modulador alostérico GABAa (↑ Cl⁻)', k: 1 }, { n: 'Seletivo α1 GABAa (Zolpidem)', k: 1 }, { n: 'Antídoto: Flumazenil IV', k: 1 }],
+        id: 'bzd', name: 'Ansiolíticos e Hipnóticos', short: 'Ansiedade aguda e insônia', target: 'Ansiedade / Sono', effect: 'GABAa / α2δ / Orexina', color: '#10b981',
+        summary: 'Abrange benzodiazepínicos de resgate, ansiolíticos não-BZD de 1ª linha no privado (Pregabalina) e os hipnóticos modernos para insônia, incluindo o novo DORA (Lemborexante).',
+        mechanism: 'BZD modulam GABAa (↑ frequência de Cl⁻); Drogas Z são seletivas α1 GABAa; Pregabalina bloqueia canais Ca²⁺ α2δ; Lemborexante bloqueia receptores de orexina (DORA).',
+        uses: ['TAG no privado sem risco de dependência de BZD (Pregabalina / Buspirona)', 'Crise aguda de pânico, ponte inicial com ISRS e abstinência alcoólica (BZD)', 'Insônia crônica com menor risco de dependência (Lemborexante)', 'Insônia de curto prazo (Zolpidem / Eszopiclona — após TCC-I)'],
+        microbes: [{ n: 'Modulador GABAa (BZD / Drogas Z)', k: 1 }, { n: 'Canal Ca²⁺ α2δ (Pregabalina)', k: 1 }, { n: 'Antagonista de Orexina — DORA (Lemborexante)', k: 1 }, { n: 'Antídoto BZD: Flumazenil IV' }],
         drugs: [
           { name: 'Diazepam', sub: 'BZD longa ação · VO / IV', sus: 'ubs', use: 'Na UBS e PS: abstinência alcoólica (padrão-ouro), convulsão aguda e espasmos musculares.' },
           { name: 'Clonazepam', sub: 'BZD longa ação · VO / Gotas', sus: 'ubs', use: 'Na UBS: crises de pânico/ansiedade aguda (curto prazo) e transtorno comportamental do sono REM.' },
           { name: 'Midazolam', sub: 'BZD ultracurta · IV / IM', sus: 'hosp', use: 'Hospitalar/PS: sedação para procedimentos, intubação e estado de mal epiléptico.' },
-          { name: 'Lorazepam', sub: 'BZD ação curta · VO', sus: 'no', use: 'Metabolismo por glicuronidação direta (sem metabólitos ativos) — escolha em hepatopatas e idosos (L-O-T).' },
-          { name: 'Alprazolam', sub: 'BZD ação média · VO', sus: 'no', use: 'Início rápido no pânico, mas alto potencial de dependência e rebote.' },
-          { name: 'Zolpidem', sub: 'Droga Z (não BZD) · VO', sus: 'no', use: 'Indutor do sono (não é benzodiazepínico!); risco de sonambulismo e dependência com uso contínuo.' },
-          { name: 'Buspirona', sub: 'Agonista parcial 5-HT1A · VO', sus: 'no', use: 'Ansiolítico para TAG sem sedação e sem dependência (demora 2–4 semanas para agir).' }
+          { name: 'Lorazepam', sub: 'BZD ação curta · VO', sus: 'no', use: 'Glicuronidação direta (sem metabólitos ativos) — escolha em hepatopatas, idosos (L-O-T) e na catatonia.' },
+          { name: 'Alprazolam', sub: 'BZD ação média · VO', sus: 'no', use: 'Início rápido no pânico, mas alto potencial de dependência e ansiedade rebote.' },
+          { name: 'Pregabalina', sub: 'Gabapentinoide (α2δ) · VO · 1ª linha privado', sus: 'no', use: '1ª linha no privado para TAG (especialmente com dor neuropática ou insônia), sem dependência típica de BZD.' },
+          { name: 'Buspirona', sub: 'Agonista parcial 5-HT1A · VO', sus: 'no', use: 'Ansiolítico para TAG sem sedação e sem dependência (latência de 2–4 semanas).' },
+          { name: 'Zolpidem / Eszopiclona', sub: 'Drogas Z (não BZD) · VO', sus: 'no', use: 'Indutores do sono de curto prazo (Eszopiclona ajuda na manutenção do sono); risco de dependência e parassonias.' },
+          { name: 'Lemborexante (Dayvigo®)', sub: 'DORA (anti-orexina) · VO · Novidade 2026', sus: 'no', use: 'Primeiro antagonista duplo de orexina aprovado pela ANVISA no Brasil: facilita início e manutenção do sono com menor risco de dependência.' }
         ],
-        pearl: 'Em hepatopatas, lembre do mnemônico LOT (Lorazepam, Oxazepam, Temazepam) — não sofrem oxidação hepática. Evite BZD em idosos (critérios de Beers: quedas e delirium).'
+        pearl: 'Em hepatopatas, lembre do mnemônico LOT (Lorazepam, Oxazepam, Temazepam). Evite BZD em idosos (critérios de Beers: quedas e delirium). Na insônia crônica, TCC-I é sempre 1ª linha.'
       },
       {
-        id: 'tdah_dep', name: 'TDAH e Dependência Química', short: 'Psicoestimulantes e abstinência', target: 'TDAH / Dependência', effect: 'DA / NE / Opióide', color: '#14b8a6',
-        summary: 'Fármacos de 1ª linha para TDAH e suporte farmacológico para cessação de tabagismo e transtorno por uso de álcool.',
-        mechanism: 'Estimulantes aumentam dopamina e noradrenalina no córtex pré-frontal; Naltrexona bloqueia receptores µ (reduz prazer/fissura); Dissulfiram inibe aldeído desidrogenase.',
-        uses: ['TDAH em crianças (>6 anos) e adultos (Metilfenidato / Lisdexanfetamina)', 'Transtorno de compulsão alimentar (Lisdexanfetamina)', 'Tabagismo (Adesivo/Goma de nicotina + Bupropiona no SUS)', 'Transtorno por uso de álcool (Naltrexona / Dissulfiram)'],
-        microbes: [{ n: '↑ DA e NE pré-frontal (TDAH)', k: 1 }, { n: 'Reposição nicotínica (Tabagismo)', k: 1 }, { n: 'Antagonista µ / Aldeído desidrog. (Álcool)' }],
+        id: 'tdah', name: 'TDAH (Estimulantes e Não Estimulantes)', short: '1ª linha infantil e adulto', target: 'TDAH', effect: 'DA + NE pré-frontal', color: '#14b8a6',
+        summary: 'Fármacos de 1ª linha aprovados pela ANVISA no Brasil para TDAH em crianças (>6 anos) e adultos — combinando psicoestimulantes e o não estimulante Atomoxetina.',
+        mechanism: 'Metilfenidato inibe DAT/NET; Lisdexanfetamina (pró-fármaco) aumenta liberação e inibe recaptação de DA/NE; Atomoxetina inibe seletivamente NET no córtex pré-frontal.',
+        uses: ['TDAH em crianças (≥6 anos), adolescentes e adultos (1ª linha: estimulantes)', 'TDAH com ansiedade grave, tiques ou risco de abuso de substâncias (Atomoxetina)', 'Transtorno da Compulsão Alimentar moderado/grave em adultos (Lisdexanfetamina)', 'TDAH adulto com depressão ou tabagismo associado (Bupropiona — 2ª linha)'],
+        microbes: [{ n: 'Inibição DAT / NET (Metilfenidato)', k: 1 }, { n: '↑ Liberação DA / NE (Lisdexanfetamina)', k: 1 }, { n: 'Inibição seletiva NET — não estimulante (Atomoxetina)', k: 1 }],
         drugs: [
-          { name: 'Nicotina (Adesivo / Goma)', sub: 'Reposição · Transdérmico / Oral', sus: 'ubs', use: 'Gratuito no SUS pelo Programa Nacional de Controle do Tabagismo (pode associar com Bupropiona).' },
-          { name: 'Metilfenidato', sub: 'Psicoestimulante · VO (Receita A)', sus: 'no', use: '1ª linha no TDAH (inibe DAT/NET). Fora da RENAME nacional (alguns estados/municípios fornecem).' },
-          { name: 'Lisdexanfetamina', sub: 'Pró-fármaco anfetamínico · VO', sus: 'no', use: 'TDAH (duração longa) e transtorno de compulsão alimentar periódica.' },
-          { name: 'Naltrexona', sub: 'Antagonista opioide µ · VO', sus: 'no', use: '1ª linha no etilismo (reduz fissura e recaídas pesadas); não exige abstinência prévia total.' },
-          { name: 'Dissulfiram', sub: 'Inibidor aldeído desidrogenase · VO', sus: 'no', use: 'Terapia aversiva no etilismo (exige paciente altamente motivado e abstinente).' }
+          { name: 'Metilfenidato (IR / LA / OROS)', sub: 'Psicoestimulante · VO · 1ª linha (Receita A)', sus: 'no', use: 'Ritalina® (4h), Ritalina LA® (8h) e Concerta® OROS (10–12h): 1ª linha no TDAH. Fora da RENAME nacional (alguns estados/municípios fornecem).' },
+          { name: 'Lisdexanfetamina', sub: 'Pró-fármaco anfetamínico · VO · 1ª linha (Receita A)', sus: 'no', use: 'Venvanse® e genéricos: duração longa (10–14h) com menor pico/rebote; 1ª linha no TDAH e na compulsão alimentar periódica.' },
+          { name: 'Atomoxetina (Atentah®)', sub: 'Não estimulante (NET) · VO · 1ª linha (Receita C1)', sus: 'no', use: 'Aprovada pela ANVISA no Brasil: sem potencial de abuso; ideal se houver ansiedade, tiques ou dependência química. Efeito pleno em 4–8 semanas.' },
+          { name: 'Bupropiona', sub: 'IRND · VO · 2ª linha / off-label', sus: 'ubs', use: 'Alternativa não estimulante no TDAH adulto (especialmente com depressão ou tabagismo); gratuita no SUS pelo Programa de Tabagismo.' }
         ],
-        pearl: 'Antes de iniciar psicoestimulantes para TDAH, sempre investigue história pessoal/familiar de cardiopatia estrutural ou arritmia e monitore peso, estatura e PA.'
+        pearl: 'Antes de iniciar estimulantes, sempre investigue cardiopatia estrutural/arritmia pessoal ou familiar e monitore peso, estatura, FC e PA. Atomoxetina tem início gradual (4–8 semanas).'
+      },
+      {
+        id: 'dependencia', name: 'Dependência Química', short: 'Álcool, tabagismo e opioides', target: 'Dependência Química', effect: 'Antifissura / Substituição', color: '#f97316',
+        summary: 'Farmacoterapia baseada em evidências para transtorno por uso de álcool, cessação do tabagismo e dependência ou overdose de opioides no SUS e no privado.',
+        mechanism: 'Naltrexona bloqueia receptores opioides μ (reduz prazer/fissura); Acamprosato modula NMDA/GABA; TRN/Vareniclina atuam em receptores nicotínicos; Metadona/Buprenorfina fazem substituição opioide.',
+        uses: ['Transtorno por uso de álcool (1ª linha: Naltrexona e Acamprosato; off-label: Topiramato)', 'Cessação do tabagismo (1ª linha SUS: Nicotina TRN + Bupropiona; privado: Vareniclina)', 'Dependência de opioides (substituição: Metadona ou Buprenorfina)', 'Emergência: overdose de opioides (Naloxona IV/IM)'],
+        microbes: [{ n: 'Antagonista opioide μ (Naltrexona / Naloxona)', k: 1 }, { n: 'Modulador NMDA/GABA (Acamprosato)', k: 1 }, { n: 'Receptor nicotínico α4β2 (TRN / Vareniclina)', k: 1 }, { n: 'Agonista μ pleno/parcial (Metadona / Buprenorfina)' }],
+        drugs: [
+          { name: 'Naltrexona', sub: 'Antagonista opioide μ · VO · 1ª linha álcool', sus: 'no', use: '1ª escolha no etilismo (reduz fissura e beber pesado); não exige abstinência prévia. Evitar em hepatopatia grave ou uso de opioides.' },
+          { name: 'Acamprosato', sub: 'Modulador NMDA/GABA · VO · 1ª linha álcool', sus: 'no', use: '1ª escolha na manutenção da abstinência alcoólica; excreção renal — opção segura em cirróticos e hepatopatas!' },
+          { name: 'Topiramato', sub: 'Anticonvulsivante · VO · Privado (off-label)', sus: 'esp', use: 'Alta eficácia no privado para reduzir fissura e dias de consumo pesado de álcool. No SUS (CEAF) é fornecido para epilepsia.' },
+          { name: 'Dissulfiram', sub: 'Inibidor aldeído desidrogenase · VO', sus: 'no', use: '2ª linha aversiva no etilismo (reação grave se ingerir álcool); exige paciente altamente motivado e abstinente.' },
+          { name: 'Nicotina (Adesivo / Goma)', sub: 'Reposição nicotínica (TRN) · 1ª linha', sus: 'ubs', use: 'Gratuita na UBS pelo Programa Nacional de Controle do Tabagismo (pode associar adesivo + goma ou com Bupropiona).' },
+          { name: 'Bupropiona', sub: 'IRND · VO · 1ª linha tabagismo', sus: 'ubs', use: 'Gratuita na UBS pelo Programa de Tabagismo; reduz fissura e atenua ganho de peso pós-cessação.' },
+          { name: 'Vareniclina', sub: 'Agonista parcial α4β2 · VO · 1ª linha privado', sus: 'no', use: 'Maior taxa de abstinência isolada no tabagismo (reduz fissura e bloqueia prazer do cigarro); checar disponibilidade comercial.' },
+          { name: 'Metadona', sub: 'Agonista opioide μ pleno · VO', sus: 'esp', use: 'Terapia de substituição e manutenção na dependência de opioides (disponível em serviços especializados/CAPS-AD); atenção a QT.' },
+          { name: 'Buprenorfina', sub: 'Agonista parcial μ · Sublingual / Transdérmico', sus: 'no', use: '1ª linha moderna no privado para dependência de opioides: efeito teto confere menor risco de depressão respiratória.' },
+          { name: 'Naloxona', sub: 'Antagonista opioide μ · IV / IM', sus: 'hosp', use: 'SUS Hospitalar/SAMU: antídoto imediato para reverter depressão respiratória na overdose de opioides.' }
+        ],
+        pearl: 'Clássico de prova no etilismo: abstinência aguda = Diazepam + Tiamina (antes da glicose, para evitar Wernicke); manutenção em hepatopata = Acamprosato; reduzir fissura sem abstinência total = Naltrexona.'
       }
     ]
   }
@@ -5986,40 +6005,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
