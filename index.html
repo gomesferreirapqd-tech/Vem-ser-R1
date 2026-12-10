@@ -5775,7 +5775,7 @@ function resumosListView() {
       if (!hay.includes(qNorm)) return false;
     }
     return true;
-  });
+  }).sort((a, b) => cmpPt(a.title, b.title));
   const doneCount = RESUMOS.filter(r => RES_DONE[r.slug]).length;
   const pct = pc(doneCount, RESUMOS.length);
   return `<div class="bar2">
