@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -3060,6 +3048,43 @@
       .mcal-cell { min-height: 54px; padding: 5px 4px; border-radius: 10px; }
       .mcal-cnt { display: none; }
     }
+
+    /* Justificação global de textos (computador, tablet e celular) */
+    main p,
+    main li,
+    .modal p,
+    .modal li,
+    .gp-intro-card p,
+    .gp-hub-desc,
+    .gp-head-row p,
+    .gp-card-sum,
+    .gp-info-box p,
+    .gp-use-ul li,
+    .gp-drug-use,
+    .gp-pearl div,
+    .enamed-banner p,
+    .hero-desc,
+    .hero-status,
+    .q-stem,
+    .q-comment,
+    .q-opt-txt,
+    .res-body p,
+    .res-body li,
+    .res-callout,
+    .anki-desc,
+    .notif-text {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    .foot,
+    .gp-empty,
+    .auth-foot {
+      text-align: center;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
   </style>
 </head>
 <body>
@@ -3530,6 +3555,7 @@ const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
 let MENU_OPEN = false;
 let NOTIF_MODAL = false;
 let SHARE_MODAL = false;
+let STORY_MODAL = false;
 let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
 const MONITORIA_PASS = '12345';
@@ -4321,7 +4347,7 @@ function dash() {
     <div class="card kpi b kpi-share" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
       <div class="kpi-share-l">
         <span class="kpi-ico">${ICO.spark}</span>
-        <div><b class="kpi-share-title">Apoie o VSR1</b><small>Indique no WhatsApp e Instagram</small></div>
+        <div><b class="kpi-share-title">Apoie o VSR1</b><small>Card para Stories, WhatsApp e Instagram</small></div>
       </div>
       <span class="kpi-tag">Compartilhar ›</span>
     </div>
@@ -4962,10 +4988,13 @@ function ankiView() {
       <article class="card">
         <div class="anki-card-head">
           <div class="anki-logo-box">${ankiSvg}</div>
-          <h3 style="font-size:1.02rem;margin:0">Aprenda a usar o ANKI</h3>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <h3 style="font-size:1.02rem;margin:0">Aprenda a usar o ANKI</h3>
+            ${unlocked ? '' : '<span class="anki-lock-pill">🔒 Liberação em breve</span>'}
+          </div>
         </div>
         <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
-        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} Abrir aulas</button>
+        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} ${unlocked ? 'Abrir aulas' : 'Ver aulas (em breve)'}</button>
       </article>
       <article class="card">
         <h3 style="font-size:1rem;margin-bottom:6px">Novos métodos em breve</h3>
@@ -4980,7 +5009,7 @@ function ankiView() {
     <div class="nv"><button type="button" class="btn g" data-a="anki-back">‹ Voltar para Monitoria</button></div>
     <div>
       <h1>Aprenda a usar o ANKI</h1>
-      <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · ${unlocked ? 'Acesso liberado' : '🔒 Requer senha de acesso'}</small>
+      <small style="color:var(--mut)">Aula ${cur.num} de ${ANKI_LESSONS.length} · ${unlocked ? 'Acesso liberado' : '🔒 Liberação em breve'}</small>
     </div>
   </div>
   <section class="anki-grid">
@@ -4988,8 +5017,8 @@ function ankiView() {
       <div class="anki-player-wrap">
         ${!unlocked
           ? `<div class="anki-placeholder">
-              <b>🔒 Aula protegida por senha</b>
-              <span>Clique em qualquer aula ou no botão abaixo e informe a senha de acesso da Monitoria para assistir.</span>
+              <b>🔒 Liberação em breve</b>
+              <span>Este conteúdo está protegido por senha e será liberado em breve. Se você já possui a senha de acesso, clique abaixo.</span>
               <button type="button" class="btn p" style="margin-top:8px" data-a="mon-open-lock" data-idx="${idx}">Digitar senha de acesso</button>
             </div>`
           : ytEmbed
@@ -5472,12 +5501,12 @@ function guiaPraticoView() {
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Antibióticos</span>
                 <span class="gp-hub-count">${GP_DATA.atb.classes.length} classes · ${atbDrugs} fármacos</span>
-                ${atbUnlocked ? '' : '<span class="anki-lock-pill">🔒 Senha</span>'}
+                ${atbUnlocked ? '' : '<span class="anki-lock-pill">🔒 Liberação em breve</span>'}
               </div>
               <p class="gp-hub-desc">Penicilinas, cefalosporinas, carbapenêmicos, glicopeptídeos, macrolídeos, quinolonas, anaeróbios, antissépticos urinários e reserva hospitalar (MDR).</p>
             </div>
           </div>
-          <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : '🔒 Desbloquear ›'}</span>
+          <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : '🔒 Liberação em breve ›'}</span>
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="psiq">
           <div class="gp-hub-l">
@@ -5689,8 +5718,18 @@ function render() {
       <button type="button" class="modal-close" data-a="close-share" aria-label="Fechar">✕</button>
       <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:12px">${ICO.spark} Apoie o VSR1</div>
       <h2 id="shareModalTitle" style="margin:0 0 8px;font-size:1.35rem">Compartilhe o Vem ser R1!</h2>
-      <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.55">Ajude o projeto a crescer compartilhando o aplicativo com outros estudantes de Medicina.</p>
+      <p style="margin:0;color:var(--mut);font-size:.92rem;line-height:1.55">Ajude o projeto a crescer compartilhando seu progresso nos Stories ou enviando o aplicativo para outros estudantes de Medicina.</p>
       <div class="social-links">
+        <button type="button" class="social-btn" data-a="open-story" style="width:100%;text-align:left;cursor:pointer;border-color:rgba(139,108,255,.45);background:linear-gradient(135deg,rgba(59,155,255,.12),rgba(139,108,255,.14))">
+          <div class="social-btn-l">
+            <span class="social-ico ig" aria-hidden="true">📸</span>
+            <div>
+              <div style="font-size:.95rem">Card pronto para Stories (9:16)</div>
+              <small style="color:var(--mut);font-weight:500">Gera imagem HD com seu progresso real</small>
+            </div>
+          </div>
+          <span style="color:var(--blue);font-size:.85rem">Criar ›</span>
+        </button>
         <button type="button" class="social-btn" data-a="share-wa" style="width:100%;text-align:left;cursor:pointer">
           <div class="social-btn-l">
             <span class="social-ico wa" aria-hidden="true">
@@ -5709,8 +5748,8 @@ function render() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             </span>
             <div>
-              <div style="font-size:.95rem">Compartilhar no Instagram</div>
-              <small style="color:var(--mut);font-weight:500">Enviar o link do app</small>
+              <div style="font-size:.95rem">Copiar link para o Instagram</div>
+              <small style="color:var(--mut);font-weight:500">Enviar texto + link do app</small>
             </div>
           </div>
           <span style="color:var(--blue);font-size:.85rem">Enviar ↗</span>
@@ -5718,17 +5757,31 @@ function render() {
       </div>
     </div>
   </div>` : '';
+  const storyModalHtml = STORY_MODAL ? `<div class="modal-backdrop" data-a="close-story" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-card" style="max-width:420px;text-align:center">
+      <button type="button" class="modal-close" data-a="close-story" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:8px">📸 Card para Stories (9:16)</div>
+      <h2 id="storyModalTitle" style="margin:0 0 8px;font-size:1.18rem;justify-content:center">Pronto para postar!</h2>
+      <div style="display:flex;justify-content:center;margin:8px 0 12px">
+        <canvas id="storyCanvas" width="1080" height="1920" style="width:auto;max-width:100%;max-height:54vh;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line-strong);box-shadow:var(--shadow-md)"></canvas>
+      </div>
+      <div class="rep-actions" style="justify-content:center;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn p" data-a="story-share">📤 Compartilhar nos Stories</button>
+        <button type="button" class="btn g" data-a="story-download">⬇️ Baixar PNG</button>
+      </div>
+    </div>
+  </div>` : '';
   const monLockModalHtml = MONITORIA_LOCK_MODAL ? `<div class="modal-backdrop" data-a="mon-close-lock" role="dialog" aria-modal="true" aria-labelledby="monLockTitle">
     <div class="modal-card" style="max-width:400px">
       <button type="button" class="modal-close" data-a="mon-close-lock" aria-label="Fechar">✕</button>
-      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">${MONITORIA_LOCK_TARGET === 'atb' ? '🔒 Guia de Antibióticos' : '🔒 Acesso à Monitoria'}</div>
-      <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.25rem">Digite a senha de acesso</h2>
-      <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem;line-height:1.45">${MONITORIA_LOCK_TARGET === 'atb' ? 'Informe a senha para liberar o Guia prático de Antibióticos.' : 'Informe a senha para liberar todos os vídeos da aba Monitoria.'}</p>
+      <div class="lv-pill" style="background:var(--warn2);border-color:rgba(245,158,11,.35);color:var(--warn);margin-bottom:10px">⏳ Liberação em breve</div>
+      <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.22rem">${MONITORIA_LOCK_TARGET === 'atb' ? 'Guia de Antibióticos' : 'Vídeos do ANKI'}</h2>
+      <p style="margin:0 0 12px;color:var(--mut);font-size:0.86rem;line-height:1.48"><strong>Liberação em breve!</strong> Este recurso ainda está protegido por senha. Caso já possua a senha de acesso antecipado, digite abaixo:</p>
       <input type="password" id="monPassInput" class="mon-pass-input" inputmode="numeric" autocomplete="off" placeholder="•••••" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
       ${MONITORIA_ERR ? `<div class="mon-pass-err">${E(MONITORIA_ERR)}</div>` : ''}
       <div class="rep-actions" style="margin-top:14px">
         <button type="button" class="btn p" data-a="mon-unlock">Desbloquear</button>
-        <button type="button" class="btn g" data-a="mon-close-lock">Cancelar</button>
+        <button type="button" class="btn g" data-a="mon-close-lock">Fechar</button>
       </div>
     </div>
   </div>` : '';
@@ -5816,8 +5869,173 @@ function render() {
     </div>`;
   })() : '';
   const ovEl = $('#overlays');
-  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
+  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + storyModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
+  if (STORY_MODAL) { setTimeout(() => drawStoryCard(), 20); }
+}
+
+function drawStoryCard() {
+  const cv = document.getElementById('storyCanvas');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = 1080, H = 1920;
+
+  // Background gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#060A16');
+  bg.addColorStop(0.45, '#0F1B3A');
+  bg.addColorStop(1, '#1A1142');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle glowing orbs
+  const orb1 = ctx.createRadialGradient(220, 320, 40, 220, 320, 520);
+  orb1.addColorStop(0, 'rgba(59,155,255,0.28)');
+  orb1.addColorStop(1, 'rgba(59,155,255,0)');
+  ctx.fillStyle = orb1;
+  ctx.fillRect(0, 0, W, H);
+
+  const orb2 = ctx.createRadialGradient(880, 1480, 40, 880, 1480, 560);
+  orb2.addColorStop(0, 'rgba(139,108,255,0.26)');
+  orb2.addColorStop(1, 'rgba(139,108,255,0)');
+  ctx.fillStyle = orb2;
+  ctx.fillRect(0, 0, W, H);
+
+  // Helper rounded rect
+  const rrect = (x, y, w, h, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  };
+
+  // Gather live user stats
+  const L = allT();
+  const C = L.filter(t => mk(t.id).c).length;
+  const pct = L.length ? Math.round((C / L.length) * 100) : 0;
+  const P = pts();
+  const si = stage(P);
+  const sg = ST[si] || [0, 'Estudante', ''];
+  const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
+  let qDone = 0, qOk = 0;
+  allQs.forEach(q => { const ch = QS.answers[q.id]; if (ch) { qDone++; if (ch === q.answer) qOk++; } });
+  const qAcc = qDone ? Math.round((qOk / qDone) * 100) : 0;
+  const userName = (S.name && S.name.trim()) ? S.name.trim() : '';
+
+  // Outer glass frame
+  rrect(68, 120, W - 136, H - 240, 54);
+  ctx.fillStyle = 'rgba(13, 19, 33, 0.72)';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+  ctx.stroke();
+
+  // Top badge
+  rrect(250, 200, W - 500, 74, 37);
+  ctx.fillStyle = 'rgba(59, 155, 255, 0.18)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(59, 155, 255, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = '#7DD3FC';
+  ctx.font = '700 30px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('🩺  VEM SER R1 · RESIDÊNCIA MÉDICA', W / 2, 248);
+
+  // Brand Title
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 84px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText('Vem ser R1', W / 2, 395);
+
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 34px Inter, sans-serif';
+  ctx.fillText(userName ? ('Jornada de ' + userName) : 'Menos achismo. Mais aprovação.', W / 2, 456);
+
+  // Level Pill
+  rrect(160, 520, W - 320, 124, 32);
+  const lvGrad = ctx.createLinearGradient(160, 520, W - 160, 644);
+  lvGrad.addColorStop(0, 'rgba(59, 155, 255, 0.24)');
+  lvGrad.addColorStop(1, 'rgba(139, 108, 255, 0.28)');
+  ctx.fillStyle = lvGrad;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(139, 108, 255, 0.5)';
+  ctx.stroke();
+  ctx.fillStyle = '#C4B5FD';
+  ctx.font = '700 28px Inter, sans-serif';
+  ctx.fillText('NÍVEL ' + (si + 1) + ' DE ' + ST.length, W / 2, 568);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText(String(sg[1] || 'Rumo ao R1'), W / 2, 622);
+
+  // Big percentage ring
+  const cx = W / 2, cy = 885, rad = 165;
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+  ctx.lineWidth = 28;
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+  ctx.stroke();
+
+  const progGrad = ctx.createLinearGradient(cx - rad, cy, cx + rad, cy);
+  progGrad.addColorStop(0, '#38BDF8');
+  progGrad.addColorStop(1, '#8B5CF6');
+  ctx.beginPath();
+  ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(0.03, pct / 100)));
+  ctx.lineWidth = 28;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = progGrad;
+  ctx.stroke();
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 94px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText(pct + '%', cx, cy + 20);
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '600 28px Inter, sans-serif';
+  ctx.fillText('DO EDITAL CONCLUÍDO', cx, cy + 68);
+
+  // 3 Stat Cards
+  const cards = [
+    { ico: '✅', val: C + ' / ' + L.length, lbl: 'Matérias concluídas', col: '#34D399' },
+    { ico: '📝', val: qDone > 0 ? (qDone + ' (' + qAcc + '%)') : '0 questões', lbl: qDone > 0 ? 'Questões · taxa de acerto' : 'Banco de questões', col: '#38BDF8' },
+    { ico: '⚡', val: P + ' pts', lbl: 'Pontuação acumulada', col: '#A78BFA' }
+  ];
+  cards.forEach((c, idx) => {
+    const y = 1125 + idx * 142;
+    rrect(130, y, W - 260, 118, 28);
+    ctx.fillStyle = 'rgba(30, 41, 59, 0.68)';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.font = '44px sans-serif';
+    ctx.fillText(c.ico, 170, y + 73);
+    ctx.fillStyle = c.col;
+    ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
+    ctx.fillText(c.val, 245, y + 58);
+    ctx.fillStyle = '#CBD5E1';
+    ctx.font = '500 26px Inter, sans-serif';
+    ctx.fillText(c.lbl, 245, y + 96);
+  });
+
+  // Footer Callout
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#E2E8F0';
+  ctx.font = '700 32px Inter, sans-serif';
+  ctx.fillText('App gratuito de estudos para Residência Médica', W / 2, 1605);
+
+  rrect(160, 1638, W - 320, 92, 46);
+  const fGrad = ctx.createLinearGradient(160, 1638, W - 160, 1730);
+  fGrad.addColorStop(0, '#2563EB');
+  fGrad.addColorStop(1, '#7C3AED');
+  ctx.fillStyle = fGrad;
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
+  ctx.fillText('vemserr1.com.br  ·  @israel.gferreira', W / 2, 1696);
 }
 window.addEventListener('resize', () => {
   const hdEl = document.querySelector('header');
@@ -5882,6 +6100,43 @@ document.addEventListener('click', e => {
   } else if (a == 'close-share') {
     SHARE_MODAL = false;
     render();
+    return;
+  } else if (a == 'open-story') {
+    SHARE_MODAL = false;
+    STORY_MODAL = true;
+    render();
+    return;
+  } else if (a == 'close-story') {
+    STORY_MODAL = false;
+    render();
+    return;
+  } else if (a == 'story-download') {
+    const cv = document.getElementById('storyCanvas');
+    if (cv) {
+      const aEl = document.createElement('a');
+      aEl.download = 'meu-progresso-vem-ser-r1.png';
+      aEl.href = cv.toDataURL('image/png');
+      aEl.click();
+      toast('Imagem 9:16 baixada! Poste nos seus Stories.');
+    }
+    return;
+  } else if (a == 'story-share') {
+    const cv = document.getElementById('storyCanvas');
+    if (cv && cv.toBlob) {
+      cv.toBlob(blob => {
+        if (!blob) return;
+        const file = new File([blob], 'meu-progresso-vem-ser-r1.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Meu progresso no Vem ser R1', text: 'Rumo à Residência Médica com o Vem ser R1! vemserr1.com.br @israel.gferreira' }).catch(() => {});
+        } else {
+          const aEl = document.createElement('a');
+          aEl.download = 'meu-progresso-vem-ser-r1.png';
+          aEl.href = URL.createObjectURL(blob);
+          aEl.click();
+          toast('Imagem 9:16 salva! Abra o Instagram Stories e selecione a foto.');
+        }
+      }, 'image/png');
+    }
     return;
   } else if (a == 'share-wa') {
     const appUrl = location.href.split('#')[0];
@@ -6906,41 +7161,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
