@@ -11,18 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" href="icon-192.png?v=2">
   <title>Vem ser R1 · Planejamento de Residência</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQ0S8QEM5N"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PQ0S8QEM5N');
-  window.addEventListener('hashchange', function() {
-    gtag('event', 'page_view', { page_path: location.pathname + location.hash });
-  });
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -3061,6 +3049,87 @@
       .mcal-cnt { display: none; }
     }
 
+    /* Protótipo, Bloqueios e Conquistas Compartilháveis */
+    .proto-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 18px;
+      margin: 12px 0 6px;
+      border-radius: 18px;
+      background: linear-gradient(125deg, rgba(245, 182, 66, 0.14), rgba(139, 108, 255, 0.15));
+      border: 1px solid rgba(245, 182, 66, 0.42);
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .proto-banner:hover { transform: translateY(-2px); border-color: rgba(245, 182, 66, 0.72); box-shadow: var(--shadow-md); }
+    .proto-banner-l { display: flex; align-items: center; gap: 12px; flex: 1 1 240px; min-width: 0; }
+    .proto-ico {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #F59E0B, #8B5CF6);
+      color: #fff; display: grid; place-items: center; font-size: 19px; flex-shrink: 0;
+    }
+    .proto-banner b { display: block; font-size: .96rem; color: var(--ink); }
+    .proto-banner small { display: block; color: var(--mut); font-size: .8rem; margin-top: 2px; line-height: 1.38; }
+    .proto-cta {
+      padding: 8px 14px; border-radius: 11px;
+      background: linear-gradient(115deg, #F59E0B, #D97706);
+      color: #fff; font-weight: 800; font-size: .82rem; white-space: nowrap; flex-shrink: 0;
+    }
+    .side-unlock-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 182, 66, 0.5);
+      background: linear-gradient(120deg, rgba(245, 158, 11, 0.22), rgba(139, 108, 255, 0.22));
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .88rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all .16s ease;
+    }
+    .side-unlock-btn:hover { transform: translateY(-1px); border-color: rgba(245, 182, 66, 0.85); }
+    .card.is-locked { opacity: .78; position: relative; cursor: pointer; }
+    .card.is-locked:hover { opacity: .94; border-color: rgba(245, 182, 66, 0.45); }
+    .lock-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 99px;
+      background: var(--warn2); color: var(--warn); border: 1px solid rgba(245, 182, 66, 0.35);
+      white-space: nowrap;
+    }
+    .ach-share-btn {
+      margin-top: 10px;
+      border: 1px solid rgba(59, 155, 255, 0.4);
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: .78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all .15s ease;
+    }
+    .ach-share-btn:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+    .qm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+    .qm-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 15px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    }
+    .qm-card.unlocked { border-color: rgba(16, 185, 129, 0.42); background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--card)); }
+    .qm-card.locked { opacity: .58; }
+    .qm-ico { font-size: 1.75rem; line-height: 1; }
+    .qm-card h4 { margin: 2px 0 0; font-size: .95rem; font-weight: 800; }
+    .qm-card small { color: var(--mut); font-size: .78rem; line-height: 1.38; }
+
     /* Justificação global de textos (computador, tablet e celular) */
     main p,
     main li,
@@ -3568,6 +3637,8 @@ let MENU_OPEN = false;
 let NOTIF_MODAL = false;
 let SHARE_MODAL = false;
 let STORY_MODAL = false;
+let STORY_ACH = null;
+let PROTO_MODAL = false;
 let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
 const MONITORIA_PASS = '12345';
@@ -3575,10 +3646,99 @@ let MONITORIA_LOCK_MODAL = false;
 let MONITORIA_LOCK_TARGET = 'monitoria';
 let MONITORIA_PENDING_IDX = null;
 let MONITORIA_ERR = '';
-const isMonitoriaUnlocked = () => { try { return localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const isAllUnlocked = () => { try { return localStorage.getItem('vemserr1_all_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
+const isMonitoriaUnlocked = () => { try { return isAllUnlocked() || localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); } catch (e) {} };
-const isAtbUnlocked = () => { try { return localStorage.getItem('vemserr1_atb_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const isAtbUnlocked = () => { try { return isAllUnlocked() || localStorage.getItem('vemserr1_atb_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
 const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
+
+const FREE_QBANK_PER_SPEC = 3;
+const FREE_RESUMOS_PER_AREA = 3;
+function isQbankMatLocked(spec, matSlug) {
+  if (isAllUnlocked() || !spec) return false;
+  const idx = spec.materias.findIndex(m => m.slug === matSlug);
+  return idx >= FREE_QBANK_PER_SPEC;
+}
+function isResumoLocked(resumo) {
+  if (isAllUnlocked() || !resumo) return false;
+  if (resumo.slug === 'trauma-choque') return false;
+  const inArea = RESUMOS.filter(r => r.area === resumo.area);
+  const idx = inArea.findIndex(r => r.slug === resumo.slug);
+  return idx >= FREE_RESUMOS_PER_AREA;
+}
+
+const QUESTION_MILESTONES = [
+  { count: 25, emoji: '🔥', title: '25 Questões Resolvidas', sub: 'Aquecimento de plantão completo!' },
+  { count: 50, emoji: '⚡', title: '50 Questões Resolvidas', sub: 'Meia centena clínica no bolso!' },
+  { count: 100, emoji: '💯', title: '100 Questões Resolvidas', sub: 'Entrou para o Clube das 100!' },
+  { count: 250, emoji: '🩺', title: '250 Questões Resolvidas', sub: 'Ritmo oficial de futuro R1!' },
+  { count: 500, emoji: '🏅', title: '500 Questões Resolvidas', sub: 'Meio milhar de questões dominadas!' },
+  { count: 1000, emoji: '🏆', title: '1.000 Questões Resolvidas', sub: 'Marca lendária rumo à aprovação!' },
+  { count: 2500, emoji: '🚀', title: '2.500 Questões Resolvidas', sub: 'Maratonista de alto rendimento!' },
+  { count: 5000, emoji: '👑', title: '5.000 Questões Resolvidas', sub: 'Máquina de questões na Residência!' },
+  { count: 10000, emoji: '🌟', title: '10.000 Questões Resolvidas', sub: 'Elite absoluta da aprovação!' }
+];
+const EDITAL_MILESTONES = [
+  { pct: 25, emoji: '📘', title: '25% do Edital Concluído', sub: 'Um quarto da jornada já ficou para trás!' },
+  { pct: 50, emoji: '🎯', title: '50% do Edital Concluído', sub: 'Metade do edital batida com consistência!' },
+  { pct: 75, emoji: '🔥', title: '75% do Edital Concluído', sub: 'Reta final para conquistar a vaga de R1!' },
+  { pct: 100, emoji: '🏆', title: '100% do Edital Concluído', sub: 'Edital zerado! A aprovação é questão de tempo!' }
+];
+const RESUMO_MILESTONES = [
+  { count: 10, emoji: '📖', title: '10 Resumos Concluídos', sub: 'Base teórica afiada para as provas!' },
+  { count: 50, emoji: '📚', title: '50 Resumos Concluídos', sub: 'Domínio sólido dos temas de alta incidência!' },
+  { count: 100, emoji: '🧠', title: '100 Resumos Concluídos', sub: 'Arsenal clínico completo na ponta da língua!' }
+];
+let ACH_SEEN = {};
+try { ACH_SEEN = JSON.parse(localStorage.getItem('vemserr1_ach_seen_v1')) || {}; } catch (e) { ACH_SEEN = {}; }
+const saveAchSeen = () => { try { localStorage.setItem('vemserr1_ach_seen_v1', JSON.stringify(ACH_SEEN)); } catch (e) {} };
+function openAchievementStory(ach, markKey) {
+  if (markKey) {
+    if (ACH_SEEN[markKey]) return false;
+    ACH_SEEN[markKey] = Date.now();
+    saveAchSeen();
+  }
+  STORY_ACH = ach;
+  SHARE_MODAL = false;
+  STORY_MODAL = true;
+  return true;
+}
+function totalQuestionsAnswered() { return Object.keys(QS.answers || {}).length; }
+function checkQuestionMilestone() {
+  const tot = totalQuestionsAnswered();
+  for (let i = QUESTION_MILESTONES.length - 1; i >= 0; i--) {
+    const m = QUESTION_MILESTONES[i];
+    const key = 'q_' + m.count;
+    if (tot >= m.count && !ACH_SEEN[key]) {
+      return openAchievementStory({ kind: 'question', badge: '🔥 MARCO DE QUESTÕES', emoji: m.emoji, title: m.title, sub: m.sub, accent: '#38BDF8', accent2: '#2563EB' }, key);
+    }
+  }
+  return false;
+}
+function checkEditalMilestone() {
+  const L = allT(), C = L.filter(t => mk(t.id).c).length;
+  const pct = L.length ? Math.round((C / L.length) * 100) : 0;
+  for (let i = EDITAL_MILESTONES.length - 1; i >= 0; i--) {
+    const m = EDITAL_MILESTONES[i];
+    const key = 'ed_' + m.pct;
+    if (pct >= m.pct && !ACH_SEEN[key]) {
+      return openAchievementStory({ kind: 'edital', badge: '📚 MARCO DO EDITAL', emoji: m.emoji, title: m.title, sub: m.sub, accent: '#34D399', accent2: '#059669' }, key);
+    }
+  }
+  return false;
+}
+function checkResumoMilestone() {
+  const cnt = Object.keys(RES_DONE || {}).filter(k => RES_DONE[k]).length;
+  for (let i = RESUMO_MILESTONES.length - 1; i >= 0; i--) {
+    const m = RESUMO_MILESTONES[i];
+    const key = 'res_' + m.count;
+    if (cnt >= m.count && !ACH_SEEN[key]) {
+      return openAchievementStory({ kind: 'resumo', badge: '📖 MARCO DE RESUMOS', emoji: m.emoji, title: m.title, sub: m.sub, accent: '#A78BFA', accent2: '#7C3AED' }, key);
+    }
+  }
+  return false;
+}
 let DISMISSED_NOTIFS = {};
 try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismissed_v1')) || {}; } catch (e) { DISMISSED_NOTIFS = {}; }
 const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
@@ -4369,6 +4529,17 @@ function dash() {
     </a>
   </section>
 
+  ${!isAllUnlocked() ? `<section class="proto-banner" role="button" tabindex="0" data-a="open-proto">
+    <div class="proto-banner-l">
+      <div class="proto-ico">🔓</div>
+      <div>
+        <b>Quer liberar todos os acessos?</b>
+        <small>Saiba quando todos os resumos, 17.900 questões, Guia de Antibióticos e Monitoria serão liberados.</small>
+      </div>
+    </div>
+    <span class="proto-cta">Saiba mais ›</span>
+  </section>` : ''}
+
   ${(() => {
     const en = S.enamed || {};
     if (en.active) {
@@ -4527,8 +4698,19 @@ function questoesView(sub) {
       });
       searchResultsHtml = `<h2><span class="h2-l">${ICO.grid} Resultados da busca</span><small>${hits.length} ${hits.length === 1 ? 'matéria encontrada' : 'matérias encontradas'}</small></h2>` +
         (hits.length ? `<section class="grid spec">${hits.map(({ sp, m, hue }) => {
+          const locked = isQbankMatLocked(sp, m.slug);
           const s = qStats(m.questions);
           const p = pc(s.ans, s.total);
+          if (locked) {
+            return `<div class="card is-locked" style="--h:${hue}" role="button" tabindex="0" data-a="open-proto">
+              <div class="r">
+                <span class="spec-title"><i class="spec-dot"></i>${E(m.name)}</span>
+                <span class="lock-pill">🔒 Liberação em breve</span>
+              </div>
+              <div class="bar"><i style="width:0%"></i></div>
+              <div class="spec-ft"><span>${E(sp.name)} · <b>${s.total}</b> questões</span><span>Em breve ›</span></div>
+            </div>`;
+          }
           return `<a class="card" style="--h:${hue}" href="#questoes-${sp.slug}/${m.slug}">
             <div class="r">
               <span class="spec-title"><i class="spec-dot"></i>${E(m.name)}</span>
@@ -4611,8 +4793,19 @@ function questoesView(sub) {
       <input type="text" id="qmsq" value="${E(QF.mq)}" placeholder="Buscar matéria em ${E(spec.name)}..." aria-label="Buscar matéria">
     </div>
     ${mats.length ? `<section class="grid spec">${mats.map((m, i) => {
+      const locked = isQbankMatLocked(spec, m.slug);
       const s = qStats(m.questions);
       const p = pc(s.ans, s.total);
+      if (locked) {
+        return `<div class="card is-locked" style="--h:${qHue(specIdx + i)}" role="button" tabindex="0" data-a="open-proto">
+          <div class="r">
+            <span class="spec-title"><i class="spec-dot"></i>${E(m.name)}</span>
+            <span class="lock-pill">🔒 Liberação em breve</span>
+          </div>
+          <div class="bar"><i style="width:0%"></i></div>
+          <div class="spec-ft"><span><b>${s.total}</b> questões prontas</span><span>Em breve ›</span></div>
+        </div>`;
+      }
       return `<a class="card" style="--h:${qHue(specIdx + i)}" href="#questoes-${spec.slug}/${m.slug}">
         <div class="r">
           <span class="spec-title"><i class="spec-dot"></i>${E(m.name)}</span>
@@ -4627,6 +4820,18 @@ function questoesView(sub) {
   // 3) Questões da Matéria
   const mat = spec.materias.find(m => m.slug === matSlug);
   if (!mat) return questoesView(specSlug);
+  if (isQbankMatLocked(spec, mat.slug)) {
+    return `<div class="bar2"><div class="nv"><a href="#questoes-${spec.slug}">‹ ${E(spec.name)}</a><a href="#questoes">Especialidades</a></div></div>
+    <section class="card" style="text-align:center;padding:34px 22px">
+      <div class="lock-pill" style="margin-bottom:12px">🔒 Liberação em breve</div>
+      <h1 style="font-size:1.35rem;margin-bottom:8px">${E(mat.name)}</h1>
+      <p style="margin:0 auto 18px;max-width:48ch;color:var(--mut);text-align:center">Esta matéria do Banco de Questões (${mat.questions.length} questões selecionadas) será liberada em breve. O Vem ser R1 ainda está em fase de protótipo.</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn p" data-a="open-proto">🔓 Quer liberar todos os acessos?</button>
+        <a class="btn g" href="#questoes-${spec.slug}">Voltar para ${E(spec.name)}</a>
+      </div>
+    </section>`;
+  }
 
   const s = qStats(mat.questions);
   const qLower = QF.q.trim().toLowerCase();
@@ -4741,7 +4946,18 @@ function resumosListView() {
     <div class="seg">${[['all', 'Todos'], ['todo', 'Não lidos'], ['done', 'Concluídos']].map(x => `<button class="${RF.s === x[0] ? 'on' : ''}" data-a="rfs" data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
   </div>
   ${list.length ? `<section class="grid spec">${list.map((r, idx) => {
+    const locked = isResumoLocked(r);
     const done = !!RES_DONE[r.slug];
+    if (locked) {
+      return `<div class="card is-locked" style="--h:${qHue(idx)}" role="button" tabindex="0" data-a="open-proto">
+        <div class="r">
+          <span class="spec-title"><i class="spec-dot"></i>${E(r.title)}</span>
+          <span class="lock-pill">🔒 Liberação em breve</span>
+        </div>
+        <p style="margin:0;color:var(--mut);font-size:0.84rem;line-height:1.45">${E(r.subtitle)}</p>
+        <div class="spec-ft"><span><b>${E(r.area)}</b> · ${E(r.exam)}</span><span>Em breve ›</span></div>
+      </div>`;
+    }
     return `<a class="card" style="--h:${qHue(idx)}" href="#resumo-${r.slug}">
       <div class="r">
         <span class="spec-title"><i class="spec-dot"></i>${E(r.title)}</span>
@@ -4756,9 +4972,21 @@ function resumosListView() {
 function resumoDetailView(slug) {
   const r = RESUMOS.find(x => x.slug === slug);
   if (!r) return resumosListView();
-  const done = !!RES_DONE[r.slug];
   const areaObj = S.areas.find(a => _normQ(a.name) === _normQ(r.area));
   const backEsp = areaObj ? '#especialidades-' + areaObj.id : '#especialidades';
+  if (isResumoLocked(r)) {
+    return `<div class="bar2"><div class="nv"><a href="${backEsp}">‹ ${E(r.area)}</a><a href="#resumos">Resumos</a></div></div>
+    <section class="card" style="text-align:center;padding:34px 22px">
+      <div class="lock-pill" style="margin-bottom:12px">🔒 Liberação em breve</div>
+      <h1 style="font-size:1.35rem;margin-bottom:8px">${E(r.title)}</h1>
+      <p style="margin:0 auto 18px;max-width:48ch;color:var(--mut);text-align:center">Este resumo de <b>${E(r.area)}</b> será liberado em breve. O Vem ser R1 ainda está em fase de protótipo.</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn p" data-a="open-proto">🔓 Quer liberar todos os acessos?</button>
+        <a class="btn g" href="#resumos">Ver resumos liberados</a>
+      </div>
+    </section>`;
+  }
+  const done = !!RES_DONE[r.slug];
   return `<div class="bar2">
     <div class="nv">
       <a href="${backEsp}">‹ ${E(r.area)}</a>
@@ -4785,10 +5013,10 @@ function resumoDetailView(slug) {
 }
 
 function conquistas() {
-  const P = nC() * 10, si = stage(P);
+  const P = nC() * 10, si = stage(P), qTot = totalQuestionsAnswered();
   return `<div class="bar2">
     <div class="nv"><a href="#painel">‹ Painel</a></div>
-    <div><h1>Evolução & Conquistas</h1><small style="color:var(--mut)">${si + 1} de ${ST.length} avatares desbloqueados · ${P} pontos acumulados</small></div>
+    <div><h1>Evolução & Conquistas</h1><small style="color:var(--mut)">${si + 1} de ${ST.length} níveis · ${qTot} questões respondidas · ${P} pts</small></div>
   </div>
   <section class="ach-grid">
     ${ST.map((s, idx) => {
@@ -4800,6 +5028,19 @@ function conquistas() {
         <h3>${s[1]}</h3>
         <p>${s[2]}</p>
         <span class="ach-pts">${unlocked ? `${s[0]} pts alcançados` : `Faltam ${s[0] - P} pts (${s[0]} pts)`}</span>
+        ${unlocked ? `<button type="button" class="ach-share-btn" data-a="share-ach-level" data-idx="${idx}">📸 Stories</button>` : ''}
+      </article>`;
+    }).join('')}
+  </section>
+  <h2><span class="h2-l">${ICO.trophy} Marcos de Questões</span><small>Desbloqueia card automático para Stories</small></h2>
+  <section class="qm-grid">
+    ${QUESTION_MILESTONES.map((m, idx) => {
+      const ok = qTot >= m.count;
+      return `<article class="qm-card ${ok ? 'unlocked' : 'locked'}">
+        <span class="qm-ico">${m.emoji}</span>
+        <h4>${E(m.title)}</h4>
+        <small>${ok ? E(m.sub) : `Faltam ${m.count - qTot} questões`}</small>
+        ${ok ? `<button type="button" class="ach-share-btn" data-a="share-ach-q" data-idx="${idx}">📸 Stories</button>` : ''}
       </article>`;
     }).join('')}
   </section>`;
@@ -5720,6 +5961,7 @@ function render() {
         <button type="button" class="side-item" data-a="open-study" style="width:100%;text-align:left;cursor:pointer"><span class="side-item-l">${ICO.spark}<span>Estude comigo</span></span><span>›</span></button>
       </div>
       <div class="side-foot">
+        ${!isAllUnlocked() ? `<button type="button" class="side-unlock-btn" data-a="open-proto"><span class="side-item-l"><span>🔓</span><span>Quer liberar todos os acessos?</span></span><span>›</span></button>` : ''}
         <button type="button" class="side-support-btn" data-a="open-share"><span class="side-item-l">${ICO.spark}<span>Apoie o VSR1</span></span><span>↗</span></button>
         Vem ser R1 · Menos achismo. Mais aprovação.
       </div>
@@ -5772,10 +6014,11 @@ function render() {
   const storyModalHtml = STORY_MODAL ? `<div class="modal-backdrop" data-a="close-story" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
     <div class="modal-card" style="max-width:420px;text-align:center">
       <button type="button" class="modal-close" data-a="close-story" aria-label="Fechar">✕</button>
-      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:8px">📸 Card para Stories (9:16)</div>
-      <h2 id="storyModalTitle" style="margin:0 0 8px;font-size:1.18rem;justify-content:center">Pronto para postar!</h2>
+      <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:8px">${STORY_ACH ? E(STORY_ACH.badge || '🏆 Nova Conquista!') : '📸 Card para Stories (9:16)'}</div>
+      <h2 id="storyModalTitle" style="margin:0 0 4px;font-size:1.18rem;justify-content:center">${STORY_ACH ? E(STORY_ACH.title) : 'Pronto para postar!'}</h2>
+      ${STORY_ACH ? `<p style="margin:0 0 8px;color:var(--mut);font-size:0.84rem;text-align:center">${E(STORY_ACH.sub)} Compartilhe sua conquista nos Stories!</p>` : ''}
       <div style="display:flex;justify-content:center;margin:8px 0 12px">
-        <canvas id="storyCanvas" width="1080" height="1920" style="width:auto;max-width:100%;max-height:54vh;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line-strong);box-shadow:var(--shadow-md)"></canvas>
+        <canvas id="storyCanvas" width="1080" height="1920" style="width:auto;max-width:100%;max-height:54vh;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line-strong);box-shadow:var(--shadow-md);background:#060A16"></canvas>
       </div>
       <div class="rep-actions" style="justify-content:center;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn p" data-a="story-share">📤 Compartilhar nos Stories</button>
@@ -5783,11 +6026,27 @@ function render() {
       </div>
     </div>
   </div>` : '';
+  const protoModalHtml = PROTO_MODAL ? `<div class="modal-backdrop" data-a="close-proto" role="dialog" aria-modal="true" aria-labelledby="protoModalTitle">
+    <div class="modal-card" style="max-width:430px">
+      <button type="button" class="modal-close" data-a="close-proto" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--warn2);border-color:rgba(245,182,66,.4);color:var(--warn);margin-bottom:10px">🚀 Versão Protótipo · Liberação em breve</div>
+      <h2 id="protoModalTitle" style="margin:0 0 10px;font-size:1.28rem">Em breve todos os recursos estarão disponíveis!</h2>
+      <p style="margin:0 0 10px;color:var(--mut);font-size:0.9rem;line-height:1.55">O <strong style="color:var(--ink)">Vem ser R1</strong> ainda está em fase de <strong style="color:var(--ink)">protótipo e acesso antecipado</strong>. Por isso, parte dos resumos, matérias do Banco de Questões, o Guia de Antibióticos e as aulas da Monitoria estão com aviso de <strong style="color:var(--warn)">Liberação em breve</strong>.</p>
+      <p style="margin:0 0 16px;color:var(--mut);font-size:0.9rem;line-height:1.55">Estamos finalizando os últimos ajustes para liberar o acesso completo em breve. Enquanto isso, aproveite gratuitamente o cronograma ENAMED e os módulos abertos e acompanhe o lançamento no Instagram!</p>
+      <div class="rep-actions" style="flex-direction:column;gap:8px">
+        <a class="btn p" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer" style="width:100%">📸 Acompanhar lançamento (@israel.gferreira)</a>
+        <button type="button" class="btn g" data-a="close-proto" style="width:100%">Entendi, continuar estudando</button>
+      </div>
+      <div style="margin-top:12px;text-align:center">
+        <button type="button" data-a="open-proto-pass" style="border:0;background:transparent;color:var(--mut2);font-size:0.78rem;text-decoration:underline;cursor:pointer">Possui senha de testador?</button>
+      </div>
+    </div>
+  </div>` : '';
   const monLockModalHtml = MONITORIA_LOCK_MODAL ? `<div class="modal-backdrop" data-a="mon-close-lock" role="dialog" aria-modal="true" aria-labelledby="monLockTitle">
     <div class="modal-card" style="max-width:400px">
       <button type="button" class="modal-close" data-a="mon-close-lock" aria-label="Fechar">✕</button>
       <div class="lv-pill" style="background:var(--warn2);border-color:rgba(245,158,11,.35);color:var(--warn);margin-bottom:10px">⏳ Liberação em breve</div>
-      <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.22rem">${MONITORIA_LOCK_TARGET === 'atb' ? 'Guia de Antibióticos' : 'Vídeos do ANKI'}</h2>
+      <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.22rem">${MONITORIA_LOCK_TARGET === 'atb' ? 'Guia de Antibióticos' : MONITORIA_LOCK_TARGET === 'all' ? 'Acesso Completo (Testador)' : 'Vídeos do ANKI'}</h2>
       <p style="margin:0 0 12px;color:var(--mut);font-size:0.86rem;line-height:1.48"><strong>Liberação em breve!</strong> Este recurso ainda está protegido por senha. Caso já possua a senha de acesso antecipado, digite abaixo:</p>
       <input type="password" id="monPassInput" class="mon-pass-input" inputmode="numeric" autocomplete="off" placeholder="•••••" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
       ${MONITORIA_ERR ? `<div class="mon-pass-err">${E(MONITORIA_ERR)}</div>` : ''}
@@ -5881,173 +6140,230 @@ function render() {
     </div>`;
   })() : '';
   const ovEl = $('#overlays');
-  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + storyModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
+  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + storyModalHtml + protoModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
-  if (STORY_MODAL) { setTimeout(() => drawStoryCard(), 20); }
+  if (STORY_MODAL) { requestAnimationFrame(() => drawStoryCard(STORY_ACH)); }
 }
 
-function drawStoryCard() {
-  const cv = document.getElementById('storyCanvas');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const W = 1080, H = 1920;
+function drawStoryCard(ach) {
+  try {
+    const cv = document.getElementById('storyCanvas');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const W = 1080, H = 1920;
+    const ac1 = (ach && ach.accent) || '#38BDF8';
+    const ac2 = (ach && ach.accent2) || '#8B5CF6';
 
-  // Background gradient
-  const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#060A16');
-  bg.addColorStop(0.45, '#0F1B3A');
-  bg.addColorStop(1, '#1A1142');
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#060A16');
+    bg.addColorStop(0.48, '#0F1B3A');
+    bg.addColorStop(1, '#1A1142');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
 
-  // Subtle glowing orbs
-  const orb1 = ctx.createRadialGradient(220, 320, 40, 220, 320, 520);
-  orb1.addColorStop(0, 'rgba(59,155,255,0.28)');
-  orb1.addColorStop(1, 'rgba(59,155,255,0)');
-  ctx.fillStyle = orb1;
-  ctx.fillRect(0, 0, W, H);
+    // Subtle glowing orbs
+    const orb1 = ctx.createRadialGradient(220, 320, 40, 220, 320, 540);
+    orb1.addColorStop(0, 'rgba(59,155,255,0.30)');
+    orb1.addColorStop(1, 'rgba(59,155,255,0)');
+    ctx.fillStyle = orb1;
+    ctx.fillRect(0, 0, W, H);
 
-  const orb2 = ctx.createRadialGradient(880, 1480, 40, 880, 1480, 560);
-  orb2.addColorStop(0, 'rgba(139,108,255,0.26)');
-  orb2.addColorStop(1, 'rgba(139,108,255,0)');
-  ctx.fillStyle = orb2;
-  ctx.fillRect(0, 0, W, H);
+    const orb2 = ctx.createRadialGradient(880, 1480, 40, 880, 1480, 560);
+    orb2.addColorStop(0, 'rgba(139,108,255,0.28)');
+    orb2.addColorStop(1, 'rgba(139,108,255,0)');
+    ctx.fillStyle = orb2;
+    ctx.fillRect(0, 0, W, H);
 
-  // Helper rounded rect
-  const rrect = (x, y, w, h, r) => {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  };
+    const rrect = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
 
-  // Gather live user stats
-  const L = allT();
-  const C = L.filter(t => mk(t.id).c).length;
-  const pct = L.length ? Math.round((C / L.length) * 100) : 0;
-  const P = pts();
-  const si = stage(P);
-  const sg = ST[si] || [0, 'Estudante', ''];
-  const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
-  let qDone = 0, qOk = 0;
-  allQs.forEach(q => { const ch = QS.answers[q.id]; if (ch) { qDone++; if (ch === q.answer) qOk++; } });
-  const qAcc = qDone ? Math.round((qOk / qDone) * 100) : 0;
-  const userName = (S.name && S.name.trim()) ? S.name.trim() : '';
+    const wrapCenter = (txt, cx, y, maxW, lineH) => {
+      const words = String(txt || '').split(' ');
+      let line = '', lines = [];
+      for (const w of words) {
+        const test = line ? (line + ' ' + w) : w;
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      lines.forEach((ln, i) => ctx.fillText(ln, cx, y + i * lineH));
+      return lines.length;
+    };
 
-  // Outer glass frame
-  rrect(68, 120, W - 136, H - 240, 54);
-  ctx.fillStyle = 'rgba(13, 19, 33, 0.72)';
-  ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-  ctx.stroke();
+    // Live user stats (fixed: uses nC() * 10 and PROFILE)
+    const L = allT();
+    const C = L.filter(t => mk(t.id).c).length;
+    const pct = L.length ? Math.round((C / L.length) * 100) : 0;
+    const P = nC() * 10;
+    const si = stage(P);
+    const sg = ST[si] || [0, 'Estudante', ''];
+    const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
+    let qDone = 0, qOk = 0;
+    allQs.forEach(q => { const ch = QS.answers[q.id]; if (ch) { qDone++; if (ch === q.answer) qOk++; } });
+    const qAcc = qDone ? Math.round((qOk / qDone) * 100) : 0;
+    const pTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
+    const pName = ((PROFILE && PROFILE.name) || '').trim();
+    const pSpec = ((PROFILE && PROFILE.specialty) || '').trim();
+    const userLine = pName ? (pTitle + ' ' + pName + (pSpec ? ' · ' + pSpec : '')) : (pSpec ? ('Rumo à ' + pSpec) : 'Menos achismo. Mais aprovação.');
 
-  // Top badge
-  rrect(250, 200, W - 500, 74, 37);
-  ctx.fillStyle = 'rgba(59, 155, 255, 0.18)';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(59, 155, 255, 0.45)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = '#7DD3FC';
-  ctx.font = '700 30px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('🩺  VEM SER R1 · RESIDÊNCIA MÉDICA', W / 2, 248);
-
-  // Brand Title
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 84px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('Vem ser R1', W / 2, 395);
-
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '600 34px Inter, sans-serif';
-  ctx.fillText(userName ? ('Jornada de ' + userName) : 'Menos achismo. Mais aprovação.', W / 2, 456);
-
-  // Level Pill
-  rrect(160, 520, W - 320, 124, 32);
-  const lvGrad = ctx.createLinearGradient(160, 520, W - 160, 644);
-  lvGrad.addColorStop(0, 'rgba(59, 155, 255, 0.24)');
-  lvGrad.addColorStop(1, 'rgba(139, 108, 255, 0.28)');
-  ctx.fillStyle = lvGrad;
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(139, 108, 255, 0.5)';
-  ctx.stroke();
-  ctx.fillStyle = '#C4B5FD';
-  ctx.font = '700 28px Inter, sans-serif';
-  ctx.fillText('NÍVEL ' + (si + 1) + ' DE ' + ST.length, W / 2, 568);
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText(String(sg[1] || 'Rumo ao R1'), W / 2, 622);
-
-  // Big percentage ring
-  const cx = W / 2, cy = 885, rad = 165;
-  ctx.beginPath();
-  ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-  ctx.lineWidth = 28;
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-  ctx.stroke();
-
-  const progGrad = ctx.createLinearGradient(cx - rad, cy, cx + rad, cy);
-  progGrad.addColorStop(0, '#38BDF8');
-  progGrad.addColorStop(1, '#8B5CF6');
-  ctx.beginPath();
-  ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(0.03, pct / 100)));
-  ctx.lineWidth = 28;
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = progGrad;
-  ctx.stroke();
-
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 94px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText(pct + '%', cx, cy + 20);
-  ctx.fillStyle = '#94A3B8';
-  ctx.font = '600 28px Inter, sans-serif';
-  ctx.fillText('DO EDITAL CONCLUÍDO', cx, cy + 68);
-
-  // 3 Stat Cards
-  const cards = [
-    { ico: '✅', val: C + ' / ' + L.length, lbl: 'Matérias concluídas', col: '#34D399' },
-    { ico: '📝', val: qDone > 0 ? (qDone + ' (' + qAcc + '%)') : '0 questões', lbl: qDone > 0 ? 'Questões · taxa de acerto' : 'Banco de questões', col: '#38BDF8' },
-    { ico: '⚡', val: P + ' pts', lbl: 'Pontuação acumulada', col: '#A78BFA' }
-  ];
-  cards.forEach((c, idx) => {
-    const y = 1125 + idx * 142;
-    rrect(130, y, W - 260, 118, 28);
-    ctx.fillStyle = 'rgba(30, 41, 59, 0.68)';
+    // Outer glass frame
+    rrect(68, 120, W - 136, H - 240, 54);
+    ctx.fillStyle = 'rgba(13, 19, 33, 0.76)';
     ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
     ctx.stroke();
 
-    ctx.textAlign = 'left';
-    ctx.font = '44px sans-serif';
-    ctx.fillText(c.ico, 170, y + 73);
-    ctx.fillStyle = c.col;
-    ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
-    ctx.fillText(c.val, 245, y + 58);
-    ctx.fillStyle = '#CBD5E1';
-    ctx.font = '500 26px Inter, sans-serif';
-    ctx.fillText(c.lbl, 245, y + 96);
-  });
+    // Top pill
+    rrect(210, 196, W - 420, 74, 37);
+    ctx.fillStyle = 'rgba(59, 155, 255, 0.18)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#7DD3FC';
+    ctx.font = '700 28px "Plus Jakarta Sans", Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(ach ? (ach.badge || '🏆 NOVA CONQUISTA') : '🩺  VEM SER R1 · RESIDÊNCIA MÉDICA', W / 2, 244);
 
-  // Footer Callout
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#E2E8F0';
-  ctx.font = '700 32px Inter, sans-serif';
-  ctx.fillText('App gratuito de estudos para Residência Médica', W / 2, 1605);
+    // Brand Title
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 82px "Plus Jakarta Sans", Inter, sans-serif';
+    ctx.fillText('Vem ser R1', W / 2, 384);
 
-  rrect(160, 1638, W - 320, 92, 46);
-  const fGrad = ctx.createLinearGradient(160, 1638, W - 160, 1730);
-  fGrad.addColorStop(0, '#2563EB');
-  fGrad.addColorStop(1, '#7C3AED');
-  ctx.fillStyle = fGrad;
-  ctx.fill();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
-  ctx.fillText('vemserr1.com.br  ·  @israel.gferreira', W / 2, 1696);
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 32px Inter, sans-serif';
+    ctx.fillText(userLine, W / 2, 442);
+
+    if (ach) {
+      // Achievement Hero Emblem
+      const cx = W / 2, cy = 670;
+      const halo = ctx.createRadialGradient(cx, cy, 30, cx, cy, 210);
+      halo.addColorStop(0, 'rgba(245, 182, 66, 0.34)');
+      halo.addColorStop(1, 'rgba(245, 182, 66, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 210, 0, Math.PI * 2);
+      ctx.fill();
+
+      const medalGrad = ctx.createLinearGradient(cx - 135, cy - 135, cx + 135, cy + 135);
+      medalGrad.addColorStop(0, ac1);
+      medalGrad.addColorStop(1, ac2);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 132, 0, Math.PI * 2);
+      ctx.fillStyle = medalGrad;
+      ctx.fill();
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+      ctx.stroke();
+
+      ctx.font = '112px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ach.emoji || '🏆', cx, cy + 38);
+
+      // Achievement Title & Subtitle
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 58px "Plus Jakarta Sans", Inter, sans-serif';
+      const nLines = wrapCenter(ach.title, W / 2, 895, W - 210, 68);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 33px Inter, sans-serif';
+      wrapCenter(ach.sub || '', W / 2, 895 + nLines * 68 + 18, W - 220, 44);
+    } else {
+      // Level Pill
+      rrect(160, 505, W - 320, 124, 32);
+      const lvGrad = ctx.createLinearGradient(160, 505, W - 160, 629);
+      lvGrad.addColorStop(0, 'rgba(59, 155, 255, 0.24)');
+      lvGrad.addColorStop(1, 'rgba(139, 108, 255, 0.28)');
+      ctx.fillStyle = lvGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(139, 108, 255, 0.5)';
+      ctx.stroke();
+      ctx.fillStyle = '#C4B5FD';
+      ctx.font = '700 28px Inter, sans-serif';
+      ctx.fillText('NÍVEL ' + (si + 1) + ' DE ' + ST.length, W / 2, 553);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 44px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText(String(sg[1] || 'Rumo ao R1'), W / 2, 607);
+
+      // Big percentage ring
+      const cx = W / 2, cy = 875, rad = 165;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.lineWidth = 28;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.stroke();
+
+      const progGrad = ctx.createLinearGradient(cx - rad, cy, cx + rad, cy);
+      progGrad.addColorStop(0, '#38BDF8');
+      progGrad.addColorStop(1, '#8B5CF6');
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(0.03, pct / 100)));
+      ctx.lineWidth = 28;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = progGrad;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 94px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText(pct + '%', cx, cy + 20);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 28px Inter, sans-serif';
+      ctx.fillText('DO EDITAL CONCLUÍDO', cx, cy + 68);
+    }
+
+    // 3 Stat Cards
+    const cards = [
+      { ico: '✅', val: C + ' / ' + L.length + ' (' + pct + '%)', lbl: 'Matérias concluídas do edital', col: '#34D399' },
+      { ico: '📝', val: qDone > 0 ? (qDone + ' · ' + qAcc + '% acerto') : '0 questões', lbl: 'Banco de questões Vem ser R1', col: '#38BDF8' },
+      { ico: '⚡', val: 'Nível ' + (si + 1) + ' · ' + P + ' pts', lbl: String(sg[1] || 'Rumo ao R1'), col: '#A78BFA' }
+    ];
+    cards.forEach((c, idx) => {
+      const y = 1125 + idx * 142;
+      rrect(130, y, W - 260, 118, 28);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.72)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.font = '44px sans-serif';
+      ctx.fillText(c.ico, 170, y + 73);
+      ctx.fillStyle = c.col;
+      ctx.font = '800 40px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText(c.val, 245, y + 58);
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '500 26px Inter, sans-serif';
+      ctx.fillText(c.lbl, 245, y + 96);
+    });
+
+    // Footer Callout
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = '700 32px Inter, sans-serif';
+    ctx.fillText('Planejamento e questões para Residência Médica', W / 2, 1605);
+
+    rrect(160, 1638, W - 320, 92, 46);
+    const fGrad = ctx.createLinearGradient(160, 1638, W - 160, 1730);
+    fGrad.addColorStop(0, '#2563EB');
+    fGrad.addColorStop(1, '#7C3AED');
+    ctx.fillStyle = fGrad;
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
+    ctx.fillText('vemserr1.com.br  ·  @israel.gferreira', W / 2, 1696);
+  } catch (err) {
+    console.error('drawStoryCard error:', err);
+  }
 }
 window.addEventListener('resize', () => {
   const hdEl = document.querySelector('header');
@@ -6115,12 +6431,44 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'open-story') {
     SHARE_MODAL = false;
+    STORY_ACH = null;
     STORY_MODAL = true;
     render();
     return;
   } else if (a == 'close-story') {
     STORY_MODAL = false;
+    STORY_ACH = null;
     render();
+    return;
+  } else if (a == 'open-proto') {
+    MENU_OPEN = false;
+    PROTO_MODAL = true;
+    render();
+    return;
+  } else if (a == 'close-proto') {
+    PROTO_MODAL = false;
+    render();
+    return;
+  } else if (a == 'open-proto-pass') {
+    PROTO_MODAL = false;
+    MONITORIA_LOCK_TARGET = 'all';
+    MONITORIA_ERR = '';
+    MONITORIA_LOCK_MODAL = true;
+    render();
+    return;
+  } else if (a == 'share-ach-level') {
+    const idx = Number(d.idx) || 0;
+    const s = ST[idx] || ST[0];
+    openAchievementStory({ kind: 'level', badge: '🚀 SUBIU DE NÍVEL · NÍVEL ' + (idx + 1), emoji: idx >= 8 ? '👑' : idx >= 5 ? '🩺' : '⭐', title: s[1], sub: s[2], accent: '#F59E0B', accent2: '#8B5CF6' });
+    render();
+    return;
+  } else if (a == 'share-ach-q') {
+    const idx = Number(d.idx) || 0;
+    const m = QUESTION_MILESTONES[idx];
+    if (m) {
+      openAchievementStory({ kind: 'question', badge: '🔥 MARCO DE QUESTÕES', emoji: m.emoji, title: m.title, sub: m.sub, accent: '#38BDF8', accent2: '#2563EB' });
+      render();
+    }
     return;
   } else if (a == 'story-download') {
     const cv = document.getElementById('storyCanvas');
@@ -6209,7 +6557,10 @@ document.addEventListener('click', e => {
       const target = MONITORIA_LOCK_TARGET;
       MONITORIA_LOCK_MODAL = false;
       MONITORIA_ERR = '';
-      if (target === 'atb') {
+      if (target === 'all') {
+        unlockAllAccess();
+        toast('Todos os acessos foram liberados!');
+      } else if (target === 'atb') {
         unlockAtb();
         GP_STATE.mod = 'atb';
         GP_STATE.target = 'Todos';
@@ -6280,6 +6631,7 @@ document.addEventListener('click', e => {
   } else if (a == 'qans') {
     QS.answers[d.qid] = d.opt;
     saveQS();
+    checkQuestionMilestone();
     render();
     return;
   } else if (a == 'qexp-retry') {
@@ -6349,7 +6701,11 @@ document.addEventListener('click', e => {
   } else if (a == 'res-done') {
     RES_DONE[d.slug] = !RES_DONE[d.slug];
     saveRes();
-    toast(RES_DONE[d.slug] ? 'Resumo marcado como concluído!' : 'Resumo desmarcado.');
+    if (RES_DONE[d.slug]) {
+      if (!checkResumoMilestone()) toast('Resumo marcado como concluído!');
+    } else {
+      toast('Resumo desmarcado.');
+    }
     render();
     return;
   } else if (a == 'rfs') {
@@ -6406,7 +6762,12 @@ document.addEventListener('click', e => {
     S.mk[d.id] = o;
     if (d.f == 'c' && o.c) {
       const s0 = stage(b4 * 10), s1 = stage(nC() * 10);
-      toast(s1 > s0 ? `Subiu de nível! Agora você é ${ST[s1][1]}` : '+10 pontos!');
+      if (s1 > s0) {
+        toast(`Subiu de nível! Agora você é ${ST[s1][1]}`);
+        openAchievementStory({ kind: 'level', badge: '🚀 SUBIU DE NÍVEL · NÍVEL ' + (s1 + 1), emoji: s1 >= 8 ? '👑' : s1 >= 5 ? '🩺' : '⭐', title: ST[s1][1], sub: ST[s1][2], accent: '#F59E0B', accent2: '#8B5CF6' }, 'lvl_' + s1);
+      } else if (!checkEditalMilestone()) {
+        toast('+10 pontos!');
+      }
     }
   } else if (a == 'rm') {
     S.pl[d.k] = (S.pl[d.k] || []).filter(x => x != d.id);
@@ -7173,41 +7534,6 @@ if ('serviceWorker' in navigator) {
   };
 })();
 </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import {
-    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-    signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-    updateProfile, onAuthStateChanged, signOut
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBcZ9pWtFd9RGWnbz_hfzs3VAkSheIEVe8",
-    authDomain: "vem-ser-r1.firebaseapp.com",
-    projectId: "vem-ser-r1",
-    storageBucket: "vem-ser-r1.firebasestorage.app",
-    messagingSenderId: "1073044488588",
-    appId: "1:1073044488588:web:8780ff8c7380abda3856a9",
-    measurementId: "G-D1YCQ7XTZ9"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-
-  if (window.VSR_CLOUD) {
-    window.VSR_CLOUD.init({
-      auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
-    });
-  }
-</script>
-
+<!-- FIREBASE_CONFIG_AQUI -->
 </body>
 </html>
