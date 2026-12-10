@@ -2311,6 +2311,45 @@
     @media (max-width: 900px) {
       .anki-grid { grid-template-columns: 1fr; }
     }
+    .anki-logo-box.spotify {
+      background: rgba(29, 185, 84, 0.14);
+      border-color: rgba(29, 185, 84, 0.36);
+      color: #1DB954;
+    }
+    .spotify-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(29, 185, 84, 0.14);
+      border: 1px solid rgba(29, 185, 84, 0.35);
+      color: #1DB954;
+    }
+    .spotify-embed-wrap {
+      margin: 12px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .spotify-embed-wrap iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+    }
+    .btn.spotify-btn {
+      background: #1DB954;
+      border-color: #1DB954;
+      color: #06210f;
+      font-weight: 800;
+    }
+    .btn.spotify-btn:hover {
+      filter: brightness(1.07);
+      color: #06210f;
+    }
     @media (max-width: 720px) {
       .anki-hero { padding: 22px 18px; }
       .anki-hero .btn { width: 100%; }
@@ -5308,18 +5347,19 @@ function qCardHtml(q, spec, mat) {
     <div class="q-opts">${optsHtml}</div>
     <div class="q-foot">${footHtml}</div>
     ${ch ? (() => {
-      const expRaw = q.exp || (window.QEXP && window.QEXP[q.id]);
+      const qid = String(q.id);
+      const expRaw = q.exp || (window.QEXP && window.QEXP[qid]);
       if (expRaw && expRaw !== '__loading__' && expRaw !== '__err__') {
         const expTxt = typeof expRaw === 'string' ? expRaw : (expRaw.t || '');
         const expRef = typeof expRaw === 'object' && expRaw.ref ? expRaw.ref : 'Protocolos MS / Sociedades Brasileiras';
-        if (expTxt) return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(expRef)}</span></div><p>${E(expTxt)}</p></div>`;
+        if (expTxt) return `<div class="q-exp" data-qexp="${E(qid)}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(expRef)}</span></div><p>${E(expTxt)}</p></div>`;
       }
       if (expRaw === '__err__') {
-        return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${q.id}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p></div>`;
+        return `<div class="q-exp" data-qexp="${E(qid)}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${E(qid)}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p></div>`;
       }
       if (window.VSR_CLOUD && window.VSR_CLOUD.canFetchComment && window.VSR_CLOUD.canFetchComment()) {
         setTimeout(() => window.VSR_CLOUD.ensureComment(q, spec, mat), 0);
-        return `<div class="q-exp" data-qexp="${q.id}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">Protocolos MS / Sociedades Brasileiras</span></div><p style="color:var(--mut)">⏳ Carregando comentário clínico...</p></div>`;
+        return `<div class="q-exp" data-qexp="${E(qid)}"><div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">Protocolos MS / Sociedades Brasileiras</span></div><p style="color:var(--mut)">⏳ Carregando comentário clínico...</p></div>`;
       }
       return '';
     })() : ''}
@@ -6117,6 +6157,10 @@ function esp(aid) {
 function ankiView() {
   const unlocked = isMonitoriaUnlocked();
   const ankiSvg = `<svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="ankiStarG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><path d="M32 6l7.2 15.6L56 24l-12.2 11.4 3.1 16.8L32 44.2 17.1 52.2l3.1-16.8L8 24l16.8-2.4z" fill="url(#ankiStarG)" stroke="#E0F2FE" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  const spId = '66HCK7YjI60QdK2eDFD8Ia';
+  const spEmbed = ['https://', 'open.spotify.com/embed/playlist/', spId, '?utm_source=generator&theme=0'].join('');
+  const spLink = ['https://', 'open.spotify.com/playlist/', spId, '?si=4bda26485f3f4afc'].join('');
+  const spotifySvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.33a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.936.936 0 1 1-.543-1.792c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.954 1.611z"/></svg>`;
   if (!ANKI_SHOW_COURSE) {
     return `<section class="anki-hero">
       <div>
@@ -6125,7 +6169,7 @@ function ankiView() {
         <p style="max-width:70ch">Minha virada de chave nos estudos começou em 2019, bem longe da Medicina: na faculdade de História, durante uma matéria chamada Metodologias de Estudo.<br><br>Descobrir que existem técnicas cientificamente comprovadas para aprender melhor me deixou obcecado pelo tema. Passei a estudar a rotina e a conversar com aprovados no ITA, IME, Auditor Fiscal, Juiz, PF, PRF e EFOMM, e percebi que os mesmos padrões se repetiam no topo.<br><br>Testei método por método na pele. Hoje, coloco todo esse arsenal em prática na minha preparação para a Residência Médica, exatamente na mesma jornada que você. Bora evoluir juntos!</p>
       </div>
     </section>
-    <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
       <article class="card">
         <div class="anki-card-head">
           <div class="anki-logo-box">${ankiSvg}</div>
@@ -6136,6 +6180,20 @@ function ankiView() {
         </div>
         <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Aulas organizadas do zero aos add-ons e estudo personalizado, direto no player integrado.</p>
         <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="anki-open-course">${ICO.play} ${unlocked ? 'Abrir aulas' : 'Ver aulas (em breve)'}</button>
+      </article>
+      <article class="card">
+        <div class="anki-card-head">
+          <div class="anki-logo-box spotify">${spotifySvg}</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <h3 style="font-size:1.02rem;margin:0">Playlist para Estudar</h3>
+            <span class="spotify-pill">Spotify · Foco</span>
+          </div>
+        </div>
+        <p style="margin:0;color:var(--mut);font-size:0.88rem">Trilha sonora escolhida para manter o foco nos estudos, revisões e resolução de questões.</p>
+        <div class="spotify-embed-wrap">
+          <iframe src="${spEmbed}" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist do Spotify para Estudar"></iframe>
+        </div>
+        <a class="btn spotify-btn" style="padding:8px 14px;font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px" href="${spLink}" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
       </article>
       <article class="card">
         <h3 style="font-size:1rem;margin-bottom:6px">Novos métodos em breve</h3>
@@ -8914,12 +8972,8 @@ document.addEventListener('keydown', e => {
   }
 });
 
-render();
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-
 /* ================= AUTENTICAÇÃO OBRIGATÓRIA & NUVEM (FIREBASE) ================= */
+window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
 (function () {
   const gate = $('#authGate');
   const form = $('#authForm');
@@ -9328,21 +9382,49 @@ if ('serviceWorker' in navigator) {
     toast('Você saiu da sua conta.');
   });
 
-  const commentInFlight = new Set();
-  function renderCommentNode(qid, data) {
-    const box = document.querySelector('[data-qexp="' + qid + '"]');
-    if (!box) return;
-    if (data && data !== '__err__' && data.t) {
-      box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(data.ref || 'Protocolos MS / Sociedades Brasileiras')}</span></div><p>${E(data.t)}</p>`;
-    } else if (data === '__err__') {
-      box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${qid}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p>`;
+  const QEXP_CACHE_KEY = 'vemserr1_qexp_cache_v1';
+  try {
+    const cachedExp = JSON.parse(localStorage.getItem(QEXP_CACHE_KEY) || '{}');
+    if (cachedExp && typeof cachedExp === 'object') {
+      window.QEXP = Object.assign(cachedExp, window.QEXP || {});
     }
+  } catch (e) {}
+  function saveLocalComment(qid, entry) {
+    try {
+      const cur = JSON.parse(localStorage.getItem(QEXP_CACHE_KEY) || '{}');
+      cur[qid] = entry;
+      const keys = Object.keys(cur);
+      if (keys.length > 400) delete cur[keys[0]];
+      localStorage.setItem(QEXP_CACHE_KEY, JSON.stringify(cur));
+    } catch (e) {}
+  }
+
+  const commentInFlight = new Set();
+  function findCommentNodes(qid) {
+    const all = document.querySelectorAll('[data-qexp]');
+    const res = [];
+    all.forEach(el => { if (el.getAttribute('data-qexp') === qid) res.push(el); });
+    return res;
+  }
+  function renderCommentNode(qid, data) {
+    const boxes = findCommentNodes(qid);
+    if (!boxes.length) return;
+    boxes.forEach(box => {
+      if (data && data !== '__err__' && data.t) {
+        box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><span class="q-exp-ref">${E(data.ref || 'Protocolos MS / Sociedades Brasileiras')}</span></div><p>${E(data.t)}</p>`;
+      } else if (data === '__err__') {
+        box.innerHTML = `<div class="q-exp-hd"><span>🩺 Comentário da questão</span><button type="button" class="btn g" style="padding:3px 10px;font-size:0.76rem" data-a="qexp-retry" data-qid="${E(qid)}">Tentar novamente</button></div><p style="color:var(--mut)">Não foi possível carregar o comentário agora. Verifique sua conexão e tente novamente.</p>`;
+      }
+    });
   }
 
   async function ensureComment(q, spec, mat) {
     const qid = String(q.id);
     window.QEXP = window.QEXP || {};
-    if (window.QEXP[qid] && window.QEXP[qid] !== '__loading__' && window.QEXP[qid] !== '__err__') return;
+    if (window.QEXP[qid] && window.QEXP[qid] !== '__loading__' && window.QEXP[qid] !== '__err__') {
+      renderCommentNode(qid, typeof window.QEXP[qid] === 'string' ? { t: window.QEXP[qid], ref: 'Protocolos MS / Sociedades Brasileiras' } : window.QEXP[qid]);
+      return;
+    }
     if (commentInFlight.has(qid)) return;
     commentInFlight.add(qid);
     window.QEXP[qid] = '__loading__';
@@ -9354,9 +9436,12 @@ if ('serviceWorker' in navigator) {
           const cSnap = await fb.getDoc(cRef);
           if (cSnap.exists()) {
             const cd = cSnap.data() || {};
-            if (cd.t) {
-              window.QEXP[qid] = { t: cd.t, ref: cd.ref || 'Protocolos MS / Sociedades Brasileiras' };
-              renderCommentNode(qid, window.QEXP[qid]);
+            const cText = cd.t || cd.comment || cd.text || cd.explanation || '';
+            if (cText) {
+              const entry = { t: String(cText).trim(), ref: String(cd.ref || cd.reference || 'Protocolos MS / Sociedades Brasileiras').trim() };
+              window.QEXP[qid] = entry;
+              saveLocalComment(qid, entry);
+              renderCommentNode(qid, entry);
               return;
             }
           }
@@ -9366,8 +9451,7 @@ if ('serviceWorker' in navigator) {
       const apiUrl = (window.VSR_COMMENT_API || '').trim();
       if (!apiUrl) {
         delete window.QEXP[qid];
-        const box = document.querySelector('[data-qexp="' + qid + '"]');
-        if (box) box.remove();
+        findCommentNodes(qid).forEach(box => box.remove());
         return;
       }
       const resp = await fetch(apiUrl, {
@@ -9384,9 +9468,11 @@ if ('serviceWorker' in navigator) {
       });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const out = await resp.json();
-      if (!out || !out.t) throw new Error('Empty comment');
-      const entry = { t: String(out.t).trim(), ref: String(out.ref || 'Protocolos MS / Sociedades Brasileiras').trim() };
+      const outText = out && (out.t || out.comment || out.text || out.explanation || '');
+      if (!outText) throw new Error('Empty comment');
+      const entry = { t: String(outText).trim(), ref: String((out && (out.ref || out.reference)) || 'Protocolos MS / Sociedades Brasileiras').trim() };
       window.QEXP[qid] = entry;
+      saveLocalComment(qid, entry);
       renderCommentNode(qid, entry);
       // 3) Salva no cache compartilhado do Firestore para todos os próximos alunos
       if (fb && currentUser) {
@@ -9434,6 +9520,11 @@ if ('serviceWorker' in navigator) {
     }
   };
 })();
+
+render();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 <!-- FIREBASE_CONFIG_AQUI -->
 <script type="module">
