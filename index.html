@@ -7591,6 +7591,7 @@ const PLANTAO_SUBJECTS = [
   'Pneumologia',
   'Pediatria',
   'Cirurgia',
+  'Ginecologia e Obstetrícia',
   'Ginecologia',
   'Obstetrícia',
   'Preventiva',
@@ -7622,7 +7623,10 @@ let PLANTAO = {
   sessionStartedAt: 0,
   days: {},
   rooms: [],
-  customSubjects: []
+  customSubjects: [],
+  legacyBase: null,
+  yptImportedV1: false,
+  yptImportedV2: false
 };
 try {
   const _pl = JSON.parse(localStorage.getItem('vemserr1_plantao_v1'));
@@ -7645,6 +7649,103 @@ const plantaoAllSubjects = () => {
   });
   return base;
 };
+const plantaoAllTimeSec = () => {
+  let tot = plantaoElapsedSec();
+  if (PLANTAO.legacyBase && PLANTAO.legacyBase.totalSec) tot += Number(PLANTAO.legacyBase.totalSec) || 0;
+  Object.values(PLANTAO.days || {}).forEach(rec => {
+    if (rec && rec.totalSec) tot += rec.totalSec;
+  });
+  return tot;
+};
+const PLANTAO_OWNER_EMAIL = 'gomesferreirapqd@gmail.com';
+const PLANTAO_OWNER_YPT = {
+  totalSec: 7883240,
+  appsSec: 930923,
+  period: '31/07/2024 – 11/12/2026',
+  bySubj: {
+    'Revisão / Anki': 3448260,
+    'Ginecologia e Obstetrícia': 391860,
+    'Cardiologia': 370500,
+    'Pediatria': 244620,
+    'Psiquiatria': 217020,
+    'Infectologia': 195900,
+    'Nefrologia': 150420,
+    'Gastroenterologia': 123060,
+    'Cirurgia': 101520,
+    'Endocrinologia': 99240,
+    'Pneumologia': 73860,
+    'Hematologia': 73800,
+    'Preventiva': 54420,
+    'Neurologia': 34140,
+    'Dermatologia': 24480,
+    'Farmacologia': 795600,
+    'Fisiologia': 424680,
+    'Radiologia': 273360,
+    'Fisiopatologia': 188820,
+    'Semiologia': 150000,
+    'Imunologia': 108420,
+    'Patologia': 88260,
+    'Redação': 71760,
+    'Técnica cirúrgica': 45780,
+    'Otorrino': 38820,
+    'Parasitologia': 28440,
+    'Genética': 25440,
+    'Medicina Legal': 24900,
+    'Histologia': 7800,
+    'Outros (YPT)': 8060
+  },
+  extraSubjects: [
+    'Farmacologia',
+    'Fisiologia',
+    'Radiologia',
+    'Fisiopatologia',
+    'Semiologia',
+    'Imunologia',
+    'Patologia',
+    'Redação',
+    'Técnica cirúrgica',
+    'Otorrino',
+    'Parasitologia',
+    'Genética',
+    'Medicina Legal',
+    'Histologia'
+  ]
+};
+function plantaoEnsureOwnerImport(user) {
+  const email = ((user && user.email) || '').trim().toLowerCase();
+  if (email !== PLANTAO_OWNER_EMAIL) {
+    if (PLANTAO.yptOwnerEmail && PLANTAO.yptOwnerEmail !== email) {
+      delete PLANTAO.legacyBase;
+      delete PLANTAO.yptImportedV1;
+      delete PLANTAO.yptImportedV2;
+      delete PLANTAO.yptOwnerEmail;
+    }
+    return;
+  }
+  if (PLANTAO.yptImportedV2 && PLANTAO.legacyBase && PLANTAO.legacyBase.totalSec === PLANTAO_OWNER_YPT.totalSec) return;
+  PLANTAO.legacyBase = {
+    totalSec: PLANTAO_OWNER_YPT.totalSec,
+    appsSec: PLANTAO_OWNER_YPT.appsSec,
+    period: PLANTAO_OWNER_YPT.period,
+    bySubj: Object.assign({}, PLANTAO_OWNER_YPT.bySubj)
+  };
+  if (!Array.isArray(PLANTAO.customSubjects)) PLANTAO.customSubjects = [];
+  PLANTAO.customSubjects = PLANTAO.customSubjects.filter(s => (s || '').trim().toLowerCase() !== 'rolha');
+  if ((PLANTAO.subject || '').trim().toLowerCase() === 'rolha') PLANTAO.subject = 'Preventiva';
+  const seen = new Set(plantaoAllSubjects().map(x => x.toLowerCase()));
+  PLANTAO_OWNER_YPT.extraSubjects.forEach(s => {
+    if (!seen.has(s.toLowerCase())) {
+      PLANTAO.customSubjects.push(s);
+      seen.add(s.toLowerCase());
+    }
+  });
+  PLANTAO.yptImportedV1 = true;
+  PLANTAO.yptImportedV2 = true;
+  PLANTAO.yptOwnerEmail = email;
+  PLANTAO_UI.statsRange = 'all';
+  savePlantao();
+  if (ROUTE === 'plantao' || ROUTE.startsWith('plantao-')) render();
+}
 const plantaoFmtGoal = min => {
   const m = Math.max(15, Math.round(Number(min) || 240));
   const h = Math.floor(m / 60);
@@ -8012,21 +8113,28 @@ function plantaoUpdateSubjDropdown(query, open) {
   if (!drop) return;
   const raw = (query || '').trim();
   const q = plantaoNorm(raw);
-  const all = plantaoAllSubjects();
-  const customSet = new Set((PLANTAO.customSubjects || []).map(x => x.toLowerCase()));
-  const filtered = q ? all.filter(s => plantaoNorm(s).includes(q)) : all;
+  const baseList = PLANTAO_SUBJECTS.slice();
+  const baseSet = new Set(baseList.map(x => x.toLowerCase()));
+  const customList = (PLANTAO.customSubjects || []).filter(c => c && !baseSet.has(c.toLowerCase()));
+  const all = baseList.concat(customList);
+  const filtBase = q ? baseList.filter(s => plantaoNorm(s).includes(q)) : baseList;
+  const filtCustom = q ? customList.filter(s => plantaoNorm(s).includes(q)) : customList;
   const exactExists = raw && all.some(s => plantaoNorm(s) === q);
-  let html = filtered.map(s => {
+  const renderOpt = (s, isCust) => {
     const isSel = PLANTAO.subject === s;
-    const isCust = customSet.has(s.toLowerCase());
     return `<button type="button" class="pl-search-opt ${isSel ? 'on' : ''}" data-a="pl-subj" data-s="${E(s)}">
       <span>${E(s)}</span>
       <span class="pl-search-opt-r">${isSel ? '<span class="pl-opt-chk">✓</span>' : ''}${isCust ? `<span class="pl-chip-x" data-a="pl-del-subj" data-s="${E(s)}" title="Remover matéria">×</span>` : ''}</span>
     </button>`;
-  }).join('');
+  };
+  let html = filtBase.map(s => renderOpt(s, false)).join('');
+  if (filtCustom.length) {
+    html += `<div style="padding:7px 12px 4px;margin-top:4px;border-top:1px solid var(--line);font-size:0.7rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:0.04em">Outras matérias (adicionadas)</div>`;
+    html += filtCustom.map(s => renderOpt(s, true)).join('');
+  }
   if (raw && !exactExists) {
     html += `<button type="button" class="pl-search-opt add" data-a="pl-subj-quick-add" data-s="${E(raw)}">+ Adicionar "${E(raw)}"</button>`;
-  } else if (!filtered.length) {
+  } else if (!filtBase.length && !filtCustom.length) {
     html += `<div style="padding:12px 14px;color:var(--mut);font-size:0.82rem;text-align:center">Nenhuma matéria encontrada.</div>`;
   }
   html += `<button type="button" class="pl-search-opt add" data-a="pl-open-add-subj">+ Adicionar nova matéria</button>`;
@@ -8053,8 +8161,19 @@ function plantaoView() {
   const sessions = todayRec.sessions || [];
   const pomoTxt = PLANTAO.mode === 'pomodoro' ? plantaoPomoStatus(sec) : '';
 
+  const allTimeSec = plantaoAllTimeSec();
+  const statsRange = PLANTAO_UI.statsRange || 'today';
   const bySubjMap = {};
-  if (PLANTAO_UI.statsRange === 'week') {
+  if (statsRange === 'all') {
+    if (PLANTAO.legacyBase && PLANTAO.legacyBase.bySubj) {
+      Object.keys(PLANTAO.legacyBase.bySubj).forEach(s => {
+        bySubjMap[s] = (bySubjMap[s] || 0) + (PLANTAO.legacyBase.bySubj[s] || 0);
+      });
+    }
+    Object.values(PLANTAO.days || {}).forEach(rec => {
+      if (rec && rec.bySubj) Object.keys(rec.bySubj).forEach(s => { bySubjMap[s] = (bySubjMap[s] || 0) + rec.bySubj[s]; });
+    });
+  } else if (statsRange === 'week') {
     const now = new Date();
     for (let i = 0; i < 7; i++) {
       const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
@@ -8065,8 +8184,11 @@ function plantaoView() {
     Object.assign(bySubjMap, todayRec.bySubj || {});
   }
   if (sec > 0) bySubjMap[PLANTAO.subject] = (bySubjMap[PLANTAO.subject] || 0) + sec;
-  const subjEntries = Object.entries(bySubjMap).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-  const subjTotal = subjEntries.reduce((a, b) => a + b[1], 0) || 1;
+  const vsrBaseSet = new Set(PLANTAO_SUBJECTS.map(x => x.toLowerCase()));
+  const allEntries = Object.entries(bySubjMap).filter(x => x[1] > 0);
+  const vsrSubjEntries = allEntries.filter(([s]) => vsrBaseSet.has(s.toLowerCase())).sort((a, b) => b[1] - a[1]);
+  const extraSubjEntries = allEntries.filter(([s]) => !vsrBaseSet.has(s.toLowerCase())).sort((a, b) => b[1] - a[1]);
+  const subjTotal = allEntries.reduce((a, b) => a + b[1], 0) || 1;
 
   const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
   const uid = ctx && ctx.user ? ctx.user.uid : '';
@@ -8236,9 +8358,9 @@ function plantaoView() {
         </div>
       </div>
       <div class="pl-kpi">
-        <small>Últimos 7 dias</small>
-        <b>${plantaoFmtShort(weekSec)}</b>
-        <span style="font-size:0.74rem;color:var(--mut)">Tempo líquido acumulado</span>
+        <small>Total acumulado</small>
+        <b>${plantaoFmtShort(allTimeSec)}</b>
+        <span style="font-size:0.74rem;color:var(--mut)">Últimos 7 dias: ${plantaoFmtShort(weekSec)}</span>
       </div>
       <div class="pl-kpi">
         <small>Sequência</small>
@@ -8275,18 +8397,29 @@ function plantaoView() {
           <div class="pl-card-head">
             <h2>Tempo por matéria</h2>
             <div class="pl-modes">
-              <button type="button" class="pl-mode-btn ${PLANTAO_UI.statsRange === 'today' ? 'on' : ''}" data-a="pl-stats-range" data-r="today">Hoje</button>
-              <button type="button" class="pl-mode-btn ${PLANTAO_UI.statsRange === 'week' ? 'on' : ''}" data-a="pl-stats-range" data-r="week">7 dias</button>
+              <button type="button" class="pl-mode-btn ${statsRange === 'today' ? 'on' : ''}" data-a="pl-stats-range" data-r="today">Hoje</button>
+              <button type="button" class="pl-mode-btn ${statsRange === 'week' ? 'on' : ''}" data-a="pl-stats-range" data-r="week">7 dias</button>
+              <button type="button" class="pl-mode-btn ${statsRange === 'all' ? 'on' : ''}" data-a="pl-stats-range" data-r="all">Total</button>
             </div>
           </div>
-          ${subjEntries.length
-            ? `<div class="pl-subj-list">${subjEntries.map(([s, sc]) => {
-                const p = Math.max(4, Math.round((sc / subjTotal) * 100));
-                return `<div class="pl-subj-row">
-                  <div class="pl-subj-top"><span>${E(s)}</span><span>${plantaoFmtShort(sc)} (${p}%)</span></div>
-                  <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:${p}%"></div></div>
-                </div>`;
-              }).join('')}</div>`
+          ${(vsrSubjEntries.length || extraSubjEntries.length)
+            ? `<div class="pl-subj-list">
+                ${vsrSubjEntries.map(([s, sc]) => {
+                  const p = Math.max(2, Math.round((sc / subjTotal) * 100));
+                  return `<div class="pl-subj-row">
+                    <div class="pl-subj-top"><span>${E(s)}</span><span>${plantaoFmtShort(sc)} (${(sc / subjTotal * 100).toFixed(1)}%)</span></div>
+                    <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:${p}%"></div></div>
+                  </div>`;
+                }).join('')}
+                ${extraSubjEntries.length ? `<div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:0.74rem;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:0.04em">Outras matérias (histórico / adicionadas)</div>` : ''}
+                ${extraSubjEntries.map(([s, sc]) => {
+                  const p = Math.max(2, Math.round((sc / subjTotal) * 100));
+                  return `<div class="pl-subj-row">
+                    <div class="pl-subj-top"><span style="color:var(--mut)">${E(s)}</span><span>${plantaoFmtShort(sc)} (${(sc / subjTotal * 100).toFixed(1)}%)</span></div>
+                    <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:${p}%;opacity:0.72"></div></div>
+                  </div>`;
+                }).join('')}
+              </div>`
             : `<div class="pl-empty">Nenhum tempo registrado nesse período ainda.</div>`}
         </article>
 
@@ -10687,8 +10820,13 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           render();
           if (navigator.onLine) await pullFromCloud(currentUser);
           else applyOfflineMode();
+          if (typeof plantaoEnsureOwnerImport === 'function') plantaoEnsureOwnerImport(currentUser);
         } else if (!navigator.onLine) {
           applyOfflineMode();
+          try {
+            const cachedU = JSON.parse(localStorage.getItem('vemserr1_offline_user_v1') || 'null');
+            if (cachedU && typeof plantaoEnsureOwnerImport === 'function') plantaoEnsureOwnerImport(cachedU);
+          } catch (e) {}
           render();
         } else {
           updateUserUI(null);
