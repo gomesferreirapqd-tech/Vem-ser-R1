@@ -3716,44 +3716,162 @@
       border: 0; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 0.78rem; font-weight: 800;
       background: var(--blue); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 155, 255, 0.35);
     }
-    /* Auth Showcase (Vitrine) */
+    /* Auth Showcase (Vitrine Editorial + Movimento Sutil) */
+    #authGate { overflow-x: hidden; }
+    #authGate::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 75% 70% at 38% 35%, #000 18%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 38% 35%, #000 18%, transparent 80%);
+    }
+    .auth-bg-fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .auth-orb {
+      position: absolute; border-radius: 50%; filter: blur(84px); opacity: 0.42; will-change: transform;
+    }
+    .auth-orb-a {
+      width: 520px; height: 520px; top: -140px; left: -110px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.65), rgba(14, 165, 233, 0.15) 60%, transparent 75%);
+      animation: authOrbDriftA 18s ease-in-out infinite alternate;
+    }
+    .auth-orb-b {
+      width: 460px; height: 460px; bottom: -150px; right: -80px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.5), rgba(16, 185, 129, 0.14) 60%, transparent 75%);
+      animation: authOrbDriftB 22s ease-in-out infinite alternate;
+    }
+    @keyframes authOrbDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(70px, 46px, 0) scale(1.1); }
+    }
+    @keyframes authOrbDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-65px, -42px, 0) scale(1.08); }
+    }
+    @keyframes authReveal {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes authDotPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
     .auth-shell {
-      width: 100%; max-width: 960px; display: grid; grid-template-columns: 1.15fr 420px; gap: 28px; align-items: center;
+      position: relative; z-index: 1; width: 100%; max-width: 1020px;
+      display: grid; grid-template-columns: 1.22fr 404px; gap: 36px; align-items: center;
     }
     .auth-showcase {
-      color: #F1F5FD; padding: 8px 4px;
+      color: #F1F5FD; padding: 6px 2px;
+      animation: authReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .auth-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
-      background: rgba(59, 155, 255, 0.16); border: 1px solid rgba(59, 155, 255, 0.35);
-      color: #7DD3FC; font-size: 0.78rem; font-weight: 800; margin-bottom: 14px;
+    .auth-card {
+      position: relative; z-index: 1;
+      animation: authReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .auth-eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+      color: #94A3B8;
+    }
+    .auth-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #34D399;
+      animation: authDotPulse 2.4s ease-in-out infinite;
     }
     .auth-showcase h1 {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: clamp(1.55rem, 3vw, 2.2rem);
-      line-height: 1.16; margin: 0 0 12px; letter-spacing: -0.02em; color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: clamp(1.75rem, 3.1vw, 2.45rem); font-weight: 800;
+      line-height: 1.12; margin: 0 0 12px; letter-spacing: -0.03em; color: #F8FAFC;
     }
-    .auth-showcase > p {
-      margin: 0 0 20px; color: rgba(226, 232, 240, 0.8); font-size: 0.94rem; line-height: 1.5; max-width: 46ch;
+    .auth-accent {
+      background: linear-gradient(100deg, #93C5FD 0%, #38BDF8 55%, #818CF8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .auth-feats {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 18px;
+    .auth-lead {
+      margin: 0 0 20px; color: rgba(203, 213, 225, 0.84); font-size: 0.93rem;
+      line-height: 1.55; max-width: 50ch;
     }
-    .auth-feat {
-      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px; padding: 13px 14px; backdrop-filter: blur(10px);
+    .auth-metrics {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 13px 0; margin-bottom: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
-    .auth-feat b { display: block; font-size: 0.88rem; color: #F8FAFC; margin-bottom: 3px; }
-    .auth-feat span { display: block; font-size: 0.78rem; color: rgba(203, 213, 225, 0.82); line-height: 1.4; }
+    .auth-metric { padding: 0 12px; border-right: 1px solid rgba(255, 255, 255, 0.08); }
+    .auth-metric:first-child { padding-left: 0; }
+    .auth-metric:last-child { border-right: 0; }
+    .auth-metric strong {
+      display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.02rem;
+      font-weight: 800; color: #F8FAFC; letter-spacing: -0.02em;
+    }
+    .auth-metric span { display: block; font-size: 0.72rem; color: #94A3B8; margin-top: 2px; }
+    .auth-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .auth-item {
+      position: relative; display: flex; align-items: flex-start; gap: 12px;
+      padding: 11px 13px; border-radius: 14px;
+      border: 1px solid transparent; background: rgba(15, 23, 42, 0.32);
+      transition: background 0.35s ease, border-color 0.35s ease, transform 0.25s ease;
+    }
+    .auth-item::before {
+      content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 2.5px; border-radius: 99px;
+      background: #38BDF8; opacity: 0; transform: scaleY(0.35);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .auth-item.is-lit, .auth-item:hover {
+      background: rgba(15, 23, 42, 0.76); border-color: rgba(148, 163, 184, 0.2); transform: translateX(3px);
+    }
+    .auth-item.is-lit::before, .auth-item:hover::before { opacity: 1; transform: scaleY(1); }
+    .auth-ico {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94A3B8; transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+    .auth-item.is-lit .auth-ico, .auth-item:hover .auth-ico {
+      color: #7DD3FC; border-color: rgba(56, 189, 248, 0.35); background: rgba(14, 165, 233, 0.14);
+    }
+    .auth-item b { display: block; font-size: 0.86rem; font-weight: 700; color: #F1F5F9; margin-bottom: 2px; }
+    .auth-item span { display: block; font-size: 0.77rem; color: #94A3B8; line-height: 1.42; }
+    .auth-pwa {
+      display: flex; align-items: flex-start; gap: 12px; padding: 13px 15px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(15, 23, 42, 0.82) 55%);
+      border: 1px solid rgba(52, 211, 153, 0.24); margin-bottom: 14px;
+    }
+    .auth-pwa-ico {
+      flex-shrink: 0; width: 36px; height: 36px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.28); color: #6EE7B7;
+    }
+    .auth-pwa-body { flex: 1; min-width: 0; }
+    .auth-pwa-hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+    .auth-pwa-hd b { font-size: 0.86rem; color: #F8FAFC; }
+    .auth-offline-tag {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em; padding: 2px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.3); color: #6EE7B7;
+    }
+    .auth-pwa-body p { margin: 0 0 7px; font-size: 0.77rem; color: rgba(203, 213, 225, 0.86); line-height: 1.45; }
+    .auth-pwa-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.72rem; color: #94A3B8;
+    }
+    .auth-pwa-btn {
+      border: 1px solid rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.18); color: #A7F3D0;
+      border-radius: 9px; padding: 5px 11px; font: inherit; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .auth-pwa-btn:hover { background: rgba(16, 185, 129, 0.28); }
     .auth-creator {
-      font-size: 0.8rem; color: rgba(148, 163, 184, 0.92); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.76rem; color: rgba(148, 163, 184, 0.82); display: flex; align-items: center; gap: 8px;
     }
-    .auth-creator strong { color: #7DD3FC; }
-    @media (max-width: 860px) {
+    .auth-creator strong { color: #CBD5E1; font-weight: 700; }
+    @media (max-width: 900px) {
       #authGate { align-items: flex-start; }
-      .auth-shell { grid-template-columns: 1fr; max-width: 440px; gap: 18px; }
+      .auth-shell { grid-template-columns: 1fr; max-width: 440px; gap: 22px; }
       .auth-card { order: -1; }
-      .auth-feats { grid-template-columns: 1fr; }
-      .auth-showcase h1 { font-size: 1.35rem; }
+      .auth-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 0; }
+      .auth-metric:nth-child(2) { border-right: 0; }
+      .auth-metric:nth-child(3) { padding-left: 0; }
+      .auth-showcase h1 { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .auth-orb, .auth-live-dot, .auth-showcase, .auth-card { animation: none !important; }
     }
     /* Banco de Questões: Ferramentas (Caderno de Erros & Simulado) */
     .q-tools-row {
@@ -4105,31 +4223,74 @@
 <div id="overlays"></div>
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-bg-fx" aria-hidden="true">
+    <span class="auth-orb auth-orb-a"></span>
+    <span class="auth-orb auth-orb-b"></span>
+  </div>
   <div class="auth-shell">
     <section class="auth-showcase" aria-label="Recursos do Vem ser R1">
-      <div class="auth-pill">🩺 100% Gratuito · Residência Médica &amp; ENAMED</div>
-      <h1>Tudo o que você precisa para conquistar sua vaga de R1.</h1>
-      <p>Organize sua rotina de estudos, resolva questões comentadas, acompanhe seu ritmo diário e estude em comunidade — tudo em um só lugar.</p>
-      <div class="auth-feats">
-        <div class="auth-feat">
-          <b>📝 17.800+ Questões &amp; Simulados</b>
-          <span>Banco por especialidade, Caderno de Erros automático e Simulado cronometrado.</span>
+      <div class="auth-eyebrow">
+        <span class="auth-live-dot" aria-hidden="true"></span>
+        <span>Acesso gratuito · ENAMED e Residência Médica</span>
+      </div>
+      <h1>Estude com método.<br>Chegue pronto na <span class="auth-accent">prova de R1.</span></h1>
+      <p class="auth-lead">Questões por especialidade, simulados cronometrados, resumos diretos e controle real do seu tempo de estudo — sincronizados em todos os seus aparelhos.</p>
+
+      <div class="auth-metrics" aria-label="Números da plataforma">
+        <div class="auth-metric"><strong>17.800+</strong><span>Questões</span></div>
+        <div class="auth-metric"><strong>350</strong><span>Resumos</span></div>
+        <div class="auth-metric"><strong>20 · 40 · 90</strong><span>Semanas</span></div>
+        <div class="auth-metric"><strong>Offline</strong><span>Modo app</span></div>
+      </div>
+
+      <div class="auth-list">
+        <div class="auth-item is-lit">
+          <span class="auth-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+          <div>
+            <b>Banco de Questões, Caderno de Erros e Simulado</b>
+            <span>Resolva por especialidade, revise seus erros automaticamente e treine com cronômetro e gabarito oculto.</span>
+          </div>
         </div>
-        <div class="auth-feat">
-          <b>📖 350 Resumos Diretos</b>
-          <span>Temas de alta incidência organizados para consulta e revisão rápida.</span>
+        <div class="auth-item">
+          <span class="auth-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+          <div>
+            <b>Resumos diretos dos temas que mais caem</b>
+            <span>350 resumos objetivos organizados por área para consulta rápida antes e depois das questões.</span>
+          </div>
         </div>
-        <div class="auth-feat">
-          <b>📅 Cronograma ENAMED</b>
-          <span>Planos de 20, 40 ou 90 semanas com revisões e provas na íntegra.</span>
+        <div class="auth-item">
+          <span class="auth-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <div>
+            <b>Cronograma ENAMED ajustado ao seu prazo</b>
+            <span>Distribuição estruturada em 20, 40 ou 90 semanas, com revisões e provas na íntegra.</span>
+          </div>
         </div>
-        <div class="auth-feat">
-          <b>⏱️ Assumir o Plantão + Salas</b>
-          <span>Cronômetro de estudo, sequência de dias e salas com outros futuros R1.</span>
+        <div class="auth-item">
+          <span class="auth-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div>
+            <b>Assumir o Plantão com cronômetro e salas</b>
+            <span>Registre suas horas líquidas por matéria, acompanhe sua sequência de dias e estude em sala com colegas.</span>
+          </div>
         </div>
       </div>
+
+      <div class="auth-pwa">
+        <span class="auth-pwa-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/><path d="M12 7v5m0 0-2-2m2 2 2-2"/></svg></span>
+        <div class="auth-pwa-body">
+          <div class="auth-pwa-hd">
+            <b>Instale como aplicativo no celular</b>
+            <span class="auth-offline-tag">Funciona offline</span>
+          </div>
+          <p>Adicione à tela inicial do iPhone ou Android para abrir em tela cheia e continuar estudando questões, resumos e plantões mesmo sem internet.</p>
+          <div class="auth-pwa-foot">
+            <span>iPhone: Compartilhar → Tela de Início · Android: Menu → Instalar app</span>
+            <button type="button" id="authPwaInstallBtn" class="auth-pwa-btn" style="display:none">Instalar agora</button>
+          </div>
+        </div>
+      </div>
+
       <div class="auth-creator">
-        <span>Criado por <strong>@israel.gferreira</strong> · Sincronizado em celular, tablet e computador.</span>
+        <span>Desenvolvido por <strong>@israel.gferreira</strong> · Sincronização automática na nuvem</span>
       </div>
     </section>
     <div class="auth-card">
@@ -12179,6 +12340,46 @@ if ('serviceWorker' in navigator) {
     });
   }).catch(() => {});
 }
+
+/* Auth showcase: gentle active-item highlight cycle + PWA install prompt */
+(() => {
+  const gate = $('#authGate');
+  if (gate) {
+    const items = Array.from(gate.querySelectorAll('.auth-item'));
+    if (items.length) {
+      let cur = 0, paused = false;
+      const setLit = (idx) => {
+        cur = idx;
+        items.forEach((el, i) => el.classList.toggle('is-lit', i === idx));
+      };
+      setLit(0);
+      items.forEach((el, i) => {
+        el.addEventListener('mouseenter', () => { paused = true; setLit(i); });
+        el.addEventListener('mouseleave', () => { paused = false; });
+      });
+      setInterval(() => {
+        if (paused || gate.classList.contains('hidden')) return;
+        setLit((cur + 1) % items.length);
+      }, 3400);
+    }
+  }
+  let deferredPwaPrompt = null;
+  const pwaBtn = $('#authPwaInstallBtn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+  });
+  if (pwaBtn) {
+    pwaBtn.addEventListener('click', async () => {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      try { await deferredPwaPrompt.userChoice; } catch (err) {}
+      deferredPwaPrompt = null;
+      pwaBtn.style.display = 'none';
+    });
+  }
+})();
 </script>
 <!-- FIREBASE_CONFIG_AQUI -->
 <script type="module">
