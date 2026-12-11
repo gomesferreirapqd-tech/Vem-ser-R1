@@ -3535,6 +3535,19 @@
     }
     .pl-chip:hover { border-color: var(--blue); color: var(--ink); }
     .pl-chip.on { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .pl-chip-add { border-style: dashed; color: var(--ink); }
+    .pl-chip-x { margin-left: 6px; opacity: 0.7; font-weight: 800; padding: 0 2px; }
+    .pl-chip-x:hover { opacity: 1; color: var(--bad); }
+    .pl-pomo-cfg {
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+      padding: 10px 14px; border-radius: 13px; background: var(--card2); border: 1px solid var(--line);
+      font-size: 0.8rem; font-weight: 700; color: var(--mut);
+    }
+    .pl-pomo-cfg label { display: inline-flex; align-items: center; gap: 6px; }
+    .pl-pomo-cfg input {
+      width: 62px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--card); color: var(--ink); font-weight: 800; text-align: center;
+    }
     .pl-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .pl-btn-main {
       border: none; padding: 13px 28px; border-radius: 14px; font-family: "Plus Jakarta Sans", sans-serif;
@@ -4220,6 +4233,13 @@ try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismiss
 const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 
 const SYS_NOTIFS = [
+  {
+    id: 'sys_plantao_2026',
+    kind: 'Novidade',
+    date: 'Novo',
+    title: 'Nova função: Assumir o Plantão',
+    body: 'Cronometre suas horas líquidas por especialidade (ou Revisão/Anki), personalize o Pomodoro e a meta diária, e estude no modo privado, em salas com amigos ou na Sala Geral VSR1.'
+  },
   {
     id: 'sys_anki_2026',
     kind: 'Novidade',
@@ -7508,17 +7528,32 @@ const go = r => {
 
 /* ================= ASSUMIR O PLANTÃO ================= */
 const PLANTAO_SUBJECTS = [
-  'Clínica Médica',
-  'Cirurgia Geral',
-  'Ginecologia e Obstetrícia',
+  'Cardiologia',
+  'Pneumologia',
   'Pediatria',
+  'Cirurgia',
+  'Ginecologia',
+  'Obstetrícia',
   'Preventiva',
-  'Questões',
-  'Revisão / Anki'
+  'Neurologia',
+  'Gastroenterologia',
+  'Hepatologia',
+  'Nefrologia',
+  'Endocrinologia',
+  'Infectologia',
+  'Hematologia',
+  'Reumatologia',
+  'Dermatologia',
+  'Psiquiatria',
+  'Ortopedia',
+  'Revisão / Anki',
+  'Questões'
 ];
 let PLANTAO = {
-  subject: 'Clínica Médica',
+  subject: 'Cardiologia',
   mode: 'free',
+  pomoFocusMin: 50,
+  pomoBreakMin: 10,
   goalMin: 240,
   joinGeneral: false,
   running: false,
@@ -7527,16 +7562,49 @@ let PLANTAO = {
   sessionAccum: 0,
   sessionStartedAt: 0,
   days: {},
-  rooms: []
+  rooms: [],
+  customSubjects: []
 };
 try {
   const _pl = JSON.parse(localStorage.getItem('vemserr1_plantao_v1'));
   if (_pl && typeof _pl === 'object') {
     PLANTAO = Object.assign(PLANTAO, _pl);
+    if (PLANTAO.mode === 'pomo50' || PLANTAO.mode === 'pomo25') PLANTAO.mode = 'pomodoro';
+    if (!PLANTAO.pomoFocusMin) PLANTAO.pomoFocusMin = 50;
+    if (!PLANTAO.pomoBreakMin) PLANTAO.pomoBreakMin = 10;
     if (!PLANTAO.days || typeof PLANTAO.days !== 'object') PLANTAO.days = {};
     if (!Array.isArray(PLANTAO.rooms)) PLANTAO.rooms = [];
+    if (!Array.isArray(PLANTAO.customSubjects)) PLANTAO.customSubjects = [];
   }
 } catch (e) {}
+const plantaoAllSubjects = () => {
+  const base = PLANTAO_SUBJECTS.slice();
+  const seen = new Set(base.map(x => x.toLowerCase()));
+  (PLANTAO.customSubjects || []).forEach(c => {
+    const clean = (c || '').trim();
+    if (clean && !seen.has(clean.toLowerCase())) { seen.add(clean.toLowerCase()); base.push(clean); }
+  });
+  return base;
+};
+const plantaoFmtGoal = min => {
+  const m = Math.max(15, Math.round(Number(min) || 240));
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  if (h > 0 && r > 0) return `${h}h ${String(r).padStart(2, '0')}m`;
+  if (h > 0) return `${h}h`;
+  return `${r}m`;
+};
+const plantaoPomoStatus = sec => {
+  const focusSec = Math.max(60, (Number(PLANTAO.pomoFocusMin) || 50) * 60);
+  const breakSec = Math.max(60, (Number(PLANTAO.pomoBreakMin) || 10) * 60);
+  const totalCycle = focusSec + breakSec;
+  const pos = (sec || 0) % totalCycle;
+  const round = Math.floor((sec || 0) / totalCycle) + 1;
+  if (pos < focusSec) {
+    return `Bloco ${round} · Foco (${PLANTAO.pomoFocusMin || 50}m) · faltam ${plantaoFmtShort(focusSec - pos)} para descanso`;
+  }
+  return `Bloco ${round} · Descanso (${PLANTAO.pomoBreakMin || 10}m) · faltam ${plantaoFmtShort(totalCycle - pos)} para voltar`;
+};
 const savePlantao = () => {
   try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
   if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush();
@@ -7817,11 +7885,8 @@ setInterval(() => {
   const sec = plantaoElapsedSec();
   if (el) el.textContent = plantaoFmt(sec);
   const pomoEl = $('#plPomoInfo');
-  if (pomoEl && PLANTAO.mode !== 'free') {
-    const cycle = PLANTAO.mode === 'pomo50' ? 3000 : 1500;
-    const rem = cycle - (sec % cycle);
-    const round = Math.floor(sec / cycle) + 1;
-    pomoEl.textContent = `Bloco ${round} · faltam ${plantaoFmtShort(rem)} para pausa`;
+  if (pomoEl && PLANTAO.mode === 'pomodoro') {
+    pomoEl.textContent = plantaoPomoStatus(sec);
   }
   const todayEl = $('#plTodayVal');
   const tot = plantaoTodaySec();
@@ -7894,12 +7959,7 @@ function plantaoView() {
   const statusTxt = PLANTAO.running ? (PLANTAO.paused ? 'Plantão pausado' : 'De plantão agora') : 'Fora de plantão';
   const todayRec = PLANTAO.days[plantaoDayKey()] || { totalSec: 0, bySubj: {}, sessions: [] };
   const sessions = todayRec.sessions || [];
-  const pomoTxt = PLANTAO.mode === 'free' ? '' : (() => {
-    const cycle = PLANTAO.mode === 'pomo50' ? 3000 : 1500;
-    const rem = cycle - (sec % cycle);
-    const round = Math.floor(sec / cycle) + 1;
-    return `Bloco ${round} · faltam ${plantaoFmtShort(rem)} para pausa`;
-  })();
+  const pomoTxt = PLANTAO.mode === 'pomodoro' ? plantaoPomoStatus(sec) : '';
 
   const bySubjMap = {};
   if (PLANTAO_UI.statsRange === 'week') {
@@ -7990,29 +8050,79 @@ function plantaoView() {
         </div>
       </div>
     </div>
+  </div>` : PLANTAO_UI.modal === 'add-subj' ? `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
+      <h2 style="margin:0 0 6px;font-size:1.25rem">Adicionar matéria</h2>
+      <p style="margin:0 0 14px;color:var(--mut);font-size:0.86rem">Crie qualquer matéria, subespecialidade ou bloco personalizado para o seu plantão.</p>
+      <div class="rep-form">
+        <div>
+          <label for="plNewSubj">Nome da matéria</label>
+          <input id="plNewSubj" type="text" maxlength="36" placeholder="Ex.: Oftalmologia, Otorrino, Simulado ENARE..." style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2)">
+        </div>
+        <div class="rep-actions">
+          <button type="button" class="btn p" data-a="pl-add-subj-submit">Adicionar</button>
+          <button type="button" class="btn g" data-a="pl-close-modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>` : PLANTAO_UI.modal === 'goal' ? `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
+      <h2 style="margin:0 0 6px;font-size:1.25rem">Escolher meta diária</h2>
+      <p style="margin:0 0 14px;color:var(--mut);font-size:0.86rem">Defina quantas horas e minutos líquidos você quer cumprir por dia.</p>
+      <div class="rep-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label for="plGoalH">Horas</label>
+            <input id="plGoalH" type="number" min="0" max="20" value="${Math.floor(goalMin / 60)}" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2)">
+          </div>
+          <div>
+            <label for="plGoalM">Minutos</label>
+            <input id="plGoalM" type="number" min="0" max="59" step="5" value="${goalMin % 60}" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2)">
+          </div>
+        </div>
+        <div class="rep-actions">
+          <button type="button" class="btn p" data-a="pl-goal-save">Salvar meta</button>
+          <button type="button" class="btn g" data-a="pl-close-modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
   </div>` : '';
+
+  const allSubjs = plantaoAllSubjects();
+  const customSet = new Set((PLANTAO.customSubjects || []).map(x => x.toLowerCase()));
+  const isPomo = PLANTAO.mode === 'pomodoro';
 
   return `<section class="pl-wrap">
     <article class="pl-hero ${statusCls}">
       <div class="pl-top-row">
         <span class="pl-status ${statusCls}"><span class="pl-dot"></span>${statusTxt}</span>
         <div class="pl-modes" role="tablist" aria-label="Modo do cronômetro">
-          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'free' ? 'on' : ''}" data-a="pl-mode" data-m="free">Livre</button>
-          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'pomo50' ? 'on' : ''}" data-a="pl-mode" data-m="pomo50">50/10</button>
-          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'pomo25' ? 'on' : ''}" data-a="pl-mode" data-m="pomo25">25/5</button>
+          <button type="button" class="pl-mode-btn ${!isPomo ? 'on' : ''}" data-a="pl-mode" data-m="free">Livre</button>
+          <button type="button" class="pl-mode-btn ${isPomo ? 'on' : ''}" data-a="pl-mode" data-m="pomodoro">POMODORO</button>
         </div>
       </div>
+      ${isPomo ? `<div class="pl-pomo-cfg">
+        <label>Foco (min) <input id="plPomoFocus" type="number" min="1" max="180" value="${PLANTAO.pomoFocusMin || 50}"></label>
+        <label>Descanso (min) <input id="plPomoBreak" type="number" min="1" max="60" value="${PLANTAO.pomoBreakMin || 10}"></label>
+        <button type="button" class="btn g" style="padding:6px 12px;font-size:0.78rem" data-a="pl-pomo-save">Aplicar</button>
+      </div>` : ''}
       <div class="pl-center">
         <div class="pl-clock" id="plClock">${plantaoFmt(sec)}</div>
-        <div class="pl-sub-label">Área atual: <strong>${E(PLANTAO.subject)}</strong></div>
+        <div class="pl-sub-label">Matéria atual: <strong>${E(PLANTAO.subject)}</strong></div>
         ${pomoTxt ? `<div class="pl-pomo-pill" id="plPomoInfo">${E(pomoTxt)}</div>` : ''}
       </div>
       <div class="pl-subchips">
-        ${PLANTAO_SUBJECTS.map(s => `<button type="button" class="pl-chip ${PLANTAO.subject === s ? 'on' : ''}" data-a="pl-subj" data-s="${E(s)}">${E(s)}</button>`).join('')}
+        ${allSubjs.map(s => {
+          const isCust = customSet.has(s.toLowerCase());
+          return `<button type="button" class="pl-chip ${PLANTAO.subject === s ? 'on' : ''}" data-a="pl-subj" data-s="${E(s)}">${E(s)}${isCust ? `<span class="pl-chip-x" data-a="pl-del-subj" data-s="${E(s)}" title="Remover matéria">×</span>` : ''}</button>`;
+        }).join('')}
+        <button type="button" class="pl-chip pl-chip-add" data-a="pl-open-add-subj">+ Adicionar matéria</button>
       </div>
       <div class="pl-actions">
         ${!PLANTAO.running
-          ? `<button type="button" class="pl-btn-main" data-a="pl-start">Assumir o Plantão</button>`
+          ? `<button type="button" class="pl-btn-main" data-a="pl-start">Assumir plantão de estudo</button>`
           : PLANTAO.paused
             ? `<button type="button" class="pl-btn-main" data-a="pl-resume">Retomar plantão</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`
             : `<button type="button" class="pl-btn-pause" data-a="pl-pause">Pausar</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`}
@@ -8028,9 +8138,10 @@ function plantaoView() {
       </div>
       <div class="pl-kpi">
         <small>Meta diária</small>
-        <b>${Math.round(goalMin / 60)}h</b>
+        <b>${plantaoFmtGoal(goalMin)}</b>
         <div class="pl-goal-pills">
-          ${[120, 240, 360, 480].map(gm => `<button type="button" class="pl-goal-pill ${goalMin === gm ? 'on' : ''}" data-a="pl-goal" data-g="${gm}">${gm / 60}h</button>`).join('')}
+          ${[120, 240, 360].map(gm => `<button type="button" class="pl-goal-pill ${goalMin === gm ? 'on' : ''}" data-a="pl-goal" data-g="${gm}">${gm / 60}h</button>`).join('')}
+          <button type="button" class="pl-goal-pill ${![120, 240, 360].includes(goalMin) ? 'on' : ''}" data-a="pl-open-goal">Escolher</button>
         </div>
       </div>
       <div class="pl-kpi">
@@ -9362,8 +9473,61 @@ document.addEventListener('click', e => {
   } else if (a == 'pl-mode') {
     if (d.m) { PLANTAO.mode = d.m; savePlantao(); render(); }
     return;
+  } else if (a == 'pl-pomo-save') {
+    const f = Math.max(1, Math.min(180, Number($('#plPomoFocus') ? $('#plPomoFocus').value : 50) || 50));
+    const b = Math.max(1, Math.min(60, Number($('#plPomoBreak') ? $('#plPomoBreak').value : 10) || 10));
+    PLANTAO.pomoFocusMin = f;
+    PLANTAO.pomoBreakMin = b;
+    savePlantao();
+    toast(`Pomodoro atualizado: ${f} min foco / ${b} min descanso.`);
+    render();
+    return;
   } else if (a == 'pl-goal') {
     if (d.g) { PLANTAO.goalMin = Number(d.g) || 240; savePlantao(); render(); }
+    return;
+  } else if (a == 'pl-open-goal') {
+    PLANTAO_UI.modal = 'goal';
+    render();
+    const inp = $('#plGoalH'); if (inp) inp.focus();
+    return;
+  } else if (a == 'pl-goal-save') {
+    const gh = Math.max(0, Math.min(20, Number($('#plGoalH') ? $('#plGoalH').value : 4) || 0));
+    const gm = Math.max(0, Math.min(59, Number($('#plGoalM') ? $('#plGoalM').value : 0) || 0));
+    const totalM = gh * 60 + gm;
+    if (totalM < 15) { toast('Defina uma meta de pelo menos 15 minutos.'); return; }
+    PLANTAO.goalMin = totalM;
+    PLANTAO_UI.modal = '';
+    savePlantao();
+    toast(`Meta diária definida para ${plantaoFmtGoal(totalM)}.`);
+    render();
+    return;
+  } else if (a == 'pl-open-add-subj') {
+    PLANTAO_UI.modal = 'add-subj';
+    render();
+    const inp = $('#plNewSubj'); if (inp) inp.focus();
+    return;
+  } else if (a == 'pl-add-subj-submit') {
+    const nm = ($('#plNewSubj') ? $('#plNewSubj').value : '').trim().slice(0, 36);
+    if (!nm) { toast('Digite o nome da matéria.'); return; }
+    if (!Array.isArray(PLANTAO.customSubjects)) PLANTAO.customSubjects = [];
+    const exists = plantaoAllSubjects().some(x => x.toLowerCase() === nm.toLowerCase());
+    if (!exists) PLANTAO.customSubjects.push(nm);
+    PLANTAO.subject = nm;
+    PLANTAO_UI.modal = '';
+    savePlantao();
+    plantaoSyncPresence();
+    toast(`Matéria "${nm}" selecionada!`);
+    render();
+    return;
+  } else if (a == 'pl-del-subj') {
+    e.stopPropagation();
+    const target = d.s || '';
+    if (target && Array.isArray(PLANTAO.customSubjects)) {
+      PLANTAO.customSubjects = PLANTAO.customSubjects.filter(x => x !== target);
+      if (PLANTAO.subject === target) PLANTAO.subject = 'Cardiologia';
+      savePlantao();
+      render();
+    }
     return;
   } else if (a == 'pl-toggle-general') {
     PLANTAO.joinGeneral = !PLANTAO.joinGeneral;
