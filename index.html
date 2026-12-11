@@ -145,13 +145,13 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 66px;
+      min-height: 74px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -4754,8 +4754,8 @@ const ST = [
   [3100, 'Especialista Brilhante', 'Seu conhecimento já brilha em cada plantão.'],
   [4200, 'Mestre Clínico', 'Poucos temas escapam de você.'],
   [5600, 'Terror dos Picaretas', 'Conhecimento tão vasto que desmascara toda picaretagem da medicina.'],
-  [7200, 'R1', 'Nome na lista! Aprovado na residência, o sonho virou realidade.'],
-  [9000, 'Papa da Residência', 'É a prova que consulta ele para saber o gabarito.']
+  [7200, 'Papa da Residência', 'É a prova que consulta ele para saber o gabarito.'],
+  [9000, 'R1', 'Nome na lista! Aprovado na residência, o sonho virou realidade.']
 ];
 const stage = P => { let i = 0; ST.forEach((s, k) => { if (P >= s[0]) i = k; }); return i; };
 const nC = () => allT().filter(t => mk(t.id).c).length;
@@ -5062,8 +5062,8 @@ function lojinhaView() {
 
 function avatar(i) {
   const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
-  const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, terror = i == 9, r1 = i == 10, papa = i == 11, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
-  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#0F172A', '#F8FAFC', '#FFFFFF'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#065F46', '#1D4ED8', '#B91C1C'][i];
+  const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, terror = i == 9, papa = i == 10, r1 = i == 11, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
+  const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#0F172A', '#FFFFFF', '#F8FAFC'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#065F46', '#B91C1C', '#1D4ED8'][i];
   const star = (x, y, c) => `<path d="M${x} ${y - 7} L${x + 2} ${y - 2} L${x + 7} ${y} L${x + 2} ${y + 2} L${x} ${y + 7} L${x - 2} ${y + 2} L${x - 7} ${y} L${x - 2} ${y - 2}Z" fill="${c}"/>`;
   let d = '', ch = '';
   if (i >= 4) d += `<circle cx="100" cy="125" r="${66 + g * 4 + (papa ? 6 : r1 ? 5 : terror ? 4 : 0)}" fill="url(#au)"/>`;
@@ -5106,8 +5106,8 @@ function avatar(i) {
     `<circle cx="${hx + 6}" cy="${hy - 18}" r="9" fill="#9BD1FF" opacity=".85"/>`,
     `<rect x="${hx - 4}" y="${hy - 26}" width="24" height="18" rx="3" fill="#F5B642" stroke="${lin}" transform="rotate(-12 ${hx} ${hy})"/><circle cx="${hx + 8}" cy="${hy - 32}" r="8" fill="#C4B2FF" opacity=".9"/>`,
     `<line x1="${hx}" y1="${hy + 2}" x2="${hx + 6}" y2="${hy - 16}" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/><circle cx="${hx + 10}" cy="${hy - 29}" r="14" fill="rgba(52,211,153,0.22)" stroke="#10B981" stroke-width="3.4"/><circle cx="${hx + 10}" cy="${hy - 29}" r="9" fill="none" stroke="#EF4444" stroke-width="2.2"/><line x1="${hx + 4}" y1="${hy - 35}" x2="${hx + 16}" y2="${hy - 23}" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round"/><text x="${hx + 10}" y="${hy - 26.5}" font-size="5.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">FAKE</text>`,
-    `<g transform="translate(${hx + 4} ${hy - 24}) rotate(-8)"><rect x="-10" y="-16" width="24" height="30" rx="3.5" fill="#FFFFFF" stroke="#F5B642" stroke-width="2"/><rect x="-6" y="-11" width="16" height="7" rx="2" fill="#1D4ED8"/><text x="2" y="-5.5" font-size="6.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text><path d="M-5 2 h14 M-5 7 h10" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="4.5" fill="#F5B642" stroke="#B45309" stroke-width="1.2"/></g>`,
-    `<line x1="${hx + 3}" y1="${hy + 22}" x2="${hx + 3}" y2="${hy - 46}" stroke="#F5B642" stroke-width="4" stroke-linecap="round"/><circle cx="${hx + 3}" cy="${hy - 50}" r="8.5" fill="#FEF08A" stroke="#B45309" stroke-width="2"/><path d="M${hx + 3} ${hy - 55} v10 M${hx - 2} ${hy - 50} h10" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${hx + 12} ${hy - 26}) rotate(6)"><rect x="-9" y="-13" width="20" height="25" rx="3" fill="#FFFFFF" stroke="#F5B642" stroke-width="1.6"/><path d="M-5 -6 l2 2 l4 -4 M-5 1 l2 2 l4 -4 M-5 8 l2 2 l4 -4" stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6 h5 M3 1 h5 M3 8 h5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/></g>`
+    `<line x1="${hx + 3}" y1="${hy + 22}" x2="${hx + 3}" y2="${hy - 46}" stroke="#F5B642" stroke-width="4" stroke-linecap="round"/><circle cx="${hx + 3}" cy="${hy - 50}" r="8.5" fill="#FEF08A" stroke="#B45309" stroke-width="2"/><path d="M${hx + 3} ${hy - 55} v10 M${hx - 2} ${hy - 50} h10" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${hx + 12} ${hy - 26}) rotate(6)"><rect x="-9" y="-13" width="20" height="25" rx="3" fill="#FFFFFF" stroke="#F5B642" stroke-width="1.6"/><path d="M-5 -6 l2 2 l4 -4 M-5 1 l2 2 l4 -4 M-5 8 l2 2 l4 -4" stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6 h5 M3 1 h5 M3 8 h5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/></g>`,
+    `<g transform="translate(${hx + 4} ${hy - 24}) rotate(-8)"><rect x="-10" y="-16" width="24" height="30" rx="3.5" fill="#FFFFFF" stroke="#F5B642" stroke-width="2"/><rect x="-6" y="-11" width="16" height="7" rx="2" fill="#1D4ED8"/><text x="2" y="-5.5" font-size="6.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text><path d="M-5 2 h14 M-5 7 h10" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="4.5" fill="#F5B642" stroke="#B45309" stroke-width="1.2"/></g>`
   ][i];
   const eqHandSvg = (SHOP && SHOP.equipped && SHOP.equipped.hand) ? renderShopAccessory(SHOP.equipped.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
   ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + (eqHandSvg || prop);
@@ -7237,20 +7237,13 @@ function guiaPraticoView() {
     const atbUnlocked = isAtbUnlocked();
     return `<section class="gp-wrap">
       <article class="gp-intro-card">
-        <span class="gp-intro-badge">🩺 Consulta rápida · Prática Clínica</span>
+        <span class="gp-intro-badge">Consulta rápida · Prática Clínica</span>
         <h1>Guia prático</h1>
-        <p>Feito para consulta direta nos estudos e no plantão: escolha um tema abaixo para revisar farmacologia com selos SUS (RENAME 2024), treinar os sons reais de ausculta clínica ou dominar a Anamnese do Estado Mental.</p>
-        <div class="gp-intro-tags">
-          <span class="gp-intro-tag">⚙️ Mecanismo objetivo</span>
-          <span class="gp-intro-tag">🏥 Selos SUS (RENAME 2024) + Privado</span>
-          <span class="gp-intro-tag">🫀 Áudios reais de ausculta</span>
-          <span class="gp-intro-tag">🧩 15 domínios do EEM + Quiz</span>
-        </div>
+        <p>Feito para consulta direta nos estudos e no plantão, reunindo referências práticas e objetivas para o dia a dia médico.</p>
       </article>
       <div class="gp-hub-stack">
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="eem">
           <div class="gp-hub-l">
-            <div class="gp-hub-ico eem">🧩</div>
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Anamnese do Estado Mental</span>
@@ -7263,7 +7256,6 @@ function guiaPraticoView() {
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="ausc">
           <div class="gp-hub-l">
-            <div class="gp-hub-ico ausc">🫀</div>
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Ausculta Cardíaca e Pulmonar</span>
@@ -7276,21 +7268,19 @@ function guiaPraticoView() {
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="atb">
           <div class="gp-hub-l">
-            <div class="gp-hub-ico">💊</div>
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Antibióticos</span>
                 <span class="gp-hub-count">${GP_DATA.atb.classes.length} classes · ${atbDrugs} fármacos</span>
-                ${atbUnlocked ? '' : '<span class="anki-lock-pill">🔒 Liberação em breve</span>'}
+                ${atbUnlocked ? '' : '<span class="anki-lock-pill">Liberação em breve</span>'}
               </div>
               <p class="gp-hub-desc">Penicilinas, cefalosporinas, carbapenêmicos, glicopeptídeos, macrolídeos, quinolonas, anaeróbios, antissépticos urinários e reserva hospitalar (MDR).</p>
             </div>
           </div>
-          <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : '🔒 Liberação em breve ›'}</span>
+          <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : 'Liberação em breve ›'}</span>
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="psiq">
           <div class="gp-hub-l">
-            <div class="gp-hub-ico psiq">🧠</div>
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Psicofármacos</span>
