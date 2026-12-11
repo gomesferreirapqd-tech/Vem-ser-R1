@@ -3648,6 +3648,11 @@
       .pl-hero { padding: 18px 16px; }
       .pl-card { padding: 16px; }
     }
+    #offlineBar {
+      display: none; text-align: center; padding: 8px 16px; font-size: 0.8rem; font-weight: 700;
+      background: rgba(245, 182, 66, 0.14); border-bottom: 1px solid rgba(245, 182, 66, 0.35); color: var(--warn);
+    }
+    #offlineBar.on { display: block; }
   </style>
 </head>
 <body>
@@ -3915,6 +3920,7 @@
     <button class="user-btn" id="userBtn" style="display:none" aria-label="Minha conta" title="Conta e sincronização na nuvem"></button>
   </div>
 </header>
+<div id="offlineBar" role="status" aria-live="polite">Modo offline · Seus estudos e plantões ficam salvos neste aparelho e sincronizam ao reconectar.</div>
 <main id="app"></main>
 <nav class="bot" id="nb"></nav>
 <div class="toast" id="ts" role="status"></div>
@@ -3953,6 +3959,7 @@
       </div>
       <button type="submit" class="auth-submit" id="authSubmitBtn">Entrar</button>
       <button type="button" class="auth-reset" id="authResetBtn">Esqueci minha senha</button>
+      <button type="button" class="auth-reset" id="authOfflineBtn" style="display:none;color:var(--blue);font-weight:700">Continuar offline neste aparelho</button>
     </form>
     <div class="auth-msg" id="authMsg" role="alert"></div>
     <div class="auth-foot">Seu progresso fica sincronizado em celular, tablet e computador.</div>
@@ -8162,6 +8169,7 @@ function plantaoView() {
           <h2>Salas de Plantão</h2>
           <button type="button" class="btn g" style="padding:6px 11px;font-size:0.78rem" data-a="pl-refresh">Atualizar</button>
         </div>
+        ${!navigator.onLine ? `<div style="padding:10px 12px;border-radius:11px;background:rgba(245,182,66,0.12);border:1px solid rgba(245,182,66,0.35);color:var(--warn);font-size:0.8rem;font-weight:700">Você está offline. O cronômetro, metas e histórico funcionam normalmente e o ranking das salas atualiza ao reconectar.</div>` : ''}
         <div class="pl-privacy-box">
           <div class="pl-privacy-txt">
             <strong>Participar da Sala Geral VSR1</strong>
@@ -10381,6 +10389,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   if (accSignOut) accSignOut.addEventListener('click', async () => {
     if (!fb) return;
     await pushToCloud();
+    try { localStorage.removeItem('vemserr1_offline_user_v1'); } catch (e) {}
     await fb.signOut(fb.auth);
     toast('Você saiu da sua conta.');
   });
@@ -10508,15 +10517,64 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     }
   }
 
+  function applyOfflineMode() {
+    const bar = $('#offlineBar');
+    const offBtn = $('#authOfflineBtn');
+    const isOff = !navigator.onLine;
+    if (bar) bar.classList.toggle('on', isOff);
+    if (offBtn) offBtn.style.display = isOff ? 'block' : 'none';
+    if (isOff) {
+      setSyncState('err', 'Modo offline (salvo localmente)');
+      try {
+        const cached = JSON.parse(localStorage.getItem('vemserr1_offline_user_v1') || 'null');
+        if (cached && !currentUser) {
+          if (gate) gate.classList.add('hidden');
+          updateUserUI(cached);
+        }
+      } catch (e) {}
+    } else if (currentUser) {
+      setSyncState('saving', 'Reconectado · sincronizando...');
+      pushToCloud();
+      if (typeof plantaoSyncPresence === 'function') plantaoSyncPresence();
+      if (typeof plantaoFetchRooms === 'function') plantaoFetchRooms(true);
+      toast('Conexão restabelecida! Sincronizando seus estudos...');
+    }
+  }
+  const offBtnEl = $('#authOfflineBtn');
+  if (offBtnEl) offBtnEl.addEventListener('click', () => {
+    if (gate) gate.classList.add('hidden');
+    toast('Modo offline ativado. Seus dados ficam salvos neste aparelho.');
+    render();
+  });
+  window.addEventListener('online', () => { applyOfflineMode(); render(); });
+  window.addEventListener('offline', () => { applyOfflineMode(); render(); });
+
   window.VSR_CLOUD = {
     init: function (sdk) {
       fb = sdk;
       if (fb.getRedirectResult) fb.getRedirectResult(fb.auth).catch(() => {});
       fb.onAuthStateChanged(fb.auth, async user => {
         currentUser = user || null;
-        updateUserUI(currentUser);
-        render();
-        if (currentUser) await pullFromCloud(currentUser);
+        if (currentUser) {
+          try {
+            localStorage.setItem('vemserr1_offline_user_v1', JSON.stringify({
+              uid: currentUser.uid,
+              displayName: currentUser.displayName || '',
+              email: currentUser.email || '',
+              photoURL: currentUser.photoURL || ''
+            }));
+          } catch (e) {}
+          updateUserUI(currentUser);
+          render();
+          if (navigator.onLine) await pullFromCloud(currentUser);
+          else applyOfflineMode();
+        } else if (!navigator.onLine) {
+          applyOfflineMode();
+          render();
+        } else {
+          updateUserUI(null);
+          render();
+        }
       });
     },
     canFetchComment: function () {
@@ -10526,12 +10584,14 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     getFallbackName: getFallbackName,
     getFirebase: function () { return { fb: fb, user: currentUser }; },
     schedulePush: function () {
+      if (!navigator.onLine) { setSyncState('err', 'Modo offline (salvo localmente)'); return; }
       if (!fb || !currentUser) return;
       setSyncState('saving');
       clearTimeout(pushTimer);
       pushTimer = setTimeout(pushToCloud, 700);
     }
   };
+  applyOfflineMode();
 })();
 
 render();

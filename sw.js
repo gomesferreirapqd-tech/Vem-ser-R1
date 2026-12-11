@@ -1,1 +1,90 @@
-self.addEventListener('fetch', function(event) {});
+const CACHE_NAME = 'vsr1-offline-v1';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png?v=2',
+  './icon-512.png?v=2',
+  './apple-touch-icon.png?v=2',
+  './qbank-data.js',
+  './qbank-exp.js',
+  './resumos-data.js',
+  './sabe-data.js'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(
+        CORE_ASSETS.map(url =>
+          fetch(url, { cache: 'no-cache' })
+            .then(res => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  const host = url.hostname;
+
+  // Never intercept Firebase Auth/Firestore, Analytics, or Worker API calls
+  if (
+    host.includes('googleapis.com') ||
+    host.includes('firebase') ||
+    host.includes('gstatic.com') && !host.includes('fonts.gstatic.com') ||
+    host.includes('googletagmanager.com') ||
+    host.includes('google-analytics.com') ||
+    host.includes('workers.dev') ||
+    host.includes('spotify.com')
+  ) {
+    return;
+  }
+
+  // HTML navigation: Network-First, fallback to cached index.html when offline
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put('./index.html', clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+    );
+    return;
+  }
+
+  // Same-origin assets & Google Fonts: Cache-First with background refresh
+  if (url.origin === self.location.origin || host.includes('fonts.googleapis.com') || host.includes('fonts.gstatic.com')) {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        const net = fetch(req)
+          .then(res => {
+            if (res && res.ok) {
+              const clone = res.clone();
+              caches.open(CACHE_NAME).then(c => c.put(req, clone)).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || net;
+      })
+    );
+  }
+});
