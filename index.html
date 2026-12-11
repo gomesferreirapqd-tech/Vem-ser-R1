@@ -3486,6 +3486,155 @@
     .sabe-btn.miss { background: rgba(239, 68, 68, 0.15); border: 1.5px solid rgba(239, 68, 68, 0.48); color: #F87171; }
     .sabe-btn.know { background: linear-gradient(115deg, #10B981, #059669); color: #fff; }
     @media (max-width: 640px) { .sabe-card { padding: 18px 16px; } .sabe-q { font-size: 1.08rem; } .sabe-actions { grid-template-columns: 1fr; } }
+
+    /* ================= ASSUMIR O PLANTÃO ================= */
+    .pl-wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .pl-hero {
+      background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px 26px; display: flex; flex-direction: column; gap: 18px;
+      position: relative; overflow: hidden;
+    }
+    .pl-hero.live { border-color: rgba(16, 185, 129, 0.48); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.12); }
+    .pl-hero.paused { border-color: rgba(245, 182, 66, 0.45); }
+    .pl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pl-status {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+      background: var(--card2); border: 1px solid var(--line); color: var(--mut);
+    }
+    .pl-status.live { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.4); color: #10B981; }
+    .pl-status.paused { background: rgba(245, 182, 66, 0.14); border-color: rgba(245, 182, 66, 0.4); color: var(--warn); }
+    .pl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mut); display: inline-block; }
+    .pl-status.live .pl-dot, .pl-nav-dot { background: #10B981; box-shadow: 0 0 0 0 rgba(16,185,129,0.7); animation: plPulse 1.6s infinite; }
+    .pl-nav-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: middle; }
+    .pl-status.paused .pl-dot { background: var(--warn); }
+    @keyframes plPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.65); } 70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+    .pl-modes { display: inline-flex; gap: 6px; background: var(--card2); padding: 4px; border-radius: 12px; border: 1px solid var(--line); }
+    .pl-mode-btn {
+      border: none; background: transparent; color: var(--mut); padding: 6px 11px; border-radius: 9px;
+      font-size: 0.78rem; font-weight: 700; transition: all 0.15s ease;
+    }
+    .pl-mode-btn.on { background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; }
+    .pl-center { text-align: center; padding: 6px 0 4px; }
+    .pl-clock {
+      font-family: "Plus Jakarta Sans", monospace; font-size: clamp(2.6rem, 7vw, 4.1rem);
+      font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .pl-sub-label { margin-top: 6px; font-size: 0.88rem; color: var(--mut); font-weight: 600; }
+    .pl-sub-label strong { color: var(--ink); }
+    .pl-pomo-pill {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 12px;
+      border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 0.78rem; font-weight: 700;
+    }
+    .pl-subchips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .pl-chip {
+      border: 1px solid var(--line); background: var(--card2); color: var(--mut);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.81rem; font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .pl-chip:hover { border-color: var(--blue); color: var(--ink); }
+    .pl-chip.on { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .pl-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .pl-btn-main {
+      border: none; padding: 13px 28px; border-radius: 14px; font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800; font-size: 0.96rem; color: #fff;
+      background: linear-gradient(115deg, var(--blue), var(--vio));
+      box-shadow: 0 8px 22px rgba(59, 155, 255, 0.28); transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .pl-btn-main:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .pl-btn-pause {
+      border: 1px solid rgba(245, 182, 66, 0.45); background: rgba(245, 182, 66, 0.12); color: var(--warn);
+      padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 0.9rem;
+    }
+    .pl-btn-finish {
+      border: 1px solid rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); color: #10B981;
+      padding: 12px 22px; border-radius: 14px; font-weight: 800; font-size: 0.9rem;
+    }
+    .pl-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .pl-kpi {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .pl-kpi small { color: var(--mut); font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .pl-kpi b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.28rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pl-bar-bg { height: 7px; border-radius: 999px; background: var(--card2); overflow: hidden; margin-top: 2px; }
+    .pl-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), #10B981); transition: width 0.3s ease; }
+    .pl-goal-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .pl-goal-pill {
+      border: 1px solid var(--line); background: var(--card2); color: var(--mut);
+      padding: 2px 7px; border-radius: 7px; font-size: 0.71rem; font-weight: 700;
+    }
+    .pl-goal-pill.on { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+    .pl-grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
+    .pl-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .pl-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .pl-card-head h2 { font-size: 1.08rem; }
+    .pl-privacy-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 15px; border-radius: 14px; background: var(--card2); border: 1px solid var(--line);
+    }
+    .pl-privacy-txt strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .pl-privacy-txt span { display: block; font-size: 0.78rem; color: var(--mut); margin-top: 2px; line-height: 1.4; }
+    .pl-switch {
+      position: relative; width: 46px; height: 26px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(148, 163, 184, 0.25); flex-shrink: 0; transition: all 0.2s ease; padding: 0;
+    }
+    .pl-switch::after {
+      content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; transition: transform 0.2s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    }
+    .pl-switch.on { background: #10B981; border-color: #10B981; }
+    .pl-switch.on::after { transform: translateX(20px); }
+    .pl-room-tabs { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pl-rtab {
+      border: 1px solid var(--line); background: var(--card2); color: var(--mut);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+    }
+    .pl-rtab.on { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .pl-rtab.act { border-style: dashed; color: var(--ink); }
+    .pl-room-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 13px; background: var(--blue-soft); border: 1px solid rgba(59,155,255,0.25);
+    }
+    .pl-code-pill {
+      font-family: monospace; font-weight: 800; font-size: 0.86rem; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--ink);
+    }
+    .pl-member-list { display: flex; flex-direction: column; gap: 8px; }
+    .pl-member {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 13px; background: var(--card2); border: 1px solid var(--line);
+    }
+    .pl-member.me { border-color: rgba(59,155,255,0.45); }
+    .pl-member-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pl-rank { width: 22px; text-align: center; font-weight: 800; font-size: 0.82rem; color: var(--mut); flex-shrink: 0; }
+    .pl-av-mini { width: 34px; height: 34px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); overflow: hidden; flex-shrink: 0; display: grid; place-items: center; }
+    .pl-member-info { min-width: 0; }
+    .pl-member-name { font-weight: 700; font-size: 0.86rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pl-member-sub { font-size: 0.75rem; color: var(--mut); display: flex; align-items: center; gap: 6px; margin-top: 1px; }
+    .pl-member-time { font-family: "Plus Jakarta Sans", monospace; font-weight: 800; font-size: 0.88rem; font-variant-numeric: tabular-nums; text-align: right; flex-shrink: 0; }
+    .pl-live-tag { font-size: 0.69rem; font-weight: 800; color: #10B981; background: rgba(16,185,129,0.14); padding: 2px 7px; border-radius: 999px; }
+    .pl-empty { text-align: center; padding: 22px 14px; color: var(--mut); font-size: 0.86rem; line-height: 1.5; background: var(--card2); border-radius: 14px; border: 1px dashed var(--line); }
+    .pl-subj-list { display: flex; flex-direction: column; gap: 10px; }
+    .pl-subj-row { display: flex; flex-direction: column; gap: 4px; }
+    .pl-subj-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; }
+    .pl-shift-list { display: flex; flex-direction: column; gap: 7px; max-height: 220px; overflow-y: auto; }
+    .pl-shift-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 11px; border-radius: 10px; background: var(--card2); font-size: 0.8rem;
+    }
+    @media (max-width: 860px) {
+      .pl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pl-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .pl-hero { padding: 18px 16px; }
+      .pl-card { padding: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -3930,7 +4079,8 @@ const ICO = {
   menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
   trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
   camera: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
-  cards: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="13" x="2" y="7" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>'
+  cards: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="13" x="2" y="7" rx="2"/><path d="M6 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>',
+  clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
 };
 
 const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"},{"id":"t216","n":"Complicações da cirrose"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
@@ -7356,6 +7506,605 @@ const go = r => {
   window.scrollTo(0, 0);
 };
 
+/* ================= ASSUMIR O PLANTÃO ================= */
+const PLANTAO_SUBJECTS = [
+  'Clínica Médica',
+  'Cirurgia Geral',
+  'Ginecologia e Obstetrícia',
+  'Pediatria',
+  'Preventiva',
+  'Questões',
+  'Revisão / Anki'
+];
+let PLANTAO = {
+  subject: 'Clínica Médica',
+  mode: 'free',
+  goalMin: 240,
+  joinGeneral: false,
+  running: false,
+  paused: false,
+  sessionStart: 0,
+  sessionAccum: 0,
+  sessionStartedAt: 0,
+  days: {},
+  rooms: []
+};
+try {
+  const _pl = JSON.parse(localStorage.getItem('vemserr1_plantao_v1'));
+  if (_pl && typeof _pl === 'object') {
+    PLANTAO = Object.assign(PLANTAO, _pl);
+    if (!PLANTAO.days || typeof PLANTAO.days !== 'object') PLANTAO.days = {};
+    if (!Array.isArray(PLANTAO.rooms)) PLANTAO.rooms = [];
+  }
+} catch (e) {}
+const savePlantao = () => {
+  try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
+  if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush();
+};
+const PLANTAO_UI = {
+  activeRoom: 'general',
+  statsRange: 'today',
+  modal: '',
+  prefillCode: '',
+  liveGeneral: [],
+  liveRooms: {},
+  liveErr: '',
+  loadingRooms: false,
+  lastFetch: 0
+};
+const plantaoDayKey = (d = new Date()) => {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${dd}`;
+};
+const plantaoElapsedSec = () => {
+  if (!PLANTAO.running) return 0;
+  const base = PLANTAO.sessionAccum || 0;
+  if (PLANTAO.paused || !PLANTAO.sessionStart) return base;
+  return base + Math.max(0, Math.floor((Date.now() - PLANTAO.sessionStart) / 1000));
+};
+const plantaoFmt = sec => {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+};
+const plantaoFmtShort = sec => {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
+  if (m > 0) return `${m}m`;
+  return `${s}s`;
+};
+const plantaoTodaySec = () => {
+  const k = plantaoDayKey();
+  const saved = (PLANTAO.days[k] && PLANTAO.days[k].totalSec) || 0;
+  return saved + plantaoElapsedSec();
+};
+const plantaoWeekSec = () => {
+  let tot = plantaoElapsedSec();
+  const now = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const rec = PLANTAO.days[plantaoDayKey(d)];
+    if (rec && rec.totalSec) tot += rec.totalSec;
+  }
+  return tot;
+};
+const plantaoStreak = () => {
+  let streak = 0;
+  const now = new Date();
+  for (let i = 0; i < 365; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    const k = plantaoDayKey(d);
+    const sec = ((PLANTAO.days[k] && PLANTAO.days[k].totalSec) || 0) + (i === 0 ? plantaoElapsedSec() : 0);
+    if (sec >= 900) streak++;
+    else if (i > 0) break;
+  }
+  return streak;
+};
+const plantaoUserInfo = () => {
+  const raw = ((PROFILE && PROFILE.name) || '').trim() || (window.VSR_CLOUD && window.VSR_CLOUD.getFallbackName ? window.VSR_CLOUD.getFallbackName() : '') || 'Futuro R1';
+  const spec = ((PROFILE && PROFILE.specialty) || '').trim();
+  const si = stage(totalPts());
+  return { name: raw, specialty: spec, avatarStage: si };
+};
+const plantaoGenCode = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let out = 'R1-';
+  for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+};
+async function plantaoSyncPresence() {
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  if (!ctx || !ctx.fb || !ctx.user || !ctx.fb.doc || !ctx.fb.setDoc) return;
+  const { fb, user } = ctx;
+  const info = plantaoUserInfo();
+  const payload = {
+    uid: user.uid,
+    name: info.name,
+    specialty: info.specialty,
+    avatarStage: info.avatarStage,
+    status: PLANTAO.running ? (PLANTAO.paused ? 'paused' : 'active') : 'idle',
+    subject: PLANTAO.subject || 'Clínica Médica',
+    todaySec: plantaoTodaySec(),
+    dayKey: plantaoDayKey(),
+    updatedAt: Date.now()
+  };
+  try {
+    if (PLANTAO.joinGeneral) {
+      await fb.setDoc(fb.doc(fb.db, 'plantao_general', user.uid), payload, { merge: true });
+    } else if (fb.deleteDoc) {
+      await fb.deleteDoc(fb.doc(fb.db, 'plantao_general', user.uid)).catch(() => {});
+    }
+    for (const rm of PLANTAO.rooms) {
+      if (!rm || !rm.code) continue;
+      await fb.setDoc(fb.doc(fb.db, 'plantao_rooms', rm.code, 'members', user.uid), payload, { merge: true }).catch(() => {});
+    }
+    PLANTAO_UI.liveErr = '';
+  } catch (e) {
+    PLANTAO_UI.liveErr = 'rules';
+  }
+}
+async function plantaoFetchRooms(force) {
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  if (!ctx || !ctx.fb || !ctx.user || !ctx.fb.collection || !ctx.fb.getDocs) return;
+  if (!force && Date.now() - PLANTAO_UI.lastFetch < 12000) return;
+  PLANTAO_UI.lastFetch = Date.now();
+  PLANTAO_UI.loadingRooms = true;
+  const { fb } = ctx;
+  const today = plantaoDayKey();
+  try {
+    if (PLANTAO.joinGeneral) {
+      const snap = await fb.getDocs(fb.collection(fb.db, 'plantao_general'));
+      const arr = [];
+      snap.forEach(d => { const v = d.data(); if (v && v.dayKey === today) arr.push(v); });
+      arr.sort((a, b) => (b.todaySec || 0) - (a.todaySec || 0));
+      PLANTAO_UI.liveGeneral = arr;
+    }
+    for (const rm of PLANTAO.rooms) {
+      if (!rm || !rm.code) continue;
+      const snap = await fb.getDocs(fb.collection(fb.db, 'plantao_rooms', rm.code, 'members'));
+      const arr = [];
+      snap.forEach(d => { const v = d.data(); if (v) arr.push(v); });
+      arr.sort((a, b) => ((b.dayKey === today ? b.todaySec : 0) || 0) - ((a.dayKey === today ? a.todaySec : 0) || 0));
+      PLANTAO_UI.liveRooms[rm.code] = arr;
+    }
+    PLANTAO_UI.liveErr = '';
+  } catch (e) {
+    PLANTAO_UI.liveErr = 'rules';
+  } finally {
+    PLANTAO_UI.loadingRooms = false;
+    if (ROUTE === 'plantao' || ROUTE.startsWith('plantao-')) render();
+  }
+}
+function plantaoStart() {
+  PLANTAO.running = true;
+  PLANTAO.paused = false;
+  PLANTAO.sessionAccum = 0;
+  PLANTAO.sessionStart = Date.now();
+  PLANTAO.sessionStartedAt = Date.now();
+  savePlantao();
+  plantaoSyncPresence();
+  toast('Plantão assumido! Bom foco.');
+  render();
+}
+function plantaoPause() {
+  if (!PLANTAO.running || PLANTAO.paused) return;
+  PLANTAO.sessionAccum = plantaoElapsedSec();
+  PLANTAO.paused = true;
+  PLANTAO.sessionStart = 0;
+  savePlantao();
+  plantaoSyncPresence();
+  toast('Plantão pausado.');
+  render();
+}
+function plantaoResume() {
+  if (!PLANTAO.running || !PLANTAO.paused) return;
+  PLANTAO.paused = false;
+  PLANTAO.sessionStart = Date.now();
+  savePlantao();
+  plantaoSyncPresence();
+  toast('De volta ao plantão!');
+  render();
+}
+function plantaoFinish() {
+  const sec = plantaoElapsedSec();
+  const startedAt = PLANTAO.sessionStartedAt || Date.now();
+  const subj = PLANTAO.subject || 'Clínica Médica';
+  PLANTAO.running = false;
+  PLANTAO.paused = false;
+  PLANTAO.sessionAccum = 0;
+  PLANTAO.sessionStart = 0;
+  PLANTAO.sessionStartedAt = 0;
+  if (sec >= 10) {
+    const k = plantaoDayKey();
+    if (!PLANTAO.days[k]) PLANTAO.days[k] = { totalSec: 0, bySubj: {}, sessions: [] };
+    PLANTAO.days[k].totalSec = (PLANTAO.days[k].totalSec || 0) + sec;
+    if (!PLANTAO.days[k].bySubj) PLANTAO.days[k].bySubj = {};
+    PLANTAO.days[k].bySubj[subj] = (PLANTAO.days[k].bySubj[subj] || 0) + sec;
+    if (!Array.isArray(PLANTAO.days[k].sessions)) PLANTAO.days[k].sessions = [];
+    PLANTAO.days[k].sessions.unshift({ subj, start: startedAt, end: Date.now(), sec });
+    if (PLANTAO.days[k].sessions.length > 30) PLANTAO.days[k].sessions.length = 30;
+    toast(`Plantão passado! +${plantaoFmtShort(sec)} em ${subj}.`);
+  } else {
+    toast('Turno muito curto (menos de 10s) descartado.');
+  }
+  savePlantao();
+  plantaoSyncPresence();
+  plantaoFetchRooms(true);
+  render();
+}
+async function plantaoCreateRoom(name, goalMin) {
+  const cleanName = (name || '').trim().slice(0, 40);
+  if (!cleanName) { toast('Digite um nome para a sala.'); return; }
+  const code = plantaoGenCode();
+  const info = plantaoUserInfo();
+  const gm = Math.max(30, Math.min(960, Number(goalMin) || 240));
+  const roomObj = { code, name: cleanName, goalMin: gm, createdByName: info.name, createdAt: Date.now() };
+  PLANTAO.rooms.push(roomObj);
+  PLANTAO_UI.activeRoom = code;
+  PLANTAO_UI.modal = '';
+  savePlantao();
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  if (ctx && ctx.fb && ctx.user) {
+    try {
+      await ctx.fb.setDoc(ctx.fb.doc(ctx.fb.db, 'plantao_rooms', code), Object.assign({ createdBy: ctx.user.uid }, roomObj), { merge: true });
+      await plantaoSyncPresence();
+      await plantaoFetchRooms(true);
+    } catch (e) {
+      PLANTAO_UI.liveErr = 'rules';
+    }
+  }
+  toast(`Sala privada ${code} criada!`);
+  render();
+}
+async function plantaoJoinRoom(rawCode) {
+  const code = (rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!code || code.length < 4) { toast('Digite um código válido (ex.: R1-7K4M).'); return; }
+  const existing = PLANTAO.rooms.find(r => r.code === code);
+  if (existing) {
+    PLANTAO_UI.activeRoom = code;
+    PLANTAO_UI.modal = '';
+    render();
+    toast('Você já está nessa sala!');
+    return;
+  }
+  let roomName = 'Sala ' + code;
+  let goalMin = 240;
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  if (ctx && ctx.fb && ctx.user) {
+    try {
+      const snap = await ctx.fb.getDoc(ctx.fb.doc(ctx.fb.db, 'plantao_rooms', code));
+      if (!snap.exists()) {
+        toast('Sala não encontrada com esse código.');
+        return;
+      }
+      const d = snap.data() || {};
+      roomName = d.name || roomName;
+      goalMin = d.goalMin || 240;
+    } catch (e) {
+      PLANTAO_UI.liveErr = 'rules';
+    }
+  }
+  PLANTAO.rooms.push({ code, name: roomName, goalMin, joinedAt: Date.now() });
+  PLANTAO_UI.activeRoom = code;
+  PLANTAO_UI.modal = '';
+  PLANTAO_UI.prefillCode = '';
+  savePlantao();
+  await plantaoSyncPresence();
+  await plantaoFetchRooms(true);
+  toast(`Você entrou na sala ${roomName}!`);
+  render();
+}
+async function plantaoLeaveRoom(code) {
+  PLANTAO.rooms = PLANTAO.rooms.filter(r => r.code !== code);
+  if (PLANTAO_UI.activeRoom === code) PLANTAO_UI.activeRoom = 'general';
+  savePlantao();
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  if (ctx && ctx.fb && ctx.user && ctx.fb.deleteDoc) {
+    ctx.fb.deleteDoc(ctx.fb.doc(ctx.fb.db, 'plantao_rooms', code, 'members', ctx.user.uid)).catch(() => {});
+  }
+  toast('Você saiu da sala privada.');
+  render();
+}
+setInterval(() => {
+  if (!PLANTAO.running || PLANTAO.paused) return;
+  const el = $('#plClock');
+  const sec = plantaoElapsedSec();
+  if (el) el.textContent = plantaoFmt(sec);
+  const pomoEl = $('#plPomoInfo');
+  if (pomoEl && PLANTAO.mode !== 'free') {
+    const cycle = PLANTAO.mode === 'pomo50' ? 3000 : 1500;
+    const rem = cycle - (sec % cycle);
+    const round = Math.floor(sec / cycle) + 1;
+    pomoEl.textContent = `Bloco ${round} · faltam ${plantaoFmtShort(rem)} para pausa`;
+  }
+  const todayEl = $('#plTodayVal');
+  const tot = plantaoTodaySec();
+  if (todayEl) todayEl.textContent = plantaoFmtShort(tot);
+  const goalSec = Math.max(60, (PLANTAO.goalMin || 240) * 60);
+  const pct = Math.min(100, Math.round((tot / goalSec) * 100));
+  const barEl = $('#plGoalBar');
+  if (barEl) barEl.style.width = pct + '%';
+  const pctEl = $('#plGoalPct');
+  if (pctEl) pctEl.textContent = pct + '% da meta';
+}, 1000);
+setInterval(() => {
+  if (PLANTAO.running && !PLANTAO.paused) plantaoSyncPresence();
+  if (ROUTE === 'plantao' || ROUTE.startsWith('plantao-')) plantaoFetchRooms(false);
+}, 60000);
+
+function plantaoRenderMembers(list, currentUid) {
+  const now = Date.now();
+  const today = plantaoDayKey();
+  const merged = Array.isArray(list) ? list.slice() : [];
+  if (currentUid && !merged.some(m => m.uid === currentUid)) {
+    const info = plantaoUserInfo();
+    merged.push({
+      uid: currentUid,
+      name: info.name,
+      specialty: info.specialty,
+      avatarStage: info.avatarStage,
+      status: PLANTAO.running ? (PLANTAO.paused ? 'paused' : 'active') : 'idle',
+      subject: PLANTAO.subject,
+      todaySec: plantaoTodaySec(),
+      dayKey: today,
+      updatedAt: now
+    });
+  }
+  merged.sort((a, b) => ((b.dayKey === today ? b.todaySec : 0) || 0) - ((a.dayKey === today ? a.todaySec : 0) || 0));
+  if (!merged.length) return `<div class="pl-empty">Ninguém de plantão por aqui ainda hoje. Assuma o plantão para puxar a fila!</div>`;
+  const activeCount = merged.filter(m => m.status === 'active' && (now - (m.updatedAt || 0)) < 180000).length;
+  return `<div style="font-size:0.78rem;color:var(--mut);font-weight:700">${activeCount} de plantão ao vivo agora · ${merged.length} no ranking de hoje</div>
+    <div class="pl-member-list">${merged.map((m, idx) => {
+      const isLive = m.status === 'active' && (now - (m.updatedAt || 0)) < 180000;
+      const isMe = currentUid && m.uid === currentUid;
+      const sec = isMe ? plantaoTodaySec() : (m.dayKey === today ? (m.todaySec || 0) : 0);
+      const stIdx = Math.max(0, Math.min(ST.length - 1, Number(m.avatarStage) || 0));
+      return `<div class="pl-member ${isMe ? 'me' : ''}">
+        <div class="pl-member-l">
+          <span class="pl-rank">#${idx + 1}</span>
+          <div class="pl-av-mini">${avatar(stIdx)}</div>
+          <div class="pl-member-info">
+            <div class="pl-member-name">${E(m.name || 'Futuro R1')}${isMe ? ' <span style="color:var(--blue);font-size:0.74rem">(você)</span>' : ''}</div>
+            <div class="pl-member-sub">
+              ${isLive ? '<span class="pl-live-tag">Ao vivo</span>' : ''}
+              <span>${E(m.subject || 'Estudando')}${m.specialty ? ' · ' + E(m.specialty) : ''}</span>
+            </div>
+          </div>
+        </div>
+        <div class="pl-member-time">${plantaoFmtShort(sec)}</div>
+      </div>`;
+    }).join('')}</div>`;
+}
+
+function plantaoView() {
+  setTimeout(() => plantaoFetchRooms(false), 0);
+  const sec = plantaoElapsedSec();
+  const todaySec = plantaoTodaySec();
+  const weekSec = plantaoWeekSec();
+  const streak = plantaoStreak();
+  const goalMin = PLANTAO.goalMin || 240;
+  const goalPct = Math.min(100, Math.round((todaySec / (goalMin * 60)) * 100));
+  const statusCls = PLANTAO.running ? (PLANTAO.paused ? 'paused' : 'live') : '';
+  const statusTxt = PLANTAO.running ? (PLANTAO.paused ? 'Plantão pausado' : 'De plantão agora') : 'Fora de plantão';
+  const todayRec = PLANTAO.days[plantaoDayKey()] || { totalSec: 0, bySubj: {}, sessions: [] };
+  const sessions = todayRec.sessions || [];
+  const pomoTxt = PLANTAO.mode === 'free' ? '' : (() => {
+    const cycle = PLANTAO.mode === 'pomo50' ? 3000 : 1500;
+    const rem = cycle - (sec % cycle);
+    const round = Math.floor(sec / cycle) + 1;
+    return `Bloco ${round} · faltam ${plantaoFmtShort(rem)} para pausa`;
+  })();
+
+  const bySubjMap = {};
+  if (PLANTAO_UI.statsRange === 'week') {
+    const now = new Date();
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      const rec = PLANTAO.days[plantaoDayKey(d)];
+      if (rec && rec.bySubj) Object.keys(rec.bySubj).forEach(s => { bySubjMap[s] = (bySubjMap[s] || 0) + rec.bySubj[s]; });
+    }
+  } else {
+    Object.assign(bySubjMap, todayRec.bySubj || {});
+  }
+  if (sec > 0) bySubjMap[PLANTAO.subject] = (bySubjMap[PLANTAO.subject] || 0) + sec;
+  const subjEntries = Object.entries(bySubjMap).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const subjTotal = subjEntries.reduce((a, b) => a + b[1], 0) || 1;
+
+  const ctx = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase() : null;
+  const uid = ctx && ctx.user ? ctx.user.uid : '';
+  const activeRoom = PLANTAO_UI.activeRoom || 'general';
+  const curPriv = activeRoom !== 'general' ? PLANTAO.rooms.find(r => r.code === activeRoom) : null;
+  const fmtHm = ts => {
+    const d = new Date(ts);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+
+  let roomBody = '';
+  if (activeRoom === 'general') {
+    if (!PLANTAO.joinGeneral) {
+      roomBody = `<div class="pl-empty">
+        <strong style="color:var(--ink);display:block;margin-bottom:4px">Privacidade ativada</strong>
+        Seus horários e estudos não são compartilhados com desconhecidos. Ative o interruptor acima se quiser entrar na <strong>Sala Geral VSR1</strong>, ou crie uma sala privada só com seus amigos.
+      </div>`;
+    } else {
+      roomBody = plantaoRenderMembers(PLANTAO_UI.liveGeneral, uid);
+    }
+  } else if (curPriv) {
+    roomBody = `<div class="pl-room-banner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong style="font-size:0.9rem">${E(curPriv.name)}</strong>
+        <span class="pl-code-pill">${E(curPriv.code)}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn g" style="padding:6px 10px;font-size:0.78rem" data-a="pl-copy-link" data-c="${E(curPriv.code)}">Copiar convite</button>
+        <button type="button" class="btn g" style="padding:6px 10px;font-size:0.78rem;color:var(--bad)" data-a="pl-leave-room" data-c="${E(curPriv.code)}">Sair</button>
+      </div>
+    </div>
+    ${plantaoRenderMembers(PLANTAO_UI.liveRooms[curPriv.code] || [], uid)}`;
+  }
+
+  const modalHtml = PLANTAO_UI.modal === 'create' ? `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
+      <h2 style="margin:0 0 6px;font-size:1.25rem">Criar sala privada</h2>
+      <p style="margin:0 0 14px;color:var(--mut);font-size:0.86rem">Apenas amigos com o código ou link de convite poderão entrar nesta sala.</p>
+      <div class="rep-form">
+        <div>
+          <label for="plRoomName">Nome da sala</label>
+          <input id="plRoomName" type="text" maxlength="40" placeholder="Ex.: Plantão da Turma 42" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2)">
+        </div>
+        <div>
+          <label for="plRoomGoal">Meta diária do grupo (horas)</label>
+          <select id="plRoomGoal">
+            <option value="120">2 horas / dia</option>
+            <option value="240" selected>4 horas / dia</option>
+            <option value="360">6 horas / dia</option>
+            <option value="480">8 horas / dia</option>
+          </select>
+        </div>
+        <div class="rep-actions">
+          <button type="button" class="btn p" data-a="pl-create-submit">Criar sala</button>
+          <button type="button" class="btn g" data-a="pl-close-modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>` : PLANTAO_UI.modal === 'join' ? `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
+      <h2 style="margin:0 0 6px;font-size:1.25rem">Entrar em sala privada</h2>
+      <p style="margin:0 0 14px;color:var(--mut);font-size:0.86rem">Cole o código enviado por um amigo (ex.: R1-7K4M).</p>
+      <div class="rep-form">
+        <div>
+          <label for="plJoinCode">Código da sala</label>
+          <input id="plJoinCode" type="text" maxlength="12" value="${E(PLANTAO_UI.prefillCode)}" placeholder="R1-XXXX" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card2);text-transform:uppercase;font-family:monospace;font-weight:800;letter-spacing:0.08em">
+        </div>
+        <div class="rep-actions">
+          <button type="button" class="btn p" data-a="pl-join-submit">Entrar na sala</button>
+          <button type="button" class="btn g" data-a="pl-close-modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>` : '';
+
+  return `<section class="pl-wrap">
+    <article class="pl-hero ${statusCls}">
+      <div class="pl-top-row">
+        <span class="pl-status ${statusCls}"><span class="pl-dot"></span>${statusTxt}</span>
+        <div class="pl-modes" role="tablist" aria-label="Modo do cronômetro">
+          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'free' ? 'on' : ''}" data-a="pl-mode" data-m="free">Livre</button>
+          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'pomo50' ? 'on' : ''}" data-a="pl-mode" data-m="pomo50">50/10</button>
+          <button type="button" class="pl-mode-btn ${PLANTAO.mode === 'pomo25' ? 'on' : ''}" data-a="pl-mode" data-m="pomo25">25/5</button>
+        </div>
+      </div>
+      <div class="pl-center">
+        <div class="pl-clock" id="plClock">${plantaoFmt(sec)}</div>
+        <div class="pl-sub-label">Área atual: <strong>${E(PLANTAO.subject)}</strong></div>
+        ${pomoTxt ? `<div class="pl-pomo-pill" id="plPomoInfo">${E(pomoTxt)}</div>` : ''}
+      </div>
+      <div class="pl-subchips">
+        ${PLANTAO_SUBJECTS.map(s => `<button type="button" class="pl-chip ${PLANTAO.subject === s ? 'on' : ''}" data-a="pl-subj" data-s="${E(s)}">${E(s)}</button>`).join('')}
+      </div>
+      <div class="pl-actions">
+        ${!PLANTAO.running
+          ? `<button type="button" class="pl-btn-main" data-a="pl-start">Assumir o Plantão</button>`
+          : PLANTAO.paused
+            ? `<button type="button" class="pl-btn-main" data-a="pl-resume">Retomar plantão</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`
+            : `<button type="button" class="pl-btn-pause" data-a="pl-pause">Pausar</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`}
+      </div>
+    </article>
+
+    <div class="pl-kpis">
+      <div class="pl-kpi">
+        <small>Hoje (horas líquidas)</small>
+        <b id="plTodayVal">${plantaoFmtShort(todaySec)}</b>
+        <div class="pl-bar-bg"><div class="pl-bar-fill" id="plGoalBar" style="width:${goalPct}%"></div></div>
+        <span id="plGoalPct" style="font-size:0.74rem;color:var(--mut);font-weight:700">${goalPct}% da meta</span>
+      </div>
+      <div class="pl-kpi">
+        <small>Meta diária</small>
+        <b>${Math.round(goalMin / 60)}h</b>
+        <div class="pl-goal-pills">
+          ${[120, 240, 360, 480].map(gm => `<button type="button" class="pl-goal-pill ${goalMin === gm ? 'on' : ''}" data-a="pl-goal" data-g="${gm}">${gm / 60}h</button>`).join('')}
+        </div>
+      </div>
+      <div class="pl-kpi">
+        <small>Últimos 7 dias</small>
+        <b>${plantaoFmtShort(weekSec)}</b>
+        <span style="font-size:0.74rem;color:var(--mut)">Tempo líquido acumulado</span>
+      </div>
+      <div class="pl-kpi">
+        <small>Sequência</small>
+        <b>${streak} ${streak === 1 ? 'dia' : 'dias'}</b>
+        <span style="font-size:0.74rem;color:var(--mut)">${sessions.length} turno(s) hoje</span>
+      </div>
+    </div>
+
+    <div class="pl-grid-2">
+      <article class="pl-card">
+        <div class="pl-card-head">
+          <h2>Salas de Plantão</h2>
+          <button type="button" class="btn g" style="padding:6px 11px;font-size:0.78rem" data-a="pl-refresh">Atualizar</button>
+        </div>
+        <div class="pl-privacy-box">
+          <div class="pl-privacy-txt">
+            <strong>Participar da Sala Geral VSR1</strong>
+            <span>${PLANTAO.joinGeneral ? 'Ativado: seu status ao vivo e tempo do dia aparecem na Sala Geral.' : 'Desativado: seus estudos ficam privados e não aparecem para desconhecidos.'}</span>
+          </div>
+          <button type="button" class="pl-switch ${PLANTAO.joinGeneral ? 'on' : ''}" data-a="pl-toggle-general" role="switch" aria-checked="${PLANTAO.joinGeneral}" aria-label="Participar da Sala Geral VSR1"></button>
+        </div>
+        <div class="pl-room-tabs">
+          <button type="button" class="pl-rtab ${activeRoom === 'general' ? 'on' : ''}" data-a="pl-tab" data-r="general">Sala Geral VSR1</button>
+          ${PLANTAO.rooms.map(r => `<button type="button" class="pl-rtab ${activeRoom === r.code ? 'on' : ''}" data-a="pl-tab" data-r="${E(r.code)}">${E(r.name)}</button>`).join('')}
+          <button type="button" class="pl-rtab act" data-a="pl-open-create">+ Criar sala privada</button>
+          <button type="button" class="pl-rtab act" data-a="pl-open-join">Entrar com código</button>
+        </div>
+        ${roomBody}
+      </article>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <article class="pl-card">
+          <div class="pl-card-head">
+            <h2>Tempo por matéria</h2>
+            <div class="pl-modes">
+              <button type="button" class="pl-mode-btn ${PLANTAO_UI.statsRange === 'today' ? 'on' : ''}" data-a="pl-stats-range" data-r="today">Hoje</button>
+              <button type="button" class="pl-mode-btn ${PLANTAO_UI.statsRange === 'week' ? 'on' : ''}" data-a="pl-stats-range" data-r="week">7 dias</button>
+            </div>
+          </div>
+          ${subjEntries.length
+            ? `<div class="pl-subj-list">${subjEntries.map(([s, sc]) => {
+                const p = Math.max(4, Math.round((sc / subjTotal) * 100));
+                return `<div class="pl-subj-row">
+                  <div class="pl-subj-top"><span>${E(s)}</span><span>${plantaoFmtShort(sc)} (${p}%)</span></div>
+                  <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:${p}%"></div></div>
+                </div>`;
+              }).join('')}</div>`
+            : `<div class="pl-empty">Nenhum tempo registrado nesse período ainda.</div>`}
+        </article>
+
+        <article class="pl-card">
+          <div class="pl-card-head">
+            <h2>Turnos de hoje</h2>
+            <span style="font-size:0.78rem;color:var(--mut);font-weight:700">${sessions.length} registro(s)</span>
+          </div>
+          ${sessions.length
+            ? `<div class="pl-shift-list">${sessions.map(s => `<div class="pl-shift-row">
+                <div><strong>${E(s.subj)}</strong><div style="font-size:0.72rem;color:var(--mut)">${fmtHm(s.start)} – ${fmtHm(s.end)}</div></div>
+                <strong style="font-variant-numeric:tabular-nums">${plantaoFmtShort(s.sec)}</strong>
+              </div>`).join('')}</div>`
+            : `<div class="pl-empty">Quando você clicar em <strong>Passar o Plantão</strong>, seus turnos concluídos aparecem aqui.</div>`}
+        </article>
+      </div>
+    </div>
+    ${modalHtml}
+  </section>`;
+}
+
 function render() {
   M = {};
   S.areas.forEach(a => a.topics.forEach(t => M[t.id] = Object.assign({ a }, t)));
@@ -7372,6 +8121,19 @@ function render() {
   else if (h == 'guia-pratico') { k = 'guia-pratico'; html = guiaPraticoView(); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
   else if (h == 'monitoria' || h == 'anki') { k = 'monitoria'; html = ankiView(); }
+  else if (h == 'plantao' || h.startsWith('plantao-')) {
+    k = 'plantao';
+    if (h.startsWith('plantao-')) {
+      const invCode = h.slice(8).toUpperCase();
+      if (invCode && !PLANTAO.rooms.some(r => r.code === invCode)) {
+        PLANTAO_UI.prefillCode = invCode;
+        PLANTAO_UI.modal = 'join';
+      } else if (invCode) {
+        PLANTAO_UI.activeRoom = invCode;
+      }
+    }
+    html = plantaoView();
+  }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
   else if (h == 'lojinha') { k = 'painel'; html = lojinhaView(); }
   else html = dash();
@@ -7380,10 +8142,12 @@ function render() {
   const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico'];
   const menuActive = MENU_OPEN || menuRoutes.includes(k);
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
+  const plLiveDot = (PLANTAO.running && !PLANTAO.paused) ? '<span class="pl-nav-dot" id="plNavDot"></span>' : '';
   const L = [
     ['painel', 'Painel geral'],
     ['semana-' + (CUR + 1), 'Planejar semana'],
-    ['monitoria', 'Monitoria']
+    ['monitoria', 'Monitoria'],
+    ['plantao', plLiveDot + 'Assumir o Plantão']
   ];
   const nav = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
   $('#nt').innerHTML = nav;
@@ -7478,6 +8242,7 @@ function render() {
         <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
         <a href="#guia-pratico" class="side-item ${k == 'guia-pratico' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Guia prático</span></span><span>›</span></a>
         <a href="#monitoria" class="side-item ${k == 'monitoria' ? 'on' : ''}"><span class="side-item-l">${ICO.cards}<span>Monitoria</span></span><span>›</span></a>
+        <a href="#plantao" class="side-item ${k == 'plantao' ? 'on' : ''}"><span class="side-item-l">${ICO.clock}<span>Assumir o Plantão</span></span><span>›</span></a>
         <button type="button" class="side-item" data-a="open-study" style="width:100%;text-align:left;cursor:pointer"><span class="side-item-l">${ICO.spark}<span>Estude comigo</span></span><span>›</span></button>
       </div>
       <div class="side-foot">
@@ -8579,6 +9344,83 @@ document.addEventListener('click', e => {
     const i = $('#rsq');
     if (i) i.focus();
     return;
+  } else if (a == 'pl-start') {
+    plantaoStart();
+    return;
+  } else if (a == 'pl-pause') {
+    plantaoPause();
+    return;
+  } else if (a == 'pl-resume') {
+    plantaoResume();
+    return;
+  } else if (a == 'pl-finish') {
+    plantaoFinish();
+    return;
+  } else if (a == 'pl-subj') {
+    if (d.s) { PLANTAO.subject = d.s; savePlantao(); plantaoSyncPresence(); render(); }
+    return;
+  } else if (a == 'pl-mode') {
+    if (d.m) { PLANTAO.mode = d.m; savePlantao(); render(); }
+    return;
+  } else if (a == 'pl-goal') {
+    if (d.g) { PLANTAO.goalMin = Number(d.g) || 240; savePlantao(); render(); }
+    return;
+  } else if (a == 'pl-toggle-general') {
+    PLANTAO.joinGeneral = !PLANTAO.joinGeneral;
+    savePlantao();
+    plantaoSyncPresence();
+    if (PLANTAO.joinGeneral) plantaoFetchRooms(true);
+    toast(PLANTAO.joinGeneral ? 'Você entrou na Sala Geral VSR1.' : 'Privacidade ativada: você saiu da Sala Geral.');
+    render();
+    return;
+  } else if (a == 'pl-tab') {
+    if (d.r) { PLANTAO_UI.activeRoom = d.r; render(); plantaoFetchRooms(true); }
+    return;
+  } else if (a == 'pl-stats-range') {
+    if (d.r) { PLANTAO_UI.statsRange = d.r; render(); }
+    return;
+  } else if (a == 'pl-open-create') {
+    PLANTAO_UI.modal = 'create';
+    render();
+    const inp = $('#plRoomName'); if (inp) inp.focus();
+    return;
+  } else if (a == 'pl-open-join') {
+    PLANTAO_UI.modal = 'join';
+    render();
+    const inp = $('#plJoinCode'); if (inp) inp.focus();
+    return;
+  } else if (a == 'pl-close-modal') {
+    if (e.target.classList.contains('modal-backdrop') || e.target.closest('.modal-close') || e.target.closest('.btn')) {
+      PLANTAO_UI.modal = '';
+      render();
+    }
+    return;
+  } else if (a == 'pl-create-submit') {
+    const nm = $('#plRoomName') ? $('#plRoomName').value : '';
+    const gm = $('#plRoomGoal') ? $('#plRoomGoal').value : 240;
+    plantaoCreateRoom(nm, gm);
+    return;
+  } else if (a == 'pl-join-submit') {
+    const cd = $('#plJoinCode') ? $('#plJoinCode').value : '';
+    plantaoJoinRoom(cd);
+    return;
+  } else if (a == 'pl-copy-link') {
+    const code = d.c || '';
+    const url = location.origin + location.pathname + '#plantao-' + code;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => toast('Convite copiado! Código: ' + code)).catch(() => toast('Código da sala: ' + code));
+    } else {
+      toast('Código da sala: ' + code);
+    }
+    return;
+  } else if (a == 'pl-leave-room') {
+    if (d.c) plantaoLeaveRoom(d.c);
+    return;
+  } else if (a == 'pl-refresh') {
+    plantaoSyncPresence();
+    plantaoFetchRooms(true);
+    toast('Salas atualizadas.');
+    return;
   } else if (a == 'open-report') {
     REPORT_MODAL = { spec: d.spec || '', mat: d.mat || '', qnum: d.qnum || '', qid: d.qid || '' };
     render();
@@ -9142,6 +9984,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
         plan: S,
         questoes: QS,
         resumos: RES_DONE,
+        plantao: PLANTAO,
         dismissedNotifs: DISMISSED_NOTIFS,
         updatedAt: Date.now()
       }, { merge: true });
@@ -9185,6 +10028,12 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
         if (d.resumos && typeof d.resumos === 'object') {
           RES_DONE = d.resumos;
           try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {}
+        }
+        if (d.plantao && typeof d.plantao === 'object') {
+          PLANTAO = Object.assign(PLANTAO, d.plantao);
+          if (!PLANTAO.days || typeof PLANTAO.days !== 'object') PLANTAO.days = {};
+          if (!Array.isArray(PLANTAO.rooms)) PLANTAO.rooms = [];
+          try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
         }
         if (d.dismissedNotifs && typeof d.dismissedNotifs === 'object') {
           DISMISSED_NOTIFS = Object.assign({}, DISMISSED_NOTIFS, d.dismissedNotifs);
@@ -9511,6 +10360,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     },
     ensureComment: ensureComment,
     getFallbackName: getFallbackName,
+    getFirebase: function () { return { fb: fb, user: currentUser }; },
     schedulePush: function () {
       if (!fb || !currentUser) return;
       setSyncState('saving');
@@ -9534,7 +10384,7 @@ if ('serviceWorker' in navigator) {
     updateProfile, onAuthStateChanged, signOut
   } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
   import {
-    getFirestore, doc, getDoc, setDoc
+    getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc
   } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
   window.VSR_COMMENT_API = "https://vemserr1comentarios.gomesferreirapqd.workers.dev";
   const firebaseConfig = {
@@ -9553,7 +10403,7 @@ if ('serviceWorker' in navigator) {
     window.VSR_CLOUD.init({
       auth, db, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
       signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail,
-      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc
+      updateProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc, collection, getDocs, deleteDoc
     });
   }
 </script>
