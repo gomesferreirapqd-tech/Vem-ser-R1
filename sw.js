@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsr1-offline-v1';
+const CACHE_NAME = 'vsr1-offline-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -6,9 +6,8 @@ const CORE_ASSETS = [
   './icon-192.png?v=2',
   './icon-512.png?v=2',
   './apple-touch-icon.png?v=2',
-  './qbank-data.js',
+  './qbank-index.js',
   './qbank-exp.js',
-  './resumos-data.js',
   './sabe-data.js'
 ];
 
@@ -22,8 +21,14 @@ self.addEventListener('install', event => {
             .catch(() => null)
         )
       )
-    ).then(() => self.skipWaiting())
+    )
   );
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', event => {
@@ -45,7 +50,7 @@ self.addEventListener('fetch', event => {
   if (
     host.includes('googleapis.com') ||
     host.includes('firebase') ||
-    host.includes('gstatic.com') && !host.includes('fonts.gstatic.com') ||
+    (host.includes('gstatic.com') && !host.includes('fonts.gstatic.com')) ||
     host.includes('googletagmanager.com') ||
     host.includes('google-analytics.com') ||
     host.includes('workers.dev') ||
@@ -70,7 +75,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Same-origin assets & Google Fonts: Cache-First with background refresh
+  // Same-origin assets (including qbank/*.js & resumos-data.js) & Google Fonts: Cache-First with background refresh
   if (url.origin === self.location.origin || host.includes('fonts.googleapis.com') || host.includes('fonts.gstatic.com')) {
     event.respondWith(
       caches.match(req).then(cached => {

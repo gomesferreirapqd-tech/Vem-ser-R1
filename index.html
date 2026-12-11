@@ -3705,6 +3705,128 @@
       background: rgba(245, 182, 66, 0.14); border-bottom: 1px solid rgba(245, 182, 66, 0.35); color: var(--warn);
     }
     #offlineBar.on { display: block; }
+    #updateBar {
+      display: none; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      text-align: center; padding: 9px 16px; font-size: 0.82rem; font-weight: 700;
+      background: linear-gradient(90deg, rgba(59, 155, 255, 0.18), rgba(139, 108, 255, 0.2));
+      border-bottom: 1px solid rgba(59, 155, 255, 0.35); color: var(--ink);
+    }
+    #updateBar.on { display: flex; }
+    #updateBar button {
+      border: 0; border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 0.78rem; font-weight: 800;
+      background: var(--blue); color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 155, 255, 0.35);
+    }
+    /* Auth Showcase (Vitrine) */
+    .auth-shell {
+      width: 100%; max-width: 960px; display: grid; grid-template-columns: 1.15fr 420px; gap: 28px; align-items: center;
+    }
+    .auth-showcase {
+      color: #F1F5FD; padding: 8px 4px;
+    }
+    .auth-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(59, 155, 255, 0.16); border: 1px solid rgba(59, 155, 255, 0.35);
+      color: #7DD3FC; font-size: 0.78rem; font-weight: 800; margin-bottom: 14px;
+    }
+    .auth-showcase h1 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: clamp(1.55rem, 3vw, 2.2rem);
+      line-height: 1.16; margin: 0 0 12px; letter-spacing: -0.02em; color: #FFFFFF;
+    }
+    .auth-showcase > p {
+      margin: 0 0 20px; color: rgba(226, 232, 240, 0.8); font-size: 0.94rem; line-height: 1.5; max-width: 46ch;
+    }
+    .auth-feats {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 18px;
+    }
+    .auth-feat {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px; padding: 13px 14px; backdrop-filter: blur(10px);
+    }
+    .auth-feat b { display: block; font-size: 0.88rem; color: #F8FAFC; margin-bottom: 3px; }
+    .auth-feat span { display: block; font-size: 0.78rem; color: rgba(203, 213, 225, 0.82); line-height: 1.4; }
+    .auth-creator {
+      font-size: 0.8rem; color: rgba(148, 163, 184, 0.92); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .auth-creator strong { color: #7DD3FC; }
+    @media (max-width: 860px) {
+      #authGate { align-items: flex-start; }
+      .auth-shell { grid-template-columns: 1fr; max-width: 440px; gap: 18px; }
+      .auth-card { order: -1; }
+      .auth-feats { grid-template-columns: 1fr; }
+      .auth-showcase h1 { font-size: 1.35rem; }
+    }
+    /* Banco de Questões: Ferramentas (Caderno de Erros & Simulado) */
+    .q-tools-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
+    }
+    .q-tool-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 15px 17px; border-radius: 18px; text-decoration: none; color: var(--ink);
+      background: var(--card); border: 1px solid var(--line); transition: transform .16s ease, border-color .16s ease;
+    }
+    .q-tool-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .q-tool-card.err { background: linear-gradient(135deg, rgba(240, 96, 93, 0.11), var(--card) 68%); border-color: rgba(240, 96, 93, 0.3); }
+    .q-tool-card.sim { background: linear-gradient(135deg, rgba(59, 155, 255, 0.13), var(--card) 68%); border-color: rgba(59, 155, 255, 0.32); }
+    .q-tool-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 7px; }
+    .q-tool-sub { display: block; color: var(--mut); font-size: 0.8rem; margin-top: 3px; line-height: 1.35; }
+    .q-tool-badge {
+      flex-shrink: 0; font-size: 0.76rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: var(--card2); border: 1px solid var(--line); color: var(--ink);
+    }
+    .q-tool-card.err .q-tool-badge { background: rgba(240, 96, 93, 0.16); border-color: rgba(240, 96, 93, 0.35); color: var(--bad); }
+    .q-tool-card.sim .q-tool-badge { background: rgba(59, 155, 255, 0.16); border-color: rgba(59, 155, 255, 0.35); color: var(--blue); }
+    @media (max-width: 680px) { .q-tools-row { grid-template-columns: 1fr; } }
+    /* Simulado Cronometrado */
+    .sim-bar {
+      position: sticky; top: 62px; z-index: 40; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 11px 15px; border-radius: 16px; margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+    }
+    .sim-timer {
+      font-family: 'Plus Jakarta Sans', monospace; font-size: 1.15rem; font-weight: 900;
+      padding: 5px 12px; border-radius: 10px; background: var(--blue-soft); color: var(--blue);
+    }
+    .sim-timer.warn { background: rgba(245, 182, 66, 0.18); color: var(--warn); }
+    .sim-timer.crit { background: rgba(240, 96, 93, 0.2); color: var(--bad); }
+    .sim-nav-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; max-height: 118px; overflow-y: auto; padding: 2px;
+    }
+    .sim-pill {
+      width: 34px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--card);
+      color: var(--mut); font-weight: 700; font-size: 0.78rem; cursor: pointer;
+    }
+    .sim-pill.ans { background: rgba(59, 155, 255, 0.18); border-color: rgba(59, 155, 255, 0.45); color: var(--blue); }
+    .sim-pill.cur { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 3px 10px rgba(59, 155, 255, 0.35); }
+    .sim-opt-btn {
+      display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+      padding: 13px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card2);
+      color: var(--ink); font: inherit; font-size: 0.92rem; line-height: 1.45; cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .sim-opt-btn:hover { border-color: var(--blue); }
+    .sim-opt-btn.picked { border-color: var(--blue); background: rgba(59, 155, 255, 0.16); }
+    .sim-opt-let {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.8rem; background: var(--card); border: 1px solid var(--line);
+    }
+    .sim-opt-btn.picked .sim-opt-let { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .sim-setup-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .sim-chip {
+      padding: 11px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card2);
+      color: var(--ink); font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; text-align: center;
+    }
+    .sim-chip.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .sim-spec-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 0.86rem; }
+    .sim-spec-row .bar { flex: 1; }
+    /* Onboarding 3 Passos */
+    .onb-steps { display: flex; gap: 6px; margin-bottom: 14px; }
+    .onb-steps span { flex: 1; height: 5px; border-radius: 999px; background: var(--line); }
+    .onb-steps span.on { background: var(--blue); }
+    .onb-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+    .onb-chip {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2);
+      color: var(--ink); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .onb-chip.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
   </style>
 </head>
 <body>
@@ -3973,48 +4095,80 @@
   </div>
 </header>
 <div id="offlineBar" role="status" aria-live="polite">Modo offline · Seus estudos e plantões ficam salvos neste aparelho e sincronizam ao reconectar.</div>
+<div id="updateBar" role="status" aria-live="polite">
+  <span>✨ Nova atualização do Vem ser R1 disponível</span>
+  <button type="button" id="updateNowBtn">Atualizar agora</button>
+</div>
 <main id="app"></main>
 <nav class="bot" id="nb"></nav>
 <div class="toast" id="ts" role="status"></div>
 <div id="overlays"></div>
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <div class="auth-logo" aria-hidden="true">
-        <img src="icon-192.png?v=2" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="auCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38B6FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="auCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0A1220"/></linearGradient><linearGradient id="auVsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="auR1Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#3B9BFF"/><stop offset="100%" stop-color="#8B6CFF"/></linearGradient><linearGradient id="auSwoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="65%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#E0F7FF"/></linearGradient><linearGradient id="auStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(12 68 66)"><rect x="30" y="22" width="68" height="82" rx="16" fill="url(#auCardBack)" stroke="#93D5FF" stroke-width="4"/></g><g transform="rotate(-8 52 56)"><rect x="15" y="14" width="72" height="84" rx="16" fill="url(#auCardFront)" stroke="#EAF3FF" stroke-width="4.5"/><path d="M22 68 C26 83, 46 88, 72 80 C48 82, 32 77, 27 65 Z" fill="url(#auSwoosh)"/><text x="22" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="url(#auVsGrad)">VS</text><text x="51" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="url(#auR1Grad)">R1</text></g><path d="M85 67 L89.6 76.4 L100 77.9 L92.5 85.2 L94.3 95.5 L85 90.6 L75.7 95.5 L77.5 85.2 L70 77.9 L80.4 76.4 Z" fill="url(#auStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div class="auth-shell">
+    <section class="auth-showcase" aria-label="Recursos do Vem ser R1">
+      <div class="auth-pill">🩺 100% Gratuito · Residência Médica &amp; ENAMED</div>
+      <h1>Tudo o que você precisa para conquistar sua vaga de R1.</h1>
+      <p>Organize sua rotina de estudos, resolva questões comentadas, acompanhe seu ritmo diário e estude em comunidade — tudo em um só lugar.</p>
+      <div class="auth-feats">
+        <div class="auth-feat">
+          <b>📝 17.800+ Questões &amp; Simulados</b>
+          <span>Banco por especialidade, Caderno de Erros automático e Simulado cronometrado.</span>
+        </div>
+        <div class="auth-feat">
+          <b>📖 350 Resumos Diretos</b>
+          <span>Temas de alta incidência organizados para consulta e revisão rápida.</span>
+        </div>
+        <div class="auth-feat">
+          <b>📅 Cronograma ENAMED</b>
+          <span>Planos de 20, 40 ou 90 semanas com revisões e provas na íntegra.</span>
+        </div>
+        <div class="auth-feat">
+          <b>⏱️ Assumir o Plantão + Salas</b>
+          <span>Cronômetro de estudo, sequência de dias e salas com outros futuros R1.</span>
+        </div>
       </div>
-      <h2 id="authTitle">Vem ser R1</h2>
-      <p>Entre para salvar e sincronizar seus estudos na nuvem.</p>
+      <div class="auth-creator">
+        <span>Criado por <strong>@israel.gferreira</strong> · Sincronizado em celular, tablet e computador.</span>
+      </div>
+    </section>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo" aria-hidden="true">
+          <img src="icon-192.png?v=2" alt="Logo Vem ser R1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><svg style="display:none" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="auCardBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38B6FF"/><stop offset="100%" stop-color="#0052CC"/></linearGradient><linearGradient id="auCardFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2C48"/><stop offset="100%" stop-color="#0A1220"/></linearGradient><linearGradient id="auVsGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#C8DCFF"/></linearGradient><linearGradient id="auR1Grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#67E8F9"/><stop offset="55%" stop-color="#3B9BFF"/><stop offset="100%" stop-color="#8B6CFF"/></linearGradient><linearGradient id="auSwoosh" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="65%" stop-color="#67E8F9"/><stop offset="100%" stop-color="#E0F7FF"/></linearGradient><linearGradient id="auStarGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38A3FF"/><stop offset="100%" stop-color="#0062E6"/></linearGradient></defs><g transform="rotate(12 68 66)"><rect x="30" y="22" width="68" height="82" rx="16" fill="url(#auCardBack)" stroke="#93D5FF" stroke-width="4"/></g><g transform="rotate(-8 52 56)"><rect x="15" y="14" width="72" height="84" rx="16" fill="url(#auCardFront)" stroke="#EAF3FF" stroke-width="4.5"/><path d="M22 68 C26 83, 46 88, 72 80 C48 82, 32 77, 27 65 Z" fill="url(#auSwoosh)"/><text x="22" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="23" fill="url(#auVsGrad)">VS</text><text x="51" y="63" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-weight="900" font-style="italic" font-size="26" fill="url(#auR1Grad)">R1</text></g><path d="M85 67 L89.6 76.4 L100 77.9 L92.5 85.2 L94.3 95.5 L85 90.6 L75.7 95.5 L77.5 85.2 L70 77.9 L80.4 76.4 Z" fill="url(#auStarGrad)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 id="authTitle">Vem ser R1</h2>
+        <p>Entre para salvar e sincronizar seus estudos na nuvem.</p>
+      </div>
+      <button type="button" class="auth-google" id="authGoogleBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Continuar com Google</span>
+      </button>
+      <div class="auth-div">ou com e-mail</div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="authTabIn" class="on" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" id="authTabUp" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+      <form class="auth-form" id="authForm" novalidate>
+        <div id="authNameWrap" style="display:none">
+          <label for="authName">Nome</label>
+          <input type="text" id="authName" autocomplete="name" placeholder="Seu nome">
+        </div>
+        <div>
+          <label for="authEmail">E-mail</label>
+          <input type="email" id="authEmail" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </div>
+        <div>
+          <label for="authPass">Senha</label>
+          <input type="password" id="authPass" autocomplete="current-password" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <button type="submit" class="auth-submit" id="authSubmitBtn">Entrar</button>
+        <button type="button" class="auth-reset" id="authResetBtn">Esqueci minha senha</button>
+        <button type="button" class="auth-reset" id="authOfflineBtn" style="display:none;color:var(--blue);font-weight:700">Continuar offline neste aparelho</button>
+      </form>
+      <div class="auth-msg" id="authMsg" role="alert"></div>
+      <div class="auth-foot">Seu progresso fica sincronizado em celular, tablet e computador.</div>
     </div>
-    <button type="button" class="auth-google" id="authGoogleBtn">
-      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      <span>Continuar com Google</span>
-    </button>
-    <div class="auth-div">ou com e-mail</div>
-    <div class="auth-tabs" role="tablist">
-      <button type="button" id="authTabIn" class="on" role="tab" aria-selected="true">Entrar</button>
-      <button type="button" id="authTabUp" role="tab" aria-selected="false">Criar conta</button>
-    </div>
-    <form class="auth-form" id="authForm" novalidate>
-      <div id="authNameWrap" style="display:none">
-        <label for="authName">Nome</label>
-        <input type="text" id="authName" autocomplete="name" placeholder="Seu nome">
-      </div>
-      <div>
-        <label for="authEmail">E-mail</label>
-        <input type="email" id="authEmail" autocomplete="email" placeholder="voce@exemplo.com" required>
-      </div>
-      <div>
-        <label for="authPass">Senha</label>
-        <input type="password" id="authPass" autocomplete="current-password" placeholder="Mínimo 6 caracteres" required>
-      </div>
-      <button type="submit" class="auth-submit" id="authSubmitBtn">Entrar</button>
-      <button type="button" class="auth-reset" id="authResetBtn">Esqueci minha senha</button>
-      <button type="button" class="auth-reset" id="authOfflineBtn" style="display:none;color:var(--blue);font-weight:700">Continuar offline neste aparelho</button>
-    </form>
-    <div class="auth-msg" id="authMsg" role="alert"></div>
-    <div class="auth-foot">Seu progresso fica sincronizado em celular, tablet e computador.</div>
   </div>
 </div>
 
@@ -4122,9 +4276,8 @@
   </div>
 </div>
 
-<script src="qbank-data.js"></script>
+<script src="qbank-index.js"></script>
 <script src="qbank-exp.js"></script>
-<script src="resumos-data.js"></script>
 <script src="sabe-data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -4157,8 +4310,127 @@ const ICO = {
 
 const SEED=[{"id":"s0","name":"Cirurgia","topics":[{"id":"t0","n":"Abdome Agudo Inflamatório - Apendicite Aguda"},{"id":"t1","n":"Abdome Agudo Inflamatório - Colecistite e Colangite Aguda"},{"id":"t2","n":"Abdome Agudo Inflamatório - Diverticulite Aguda"},{"id":"t3","n":"Pancreatite Aguda e Crônica (Pancreatites)"},{"id":"t4","n":"Urgências Abdominais - Abdome Agudo"},{"id":"t5","n":"Abdome Agudo Vascular"},{"id":"t6","n":"Abdome Agudo Hemorrágico"},{"id":"t7","n":"Abdome Agudo Perfurativo"},{"id":"t8","n":"Abdome Agudo Obstrutivo"},{"id":"t9","n":"Abdome agudo em ginecologia"},{"id":"t10","n":"Trauma - Avaliação Inicial, Vias Aéreas e Trauma Torácico"},{"id":"t11","n":"Trauma Abdominal e pélvico"},{"id":"t12","n":"Trauma - Choque"},{"id":"t13","n":"Queimaduras e Trauma Elétrico"},{"id":"t14","n":"Temas Gerais em Cirurgia"},{"id":"t15","n":"Cicatrização de Feridas"},{"id":"t16","n":"Medicina Perioperatória"},{"id":"t17","n":"Hérnias de parede abdominal"},{"id":"t18","n":"Cirurgia Bariátrica e Metabólica (Tratamento Cirúrgico da Obesidade)"},{"id":"t19","n":"Proctologia"},{"id":"t20","n":"Polipose Intestinal e Câncer Colorretal"},{"id":"t21","n":"Neoplasias de Estômago e Esôfago"},{"id":"t22","n":"Cirurgia infantil I"},{"id":"t23","n":"Cirurgia infantil II"},{"id":"t24","n":"Cirurgia infantil III"},{"id":"t25","n":"Cirurgia Vascular"},{"id":"t26","n":"Cirurgia Plástica"},{"id":"t27","n":"Cirurgia de Cabeça e Pescoço - Neoplasias Benignas e Malignas de Cabeça e Pescoço, Doenças Congênitas Cervicofaciais e Traqueostomia"},{"id":"t28","n":"Vesícula e Vias Biliares"},{"id":"t29","n":"Complicações Pós- Operatórias"},{"id":"t30","n":"Resposta Endocrinometabólica ao Trauma"},{"id":"t31","n":"Urologia"}]},{"id":"s1","name":"Preventiva","topics":[{"id":"t32","n":"Pesquisa Epidemiológica e Medidas de Associação"},{"id":"t33","n":"Testes Diagnósticos"},{"id":"t34","n":"Ética Médica"},{"id":"t35","n":"Bases de saúde do trabalhador"},{"id":"t36","n":"Processo Saúde-Doença"},{"id":"t37","n":"Vigilância em Saúde"},{"id":"t38","n":"Sistemas de Informação em Saúde"},{"id":"t39","n":"Medicina de Família e Comunidade"},{"id":"t40","n":"Atenção Primária à Saúde"},{"id":"t41","n":"Saúde do idoso"},{"id":"t42","n":"Medidas de Saúde Coletiva - Parte I: Indicadores de Morbidade"},{"id":"t43","n":"Medidas de Saúde Coletiva - Parte II: Indicadores de Mortalidade"},{"id":"t44","n":"Medidas de Saúde Coletiva - Parte III: Indicadores Demográficos + Transição Demográfica-Epidemiológica"},{"id":"t45","n":"Princípios e Diretrizes do SUS"},{"id":"t46","n":"Processos de Descentralização e Regionalização do SUS"},{"id":"t47","n":"Financiamento em Saúde"},{"id":"t48","n":"Políticas de Saúde"}]},{"id":"s2","name":"Pediatria","topics":[{"id":"t49","n":"Imunizações"},{"id":"t50","n":"Crescimento"},{"id":"t51","n":"Desenvolvimento Neuropsicomotor (DNPM)"},{"id":"t52","n":"Aleitamento materno"},{"id":"t53","n":"Puberdade"},{"id":"t54","n":"Obesidade infantil"},{"id":"t55","n":"Tópicos em pediatria"},{"id":"t56","n":"Cardiopatias Congênitas"},{"id":"t57","n":"Febre reumática"},{"id":"t58","n":"Bronquiolite"},{"id":"t59","n":"Coqueluche"},{"id":"t60","n":"Pneumonias na Infância"},{"id":"t61","n":"Infecções de Vias Aéreas Superiores - Parte II"},{"id":"t62","n":"Asma (Pediatria)"},{"id":"t63","n":"Tuberculose na infância"},{"id":"t64","n":"Fibrose cística"},{"id":"t65","n":"Reanimação Neonatal"},{"id":"t66","n":"Cuidados Neonatais"},{"id":"t67","n":"Síndromes Genéticas, Erros Inatos do Metabolismo e da Imunidade"},{"id":"t68","n":"Distúrbios Respiratórios do Período Neonatal"},{"id":"t69","n":"Icterícia e Sepse Neonatal"},{"id":"t70","n":"Infecções Congênitas"},{"id":"t71","n":"Sífilis Congênita"},{"id":"t72","n":"Diarreia"},{"id":"t73","n":"Constipação Intestinal"},{"id":"t74","n":"Alergia Alimentar"},{"id":"t75","n":"Doenças exantemáticas"},{"id":"t76","n":"Doença de Kawasaki"},{"id":"t77","n":"Púrpura de Henoch-Schönlein"},{"id":"t78","n":"Emergências pediátricas"},{"id":"t79","n":"Anafilaxia e Urticária"},{"id":"t80","n":"Convulsão Febril"}]},{"id":"s3","name":"Ginecologia","topics":[{"id":"t81","n":"Ciclo Menstrual"},{"id":"t82","n":"Amenorreia"},{"id":"t83","n":"Sangramento uterino anormal"},{"id":"t84","n":"Miomatose uterina"},{"id":"t85","n":"Endometriose"},{"id":"t86","n":"Adenomiose"},{"id":"t87","n":"Vulvovaginites"},{"id":"t88","n":"Úlceras Genitais"},{"id":"t89","n":"Doença Inflamatória Pélvica (DIP)"},{"id":"t90","n":"Assistência à Vítima de Violência Sexual"},{"id":"t91","n":"Rastreamento do Câncer de Colo Uterino"},{"id":"t92","n":"Câncer de Colo Uterino"},{"id":"t93","n":"Câncer do Corpo do Útero"},{"id":"t94","n":"Tumores Anexiais e Câncer de Ovário"},{"id":"t95","n":"Rastreamento de Câncer de Mama"},{"id":"t96","n":"Câncer de mama"},{"id":"t97","n":"Climatério e Terapia Hormonal"},{"id":"t98","n":"Incontinência Urinária"},{"id":"t99","n":"Planejamento Familiar"},{"id":"t100","n":"Infertilidade Conjugal"},{"id":"t101","n":"Síndrome dos Ovários Policísticos"}]},{"id":"s4","name":"Obstetrícia","topics":[{"id":"t102","n":"Modificações fisiológicas da gestação"},{"id":"t103","n":"Pré-Natal"},{"id":"t104","n":"Gestação múltpla"},{"id":"t105","n":"Aloimunização Materna e Doença Hemolítica Perinatal"},{"id":"t106","n":"Vitalidade Fetal"},{"id":"t107","n":"Diabetes Mellitus na Gestação"},{"id":"t108","n":"Síndromes Hipertensivas na Gestação"},{"id":"t109","n":"Assistência ao Parto"},{"id":"t110","n":"Partograma e Distócias"},{"id":"t111","n":"Parto Vaginal Operatório"},{"id":"t112","n":"Indução do Parto e Pós-Datismo"},{"id":"t113","n":"Sangramentos da Primeira Metade"},{"id":"t114","n":"Sangramentos da Segunda Metade"},{"id":"t115","n":"Hemorragia Pós-Parto"},{"id":"t116","n":"Infecções Congênitas na Gestação"},{"id":"t117","n":"Sífilis na Gestação e Sífilis Congênita"},{"id":"t118","n":"Infecção Puerperal"},{"id":"t119","n":"TPP - Prematuridade e Trabalho de Parto Prematuro"},{"id":"t120","n":"Rotura Prematura de Membranas (RPM)"},{"id":"t121","n":"Alteração do Volume de Líquido Amniótico"},{"id":"t122","n":"Restrição de Crescimento Fetal e Óbito Fetal"}]},{"id":"s5","name":"Cardiologia","topics":[{"id":"t123","n":"Hipertensão Arterial Sistêmica (Parte 1): Diagnóstico, Classificação, Avaliação Clínico-laboratorial e Estratificação de Risco Cardiovascular"},{"id":"t124","n":"Hipertensão Arterial Sistêmica (Parte 2): Tratamento"},{"id":"t125","n":"Hipertensão Arterial Sistêmica (Parte 3): Secundária e Crise Hipertensiva"},{"id":"t126","n":"Insuficiência Cardíaca (Parte 1): Classificação, Fisiopatologia, Diagnóstico e Exames Complementares"},{"id":"t127","n":"Insuficiência Cardíaca (Parte 2): Tratamento"},{"id":"t128","n":"Insuficiência Cardíaca Aguda"},{"id":"t129","n":"Choque"},{"id":"t130","n":"Parada Cardiorrespiratória"},{"id":"t131","n":"Fibrilação e Flutter Atrial"},{"id":"t132","n":"Taquiarritmias"},{"id":"t133","n":"Doença Arterial Coronariana Estável (DAC Estável)"},{"id":"t134","n":"SCASSST - Síndrome Coronária Aguda Sem Supra do Segmento ST"},{"id":"t135","n":"IAMCSSST - Infarto Agudo do Miocárdio com Supradesnivelamento de Segmento ST"}]},{"id":"s6","name":"Psiquiatria","topics":[{"id":"t136","n":"Intoxicações Exógenas"},{"id":"t137","n":"Dependência Química"},{"id":"t138","n":"Psicofarmacologia"},{"id":"t139","n":"Transtornos Psicóticos"},{"id":"t140","n":"Transtornos do Humor"},{"id":"t141","n":"Psiquiatria Infantil"}]},{"id":"s7","name":"Infectologia","topics":[{"id":"t142","n":"Sífilis e outras ISTs"},{"id":"t143","n":"HIV"},{"id":"t144","n":"Tuberculose"},{"id":"t145","n":"Arboviroses"},{"id":"t146","n":"Animais peçonhentos"},{"id":"t147","n":"Parasitoses intestinais"},{"id":"t148","n":"Hanseníase"},{"id":"t149","n":"Leptospirose"},{"id":"t150","n":"Síndromes Febris Íctero-hemorrágicas"},{"id":"t151","n":"Hepatoesplenomegalias Infecciosas"},{"id":"t152","n":"Antibióticos"},{"id":"t153","n":"Pneumonias Bacterianas"},{"id":"t154","n":"Meningites"},{"id":"t155","n":"Sepse"}]},{"id":"s8","name":"Gastroenterologia","topics":[{"id":"t156","n":"Síndrome do intestino irritável"},{"id":"t157","n":"Doença do refluxo gastroesofágico"},{"id":"t158","n":"Disfagia e motilidade do esofago"},{"id":"t159","n":"Hemorragia digestiva"},{"id":"t160","n":"DUP"},{"id":"t161","n":"Doença Inflamatória Intestinal"},{"id":"t162","n":"Neoplasias Pancreáticas"}]},{"id":"s9","name":"Neurologia","topics":[{"id":"t163","n":"Traumatismo Cranioencefálico"},{"id":"t164","n":"Acidente Vascular Encefálico"},{"id":"t165","n":"Epilepsias"},{"id":"t166","n":"Distúrbios do Movimento"},{"id":"t167","n":"Demências"}]},{"id":"s10","name":"Endocrinologia","topics":[{"id":"t168","n":"Introdução ao Diabetes Mellitus"},{"id":"t169","n":"Diabetes Mellitus Tipo 2"},{"id":"t170","n":"Diabetes Mellitus - Complicações Agudas"},{"id":"t171","n":"Diabetes Mellitus - Complicações Crônicas"},{"id":"t172","n":"Cirurgia de Cabeça e Pescoço - Manejo dos Nódulos de Tireoide, Câncer de Tireoide e Tireoidectomia Total"},{"id":"t173","n":"Tireoide - Hipotireoidismo"},{"id":"t174","n":"Tireoide - Tireotoxicose: Diagnóstico, Etiologia, Tratamento, Tireotoxicose na Gestação e Crise Tireotóxica Total"}]},{"id":"s11","name":"Hematologia","topics":[{"id":"t175","n":"Leucemias Agudas"},{"id":"t176","n":"Leucemias Crônicas, Linfomas, Mielodisplasias e Mieloproliferações"},{"id":"t177","n":"Mieloma Múltiplo (Gamopatias Monoclonais)"},{"id":"t178","n":"Medicina Transfusional"},{"id":"t179","n":"Introdução ao Estudo das Anemias"},{"id":"t180","n":"Anemias Hemolíticas"},{"id":"t181","n":"Anemias Microcíticas"},{"id":"t182","n":"Anemias Macrocíticas"},{"id":"t183","n":"Anemias Associadas a Condições Não Hematológicas"},{"id":"t184","n":"Distúrbio da hemostasia"}]},{"id":"s12","name":"Dermatologia","topics":[{"id":"t185","n":"Oncologia Cutânea"},{"id":"t186","n":"Dermatoses Infecciosas"},{"id":"t187","n":"Hanseníase"},{"id":"t188","n":"Farmacodermias"},{"id":"t189","n":"Dermatoses Eczematosas"},{"id":"t190","n":"Escabiose"}]},{"id":"s13","name":"Pneumologia","topics":[{"id":"t191","n":"Neoplasias Pulmonares"},{"id":"t192","n":"Miscelânea (Interstício, Bronquiectasias, Hipertensão Pulmonar e Pneumotórax)"},{"id":"t193","n":"Asma"},{"id":"t194","n":"Pneumologia Intensiva"}]},{"id":"s14","name":"Hepatologia","topics":[{"id":"t195","n":"Hepatites Virais"},{"id":"t196","n":"Hepatites Autoimunes"},{"id":"t197","n":"Tumores Hepáticos"},{"id":"t198","n":"Cirrose Hepática"},{"id":"t216","n":"Complicações da cirrose"}]},{"id":"s15","name":"Nefrologia","topics":[{"id":"t199","n":"Lesão Renal Aguda (LRA)"},{"id":"t200","n":"Doenças Glomerulares"},{"id":"t201","n":"Distúrbios do Sódio - Disnatremias"},{"id":"t202","n":"Distúrbios Ácido-Básicos"},{"id":"t203","n":"Análise da Gasometria Arterial"}]},{"id":"s16","name":"Reumatologia","topics":[{"id":"t204","n":"Doenças Inflamatórias do Tecido Conjuntivo II"},{"id":"t205","n":"Doenças Autoimunes do Tecido Conjuntivo"},{"id":"t206","n":"Vasculites"},{"id":"t207","n":"Espondiloartrites"},{"id":"t208","n":"Artrite Reumatoide"},{"id":"t209","n":"Artrites Microcristalinas"}]},{"id":"s17","name":"Ortopedia","topics":[{"id":"t210","n":"Fraturas e Luxações"},{"id":"t211","n":"Fratura Exposta"},{"id":"t212","n":"Doenças da Coluna Vertebral"},{"id":"t213","n":"Quadril Pediátrico"},{"id":"t214","n":"Ombro e Joelho Pediátrico"},{"id":"t215","n":"Oftalmologia"}]}];
 
-/* ================= BANCO DE QUESTÕES (Preview: 10 questões de HIV em Infectologia) ================= */
-const QBANK = window.QBANK || [];
+/* ================= BANCO DE QUESTÕES (Lazy-loaded por especialidade + fallback) ================= */
+const QBANK = (window.QBANK && window.QBANK.length)
+  ? window.QBANK.map(s => Object.assign({}, s, { _loaded: true }))
+  : (window.QBANK_INDEX || []).map(s => ({
+      slug: s.slug,
+      name: s.name,
+      _loaded: false,
+      materias: (s.materias || []).map(m => ({ slug: m.slug, name: m.name, count: m.count || 0, questions: [] }))
+    }));
+const _VSR_SCRIPT_PROMISES = {};
+function loadScriptOnce(src) {
+  if (_VSR_SCRIPT_PROMISES[src]) return _VSR_SCRIPT_PROMISES[src];
+  _VSR_SCRIPT_PROMISES[src] = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => { delete _VSR_SCRIPT_PROMISES[src]; reject(new Error('Falha ao carregar ' + src)); };
+    document.head.appendChild(s);
+  });
+  return _VSR_SCRIPT_PROMISES[src];
+}
+let _QBANK_FULL_FALLBACK = null;
+function _mergeFullQbank() {
+  if (!window.QBANK || !window.QBANK.length) return;
+  window.QBANK.forEach(full => {
+    let sp = QBANK.find(x => x.slug === full.slug);
+    if (sp) {
+      sp.materias = full.materias || [];
+      sp._loaded = true;
+    } else {
+      QBANK.push(Object.assign({}, full, { _loaded: true }));
+    }
+    (full.materias || []).forEach(m => (m.questions || []).forEach(q => {
+      if (typeof Q_ANS_MAP !== 'undefined') Q_ANS_MAP[q.id] = q.answer;
+      if (window.QBANK_SPEC_BY_Q) window.QBANK_SPEC_BY_Q[q.id] = full.slug;
+    }));
+  });
+}
+async function ensureQbankSpec(slug) {
+  if (!slug) return null;
+  const sp = QBANK.find(x => x.slug === slug);
+  if (sp && sp._loaded) return sp;
+  try {
+    await loadScriptOnce('qbank/' + encodeURIComponent(slug) + '.js');
+    const chunk = window.QBANK_CHUNKS && window.QBANK_CHUNKS[slug];
+    if (chunk && sp) {
+      sp.materias = chunk.materias || [];
+      sp._loaded = true;
+      sp.materias.forEach(m => (m.questions || []).forEach(q => {
+        if (typeof Q_ANS_MAP !== 'undefined') Q_ANS_MAP[q.id] = q.answer;
+      }));
+      return sp;
+    }
+  } catch (e) {}
+  if (!_QBANK_FULL_FALLBACK) {
+    _QBANK_FULL_FALLBACK = loadScriptOnce('qbank-data.js').then(() => { _mergeFullQbank(); return true; }).catch(() => false);
+  }
+  await _QBANK_FULL_FALLBACK;
+  return QBANK.find(x => x.slug === slug) || null;
+}
+async function ensureQbankSpecs(slugs) {
+  const uniq = [...new Set((slugs || []).filter(Boolean))];
+  if (!uniq.length) return;
+  await Promise.all(uniq.map(s => ensureQbankSpec(s)));
+}
+let RESUMOS_LOADED = !!(window.RESUMOS && window.RESUMOS.length);
+let _RESUMOS_PROMISE = null;
+async function ensureResumos() {
+  if (RESUMOS_LOADED) return true;
+  if (!_RESUMOS_PROMISE) {
+    _RESUMOS_PROMISE = loadScriptOnce('resumos-data.js').then(() => {
+      if (window.RESUMOS && window.RESUMOS.length) {
+        RESUMOS.splice(0, RESUMOS.length, ...window.RESUMOS);
+        RESUMOS_LOADED = true;
+        if (typeof syncResumosToAreas === 'function') syncResumosToAreas();
+        if (typeof sortAlpha === 'function') sortAlpha();
+      }
+      return true;
+    }).catch(() => { _RESUMOS_PROMISE = null; return false; });
+  }
+  return _RESUMOS_PROMISE;
+}
+function qMatCount(m) { return (m && m.questions && m.questions.length) ? m.questions.length : ((m && m.count) || 0); }
+function qSpecStats(sp) {
+  if (!sp) return { total: 0, ans: 0, ok: 0, bad: 0, rate: 0 };
+  if (sp._loaded) return qStats(sp.materias.flatMap(m => m.questions || []));
+  const total = (sp.materias || []).reduce((acc, m) => acc + qMatCount(m), 0);
+  let ans = 0, ok = 0, bad = 0;
+  const byQ = window.QBANK_SPEC_BY_Q || {};
+  const userAns = (QS && QS.answers) || {};
+  for (const qid in userAns) {
+    if (userAns[qid] && byQ[qid] === sp.slug) {
+      ans++;
+      if (Q_ANS_MAP[qid] && userAns[qid] === Q_ANS_MAP[qid]) ok++;
+      else bad++;
+    }
+  }
+  return { total, ans, ok, bad, rate: pc(ok, ans) };
+}
+function qGlobalStats() {
+  const total = QBANK.reduce((acc, sp) => acc + (sp.materias || []).reduce((a2, m) => a2 + qMatCount(m), 0), 0);
+  let ans = 0, ok = 0, bad = 0;
+  const userAns = (QS && QS.answers) || {};
+  for (const qid in userAns) {
+    if (userAns[qid] && Q_ANS_MAP[qid]) {
+      ans++;
+      if (userAns[qid] === Q_ANS_MAP[qid]) ok++;
+      else bad++;
+    }
+  }
+  return { total, ans, ok, bad, rate: pc(ok, ans) };
+}
+function qErrorIds() {
+  const ids = [];
+  const userAns = (QS && QS.answers) || {};
+  for (const qid in userAns) {
+    if (userAns[qid] && Q_ANS_MAP[qid] && userAns[qid] !== Q_ANS_MAP[qid]) ids.push(qid);
+  }
+  return ids;
+}
 const SABE_BANK = window.SABE_BANK || [];
 const SABE_KEY = 'vemserr1_sabe_v1';
 let SABE_PROG = (() => { try { return JSON.parse(localStorage.getItem(SABE_KEY) || '{}') || {}; } catch { return {}; } })();
@@ -4989,7 +5261,7 @@ const ST = [
 const stage = P => { let i = 0; ST.forEach((s, k) => { if (P >= s[0]) i = k; }); return i; };
 const nC = () => allT().filter(t => mk(t.id).c).length;
 const Q_ANS_MAP = (() => {
-  const m = {};
+  const m = Object.assign({}, window.QBANK_ANS || {});
   QBANK.forEach(s => (s.materias || []).forEach(mat => (mat.questions || []).forEach(q => { m[q.id] = q.answer; })));
   return m;
 })();
@@ -5602,8 +5874,8 @@ function questoesView(sub) {
 
   // 1) Lista de Especialidades
   if (!specSlug) {
-    const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
-    const st = qStats(allQs);
+    const st = qGlobalStats();
+    const errCount = qErrorIds().length;
     const gqRaw = QF.gq.trim();
     const gqNorm = gqRaw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     let searchResultsHtml = '';
@@ -5621,7 +5893,8 @@ function questoesView(sub) {
       searchResultsHtml = `<h2><span class="h2-l">${ICO.grid} Resultados da busca</span><small>${hits.length} ${hits.length === 1 ? 'matéria encontrada' : 'matérias encontradas'}</small></h2>` +
         (hits.length ? `<section class="grid spec">${hits.map(({ sp, m, hue }) => {
           const locked = isQbankMatLocked(sp, m.slug);
-          const s = qStats(m.questions);
+          const tot = qMatCount(m);
+          const s = sp._loaded ? qStats(m.questions) : { total: tot, ans: 0, ok: 0, bad: 0, rate: 0 };
           const p = pc(s.ans, s.total);
           if (locked) {
             return `<div class="card is-locked" style="--h:${hue}" role="button" tabindex="0" data-a="open-proto">
@@ -5636,17 +5909,17 @@ function questoesView(sub) {
           return `<a class="card" style="--h:${hue}" href="#questoes-${sp.slug}/${m.slug}">
             <div class="r">
               <span class="spec-title"><i class="spec-dot"></i>${E(m.name)}</span>
-              <span class="spec-pct ${s.total && s.ans === s.total ? 'done' : ''}">${p}%</span>
+              <span class="spec-pct ${s.total && s.ans === s.total ? 'done' : ''}">${sp._loaded ? p + '%' : tot + ' q'}</span>
             </div>
             <div class="bar"><i class="ok" style="width:${s.total ? (s.ok / s.total) * 100 : 0}%"></i><i class="bad" style="width:${s.total ? (s.bad / s.total) * 100 : 0}%"></i></div>
-            <div class="spec-ft"><span>${E(sp.name)} · <b>${s.ans}</b>/${s.total}</span><span>${s.ans ? s.rate + '% acerto' : 'Resolver ›'}</span></div>
+            <div class="spec-ft"><span>${E(sp.name)} · <b>${sp._loaded ? s.ans + '/' + s.total : tot + ' questões'}</b></span><span>${s.ans ? s.rate + '% acerto' : 'Resolver ›'}</span></div>
           </a>`;
         }).join('')}</section>` : `<section class="card"><p class="empty">Nenhuma matéria encontrada para <b>"${E(gqRaw)}"</b>.</p></section>`);
     }
     return `<div class="bar2">
       <div>
         <h1>Banco de Questões</h1>
-        <small style="color:var(--mut)">${QBANK.length} especialidades · ${st.total} questões disponíveis</small>
+        <small style="color:var(--mut)">${QBANK.length} especialidades · ${st.total.toLocaleString('pt-BR')} questões disponíveis</small>
       </div>
       <div style="margin-left:auto">
         <button class="rep-btn" data-a="open-report" data-spec="" data-mat="" data-qnum="" data-qid="">⚑ Relatar problema</button>
@@ -5661,6 +5934,23 @@ function questoesView(sub) {
       <a class="sabe-cta-btn" href="#sabe-ou-nao-sabe">⚡ Sabe ou não sabe?</a>
     </div>
 
+    <div class="q-tools-row">
+      <a class="q-tool-card err" href="#caderno-erros">
+        <div>
+          <div class="q-tool-title">📕 Caderno de Erros</div>
+          <span class="q-tool-sub">Revise automaticamente tudo o que você errou e transforme em acerto</span>
+        </div>
+        <span class="q-tool-badge">${errCount} ${errCount === 1 ? 'erro' : 'erros'}</span>
+      </a>
+      <a class="q-tool-card sim" href="#simulado">
+        <div>
+          <div class="q-tool-title">⏱️ Modo Simulado</div>
+          <span class="q-tool-sub">Prova cronometrada estilo ENAMED com gabarito só ao finalizar</span>
+        </div>
+        <span class="q-tool-badge">Iniciar ›</span>
+      </a>
+    </div>
+
     <div class="flt">
       <input type="text" id="qgsq" value="${E(QF.gq)}" placeholder="Buscar matéria em todas as especialidades (ex.: HIV, Colangite, Asma)..." aria-label="Buscar matéria">
       ${gqRaw ? `<button class="btn g" data-a="qclear-gq">Limpar</button>` : ''}
@@ -5669,11 +5959,11 @@ function questoesView(sub) {
     ${gqNorm ? searchResultsHtml : `<section class="grid kpis" style="margin-top:0">
       <div class="card kpi b">
         <div class="kpi-top"><span class="kpi-ico">${ICO.layers}</span><span class="kpi-tag">Banco</span></div>
-        <div><b>${st.total}</b><small>questões carregadas</small></div>
+        <div><b>${st.total.toLocaleString('pt-BR')}</b><small>questões disponíveis</small></div>
       </div>
       <div class="card kpi c">
         <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">${pc(st.ans, st.total)}%</span></div>
-        <div><b>${st.ans}<small> / ${st.total}</small></b><small>questões respondidas</small></div>
+        <div><b>${st.ans}<small> / ${st.total.toLocaleString('pt-BR')}</small></b><small>questões respondidas</small></div>
       </div>
       <div class="card kpi a">
         <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${st.bad} erros</span></div>
@@ -5687,10 +5977,9 @@ function questoesView(sub) {
 
     <h2><span class="h2-l">${ICO.grid} Escolha a especialidade</span><small>Selecione para ver as matérias</small></h2>
     <section class="grid spec">${QBANK.map((sp, idx) => {
-      const qs = sp.materias.flatMap(m => m.questions);
-      const s = qStats(qs);
+      const s = qSpecStats(sp);
       const p = pc(s.ans, s.total);
-      return `<a class="card ${qs.length ? '' : 'dim'}" style="--h:${qHue(idx)}" href="#questoes-${sp.slug}">
+      return `<a class="card ${s.total ? '' : 'dim'}" style="--h:${qHue(idx)}" href="#questoes-${sp.slug}">
         <div class="r">
           <span class="spec-title"><i class="spec-dot"></i>${E(sp.name)}</span>
           <span class="spec-pct ${s.total && s.ans === s.total ? 'done' : ''}">${s.total ? p + '%' : 'Em breve'}</span>
@@ -5704,6 +5993,15 @@ function questoesView(sub) {
   const specIdx = QBANK.findIndex(s => s.slug === specSlug);
   const spec = QBANK[specIdx];
   if (!spec) return questoesView('');
+  if (!spec._loaded) {
+    ensureQbankSpec(spec.slug).then(() => render());
+    return `<div class="bar2"><div class="nv"><a href="#questoes">‹ Especialidades</a></div><div><h1>${E(spec.name)}</h1></div></div>
+    <section class="card" style="text-align:center;padding:38px 20px">
+      <div style="font-size:1.8rem;margin-bottom:8px">⏳</div>
+      <h2 style="margin:0 0 6px;justify-content:center">Carregando questões de ${E(spec.name)}...</h2>
+      <p style="margin:0;color:var(--mut);font-size:0.88rem">Carregamento sob demanda para deixar o Vem ser R1 mais rápido.</p>
+    </section>`;
+  }
 
   // 2) Lista de Matérias da Especialidade
   if (!matSlug) {
@@ -5841,6 +6139,367 @@ function questoesView(sub) {
   </div>
 
   ${bodyHtml}`;
+}
+
+/* ================= CADERNO DE ERROS AUTOMÁTICO ================= */
+let ERR_FILTER_SPEC = 'all';
+let ERR_LOADING = false;
+function cadernoErrosView() {
+  const errIds = qErrorIds();
+  const byQ = window.QBANK_SPEC_BY_Q || {};
+  const specCounts = {};
+  errIds.forEach(qid => {
+    const slug = byQ[qid] || '';
+    if (slug) specCounts[slug] = (specCounts[slug] || 0) + 1;
+  });
+  const specSlugsWithErr = Object.keys(specCounts).sort((a, b) => (specCounts[b] || 0) - (specCounts[a] || 0));
+  if (ERR_FILTER_SPEC !== 'all' && !specCounts[ERR_FILTER_SPEC]) ERR_FILTER_SPEC = 'all';
+  const filteredIds = ERR_FILTER_SPEC === 'all' ? errIds : errIds.filter(qid => byQ[qid] === ERR_FILTER_SPEC);
+  const neededSlugs = [...new Set(filteredIds.map(qid => byQ[qid]).filter(Boolean))].filter(slug => {
+    const sp = QBANK.find(x => x.slug === slug);
+    return sp && !sp._loaded;
+  });
+  if (neededSlugs.length && !ERR_LOADING) {
+    ERR_LOADING = true;
+    ensureQbankSpecs(neededSlugs).then(() => { ERR_LOADING = false; render(); });
+  }
+  const items = [];
+  if (!neededSlugs.length && filteredIds.length) {
+    const idSet = new Set(filteredIds);
+    QBANK.forEach(sp => {
+      if (ERR_FILTER_SPEC !== 'all' && sp.slug !== ERR_FILTER_SPEC) return;
+      if (!sp._loaded) return;
+      (sp.materias || []).forEach(mat => {
+        (mat.questions || []).forEach(q => {
+          if (idSet.has(q.id)) items.push({ q, spec: sp, mat });
+        });
+      });
+    });
+  }
+  return `<div class="bar2">
+    <div class="nv"><a href="#questoes">‹ Banco de Questões</a></div>
+    <div>
+      <h1>📕 Caderno de Erros</h1>
+      <small style="color:var(--mut)">${errIds.length} ${errIds.length === 1 ? 'questão errada salva automaticamente' : 'questões erradas salvas automaticamente'}</small>
+    </div>
+    ${errIds.length ? `<div style="margin-left:auto"><button type="button" class="btn p" data-a="sim-from-errors">⏱️ Fazer Simulado só com meus erros</button></div>` : ''}
+  </div>
+  ${!errIds.length ? `<section class="card" style="text-align:center;padding:38px 20px">
+    <div style="font-size:2rem;margin-bottom:8px">🎉</div>
+    <h2 style="margin:0 0 6px;justify-content:center">Nenhum erro pendente no seu caderno!</h2>
+    <p style="margin:0 auto 16px;max-width:46ch;color:var(--mut);font-size:0.9rem">Sempre que você errar uma questão no Banco de Questões ou em um Simulado, ela aparece aqui automaticamente para revisão focada.</p>
+    <a class="btn p" href="#questoes">Ir para o Banco de Questões</a>
+  </section>` : `
+  <div class="flt" style="margin-bottom:14px">
+    <div class="seg" style="flex-wrap:wrap">
+      <button class="${ERR_FILTER_SPEC === 'all' ? 'on' : ''}" data-a="err-spec" data-spec="all">Todas (${errIds.length})</button>
+      ${specSlugsWithErr.map(slug => {
+        const sp = QBANK.find(x => x.slug === slug);
+        const nm = sp ? sp.name : slug;
+        return `<button class="${ERR_FILTER_SPEC === slug ? 'on' : ''}" data-a="err-spec" data-spec="${E(slug)}">${E(nm)} (${specCounts[slug]})</button>`;
+      }).join('')}
+    </div>
+  </div>
+  ${neededSlugs.length ? `<section class="card" style="text-align:center;padding:34px 20px">
+    <div style="font-size:1.7rem;margin-bottom:8px">⏳</div>
+    <p style="margin:0;color:var(--mut)">Carregando ${filteredIds.length} questões erradas para revisão...</p>
+  </section>` : items.map(({ q, spec, mat }) => `<div style="margin-bottom:6px"><div style="font-size:0.78rem;font-weight:700;color:var(--blue);margin:0 0 5px 4px">${E(spec.name)} · ${E(mat.name)}</div>${qCardHtml(q, spec, mat)}</div>`).join('')}`}`;
+}
+
+/* ================= MODO SIMULADO CRONOMETRADO ================= */
+let SIM = {
+  phase: 'setup',
+  count: 20,
+  source: 'enamed',
+  minutes: 60,
+  questions: [],
+  answers: {},
+  idx: 0,
+  startedAt: 0,
+  endsAt: 0,
+  elapsedSec: 0,
+  timerId: null,
+  reviewFilter: 'all',
+  confirmFinish: false
+};
+function simFmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+}
+function simStopTimer() {
+  if (SIM.timerId) { clearInterval(SIM.timerId); SIM.timerId = null; }
+}
+function simTick() {
+  if (SIM.phase !== 'active') { simStopTimer(); return; }
+  const rem = Math.max(0, Math.ceil((SIM.endsAt - Date.now()) / 1000));
+  const el = $('#simTimer');
+  if (el) {
+    el.textContent = '⏱ ' + simFmtClock(rem);
+    el.className = 'sim-timer' + (rem <= 60 ? ' crit' : rem <= 300 ? ' warn' : '');
+  }
+  if (rem <= 0) {
+    toast('Tempo esgotado! Finalizando seu simulado...');
+    simFinish();
+  }
+}
+async function simStart() {
+  simStopTimer();
+  SIM.phase = 'loading';
+  SIM.answers = {};
+  SIM.idx = 0;
+  SIM.confirmFinish = false;
+  render();
+  let pool = [];
+  if (SIM.source === 'erros') {
+    const errIds = qErrorIds();
+    const byQ = window.QBANK_SPEC_BY_Q || {};
+    const needed = [...new Set(errIds.map(id => byQ[id]).filter(Boolean))];
+    await ensureQbankSpecs(needed);
+    const idSet = new Set(errIds);
+    QBANK.forEach(sp => {
+      if (!sp._loaded) return;
+      (sp.materias || []).forEach(mat => {
+        (mat.questions || []).forEach(q => {
+          if (idSet.has(q.id)) pool.push({ q, specName: sp.name, specSlug: sp.slug, matName: mat.name });
+        });
+      });
+    });
+  } else if (SIM.source === 'enamed') {
+    const slugs = QBANK.map(s => s.slug);
+    await ensureQbankSpecs(slugs);
+    QBANK.forEach(sp => {
+      if (!sp._loaded) return;
+      (sp.materias || []).forEach(mat => {
+        (mat.questions || []).forEach(q => {
+          pool.push({ q, specName: sp.name, specSlug: sp.slug, matName: mat.name });
+        });
+      });
+    });
+  } else {
+    const sp = await ensureQbankSpec(SIM.source);
+    if (sp && sp._loaded) {
+      (sp.materias || []).forEach(mat => {
+        (mat.questions || []).forEach(q => {
+          pool.push({ q, specName: sp.name, specSlug: sp.slug, matName: mat.name });
+        });
+      });
+    }
+  }
+  if (!pool.length) {
+    SIM.phase = 'setup';
+    toast('Nenhuma questão disponível para esse filtro.');
+    render();
+    return;
+  }
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  SIM.questions = pool.slice(0, Math.min(SIM.count, pool.length));
+  const mins = Math.max(5, Math.min(360, Number(SIM.minutes) || Math.round(SIM.questions.length * 3)));
+  SIM.minutes = mins;
+  SIM.startedAt = Date.now();
+  SIM.endsAt = SIM.startedAt + mins * 60 * 1000;
+  SIM.elapsedSec = 0;
+  SIM.phase = 'active';
+  SIM.reviewFilter = 'all';
+  SIM.timerId = setInterval(simTick, 1000);
+  render();
+  window.scrollTo(0, 0);
+}
+function simFinish() {
+  simStopTimer();
+  if (SIM.phase !== 'active') return;
+  SIM.elapsedSec = Math.max(1, Math.round((Date.now() - SIM.startedAt) / 1000));
+  SIM.phase = 'result';
+  SIM.confirmFinish = false;
+  // Salva respostas no QS para alimentar estatísticas e Caderno de Erros automaticamente
+  let touched = false;
+  SIM.questions.forEach(item => {
+    const ch = SIM.answers[item.q.id];
+    if (ch) {
+      QS.answers[item.q.id] = ch;
+      touched = true;
+    }
+  });
+  if (touched) saveQS();
+  render();
+  window.scrollTo(0, 0);
+}
+function simComputeResult() {
+  let ok = 0, bad = 0, blank = 0;
+  const bySpec = {};
+  SIM.questions.forEach(item => {
+    const ch = SIM.answers[item.q.id];
+    const sn = item.specName;
+    if (!bySpec[sn]) bySpec[sn] = { name: sn, total: 0, ok: 0, bad: 0, blank: 0 };
+    bySpec[sn].total++;
+    if (!ch) { blank++; bySpec[sn].blank++; }
+    else if (ch === item.q.answer) { ok++; bySpec[sn].ok++; }
+    else { bad++; bySpec[sn].bad++; }
+  });
+  const total = SIM.questions.length;
+  const pct = total ? Math.round((ok / total) * 100) : 0;
+  const specs = Object.values(bySpec).sort((a, b) => b.total - a.total);
+  return { total, ok, bad, blank, pct, specs };
+}
+function simuladoView() {
+  const errCount = qErrorIds().length;
+  if (SIM.phase === 'loading') {
+    return `<div class="bar2"><div class="nv"><a href="#questoes">‹ Banco de Questões</a></div><div><h1>⏱️ Modo Simulado</h1></div></div>
+    <section class="card" style="text-align:center;padding:40px 20px">
+      <div style="font-size:1.9rem;margin-bottom:8px">⏳</div>
+      <h2 style="margin:0 0 6px;justify-content:center">Montando seu simulado...</h2>
+      <p style="margin:0;color:var(--mut);font-size:0.88rem">Selecionando e embaralhando as questões para a sua prova.</p>
+    </section>`;
+  }
+  if (SIM.phase === 'active' && SIM.questions.length) {
+    const item = SIM.questions[SIM.idx] || SIM.questions[0];
+    const q = item.q;
+    const picked = SIM.answers[q.id] || '';
+    const answeredCount = Object.keys(SIM.answers).length;
+    const rem = Math.max(0, Math.ceil((SIM.endsAt - Date.now()) / 1000));
+    const timerCls = 'sim-timer' + (rem <= 60 ? ' crit' : rem <= 300 ? ' warn' : '');
+    const letters = Object.keys(q.options || {});
+    return `<div class="sim-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="${timerCls}" id="simTimer">⏱ ${simFmtClock(rem)}</span>
+        <span style="font-size:0.84rem;color:var(--mut);font-weight:700">${answeredCount}/${SIM.questions.length} respondidas</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" class="btn g" data-a="sim-cancel">Cancelar</button>
+        <button type="button" class="btn p" data-a="sim-finish">${SIM.confirmFinish ? 'Confirmar entrega?' : 'Finalizar Simulado'}</button>
+      </div>
+    </div>
+    <div class="sim-nav-strip">${SIM.questions.map((it, i) => {
+      const isCur = i === SIM.idx;
+      const isAns = !!SIM.answers[it.q.id];
+      return `<button type="button" class="sim-pill ${isCur ? 'cur' : (isAns ? 'ans' : '')}" data-a="sim-jump" data-idx="${i}">${i + 1}</button>`;
+    }).join('')}</div>
+    <article class="q-card">
+      <div class="q-head">
+        <div class="q-meta">
+          <span class="q-num">Questão ${SIM.idx + 1} de ${SIM.questions.length}</span>
+          <span class="q-code">${E(item.specName)}</span>
+        </div>
+        <span style="font-size:0.78rem;color:var(--mut);font-weight:600">Gabarito oculto até finalizar</span>
+      </div>
+      <div class="q-stem">${E(q.stem)}</div>
+      <div class="q-opts" style="display:flex;flex-direction:column;gap:9px">
+        ${letters.map(lettr => `<button type="button" class="sim-opt-btn ${picked === lettr ? 'picked' : ''}" data-a="sim-pick" data-qid="${q.id}" data-opt="${lettr}"><span class="sim-opt-let">${lettr}</span><span>${E(q.options[lettr])}</span></button>`).join('')}
+      </div>
+      <div class="q-nav" style="margin-top:16px">
+        <button type="button" class="btn g" data-a="sim-prev" ${SIM.idx === 0 ? 'disabled' : ''}>‹ Anterior</button>
+        <span style="font-size:0.84rem;color:var(--mut);font-weight:700">${picked ? 'Marcada: ' + picked : 'Em branco'}</span>
+        ${SIM.idx < SIM.questions.length - 1
+          ? `<button type="button" class="btn p" data-a="sim-next">Próxima ›</button>`
+          : `<button type="button" class="btn p" data-a="sim-finish">${SIM.confirmFinish ? 'Confirmar entrega?' : 'Finalizar Simulado'}</button>`}
+      </div>
+    </article>`;
+  }
+  if (SIM.phase === 'result' && SIM.questions.length) {
+    const res = simComputeResult();
+    const revItems = SIM.questions.filter(it => {
+      const ch = SIM.answers[it.q.id];
+      if (SIM.reviewFilter === 'bad') return !ch || ch !== it.q.answer;
+      if (SIM.reviewFilter === 'ok') return ch === it.q.answer;
+      return true;
+    });
+    return `<div class="bar2">
+      <div class="nv"><a href="#questoes">‹ Banco de Questões</a></div>
+      <div>
+        <h1>🏁 Resultado do Simulado</h1>
+        <small style="color:var(--mut)">Concluído em ${simFmtClock(SIM.elapsedSec)} · Suas respostas já atualizaram o Caderno de Erros</small>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" data-a="sim-share-ig" style="border:0;border-radius:12px;padding:9px 14px;font:inherit;font-size:0.84rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);cursor:pointer;box-shadow:0 4px 12px rgba(220,39,67,0.28)">📸 Compartilhar nos Stories</button>
+        <button type="button" class="btn p" data-a="sim-new">Novo Simulado</button>
+      </div>
+    </div>
+    <section class="grid kpis" style="margin-top:0">
+      <div class="card kpi d">
+        <div class="kpi-top"><span class="kpi-ico">${ICO.trophy}</span><span class="kpi-tag">Nota</span></div>
+        <div><b>${res.pct}%</b><small>de aproveitamento</small></div>
+      </div>
+      <div class="card kpi a">
+        <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">Acertos</span></div>
+        <div><b>${res.ok}<small> / ${res.total}</small></b><small>questões corretas</small></div>
+      </div>
+      <div class="card kpi c">
+        <div class="kpi-top"><span class="kpi-ico">${ICO.layers}</span><span class="kpi-tag">${res.blank} em branco</span></div>
+        <div><b>${res.bad}</b><small>erros para revisar</small></div>
+      </div>
+      <div class="card kpi b">
+        <div class="kpi-top"><span class="kpi-ico">${ICO.clock}</span><span class="kpi-tag">Tempo</span></div>
+        <div><b>${simFmtClock(SIM.elapsedSec)}</b><small>duração total</small></div>
+      </div>
+    </section>
+    <section class="card" style="margin-bottom:16px">
+      <h2 style="margin:0 0 12px"><span class="h2-l">📊 Desempenho por Especialidade</span></h2>
+      ${res.specs.map(sp => {
+        const p = sp.total ? Math.round((sp.ok / sp.total) * 100) : 0;
+        return `<div class="sim-spec-row">
+          <span style="min-width:140px;font-weight:700">${E(sp.name)}</span>
+          <div class="bar"><i class="ok" style="width:${p}%"></i><i class="bad" style="width:${sp.total ? Math.round((sp.bad / sp.total) * 100) : 0}%"></i></div>
+          <span style="min-width:84px;text-align:right;font-weight:700;color:var(--mut)">${sp.ok}/${sp.total} (${p}%)</span>
+        </div>`;
+      }).join('')}
+    </section>
+    <div class="flt" style="margin-bottom:12px">
+      <h2 style="margin:0;flex:1"><span class="h2-l">📋 Gabarito Comentado</span></h2>
+      <div class="seg">
+        <button class="${SIM.reviewFilter === 'all' ? 'on' : ''}" data-a="sim-rf" data-f="all">Todas (${res.total})</button>
+        <button class="${SIM.reviewFilter === 'bad' ? 'on' : ''}" data-a="sim-rf" data-f="bad">Erros/Branco (${res.bad + res.blank})</button>
+        <button class="${SIM.reviewFilter === 'ok' ? 'on' : ''}" data-a="sim-rf" data-f="ok">Acertos (${res.ok})</button>
+      </div>
+    </div>
+    ${revItems.map((it, idx) => {
+      const q = it.q;
+      const ch = SIM.answers[q.id] || '';
+      const isOk = ch === q.answer;
+      const expRaw = q.exp || (window.QEXP && window.QEXP[String(q.id)]);
+      const expTxt = expRaw && expRaw !== '__loading__' && expRaw !== '__err__' ? (typeof expRaw === 'string' ? expRaw : (expRaw.t || '')) : '';
+      return `<article class="q-card">
+        <div class="q-head">
+          <div class="q-meta">
+            <span class="q-num">#${idx + 1} · ${E(it.specName)}</span>
+            <span class="q-code">${E(it.matName)}</span>
+          </div>
+          <span class="q-fb ${isOk ? 'ok' : 'bad'}">${isOk ? '✓ Acertou (' + ch + ')' : (ch ? '✕ Marcou ' + ch + ' · Gabarito ' + q.answer : '— Em branco · Gabarito ' + q.answer)}</span>
+        </div>
+        <div class="q-stem">${E(q.stem)}</div>
+        <div style="font-size:0.86rem;color:var(--ok);font-weight:700;margin-top:8px">Gabarito oficial: ${q.answer}) ${E((q.options && q.options[q.answer]) || '')}</div>
+        ${expTxt ? `<div class="q-exp" style="margin-top:10px"><div class="q-exp-hd"><span>🩺 Comentário</span></div><p>${E(expTxt)}</p></div>` : ''}
+      </article>`;
+    }).join('')}`;
+  }
+  // Setup
+  return `<div class="bar2">
+    <div class="nv"><a href="#questoes">‹ Banco de Questões</a></div>
+    <div>
+      <h1>⏱️ Modo Simulado Cronometrado</h1>
+      <small style="color:var(--mut)">Treine sob pressão de tempo com gabarito oculto até a entrega da prova</small>
+    </div>
+  </div>
+  <section class="card" style="max-width:680px">
+    <label style="display:block;font-size:0.82rem;font-weight:800;color:var(--mut);margin-bottom:8px">1. Quantidade de questões</label>
+    <div class="sim-setup-grid">
+      ${[10, 20, 50, 100].map(n => `<button type="button" class="sim-chip ${SIM.count === n ? 'on' : ''}" data-a="sim-count" data-n="${n}">${n} questões</button>`).join('')}
+    </div>
+    <label for="simSource" style="display:block;font-size:0.82rem;font-weight:800;color:var(--mut);margin-bottom:6px">2. Origem das questões</label>
+    <select id="simSource" data-a="sim-source" style="width:100%;margin-bottom:14px">
+      <option value="enamed" ${SIM.source === 'enamed' ? 'selected' : ''}>Todas as especialidades (Estilo ENAMED)</option>
+      <option value="erros" ${SIM.source === 'erros' ? 'selected' : ''}>📕 Só meu Caderno de Erros (${errCount} disponíveis)</option>
+      ${QBANK.map(sp => `<option value="${E(sp.slug)}" ${SIM.source === sp.slug ? 'selected' : ''}>${E(sp.name)}</option>`).join('')}
+    </select>
+    <label for="simMinutes" style="display:block;font-size:0.82rem;font-weight:800;color:var(--mut);margin-bottom:6px">3. Tempo total (em minutos)</label>
+    <input type="number" id="simMinutes" min="5" max="360" value="${SIM.minutes}" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px;margin-bottom:18px">
+    <button type="button" class="btn p" data-a="sim-start" style="width:100%;justify-content:center;padding:13px;font-size:0.96rem">▶ Iniciar Simulado Agora</button>
+  </section>`;
 }
 
 function sabeDeckFor(key) {
@@ -6032,6 +6691,15 @@ function sabeView(sub) {
 }
 
 function resumosListView() {
+  if (!RESUMOS_LOADED) {
+    ensureResumos().then(() => render());
+    return `<div class="bar2"><div><h1>Resumos</h1><small style="color:var(--mut)">Carregando biblioteca de resumos...</small></div></div>
+    <section class="card" style="text-align:center;padding:38px 20px">
+      <div style="font-size:1.8rem;margin-bottom:8px">⏳</div>
+      <h2 style="margin:0 0 6px;justify-content:center">Carregando 350 resumos diretos...</h2>
+      <p style="margin:0;color:var(--mut);font-size:0.88rem">Carregamento sob demanda para deixar o Vem ser R1 mais leve na abertura.</p>
+    </section>`;
+  }
   const areas = [...new Set(RESUMOS.map(r => r.area))].sort(cmpPt);
   const qNorm = RF.q.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const list = RESUMOS.filter(r => {
@@ -6088,6 +6756,11 @@ function resumosListView() {
 }
 
 function resumoDetailView(slug) {
+  if (!RESUMOS_LOADED) {
+    ensureResumos().then(() => render());
+    return `<div class="bar2"><div class="nv"><a href="#resumos">‹ Resumos</a></div><div><h1>Carregando resumo...</h1></div></div>
+    <section class="card" style="text-align:center;padding:38px 20px"><div style="font-size:1.8rem;margin-bottom:8px">⏳</div><p style="margin:0;color:var(--mut)">Carregando conteúdo do resumo...</p></section>`;
+  }
   const r = RESUMOS.find(x => x.slug === slug);
   if (!r) return resumosListView();
   const areaObj = S.areas.find(a => _normQ(a.name) === _normQ(r.area));
@@ -6213,7 +6886,7 @@ function adder(k, ids) {
       ${qbSpecs.map(s => `<option value="${E(s.slug)}" ${qbSpec && qbSpec.slug === s.slug ? 'selected' : ''}>${E(s.name)} (${s.materias.length} matérias)</option>`).join('')}
     </select>${qbSpec ? `<select data-a="add" data-k="${k}" aria-label="Matéria do Banco de Questões">
       <option value="">Escolha a matéria de ${E(qbSpec.name)}</option>
-      ${qbSpec.materias.filter(m => !ids.includes(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)).map(m => `<option value="${E(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)}">${E(m.name)} (${m.questions.length} q)</option>`).join('')}
+      ${qbSpec.materias.filter(m => !ids.includes(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)).map(m => `<option value="${E(`act_qb|${k}|${qbSpec.slug}|${m.slug}`)}">${E(m.name)} (${qMatCount(m)} q)</option>`).join('')}
     </select>` : ''}`;
   } else if (p) {
     secondHtml = `<select data-a="add" data-k="${k}" aria-label="Matéria">
@@ -7994,22 +8667,48 @@ function plantaoFinish() {
   PLANTAO.sessionAccum = 0;
   PLANTAO.sessionStart = 0;
   PLANTAO.sessionStartedAt = 0;
+  let hitGoalNow = false;
+  const k = plantaoDayKey();
   if (sec >= 10) {
-    const k = plantaoDayKey();
     if (!PLANTAO.days[k]) PLANTAO.days[k] = { totalSec: 0, bySubj: {}, sessions: [] };
-    PLANTAO.days[k].totalSec = (PLANTAO.days[k].totalSec || 0) + sec;
+    const prevSec = PLANTAO.days[k].totalSec || 0;
+    const newSec = prevSec + sec;
+    PLANTAO.days[k].totalSec = newSec;
     if (!PLANTAO.days[k].bySubj) PLANTAO.days[k].bySubj = {};
     PLANTAO.days[k].bySubj[subj] = (PLANTAO.days[k].bySubj[subj] || 0) + sec;
     if (!Array.isArray(PLANTAO.days[k].sessions)) PLANTAO.days[k].sessions = [];
     PLANTAO.days[k].sessions.unshift({ subj, start: startedAt, end: Date.now(), sec });
     if (PLANTAO.days[k].sessions.length > 30) PLANTAO.days[k].sessions.length = 30;
-    toast(`Plantão passado! +${plantaoFmtShort(sec)} em ${subj}.`);
+    const goalSec = (PLANTAO.goalMin || 240) * 60;
+    const goalStoryKey = 'vemserr1_pl_goal_story_' + k;
+    if (prevSec < goalSec && newSec >= goalSec && !localStorage.getItem(goalStoryKey)) {
+      try { localStorage.setItem(goalStoryKey, '1'); } catch (e) {}
+      hitGoalNow = true;
+    }
+    toast(hitGoalNow ? `🎯 Meta diária batida! +${plantaoFmtShort(sec)} em ${subj}.` : `Plantão passado! +${plantaoFmtShort(sec)} em ${subj}.`);
   } else {
     toast('Turno muito curto (menos de 10s) descartado.');
   }
   savePlantao();
   plantaoSyncPresence();
   plantaoFetchRooms(true);
+  if (hitGoalNow) {
+    const todayRec = PLANTAO.days[k] || { totalSec: 0, bySubj: {}, sessions: [] };
+    const sortedSubjs = Object.entries(todayRec.bySubj || {}).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    const dateBr = new Date().toLocaleDateString('pt-BR');
+    openAchievementStory({
+      kind: 'plantao',
+      badge: '🎯 META DIÁRIA BATIDA! · ' + dateBr,
+      title: 'Meta de ' + plantaoFmtShort(todayRec.totalSec) + ' concluída!',
+      sub: sortedSubjs.map(([s, sc]) => `${s} (${plantaoFmtShort(sc)})`).slice(0, 3).join(' · ') || 'Dia estudado com foco!',
+      todaySec: todayRec.totalSec,
+      goalPct: 100,
+      turns: (todayRec.sessions || []).length,
+      streak: plantaoStreak(),
+      dateLabel: dateBr,
+      subjects: sortedSubjs
+    });
+  }
   render();
 }
 async function plantaoCreateRoom(name, goalMin) {
@@ -8497,6 +9196,8 @@ function render() {
   if (m || h == 'semana') { k = 'semana'; html = week(m ? +m[1] : CUR + 1); }
   else if (h.startsWith('especialidades')) { k = 'especialidades'; html = esp(h.slice(15)); }
   else if (h.startsWith('questoes')) { k = 'questoes'; html = questoesView(h.slice(9)); }
+  else if (h == 'caderno-erros') { k = 'questoes'; html = cadernoErrosView(); }
+  else if (h == 'simulado') { k = 'questoes'; html = simuladoView(); }
   else if (h == 'sabe-ou-nao-sabe') { k = 'questoes'; html = sabeView(''); }
   else if (h.startsWith('sabe-ou-nao-sabe-')) { k = 'questoes'; html = sabeView(h.slice(17)); }
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
@@ -8807,8 +9508,77 @@ function render() {
       </div>
     </div>`;
   })() : '';
+  const onboardModalHtml = ONBOARD_MODAL ? (() => {
+    const ob = ONBOARD_MODAL;
+    const stepBar = `<div class="onb-steps"><span class="on"></span><span class="${ob.step >= 2 ? 'on' : ''}"></span><span class="${ob.step >= 3 ? 'on' : ''}"></span></div>`;
+    if (ob.step === 1) {
+      const specs = ['Clínica Médica', 'Cirurgia Geral', 'Pediatria', 'Ginecologia e Obstetrícia', 'Anestesiologia', 'Ortopedia', 'Dermatologia', 'Psiquiatria', 'Oftalmologia', 'MFC'];
+      return `<div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onbTitle">
+        <div class="modal-card" style="max-width:480px;max-height:90dvh;overflow-y:auto">
+          ${stepBar}
+          <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">Passo 1 de 3 · Boas-vindas</div>
+          <h2 id="onbTitle" style="margin:0 0 6px;font-size:1.3rem">Vamos personalizar o seu Vem ser R1</h2>
+          <p style="margin:0 0 14px;color:var(--mut);font-size:.86rem">Leva menos de 30 segundos e você pode alterar tudo depois.</p>
+          <label for="onbName" style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:5px">Como você quer ser chamado(a)?</label>
+          <input type="text" id="onbName" value="${E(ob.name)}" placeholder="Ex.: Israel" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px;margin-bottom:12px">
+          <label for="onbSpec" style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:5px">Especialidade desejada</label>
+          <input type="text" id="onbSpec" value="${E(ob.specialty)}" placeholder="Ex.: Clínica Médica" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px">
+          <div class="onb-chips">${specs.map(sp => `<button type="button" class="onb-chip ${ob.specialty === sp ? 'on' : ''}" data-a="onb-spec" data-v="${E(sp)}">${E(sp)}</button>`).join('')}</div>
+          <div class="rep-actions" style="justify-content:space-between;margin-top:8px">
+            <button type="button" class="btn g" data-a="onb-skip">Pular</button>
+            <button type="button" class="btn p" data-a="onb-next">Continuar ›</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    if (ob.step === 2) {
+      const exams = ['ENAMED', 'USP-SP', 'UNIFESP', 'SUS-SP', 'PSU-MG', 'UNICAMP', 'ENARE', 'AMRIGS'];
+      return `<div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onbTitle">
+        <div class="modal-card" style="max-width:480px;max-height:90dvh;overflow-y:auto">
+          ${stepBar}
+          <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">Passo 2 de 3 · Sua prova</div>
+          <h2 id="onbTitle" style="margin:0 0 6px;font-size:1.3rem">Qual é a sua prova principal?</h2>
+          <p style="margin:0 0 14px;color:var(--mut);font-size:.86rem">Usamos essa data para sua contagem regressiva no painel.</p>
+          <label for="onbExam" style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:5px">Nome da prova</label>
+          <input type="text" id="onbExam" value="${E(ob.examName)}" placeholder="Ex.: ENAMED 2026" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px">
+          <div class="onb-chips">${exams.map(ex => `<button type="button" class="onb-chip ${ob.examName === ex ? 'on' : ''}" data-a="onb-exam" data-v="${E(ex)}">${E(ex)}</button>`).join('')}</div>
+          <label for="onbDate" style="display:block;font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:5px">Data prevista da prova (opcional)</label>
+          <input type="date" id="onbDate" value="${E(ob.examDate)}" style="width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;font-size:16px;margin-bottom:14px">
+          <div class="rep-actions" style="justify-content:space-between">
+            <button type="button" class="btn g" data-a="onb-back">‹ Voltar</button>
+            <button type="button" class="btn p" data-a="onb-next">Continuar ›</button>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="onbTitle">
+      <div class="modal-card" style="max-width:490px;max-height:90dvh;overflow-y:auto">
+        ${stepBar}
+        <div class="lv-pill" style="background:var(--blue-soft);border-color:rgba(59,155,255,.3);color:var(--blue);margin-bottom:10px">Passo 3 de 3 · Seu ritmo</div>
+        <h2 id="onbTitle" style="margin:0 0 6px;font-size:1.3rem">Quer ativar o Cronograma ENAMED?</h2>
+        <p style="margin:0 0 14px;color:var(--mut);font-size:.86rem">Escolha um ritmo pronto com os temas mais cobrados ou monte o seu depois.</p>
+        <div class="enamed-opts">
+          ${[20, 40, 90].map(w => {
+            const p = ENAMED_PRESETS[w];
+            return `<button type="button" class="enamed-opt ${ob.weeks === w ? 'on' : ''}" data-a="onb-weeks" data-w="${w}">
+              <div><b>${p.title}</b><small>${p.desc}</small></div>
+              <span class="enamed-opt-hrs">${p.hoursShort}</span>
+            </button>`;
+          }).join('')}
+          <button type="button" class="enamed-opt ${ob.weeks === 0 ? 'on' : ''}" data-a="onb-weeks" data-w="0">
+            <div><b>Montar meu cronograma depois</b><small>Entrar direto e organizar no seu tempo</small></div>
+            <span class="enamed-opt-hrs">Livre</span>
+          </button>
+        </div>
+        <div class="rep-actions" style="justify-content:space-between;margin-top:14px">
+          <button type="button" class="btn g" data-a="onb-back">‹ Voltar</button>
+          <button type="button" class="btn p" data-a="onb-finish">Começar a estudar 🚀</button>
+        </div>
+      </div>
+    </div>`;
+  })() : '';
   const ovEl = $('#overlays');
-  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + storyModalHtml + protoModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml;
+  if (ovEl) ovEl.innerHTML = sideMenuHtml + shareModalHtml + storyModalHtml + protoModalHtml + monLockModalHtml + notifModalHtml + modalHtml + repModalHtml + enamedModalHtml + onboardModalHtml;
   if (MONITORIA_LOCK_MODAL) { const inp = $('#monPassInput'); if (inp) setTimeout(() => inp.focus(), 40); }
   if (STORY_MODAL) { requestAnimationFrame(() => drawStoryCard(STORY_ACH)); }
 }
@@ -8922,10 +9692,9 @@ function drawStoryCard(ach) {
     const P = totalPts();
     const si = stage(P);
     const sg = ST[si] || [0, 'Futuro R1', ''];
-    const allQs = QBANK.flatMap(s => s.materias.flatMap(m => m.questions));
-    let qDone = 0, qOk = 0;
-    allQs.forEach(q => { const ch = QS.answers[q.id]; if (ch) { qDone++; if (ch === q.answer) qOk++; } });
-    const qAcc = qDone ? Math.round((qOk / qDone) * 100) : 0;
+    const _gqs = qGlobalStats();
+    const qDone = _gqs.ans, qOk = _gqs.ok;
+    const qAcc = _gqs.rate;
     const resDone = Object.keys(RES_DONE || {}).filter(k => RES_DONE[k]).length;
 
     const pTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
@@ -9138,6 +9907,116 @@ function drawStoryCard(ach) {
       ctx.fillStyle = '#F8FAFC';
       ctx.font = '700 34px "Plus Jakarta Sans", Inter, sans-serif';
       ctx.fillText('Plantão pago! Rumo à vaga de R1 ✨', W / 2, 1525);
+
+      rrect(150, 1564, W - 300, 96, 48);
+      const fGrad = ctx.createLinearGradient(150, 1564, W - 150, 1660);
+      fGrad.addColorStop(0, '#2563EB');
+      fGrad.addColorStop(0.55, '#7C3AED');
+      fGrad.addColorStop(1, '#EC4899');
+      ctx.fillStyle = fGrad;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('📸 Marque @israel.gferreira nos Stories', W / 2, 1624);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 25px Inter, sans-serif';
+      ctx.fillText('Estude grátis no Vem ser R1 · vemserr1.com.br', W / 2, 1712);
+      return;
+    }
+
+    // 0B. Dedicated 9:16 Instagram Story card for Modo Simulado Cronometrado
+    if (ach && ach.kind === 'simulado') {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#070D24');
+      bg.addColorStop(0.45, '#111F4D');
+      bg.addColorStop(0.8, '#231554');
+      bg.addColorStop(1, '#070D24');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(W / 2, 540, 40, W / 2, 540, 560);
+      glow.addColorStop(0, 'rgba(59, 155, 255, 0.36)');
+      glow.addColorStop(0.55, 'rgba(139, 108, 255, 0.18)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      const logoSz = 112;
+      const logoY = 128;
+      if (_VSR_LOGO_IMG && _VSR_LOGO_IMG.complete && _VSR_LOGO_IMG.naturalWidth) {
+        ctx.drawImage(_VSR_LOGO_IMG, (W - logoSz) / 2, logoY, logoSz, logoSz);
+      } else {
+        drawVsr1VectorLogo(ctx, (W - logoSz) / 2, logoY, logoSz);
+      }
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Vem ser R1', W / 2, logoY + logoSz + 46);
+
+      const badgeTxt = ach.badge || '⏱️ SIMULADO CONCLUÍDO';
+      ctx.font = '800 28px "Plus Jakarta Sans", Inter, sans-serif';
+      const bwB = Math.min(W - 140, ctx.measureText(badgeTxt).width + 72);
+      rrect((W - bwB) / 2, 326, bwB, 62, 31);
+      ctx.fillStyle = 'rgba(59, 155, 255, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = '#E0F2FE';
+      ctx.fillText(badgeTxt, W / 2, 367);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 168px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText((ach.pct || 0) + '%', W / 2, 588);
+
+      ctx.fillStyle = '#93C5FD';
+      ctx.font = '700 36px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText(`${ach.ok || 0} de ${ach.total || 0} acertos · ${ach.timeLabel || '00:00'}`, W / 2, 654);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 28px Inter, sans-serif';
+      ctx.fillText(whoLine + ' · ' + (ach.sourceLabel || 'Simulado ENAMED'), W / 2, 712);
+
+      const specs = (ach.specs || []).slice(0, 5);
+      rrect(86, 780, W - 172, 640, 36);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '800 24px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('DESEMPENHO POR ESPECIALIDADE', 136, 846);
+
+      const barColors = ['#38BDF8', '#A78BFA', '#34D399', '#FBBF24', '#F472B6'];
+      specs.forEach((sp, idx) => {
+        const y = 908 + idx * 96;
+        const spPct = sp.total ? Math.round((sp.ok / sp.total) * 100) : 0;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 28px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText(String(sp.name || '').slice(0, 26), 136, y);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#CBD5E1';
+        ctx.font = '700 26px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText(`${sp.ok}/${sp.total} (${spPct}%)`, W - 136, y);
+        const bx = 136, by = y + 18, bw = W - 272, bh = 18;
+        rrect(bx, by, bw, bh, 9);
+        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.fill();
+        const fillW = Math.max(18, Math.round(bw * (spPct / 100)));
+        rrect(bx, by, fillW, bh, 9);
+        ctx.fillStyle = barColors[idx % barColors.length];
+        ctx.fill();
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 34px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Simulado entregue! Rumo à vaga de R1 ✨', W / 2, 1520);
 
       rrect(150, 1564, W - 300, 96, 48);
       const fGrad = ctx.createLinearGradient(150, 1564, W - 150, 1660);
@@ -10035,6 +10914,143 @@ document.addEventListener('click', e => {
   } else if (a == 'pl-stats-range') {
     if (d.r) { PLANTAO_UI.statsRange = d.r; render(); }
     return;
+  } else if (a == 'err-spec') {
+    ERR_FILTER_SPEC = d.spec || 'all';
+    render();
+    return;
+  } else if (a == 'sim-from-errors') {
+    const cnt = qErrorIds().length;
+    SIM.phase = 'setup';
+    SIM.source = 'erros';
+    SIM.count = cnt <= 10 ? 10 : cnt <= 20 ? 20 : cnt <= 50 ? 50 : 100;
+    SIM.minutes = Math.max(10, Math.min(180, Math.min(cnt, SIM.count) * 3));
+    go('simulado');
+    return;
+  } else if (a == 'sim-count') {
+    const n = +d.n || 20;
+    SIM.count = n;
+    SIM.minutes = n * 3;
+    render();
+    return;
+  } else if (a == 'sim-start') {
+    const minEl = $('#simMinutes');
+    if (minEl && minEl.value) SIM.minutes = Math.max(5, Math.min(360, +minEl.value || 60));
+    const srcEl = $('#simSource');
+    if (srcEl && srcEl.value) SIM.source = srcEl.value;
+    simStart();
+    return;
+  } else if (a == 'sim-pick') {
+    if (SIM.phase === 'active' && d.qid && d.opt) {
+      SIM.answers[d.qid] = d.opt;
+      SIM.confirmFinish = false;
+      render();
+    }
+    return;
+  } else if (a == 'sim-jump') {
+    SIM.idx = Math.max(0, Math.min(SIM.questions.length - 1, +d.idx || 0));
+    SIM.confirmFinish = false;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'sim-prev') {
+    if (SIM.idx > 0) { SIM.idx--; SIM.confirmFinish = false; render(); window.scrollTo(0, 0); }
+    return;
+  } else if (a == 'sim-next') {
+    if (SIM.idx < SIM.questions.length - 1) { SIM.idx++; SIM.confirmFinish = false; render(); window.scrollTo(0, 0); }
+    return;
+  } else if (a == 'sim-finish') {
+    const answered = Object.keys(SIM.answers).length;
+    if (answered < SIM.questions.length && !SIM.confirmFinish) {
+      SIM.confirmFinish = true;
+      toast(`Ainda há ${SIM.questions.length - answered} questões em branco. Clique novamente para entregar.`);
+      render();
+      return;
+    }
+    simFinish();
+    return;
+  } else if (a == 'sim-cancel') {
+    simStopTimer();
+    SIM.phase = 'setup';
+    SIM.confirmFinish = false;
+    render();
+    return;
+  } else if (a == 'sim-rf') {
+    SIM.reviewFilter = d.f || 'all';
+    render();
+    return;
+  } else if (a == 'sim-new') {
+    simStopTimer();
+    SIM.phase = 'setup';
+    render();
+    return;
+  } else if (a == 'sim-share-ig') {
+    const res = simComputeResult();
+    const srcLabel = SIM.source === 'enamed' ? 'Estilo ENAMED' : SIM.source === 'erros' ? 'Caderno de Erros' : ((QBANK.find(x => x.slug === SIM.source) || {}).name || 'Simulado');
+    const dateBr = new Date().toLocaleDateString('pt-BR');
+    openAchievementStory({
+      kind: 'simulado',
+      badge: '⏱️ SIMULADO CONCLUÍDO · ' + dateBr,
+      title: `${res.pct}% no Simulado`,
+      sub: `${res.ok}/${res.total} acertos em ${simFmtClock(SIM.elapsedSec)}`,
+      pct: res.pct,
+      ok: res.ok,
+      total: res.total,
+      timeLabel: simFmtClock(SIM.elapsedSec),
+      sourceLabel: srcLabel,
+      specs: res.specs
+    });
+    render();
+    return;
+  } else if (a == 'onb-spec') {
+    if (ONBOARD_MODAL) { ONBOARD_MODAL.specialty = d.v || ''; render(); }
+    return;
+  } else if (a == 'onb-exam') {
+    if (ONBOARD_MODAL) { ONBOARD_MODAL.examName = d.v || ''; render(); }
+    return;
+  } else if (a == 'onb-weeks') {
+    if (ONBOARD_MODAL) { ONBOARD_MODAL.weeks = +d.w; render(); }
+    return;
+  } else if (a == 'onb-next') {
+    if (ONBOARD_MODAL) {
+      if (ONBOARD_MODAL.step === 1) {
+        const n = $('#onbName'), sp = $('#onbSpec');
+        if (n) ONBOARD_MODAL.name = n.value.trim();
+        if (sp) ONBOARD_MODAL.specialty = sp.value.trim();
+        ONBOARD_MODAL.step = 2;
+      } else if (ONBOARD_MODAL.step === 2) {
+        const ex = $('#onbExam'), dt = $('#onbDate');
+        if (ex) ONBOARD_MODAL.examName = ex.value.trim();
+        if (dt) ONBOARD_MODAL.examDate = dt.value.trim();
+        ONBOARD_MODAL.step = 3;
+      }
+      render();
+    }
+    return;
+  } else if (a == 'onb-back') {
+    if (ONBOARD_MODAL && ONBOARD_MODAL.step > 1) { ONBOARD_MODAL.step--; render(); }
+    return;
+  } else if (a == 'onb-skip') {
+    ONBOARD_MODAL = null;
+    try { localStorage.setItem('vemserr1_onboard_v1', '1'); } catch (e) {}
+    render();
+    return;
+  } else if (a == 'onb-finish') {
+    if (ONBOARD_MODAL) {
+      const ob = ONBOARD_MODAL;
+      if (ob.name) PROFILE.name = ob.name;
+      if (ob.specialty) PROFILE.specialty = ob.specialty;
+      if (ob.examName) PROFILE.examName = ob.examName;
+      if (ob.examDate) PROFILE.examDate = ob.examDate;
+      saveProfile();
+      if (ob.weeks && [20, 40, 90].includes(ob.weeks)) {
+        applyEnamedSchedule(tomorrowIso(), ob.weeks);
+      }
+      ONBOARD_MODAL = null;
+      try { localStorage.setItem('vemserr1_onboard_v1', '1'); } catch (e) {}
+      toast('Tudo pronto! Bem-vindo(a) ao Vem ser R1 🚀');
+      render();
+    }
+    return;
   } else if (a == 'pl-share-ig') {
     const tSec = plantaoTodaySec();
     if (tSec <= 0) {
@@ -10412,6 +11428,7 @@ document.addEventListener('change', e => {
   const s = e.target;
   if (s.tagName != 'SELECT') return;
   if (s.dataset.a == 'rfa') { RF.a = s.value; render(); return; }
+  if (s.dataset.a == 'sim-source') { SIM.source = s.value; render(); return; }
   if (s.dataset.a == 'pa') { PK[s.dataset.k] = s.value; if (s.value !== '__qb__') delete PK_QB[s.dataset.k]; }
   else if (s.dataset.a == 'pa-qb') { PK_QB[s.dataset.k] = s.value; }
   else if (s.dataset.a == 'add' && s.value) {
@@ -11085,6 +12102,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           if (navigator.onLine) await pullFromCloud(currentUser);
           else applyOfflineMode();
           if (typeof plantaoEnsureOwnerImport === 'function') plantaoEnsureOwnerImport(currentUser);
+          if (typeof maybeOpenOnboarding === 'function') maybeOpenOnboarding(currentUser);
         } else if (!navigator.onLine) {
           applyOfflineMode();
           try {
@@ -11115,9 +12133,51 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   applyOfflineMode();
 })();
 
+let ONBOARD_MODAL = null;
+function maybeOpenOnboarding(user) {
+  try {
+    if (localStorage.getItem('vemserr1_onboard_v1')) return;
+    if (PROFILE && PROFILE.specialty && PROFILE.specialty.trim()) {
+      localStorage.setItem('vemserr1_onboard_v1', '1');
+      return;
+    }
+    ONBOARD_MODAL = {
+      step: 1,
+      name: (PROFILE && PROFILE.name) || (user && user.displayName) || '',
+      specialty: '',
+      examName: (PROFILE && PROFILE.examName) || 'ENAMED',
+      examDate: (PROFILE && PROFILE.examDate) || '',
+      weeks: 40
+    };
+    render();
+  } catch (e) {}
+}
+
 render();
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const showUpdate = (worker) => {
+      const bar = $('#updateBar');
+      const btn = $('#updateNowBtn');
+      if (!bar || !btn || !worker) return;
+      bar.classList.add('on');
+      btn.onclick = () => { worker.postMessage({ type: 'SKIP_WAITING' }); };
+    };
+    if (reg.waiting) showUpdate(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw);
+      });
+    });
+    let _swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (_swReloaded) return;
+      _swReloaded = true;
+      window.location.reload();
+    });
+  }).catch(() => {});
 }
 </script>
 <!-- FIREBASE_CONFIG_AQUI -->
