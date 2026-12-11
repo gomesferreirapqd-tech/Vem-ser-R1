@@ -7588,26 +7588,26 @@ const go = r => {
 /* ================= ASSUMIR O PLANTÃO ================= */
 const PLANTAO_SUBJECTS = [
   'Cardiologia',
-  'Pneumologia',
-  'Pediatria',
   'Cirurgia',
-  'Ginecologia e Obstetrícia',
-  'Ginecologia',
-  'Obstetrícia',
-  'Preventiva',
-  'Neurologia',
-  'Gastroenterologia',
-  'Hepatologia',
-  'Nefrologia',
-  'Endocrinologia',
-  'Infectologia',
-  'Hematologia',
-  'Reumatologia',
   'Dermatologia',
-  'Psiquiatria',
+  'Endocrinologia',
+  'Gastroenterologia',
+  'Ginecologia',
+  'Ginecologia e Obstetrícia',
+  'Hematologia',
+  'Hepatologia',
+  'Infectologia',
+  'Nefrologia',
+  'Neurologia',
+  'Obstetrícia',
   'Ortopedia',
-  'Revisão / Anki',
-  'Questões'
+  'Pediatria',
+  'Pneumologia',
+  'Preventiva',
+  'Psiquiatria',
+  'Questões',
+  'Reumatologia',
+  'Revisão / Anki'
 ];
 let PLANTAO = {
   subject: 'Cardiologia',
@@ -7626,7 +7626,9 @@ let PLANTAO = {
   customSubjects: [],
   legacyBase: null,
   yptImportedV1: false,
-  yptImportedV2: false
+  yptImportedV2: false,
+  yptImportedV3: false,
+  yptImportedV4: false
 };
 try {
   const _pl = JSON.parse(localStorage.getItem('vemserr1_plantao_v1'));
@@ -7658,12 +7660,26 @@ const plantaoAllTimeSec = () => {
   return tot;
 };
 const PLANTAO_OWNER_EMAIL = 'gomesferreirapqd@gmail.com';
-const PLANTAO_OWNER_YPT = {
-  totalSec: 7883240,
-  appsSec: 930923,
-  period: '31/07/2024 – 11/12/2026',
+const PLANTAO_OWNER_TODAY_SEED = {
+  dayKey: '2026-12-11',
+  totalSec: 12780,
   bySubj: {
-    'Revisão / Anki': 3448260,
+    'Revisão / Anki': 7620,
+    'Cirurgia': 5160
+  },
+  sessions: [
+    { subj: 'Revisão / Anki', sec: 7620, label: 'Histórico de hoje (YPT)', yptSeed: '2026-12-11' },
+    { subj: 'Cirurgia', sec: 5160, label: 'Histórico de hoje (YPT)', yptSeed: '2026-12-11' }
+  ]
+};
+const PLANTAO_OWNER_YPT = {
+  totalSec: 7870460,
+  appsSec: 930923,
+  period: '31/07/2024 – 10/12/2026',
+  streakAnchorDay: '2026-12-10',
+  streakBaseDays: 863,
+  bySubj: {
+    'Revisão / Anki': 3440640,
     'Ginecologia e Obstetrícia': 391860,
     'Cardiologia': 370500,
     'Pediatria': 244620,
@@ -7671,7 +7687,7 @@ const PLANTAO_OWNER_YPT = {
     'Infectologia': 195900,
     'Nefrologia': 150420,
     'Gastroenterologia': 123060,
-    'Cirurgia': 101520,
+    'Cirurgia': 96360,
     'Endocrinologia': 99240,
     'Pneumologia': 73860,
     'Hematologia': 73800,
@@ -7718,16 +7734,38 @@ function plantaoEnsureOwnerImport(user) {
       delete PLANTAO.legacyBase;
       delete PLANTAO.yptImportedV1;
       delete PLANTAO.yptImportedV2;
+      delete PLANTAO.yptImportedV3;
+      delete PLANTAO.yptImportedV4;
       delete PLANTAO.yptOwnerEmail;
     }
     return;
   }
-  if (PLANTAO.yptImportedV2 && PLANTAO.legacyBase && PLANTAO.legacyBase.totalSec === PLANTAO_OWNER_YPT.totalSec) return;
+  if (PLANTAO.yptImportedV4 && PLANTAO.legacyBase && PLANTAO.legacyBase.totalSec === PLANTAO_OWNER_YPT.totalSec && PLANTAO.legacyBase.streakBaseDays === PLANTAO_OWNER_YPT.streakBaseDays) return;
   PLANTAO.legacyBase = {
     totalSec: PLANTAO_OWNER_YPT.totalSec,
     appsSec: PLANTAO_OWNER_YPT.appsSec,
     period: PLANTAO_OWNER_YPT.period,
+    streakAnchorDay: PLANTAO_OWNER_YPT.streakAnchorDay,
+    streakBaseDays: PLANTAO_OWNER_YPT.streakBaseDays,
     bySubj: Object.assign({}, PLANTAO_OWNER_YPT.bySubj)
+  };
+  if (!PLANTAO.days || typeof PLANTAO.days !== 'object') PLANTAO.days = {};
+  const dk = PLANTAO_OWNER_TODAY_SEED.dayKey;
+  const existingDay = PLANTAO.days[dk] || { totalSec: 0, bySubj: {}, sessions: [] };
+  const nativeSessions = (Array.isArray(existingDay.sessions) ? existingDay.sessions : []).filter(s => s && s.yptSeed !== dk);
+  const nextBySubj = Object.assign({}, PLANTAO_OWNER_TODAY_SEED.bySubj);
+  let nextTotalSec = PLANTAO_OWNER_TODAY_SEED.totalSec;
+  nativeSessions.forEach(s => {
+    const sc = Number(s.sec) || 0;
+    if (sc > 0 && s.subj) {
+      nextBySubj[s.subj] = (nextBySubj[s.subj] || 0) + sc;
+      nextTotalSec += sc;
+    }
+  });
+  PLANTAO.days[dk] = {
+    totalSec: nextTotalSec,
+    bySubj: nextBySubj,
+    sessions: nativeSessions.concat(PLANTAO_OWNER_TODAY_SEED.sessions.map(s => Object.assign({}, s)))
   };
   if (!Array.isArray(PLANTAO.customSubjects)) PLANTAO.customSubjects = [];
   PLANTAO.customSubjects = PLANTAO.customSubjects.filter(s => (s || '').trim().toLowerCase() !== 'rolha');
@@ -7741,8 +7779,10 @@ function plantaoEnsureOwnerImport(user) {
   });
   PLANTAO.yptImportedV1 = true;
   PLANTAO.yptImportedV2 = true;
+  PLANTAO.yptImportedV3 = true;
+  PLANTAO.yptImportedV4 = true;
   PLANTAO.yptOwnerEmail = email;
-  PLANTAO_UI.statsRange = 'all';
+  PLANTAO_UI.statsRange = 'today';
   savePlantao();
   if (ROUTE === 'plantao' || ROUTE.startsWith('plantao-')) render();
 }
@@ -7825,9 +7865,15 @@ const plantaoWeekSec = () => {
 const plantaoStreak = () => {
   let streak = 0;
   const now = new Date();
-  for (let i = 0; i < 365; i++) {
+  const anchorDay = PLANTAO.legacyBase && PLANTAO.legacyBase.streakAnchorDay;
+  const baseDays = Number(PLANTAO.legacyBase && PLANTAO.legacyBase.streakBaseDays) || 0;
+  for (let i = 0; i < 2000; i++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
     const k = plantaoDayKey(d);
+    if (anchorDay && baseDays > 0 && k === anchorDay) {
+      streak += baseDays;
+      break;
+    }
     const sec = ((PLANTAO.days[k] && PLANTAO.days[k].totalSec) || 0) + (i === 0 ? plantaoElapsedSec() : 0);
     if (sec >= 900) streak++;
     else if (i > 0) break;
@@ -8348,6 +8394,7 @@ function plantaoView() {
         <b id="plTodayVal">${plantaoFmtShort(todaySec)}</b>
         <div class="pl-bar-bg"><div class="pl-bar-fill" id="plGoalBar" style="width:${goalPct}%"></div></div>
         <span id="plGoalPct" style="font-size:0.74rem;color:var(--mut);font-weight:700">${goalPct}% da meta</span>
+        <button type="button" data-a="pl-share-ig" style="margin-top:6px;border:0;border-radius:10px;padding:7px 10px;font-size:0.76rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(220,39,67,0.28)">📸 Compartilhar nos Stories</button>
       </div>
       <div class="pl-kpi">
         <small>Meta diária</small>
@@ -8430,7 +8477,7 @@ function plantaoView() {
           </div>
           ${sessions.length
             ? `<div class="pl-shift-list">${sessions.map(s => `<div class="pl-shift-row">
-                <div><strong>${E(s.subj)}</strong><div style="font-size:0.72rem;color:var(--mut)">${fmtHm(s.start)} – ${fmtHm(s.end)}</div></div>
+                <div><strong>${E(s.subj)}</strong><div style="font-size:0.72rem;color:var(--mut)">${s.label ? E(s.label) : `${fmtHm(s.start)} – ${fmtHm(s.end)}`}</div></div>
                 <strong style="font-variant-numeric:tabular-nums">${plantaoFmtShort(s.sec)}</strong>
               </div>`).join('')}</div>`
             : `<div class="pl-empty">Quando você clicar em <strong>Passar o Plantão</strong>, seus turnos concluídos aparecem aqui.</div>`}
@@ -8919,6 +8966,195 @@ function drawStoryCard(ach) {
       lines.forEach((ln, i) => ctx.fillText(ln, cx, y + i * lineH));
       return lines.length;
     };
+
+    if (ach && ach.kind === 'plantao') {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#070D24');
+      bg.addColorStop(0.45, '#112250');
+      bg.addColorStop(0.78, '#1B1A55');
+      bg.addColorStop(1, '#071426');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const g1 = ctx.createRadialGradient(W / 2, 620, 30, W / 2, 620, 620);
+      g1.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+      g1.addColorStop(0.45, 'rgba(59, 155, 255, 0.20)');
+      g1.addColorStop(1, 'rgba(59, 155, 255, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      rrect(64, 110, W - 128, H - 220, 56);
+      ctx.fillStyle = 'rgba(9, 15, 32, 0.78)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      const bGrad = ctx.createLinearGradient(64, 110, W - 64, H - 110);
+      bGrad.addColorStop(0, 'rgba(52, 211, 153, 0.60)');
+      bGrad.addColorStop(0.5, 'rgba(59, 155, 255, 0.50)');
+      bGrad.addColorStop(1, 'rgba(236, 72, 153, 0.55)');
+      ctx.strokeStyle = bGrad;
+      ctx.stroke();
+
+      const logoSize = 104, logoX = 144, logoY = 168;
+      if (_VSR_LOGO_IMG) {
+        ctx.save();
+        rrect(logoX, logoY, logoSize, logoSize, 24);
+        ctx.clip();
+        ctx.drawImage(_VSR_LOGO_IMG, logoX, logoY, logoSize, logoSize);
+        ctx.restore();
+      } else {
+        drawVsr1VectorLogo(ctx, logoX, logoY, logoSize);
+      }
+      ctx.textAlign = 'left';
+      const tGrad = ctx.createLinearGradient(268, 185, 760, 255);
+      tGrad.addColorStop(0, '#FFFFFF');
+      tGrad.addColorStop(0.55, '#67E8F9');
+      tGrad.addColorStop(1, '#34D399');
+      ctx.fillStyle = tGrad;
+      ctx.font = 'italic 800 62px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Vem ser R1', 272, 232);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 25px Inter, sans-serif';
+      ctx.fillText('Assumir o Plantão · Resumo do Dia', 274, 268);
+
+      rrect(170, 320, W - 340, 70, 35);
+      const pGrad = ctx.createLinearGradient(170, 320, W - 170, 390);
+      pGrad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+      pGrad.addColorStop(1, 'rgba(59, 155, 255, 0.28)');
+      ctx.fillStyle = pGrad;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#A7F3D0';
+      ctx.font = '800 29px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('🩺 PLANTÃO DO DIA · ' + (ach.dateLabel || ''), W / 2, 366);
+
+      const mx = W / 2, my = 530;
+      const mGrad = ctx.createRadialGradient(mx, my - 18, 12, mx, my, 108);
+      mGrad.addColorStop(0, '#1E3A8A');
+      mGrad.addColorStop(0.65, '#172554');
+      mGrad.addColorStop(1, '#090F24');
+      ctx.beginPath();
+      ctx.arc(mx, my, 106, 0, Math.PI * 2);
+      ctx.fillStyle = mGrad;
+      ctx.fill();
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+      ctx.stroke();
+
+      const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
+      const eqHand = (SHOP && SHOP.equipped && SHOP.equipped.hand) || '';
+      const eqHead = (SHOP && SHOP.equipped && SHOP.equipped.head) || '';
+      const avKey = `${si}|${avStyle}|${eqHand}|${eqHead}`;
+      if (_VSR_AVATAR_CACHE.key !== avKey && _VSR_AVATAR_CACHE.loadingKey !== avKey) {
+        _VSR_AVATAR_CACHE.loadingKey = avKey;
+        const rawSvg = avatar(si).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('width="100%"', 'width="400" height="424"');
+        const avImg = new Image();
+        const onReady = () => { _VSR_AVATAR_CACHE = { key: avKey, img: avImg, loadingKey: '' }; if (STORY_MODAL) requestAnimationFrame(() => drawStoryCard(STORY_ACH)); };
+        avImg.onload = () => { if (avImg.decode) avImg.decode().then(onReady, onReady); else onReady(); };
+        avImg.onerror = () => { if (_VSR_AVATAR_CACHE.loadingKey === avKey) _VSR_AVATAR_CACHE.loadingKey = ''; };
+        try { avImg.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(rawSvg))); } catch (e) { avImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvg); }
+      }
+      if (_VSR_AVATAR_CACHE.key === avKey && _VSR_AVATAR_CACHE.img && _VSR_AVATAR_CACHE.img.complete && _VSR_AVATAR_CACHE.img.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(mx, my, 101, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(_VSR_AVATAR_CACHE.img, mx - 94, my - 96, 188, 198);
+        ctx.restore();
+      }
+
+      const timeTxt = plantaoFmtShort(ach.todaySec || 0);
+      const hGrad = ctx.createLinearGradient(260, 680, 820, 770);
+      hGrad.addColorStop(0, '#FFFFFF');
+      hGrad.addColorStop(0.55, '#67E8F9');
+      hGrad.addColorStop(1, '#34D399');
+      ctx.fillStyle = hGrad;
+      ctx.textAlign = 'center';
+      ctx.font = '800 104px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText(timeTxt, W / 2, 752);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '700 32px Inter, sans-serif';
+      const metaSub = `${ach.goalPct || 0}% da meta diária · ${ach.turns || 0} ${(ach.turns || 0) === 1 ? 'turno' : 'turnos'} concluídos`;
+      ctx.fillText(metaSub, W / 2, 804);
+
+      const idY = 852;
+      rrect(124, idY, W - 248, 114, 28);
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.68)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.32)';
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 38px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('🩺 ' + whoLine, W / 2, idY + 50);
+      ctx.fillStyle = '#7DD3FC';
+      ctx.font = '700 26px Inter, sans-serif';
+      ctx.fillText(dreamLine, W / 2, idY + 90);
+
+      const subCardY = 996;
+      const subList = (ach.subjects || []).slice(0, 4);
+      const subCardH = Math.max(250, 96 + subList.length * 88);
+      rrect(124, subCardY, W - 248, subCardH, 32);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '800 24px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('MATÉRIAS ESTUDADAS HOJE', 168, subCardY + 52);
+
+      const totSub = subList.reduce((a, x) => a + x[1], 0) || (ach.todaySec || 1);
+      const barColors = ['#38BDF8', '#34D399', '#A78BFA', '#FBBF24'];
+      subList.forEach(([sName, sSec], idx) => {
+        const ry = subCardY + 96 + idx * 86;
+        const pctVal = Math.round((sSec / totSub) * 100);
+        const dispName = sName.length > 26 ? sName.slice(0, 25) + '…' : sName;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '700 30px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText(dispName, 168, ry);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = barColors[idx % barColors.length];
+        ctx.font = '800 30px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillText(`${plantaoFmtShort(sSec)} (${pctVal}%)`, W - 168, ry);
+
+        const bx = 168, by = ry + 18, bw = W - 336, bh = 16;
+        rrect(bx, by, bw, bh, 8);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.fill();
+        const fillW = Math.max(24, Math.round(bw * Math.min(1, sSec / totSub)));
+        rrect(bx, by, fillW, bh, 8);
+        ctx.fillStyle = barColors[idx % barColors.length];
+        ctx.fill();
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.font = '700 34px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('Plantão pago! Rumo à vaga de R1 ✨', W / 2, 1525);
+
+      rrect(150, 1564, W - 300, 96, 48);
+      const fGrad = ctx.createLinearGradient(150, 1564, W - 150, 1660);
+      fGrad.addColorStop(0, '#2563EB');
+      fGrad.addColorStop(0.55, '#7C3AED');
+      fGrad.addColorStop(1, '#EC4899');
+      ctx.fillStyle = fGrad;
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 34px "Plus Jakarta Sans", Inter, sans-serif';
+      ctx.fillText('vemserr1.com.br  ·  @israel.gferreira', W / 2, 1624);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 25px Inter, sans-serif';
+      ctx.fillText('Cronometre seus estudos grátis no Vem ser R1', W / 2, 1712);
+      return;
+    }
 
     // 1. Vibrant celebratory background
     const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -9798,6 +10034,34 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'pl-stats-range') {
     if (d.r) { PLANTAO_UI.statsRange = d.r; render(); }
+    return;
+  } else if (a == 'pl-share-ig') {
+    const tSec = plantaoTodaySec();
+    if (tSec <= 0) {
+      toast('Registre ou inicie um plantão hoje para gerar o card dos Stories!');
+      return;
+    }
+    const todayRec = PLANTAO.days[plantaoDayKey()] || { totalSec: 0, bySubj: {}, sessions: [] };
+    const subjMap = Object.assign({}, todayRec.bySubj || {});
+    const liveSec = plantaoElapsedSec();
+    if (liveSec > 0) subjMap[PLANTAO.subject] = (subjMap[PLANTAO.subject] || 0) + liveSec;
+    const sortedSubjs = Object.entries(subjMap).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    const goalMin = PLANTAO.goalMin || 240;
+    const gPct = Math.min(100, Math.round((tSec / (goalMin * 60)) * 100));
+    const dateBr = new Date().toLocaleDateString('pt-BR');
+    openAchievementStory({
+      kind: 'plantao',
+      badge: '📸 PLANTÃO DO DIA · ' + dateBr,
+      title: 'Plantão de ' + plantaoFmtShort(tSec),
+      sub: sortedSubjs.map(([s, sc]) => `${s} (${plantaoFmtShort(sc)})`).slice(0, 3).join(' · ') || 'Dia estudado com foco!',
+      todaySec: tSec,
+      goalPct: gPct,
+      turns: (todayRec.sessions || []).length + (liveSec > 0 ? 1 : 0),
+      streak: plantaoStreak(),
+      dateLabel: dateBr,
+      subjects: sortedSubjs
+    });
+    render();
     return;
   } else if (a == 'pl-open-create') {
     PLANTAO_UI.modal = 'create';
