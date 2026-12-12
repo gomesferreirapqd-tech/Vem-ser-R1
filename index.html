@@ -9857,7 +9857,7 @@ function plantaoView() {
       return list.map(s => `<option value="${E(s)}" ${s === cur ? 'selected' : ''}>${E(s)}</option>`).join('');
     };
     return `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:560px" onclick="event.stopPropagation()">
+    <div class="modal-card" style="max-width:560px">
       <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
       <h3>✏️ Editar tempo estudado de hoje</h3>
       <p style="margin:4px 0 12px;color:var(--mut);font-size:0.86rem">Total registrado hoje: <strong style="color:var(--ink)">${plantaoFmtShort(edRec.totalSec || 0)}</strong>. Altere a matéria, ajuste a duração, adicione ou apague blocos.${PLANTAO.running ? ' <span style="color:var(--blue)">(O cronômetro ativo continua contando normalmente.)</span>' : ''}</p>
