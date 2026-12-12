@@ -9929,6 +9929,9 @@ function plantaoView() {
             ? `<button type="button" class="pl-btn-main" data-a="pl-resume">Retomar plantão</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`
             : `<button type="button" class="pl-btn-pause" data-a="pl-pause">Pausar</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`}
       </div>
+      <div style="display:flex;justify-content:center;margin-top:10px">
+        <button type="button" data-a="pl-share-ig" style="border:0;border-radius:12px;padding:9px 16px;font-size:0.82rem;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(220,39,67,0.3)">📸 Compartilhar nos Stories</button>
+      </div>
     </article>
 
     <div class="pl-kpis">
@@ -9938,7 +9941,6 @@ function plantaoView() {
         <button type="button" class="pl-ed-btn" data-a="pl-open-edit-today">✏️ Editar tempo</button>
         <div class="pl-bar-bg"><div class="pl-bar-fill" id="plGoalBar" style="width:${goalPct}%"></div></div>
         <span id="plGoalPct" style="font-size:0.74rem;color:var(--mut);font-weight:700">${goalPct}% da meta</span>
-        <button type="button" data-a="pl-share-ig" style="margin-top:6px;border:0;border-radius:10px;padding:7px 10px;font-size:0.76rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px rgba(220,39,67,0.28)">📸 Compartilhar nos Stories</button>
       </div>
       <div class="pl-kpi">
         <small>Meta diária</small>
