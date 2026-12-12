@@ -4048,6 +4048,55 @@
     .q-tool-card.err .q-tool-badge { background: rgba(240, 96, 93, 0.16); border-color: rgba(240, 96, 93, 0.35); color: var(--bad); }
     .q-tool-card.sim .q-tool-badge { background: rgba(59, 155, 255, 0.16); border-color: rgba(59, 155, 255, 0.35); color: var(--blue); }
     @media (max-width: 680px) { .q-tools-row { grid-template-columns: 1fr; } }
+    /* Mix de Questões por Especialidade */
+    .qmix-cta {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 15px 18px; border-radius: 18px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(139, 108, 255, 0.14), rgba(59, 155, 255, 0.12) 55%, var(--card));
+      border: 1px solid rgba(139, 108, 255, 0.36);
+    }
+    .qmix-cta-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1rem; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+    .qmix-cta-sub { display: block; color: var(--mut); font-size: 0.82rem; margin-top: 3px; line-height: 1.35; }
+    .qmix-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; margin: 12px 0 18px;
+    }
+    .qmix-mat {
+      display: flex; align-items: center; gap: 10px; text-align: left; width: 100%;
+      padding: 11px 13px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--card2); color: var(--ink); font: inherit; cursor: pointer;
+      transition: border-color .15s, background .15s, transform .12s;
+    }
+    .qmix-mat:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .qmix-mat.on {
+      border-color: var(--blue); background: rgba(59, 155, 255, 0.14);
+      box-shadow: 0 4px 14px rgba(59, 155, 255, 0.14);
+    }
+    .qmix-chk {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 0.78rem; font-weight: 900;
+      border: 1.5px solid var(--line); background: var(--card); color: transparent;
+    }
+    .qmix-mat.on .qmix-chk { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .qmix-mat-nm { font-weight: 700; font-size: 0.86rem; line-height: 1.25; }
+    .qmix-mat-meta { display: block; font-size: 0.74rem; color: var(--mut); margin-top: 2px; }
+    .qmix-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 16px; }
+    .qmix-pill {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--card2); color: var(--ink); font: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .qmix-pill.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .qmix-num {
+      width: 88px; padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--line);
+      background: var(--card2); color: var(--ink); font: inherit; font-size: 0.86rem; font-weight: 700; text-align: center;
+    }
+    .qmix-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .qmix-dot {
+      width: 32px; height: 30px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--card); color: var(--mut); font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .qmix-dot.ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.48); color: var(--ok); }
+    .qmix-dot.bad { background: rgba(240, 96, 93, 0.18); border-color: rgba(240, 96, 93, 0.48); color: var(--bad); }
+    .qmix-dot.cur { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 3px 10px rgba(59, 155, 255, 0.35); }
     /* Simulado Cronometrado */
     .sim-bar {
       position: sticky; top: 62px; z-index: 40; display: flex; align-items: center; justify-content: space-between;
@@ -6479,6 +6528,13 @@ function questoesView(sub) {
         <button class="rep-btn" data-a="open-report" data-spec="${E(spec.name)}" data-mat="" data-qnum="" data-qid="">⚑ Relatar problema</button>
       </div>
     </div>
+    ${spec.materias.some(m => !isQbankMatLocked(spec, m.slug) && (m.questions || []).length) ? `<div class="qmix-cta">
+      <div>
+        <div class="qmix-cta-title">🔀 Mix de Questões · ${E(spec.name)}</div>
+        <span class="qmix-cta-sub">Escolha as matérias que quer misturar e o número de questões — com gabarito e comentário na hora ao responder</span>
+      </div>
+      <button type="button" class="btn p" data-a="mix-open" data-spec="${E(spec.slug)}">🔀 Montar Mix ›</button>
+    </div>` : ""}
     <div class="flt">
       <input type="text" id="qmsq" value="${E(QF.mq)}" placeholder="Buscar matéria em ${E(spec.name)}..." aria-label="Buscar matéria">
     </div>
@@ -6506,6 +6562,9 @@ function questoesView(sub) {
       </a>`;
     }).join('')}</section>` : `<section class="card"><p class="empty">Nenhuma matéria encontrada em <b>${E(spec.name)}</b>.</p></section>`}`;
   }
+
+  // 2.5) Mix de Questões da Especialidade
+  if (matSlug === "__mix__") return qMixView(spec);
 
   // 3) Questões da Matéria
   const mat = spec.materias.find(m => m.slug === matSlug);
@@ -6598,6 +6657,200 @@ function questoesView(sub) {
     <div class="seg">${[['all','Todas'],['todo','Pendentes'],['bad','Erradas'],['ok','Certas'],['fav','Favoritas']].map(x => `<button class="${QF.s === x[0] ? 'on' : ''}" data-a="qfs" data-s="${x[0]}">${x[1]}</button>`).join('')}</div>
     <button class="btn g" data-a="qmode">${QF.mode === 'list' ? 'Modo: Lista' : 'Modo: Foco'}</button>
     <button class="btn g" data-a="qreset" data-spec="${spec.slug}" data-mat="${mat.slug}">${cf === 'QR' ? 'Confirmar?' : 'Zerar'}</button>
+  </div>
+
+  ${bodyHtml}`;
+}
+
+/* ================= MIX DE QUESTÕES POR ESPECIALIDADE ================= */
+let QMIX = {
+  specSlug: "",
+  phase: "setup",
+  selectedMats: {},
+  count: 15,
+  onlyPending: false,
+  mode: "focus",
+  idx: 0,
+  items: []
+};
+function qMixEnsureSpec(spec) {
+  if (!spec) return;
+  if (QMIX.specSlug !== spec.slug) {
+    QMIX.specSlug = spec.slug;
+    QMIX.phase = "setup";
+    QMIX.selectedMats = {};
+    (spec.materias || []).forEach(m => {
+      if (!isQbankMatLocked(spec, m.slug) && (m.questions || []).length) {
+        QMIX.selectedMats[m.slug] = true;
+      }
+    });
+    QMIX.count = 15;
+    QMIX.onlyPending = false;
+    QMIX.mode = "focus";
+    QMIX.idx = 0;
+    QMIX.items = [];
+  }
+}
+function qMixPool(spec) {
+  const pool = [];
+  (spec.materias || []).forEach(m => {
+    if (isQbankMatLocked(spec, m.slug)) return;
+    if (!QMIX.selectedMats[m.slug]) return;
+    (m.questions || []).forEach(q => {
+      if (QMIX.onlyPending && QS.answers[q.id]) return;
+      pool.push({ q, spec, mat: m });
+    });
+  });
+  return pool;
+}
+function qMixStart(spec) {
+  const pool = qMixPool(spec);
+  if (!pool.length) return false;
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+  }
+  const n = Math.max(1, Math.min(pool.length, Number(QMIX.count) || pool.length));
+  QMIX.items = pool.slice(0, n);
+  QMIX.idx = 0;
+  QMIX.phase = "play";
+  return true;
+}
+function qMixView(spec) {
+  qMixEnsureSpec(spec);
+  const unlockedMats = (spec.materias || []).filter(m => !isQbankMatLocked(spec, m.slug) && (m.questions || []).length);
+  const selCount = unlockedMats.filter(m => QMIX.selectedMats[m.slug]).length;
+  const pool = qMixPool(spec);
+  const maxQ = pool.length;
+  const effCount = maxQ ? Math.max(1, Math.min(maxQ, Number(QMIX.count) || maxQ)) : 0;
+
+  if (QMIX.phase !== "play" || !QMIX.items.length) {
+    const presets = [5, 10, 15, 20, 30, 50];
+    return `<div class="bar2">
+      <div class="nv">
+        <a href="#questoes-${spec.slug}">‹ ${E(spec.name)}</a>
+        <a href="#questoes">Especialidades</a>
+      </div>
+      <div>
+        <h1>🔀 Mix de Questões · ${E(spec.name)}</h1>
+        <small style="color:var(--mut)">Escolha as matérias e a quantidade — gabarito e comentário aparecem imediatamente ao responder</small>
+      </div>
+    </div>
+
+    <section class="card" style="padding:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:1.02rem">1. Escolha as matérias de ${E(spec.name)}</h2>
+          <small style="color:var(--mut)">${selCount} de ${unlockedMats.length} matérias selecionadas · ${maxQ} ${maxQ === 1 ? "questão disponível" : "questões disponíveis"}</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn g" data-a="mix-all" data-spec="${E(spec.slug)}">Selecionar todas</button>
+          <button type="button" class="btn g" data-a="mix-none" data-spec="${E(spec.slug)}">Limpar</button>
+        </div>
+      </div>
+
+      <div class="qmix-grid">
+        ${unlockedMats.map(m => {
+          const on = !!QMIX.selectedMats[m.slug];
+          const ms = qStats(m.questions);
+          const pend = ms.total - ms.ans;
+          return `<button type="button" class="qmix-mat ${on ? "on" : ""}" data-a="mix-toggle-mat" data-spec="${E(spec.slug)}" data-mat="${E(m.slug)}">
+            <span class="qmix-chk">✓</span>
+            <span>
+              <span class="qmix-mat-nm">${E(m.name)}</span>
+              <span class="qmix-mat-meta">${ms.total} questões · ${pend} pendentes</span>
+            </span>
+          </button>`;
+        }).join("")}
+      </div>
+
+      <h2 style="margin:6px 0 4px;font-size:1.02rem">2. Quantas questões você quer fazer?</h2>
+      <div class="qmix-pills">
+        ${presets.map(n => `<button type="button" class="qmix-pill ${Number(QMIX.count) === n ? "on" : ""}" data-a="mix-count" data-n="${n}">${n}</button>`).join("")}
+        <button type="button" class="qmix-pill ${maxQ && Number(QMIX.count) >= maxQ ? "on" : ""}" data-a="mix-count" data-n="${maxQ || 999}">Todas (${maxQ})</button>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--mut);margin-left:4px">
+          Outro:
+          <input type="number" id="qmixCountInput" class="qmix-num" min="1" max="${Math.max(1, maxQ)}" value="${QMIX.count}" aria-label="Número personalizado de questões">
+        </label>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line)">
+        <button type="button" class="qmix-pill ${QMIX.onlyPending ? "on" : ""}" data-a="mix-pending">
+          ${QMIX.onlyPending ? "✓ Só questões pendentes (não respondidas)" : "Filtrar: só questões pendentes"}
+        </button>
+        <button type="button" class="btn p" data-a="mix-start" data-spec="${E(spec.slug)}" ${!effCount ? "disabled" : ""} style="padding:11px 22px;font-size:0.94rem">
+          🔀 Iniciar Mix (${effCount} ${effCount === 1 ? "questão" : "questões"}) ›
+        </button>
+      </div>
+    </section>`;
+  }
+
+  // Fase de resolução (play) — usa qCardHtml para manter gabarito + comentário imediatos!
+  const mixQs = QMIX.items.map(it => it.q);
+  const ms = qStats(mixQs);
+  if (QMIX.idx >= QMIX.items.length) QMIX.idx = QMIX.items.length - 1;
+  if (QMIX.idx < 0) QMIX.idx = 0;
+
+  let bodyHtml = "";
+  if (QMIX.mode === "list") {
+    bodyHtml = QMIX.items.map((it, i) => `<div style="margin-bottom:8px">
+      <div style="font-size:0.78rem;font-weight:700;color:var(--blue);margin:0 0 5px 4px">Questão ${i + 1} de ${QMIX.items.length} · ${E(it.mat.name)}</div>
+      ${qCardHtml(it.q, it.spec, it.mat)}
+    </div>`).join("");
+  } else {
+    const curItem = QMIX.items[QMIX.idx];
+    const strip = QMIX.items.length <= 60 ? `<div class="qmix-strip">${QMIX.items.map((it, i) => {
+      const ch = QS.answers[it.q.id];
+      const cls = i === QMIX.idx ? "cur" : (ch ? (ch === it.q.answer ? "ok" : "bad") : "");
+      return `<button type="button" class="qmix-dot ${cls}" data-a="mix-jump" data-i="${i}" title="Questão ${i + 1} · ${E(it.mat.name)}">${i + 1}</button>`;
+    }).join("")}</div>` : "";
+    bodyHtml = strip +
+      `<div style="font-size:0.8rem;font-weight:700;color:var(--blue);margin:0 0 6px 4px">Questão ${QMIX.idx + 1} de ${QMIX.items.length} · ${E(curItem.spec.name)} · ${E(curItem.mat.name)}</div>` +
+      qCardHtml(curItem.q, curItem.spec, curItem.mat) +
+      `<div class="q-nav">
+        <button class="btn g" data-a="mix-prev" ${QMIX.idx === 0 ? "disabled" : ""}>‹ Anterior</button>
+        <span style="font-size:0.86rem;color:var(--mut);font-weight:600">Questão ${QMIX.idx + 1} de ${QMIX.items.length}</span>
+        <button class="btn p" data-a="mix-next" ${QMIX.idx >= QMIX.items.length - 1 ? "disabled" : ""}>Próxima ›</button>
+      </div>`;
+  }
+
+  return `<div class="bar2">
+    <div class="nv">
+      <a href="#questoes-${spec.slug}">‹ ${E(spec.name)}</a>
+      <a href="#questoes">Especialidades</a>
+    </div>
+    <div>
+      <h1>🔀 Mix · ${E(spec.name)}</h1>
+      <small style="color:var(--mut)">${QMIX.items.length} questões misturadas · gabarito e comentário imediatos</small>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn g" data-a="mix-mode">${QMIX.mode === "list" ? "Modo: Lista" : "Modo: Foco"}</button>
+      <button type="button" class="btn g" data-a="mix-setup">⚙️ Configurar Mix</button>
+      <button type="button" class="btn p" data-a="mix-start" data-spec="${E(spec.slug)}">🔀 Novo sorteio</button>
+    </div>
+  </div>
+
+  <section class="grid kpis" style="margin-top:0">
+    <div class="card kpi b">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.layers}</span><span class="kpi-tag">Mix</span></div>
+      <div><b>${ms.total}</b><small>questões sorteadas</small></div>
+    </div>
+    <div class="card kpi c">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">${pc(ms.ans, ms.total)}%</span></div>
+      <div><b>${ms.ans}<small> / ${ms.total}</small></b><small>${ms.total - ms.ans} pendentes</small></div>
+    </div>
+    <div class="card kpi a">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${ms.bad} erros</span></div>
+      <div><b>${ms.ok}</b><small>acertos no mix</small></div>
+    </div>
+    <div class="card kpi d">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.trophy}</span><span class="kpi-tag">Acerto</span></div>
+      <div><b>${ms.rate}%</b><small>de aproveitamento</small></div>
+    </div>
+  </section>
+
+  <div style="margin-bottom:14px">
+    <div class="bar"><i class="ok" style="width:${ms.total ? (ms.ok / ms.total) * 100 : 0}%"></i><i class="bad" style="width:${ms.total ? (ms.bad / ms.total) * 100 : 0}%"></i></div>
   </div>
 
   ${bodyHtml}`;
@@ -11176,6 +11429,80 @@ document.addEventListener('click', e => {
     render();
     window.scrollTo(0, 0);
     return;
+  } else if (a == "mix-open") {
+    const sp = QBANK.find(x => x.slug === d.spec);
+    if (sp) {
+      qMixEnsureSpec(sp);
+      QMIX.phase = "setup";
+      location.hash = "#questoes-" + sp.slug + "/__mix__";
+    }
+    return;
+  } else if (a == "mix-toggle-mat") {
+    const sp = QBANK.find(x => x.slug === d.spec);
+    if (sp) qMixEnsureSpec(sp);
+    if (QMIX.selectedMats[d.mat]) delete QMIX.selectedMats[d.mat];
+    else QMIX.selectedMats[d.mat] = true;
+    render();
+    return;
+  } else if (a == "mix-all") {
+    const sp = QBANK.find(x => x.slug === d.spec);
+    if (sp) {
+      qMixEnsureSpec(sp);
+      (sp.materias || []).forEach(m => {
+        if (!isQbankMatLocked(sp, m.slug) && (m.questions || []).length) QMIX.selectedMats[m.slug] = true;
+      });
+    }
+    render();
+    return;
+  } else if (a == "mix-none") {
+    const sp = QBANK.find(x => x.slug === d.spec);
+    if (sp) qMixEnsureSpec(sp);
+    QMIX.selectedMats = {};
+    render();
+    return;
+  } else if (a == "mix-count") {
+    QMIX.count = Math.max(1, Number(d.n) || 10);
+    render();
+    return;
+  } else if (a == "mix-pending") {
+    QMIX.onlyPending = !QMIX.onlyPending;
+    render();
+    return;
+  } else if (a == "mix-start") {
+    const sp = QBANK.find(x => x.slug === d.spec);
+    if (sp) {
+      qMixEnsureSpec(sp);
+      if (qMixStart(sp)) {
+        render();
+        window.scrollTo(0, 0);
+      }
+    }
+    return;
+  } else if (a == "mix-setup") {
+    QMIX.phase = "setup";
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == "mix-mode") {
+    QMIX.mode = QMIX.mode === "list" ? "focus" : "list";
+    render();
+    return;
+  } else if (a == "mix-prev") {
+    if (QMIX.idx > 0) QMIX.idx--;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == "mix-next") {
+    if (QMIX.idx < QMIX.items.length - 1) QMIX.idx++;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == "mix-jump") {
+    const ni = Number(d.i);
+    if (!Number.isNaN(ni) && ni >= 0 && ni < QMIX.items.length) QMIX.idx = ni;
+    render();
+    window.scrollTo(0, 0);
+    return;
   } else if (a == 'qreset') {
     if (cf !== 'QR') { cf = 'QR'; render(); return; }
     const sp = QBANK.find(x => x.slug === d.spec);
@@ -11926,6 +12253,15 @@ document.addEventListener('input', e => {
     const i = $('#qmsq');
     i.focus();
     i.setSelectionRange(QF.mq.length, QF.mq.length);
+  } else if (e.target.id == "qmixCountInput") {
+    const v = parseInt(e.target.value, 10);
+    if (!Number.isNaN(v) && v >= 1) {
+      QMIX.count = v;
+      const startBtn = document.querySelector("[data-a=\"mix-start\"]");
+      const maxAttr = parseInt(e.target.max, 10) || v;
+      const eff = Math.max(1, Math.min(maxAttr, v));
+      if (startBtn) startBtn.textContent = "🔀 Iniciar Mix (" + eff + (eff === 1 ? " questão" : " questões") + ") ›";
+    }
   } else if (e.target.id == 'qgsq') {
     QF.gq = e.target.value;
     render();
