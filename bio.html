@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07090F">
+  <meta name="theme-color" content="#050811">
   <title>Estude comigo! · Israel Ferreira</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +23,11 @@
   </script>
   <style>
     :root {
-      --bg: #07090F;
-      --surface: rgba(17, 22, 36, 0.78);
-      --surface-hover: rgba(25, 33, 54, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hover: rgba(255, 255, 255, 0.22);
+      --bg: #050811;
+      --surface: rgba(13, 19, 34, 0.78);
+      --surface-hover: rgba(20, 29, 52, 0.94);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(96, 165, 250, 0.38);
     }
 
     body {
@@ -38,15 +38,89 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .mesh-bg {
+    /* ============================================================
+       CENÁRIO ANIMADO (MESMA ESTÉTICA DO SITE VSR1)
+       ============================================================ */
+    .ambient-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background:
-        radial-gradient(520px 420px at 12% 8%, rgba(56, 189, 248, 0.18), transparent 70%),
-        radial-gradient(500px 420px at 88% 18%, rgba(168, 85, 247, 0.18), transparent 70%),
-        radial-gradient(540px 420px at 50% 95%, rgba(16, 185, 129, 0.14), transparent 70%);
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      will-change: transform, opacity;
+    }
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.28), transparent 70%);
+      animation: driftOrb1 14s ease-in-out infinite;
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 18%;
+      right: -130px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.22), transparent 70%);
+      animation: driftOrb2 18s ease-in-out infinite;
+    }
+    .orb-3 {
+      width: 480px;
+      height: 360px;
+      bottom: -140px;
+      left: 25%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 70%);
+      animation: driftOrb3 16s ease-in-out infinite;
+    }
+
+    @keyframes driftOrb1 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+      50% { transform: translate(45px, 35px) scale(1.12); opacity: 1; }
+    }
+    @keyframes driftOrb2 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate(-40px, 45px) scale(1.1); opacity: 0.95; }
+    }
+    @keyframes driftOrb3 {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+      50% { transform: translate(30px, -30px) scale(1.08); opacity: 0.9; }
+    }
+
+    /* Órbitas tracejadas girando suavemente (assinatura visual do VSR1) */
+    .orbit-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px dashed rgba(96, 165, 250, 0.14);
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+    .orbit-ring-1 {
+      width: 680px;
+      height: 680px;
+      animation: spinSlow 65s linear infinite;
+    }
+    .orbit-ring-2 {
+      width: 1020px;
+      height: 1020px;
+      border-color: rgba(139, 92, 246, 0.1);
+      animation: spinReverse 95s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: translate(-50%, -50%) rotate(360deg); }
+      to { transform: translate(-50%, -50%) rotate(0deg); }
     }
 
     .grid-pattern {
@@ -55,27 +129,94 @@
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 35%, transparent 100%);
     }
 
+    /* Partículas sutis subindo */
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(147, 197, 253, 0.65);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.8);
+      animation: floatSpark var(--dur, 10s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      left: var(--x, 50%);
+      bottom: -10px;
+      opacity: 0;
+    }
+    @keyframes floatSpark {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-95vh) scale(1.1); opacity: 0; }
+    }
+
+    /* ============================================================
+       TIPOGRAFIA E FOTO HERO
+       ============================================================ */
+    .glow-blue-text {
+      background: linear-gradient(90deg, #60A5FA 0%, #3B82F6 55%, #818CF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 22px rgba(59, 130, 246, 0.48));
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .hero-photo-aura {
+      position: absolute;
+      inset: 12% 6% 4% 6%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.34), rgba(59, 130, 246, 0.14) 55%, transparent 75%);
+      filter: blur(22px);
+      animation: auraPulse 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .hero-photo {
+      mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.82) 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0.82) 86%, transparent 100%);
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
+      animation: heroBreath 6s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes heroBreath {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ============================================================
+       CARDS ATIVOS E CARDS BLOQUEADOS (CINZA · EM BREVE)
+       ============================================================ */
     .bento-card {
       background: var(--surface);
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
     }
     .bento-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-3px) scale(1.008);
       background: var(--surface-hover);
       border-color: var(--border-hover);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 42px -16px rgba(0, 0, 0, 0.75), 0 0 28px -10px rgba(59, 130, 246, 0.35);
     }
     .bento-card:active {
-      transform: translateY(-1px) scale(0.99);
+      transform: translateY(-1px) scale(0.988);
     }
 
     .bento-static {
@@ -85,13 +226,33 @@
       -webkit-backdrop-filter: blur(18px);
     }
 
-    .avatar-ring {
-      background: conic-gradient(from 0deg, #38BDF8, #818CF8, #C084FC, #34D399, #38BDF8);
-      padding: 3px;
-      border-radius: 9999px;
-      box-shadow: 0 0 32px rgba(56, 189, 248, 0.28);
+    /* Destaque Cinza para itens "Liberado em breve" (não clicáveis) */
+    .soon-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.14) 0%, rgba(71, 85, 105, 0.14) 55%, rgba(30, 41, 59, 0.45) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      cursor: not-allowed;
+      user-select: none;
+    }
+    .soon-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      pointer-events: none;
     }
 
+    /* Shimmer animado */
     .shimmer-btn {
       position: relative;
       overflow: hidden;
@@ -101,32 +262,46 @@
       position: absolute;
       top: 0;
       left: -120%;
-      width: 60%;
+      width: 55%;
       height: 100%;
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
       transform: skewX(-20deg);
-      animation: shimmer 4.5s infinite;
+      animation: shimmer 4.2s infinite;
     }
     @keyframes shimmer {
-      0%, 55% { left: -120%; }
-      100% { left: 160%; }
+      0%, 52% { left: -120%; }
+      100% { left: 165%; }
     }
 
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
+      50% { opacity: 0.4; transform: scale(1.3); }
     }
     .live-dot {
       animation: pulseDot 2s ease-in-out infinite;
     }
 
-    @keyframes floatLogo {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-2deg); }
+    /* Animação escalonada de entrada */
+    @keyframes staggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
-    .logo-float {
-      animation: floatLogo 4s ease-in-out infinite;
+    .stagger-item {
+      opacity: 0;
+      animation: staggerIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    .delay-1 { animation-delay: 0.04s; }
+    .delay-2 { animation-delay: 0.10s; }
+    .delay-3 { animation-delay: 0.16s; }
+    .delay-4 { animation-delay: 0.22s; }
+    .delay-5 { animation-delay: 0.28s; }
+    .delay-6 { animation-delay: 0.34s; }
 
     @keyframes viewIn {
       from {
@@ -141,21 +316,40 @@
     .view-animate {
       animation: viewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    /* Respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      .orb, .orbit-ring, .spark, .hero-photo, .hero-photo-aura, .shimmer-btn::after, .live-dot {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-between px-4 py-6 sm:py-10">
-  <div class="mesh-bg"></div>
-  <div class="grid-pattern"></div>
+<body class="min-h-screen flex flex-col items-center justify-between px-4 py-5 sm:py-9">
+
+  <!-- Fundo com movimento (órbitas, luzes e partículas) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orbit-ring orbit-ring-1"></div>
+    <div class="orbit-ring orbit-ring-2"></div>
+    <span class="spark" style="--x: 14%; --dur: 11s; --delay: 0s;"></span>
+    <span class="spark" style="--x: 32%; --dur: 14s; --delay: 3s;"></span>
+    <span class="spark" style="--x: 58%; --dur: 12s; --delay: 1.5s;"></span>
+    <span class="spark" style="--x: 78%; --dur: 15s; --delay: 4.5s;"></span>
+    <span class="spark" style="--x: 90%; --dur: 13s; --delay: 2s;"></span>
+  </div>
+  <div class="grid-pattern" aria-hidden="true"></div>
 
   <!-- =====================================================================
        CONFIGURAÇÃO RÁPIDA DOS SEUS LINKS E TEXTOS (EDITE AQUI)
        ===================================================================== -->
   <script>
     const BIO_CONFIG = {
-      title: "Estude comigo!",
       name: "Israel Ferreira",
-      bio: "Menos achismo, mais aprovação.",
-      logoUrl: "icon-192.png",
+      handle: "@israel.gferreira",
+      heroPhotoUrl: "hero-vsr1.png",
       socials: {
         instagram: "https://instagram.com/israel.gferreira",
         tiktok: "https://tiktok.com/@israel.gferreira",
@@ -170,7 +364,7 @@
           url: "https://youtube.com/playlist?list=PLKwEc60y6G8c&si=lOxJP06zybTM1d4M",
           theme: {
             cardBg: "from-sky-500/20 via-blue-600/15 to-indigo-950/90 border-cyan-400/40",
-            glow: "bg-sky-500/20",
+            glow: "bg-sky-500/25",
             badge: "bg-sky-400/20 text-sky-200 border border-sky-300/25",
             iconBox: "bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 text-sky-400 shadow-sky-500/30",
             ctaBtn: "from-sky-400 via-blue-500 to-indigo-500 shadow-sky-500/30 text-white"
@@ -184,11 +378,11 @@
           cta: "Baixar cronograma (.xlsx)",
           url: "https://docs.google.com/spreadsheets/d/1IXJ1uO7tl_RqO7_x1hJ60_h6QKFodURI/export?format=xlsx",
           theme: {
-            cardBg: "from-sky-500/20 via-indigo-500/15 to-slate-900/90 border-sky-400/35",
-            glow: "bg-indigo-500/20",
-            badge: "bg-sky-400/20 text-sky-200 border border-sky-300/25",
+            cardBg: "from-blue-500/20 via-indigo-500/15 to-slate-950/90 border-blue-400/35",
+            glow: "bg-indigo-500/25",
+            badge: "bg-blue-400/20 text-blue-200 border border-blue-300/25",
             iconBox: "bg-gradient-to-br from-sky-400 to-blue-600 text-white shadow-sky-500/25",
-            ctaBtn: "from-sky-400 to-blue-600 shadow-sky-500/30 text-white"
+            ctaBtn: "from-sky-400 via-blue-500 to-indigo-500 shadow-blue-500/30 text-white"
           },
           iconSvg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>`
         },
@@ -199,236 +393,268 @@
           cta: "Ver E-book na Amazon",
           url: "https://a.co/d/5kvQS3M",
           theme: {
-            cardBg: "from-amber-500/20 via-orange-500/15 to-slate-900/90 border-amber-400/35",
-            glow: "bg-orange-500/20",
+            cardBg: "from-amber-500/20 via-orange-500/15 to-slate-950/90 border-amber-400/35",
+            glow: "bg-orange-500/25",
             badge: "bg-amber-400/20 text-amber-200 border border-amber-300/25",
             iconBox: "bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 text-white shadow-orange-500/25",
             ctaBtn: "from-amber-400 via-orange-500 to-rose-500 shadow-orange-500/30 text-white"
           },
           iconSvg: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`
-        },
-        notion: {
-          command: "Template de estudo do Notion",
-          badge: "Template Gratuito · Notion",
-          description: "Centralize suas matérias, revisões, metas e progresso em um único painel organizado. Abra o link e clique em duplicar para usar na sua conta do Notion.",
-          cta: "Duplicar template no Notion",
-          url: "https://forested-forsythia-0cd.notion.site/Notion-do-digite-seu-nome-2158d71781b0808ca8b9d2dc181acde1",
-          theme: {
-            cardBg: "from-purple-500/20 via-fuchsia-500/10 to-slate-900/90 border-purple-400/35",
-            glow: "bg-purple-500/20",
-            badge: "bg-purple-400/20 text-purple-200 border border-purple-300/25",
-            iconBox: "bg-white text-slate-950 font-display font-extrabold text-2xl shadow-purple-500/20",
-            ctaBtn: "from-purple-500 to-indigo-500 shadow-purple-500/30 text-white"
-          },
-          iconSvg: `<span>N</span>`
         }
       }
     };
   </script>
 
-  <main class="relative z-10 w-full max-w-[460px] mx-auto">
+  <main class="relative z-10 w-full max-w-[480px] lg:max-w-[960px] mx-auto">
 
-    <!-- ===================================================================
-         PAINEL PRINCIPAL (APENAS OS COMANDOS)
-         =================================================================== -->
-    <div id="homeView" class="space-y-4 view-animate">
-      <!-- Top Bar -->
-      <div class="flex items-center justify-end">
-        <button id="shareBtn" type="button" aria-label="Compartilhe com seus amigos e chame outros para estudar"
-          class="shimmer-btn group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-500/20 via-indigo-500/20 to-purple-500/20 hover:from-sky-500/35 hover:to-purple-500/35 border border-sky-400/35 hover:border-sky-300/60 text-xs font-bold text-white shadow-lg shadow-sky-500/10 hover:shadow-sky-500/25 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-          <span>Chame amigos para estudar</span>
-          <svg class="w-3.5 h-3.5 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>
-          </svg>
-        </button>
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between mb-4 stagger-item delay-1">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-bold text-emerald-300 tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+        <span>ESTUDE COMIGO!</span>
       </div>
 
-      <!-- Hero Profile Card -->
-      <section class="bento-static rounded-[28px] p-6 text-center relative overflow-hidden">
-        <div class="absolute -top-20 -right-20 w-44 h-44 rounded-full bg-sky-500/15 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-20 -left-20 w-44 h-44 rounded-full bg-purple-500/15 blur-2xl pointer-events-none"></div>
+      <button id="shareBtn" type="button" aria-label="Compartilhe com seus amigos e chame outros para estudar"
+        class="shimmer-btn group inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-sky-500/20 via-blue-500/20 to-indigo-500/25 hover:from-sky-500/35 hover:to-indigo-500/35 border border-sky-400/35 hover:border-sky-300/60 text-xs font-bold text-white shadow-lg shadow-sky-500/10 hover:-translate-y-0.5 active:scale-95 transition-all duration-200">
+        <span>Chame amigos</span>
+        <svg class="w-3.5 h-3.5 text-sky-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/>
+        </svg>
+      </button>
+    </div>
 
-        <div class="relative inline-block mx-auto mb-3.5">
-          <div class="avatar-ring">
-            <div class="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-br from-[#0F182B] to-[#080D18] flex items-center justify-center p-3">
-              <img id="brandLogoImg" src="icon-192.png" alt="Logo IF - Israel Ferreira" class="w-full h-full object-contain logo-float"
-                onerror="this.style.display='none';document.getElementById('logoFallback').style.display='block'">
-              <svg id="logoFallback" style="display:none" class="w-full h-full logo-float" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <g transform="rotate(10 66 64)"><rect x="30" y="22" width="68" height="84" rx="16" fill="#0066FF" stroke="#D8EBFF" stroke-width="5"/></g>
-                <g transform="rotate(-10 52 56)"><rect x="16" y="14" width="68" height="84" rx="16" fill="#132138" stroke="#EAF3FF" stroke-width="5"/><path d="M26 70 C32 82, 48 87, 63 85 C47 83, 35 77, 31 66 Z" fill="#1E90FF"/><g transform="skewX(-10) translate(11 0)"><rect x="31" y="33" width="11" height="34" rx="2" fill="#FFFFFF"/><path d="M48 33 H70 V42 H58 V47 H68 V55 H58 V67 H48 Z" fill="#FFFFFF"/></g></g>
-                <path d="M84 67 L88.6 76.4 L99 77.9 L91.5 85.2 L93.3 95.5 L84 90.6 L74.7 95.5 L76.5 85.2 L69 77.9 L79.4 76.4 Z" fill="#1E90FF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/>
-              </svg>
+    <!-- Grid Responsivo: no celular empilha com foto na lateral do hero; no desktop vira 2 colunas estilo site VSR1 -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1.02fr_1fr] gap-5 items-start">
+
+      <!-- ===================================================================
+           COLUNA / CARD HERO COM SUA FOTO NA LATERAL
+           =================================================================== -->
+      <section class="bento-static rounded-[28px] overflow-hidden relative stagger-item delay-1 lg:sticky lg:top-8">
+        <div class="absolute -top-24 -left-16 w-56 h-56 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-16 w-56 h-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
+
+        <!-- Mobile: foto à esquerda + texto à direita | Desktop: texto em cima + foto grande embaixo -->
+        <div class="relative z-10 grid grid-cols-[132px_1fr] sm:grid-cols-[152px_1fr] lg:grid-cols-1 items-end px-4 pt-4 lg:px-7 lg:pt-7 gap-3 lg:gap-4">
+
+          <!-- Foto lateral (hero-vsr1.png) -->
+          <div class="hero-photo-wrap lg:order-2 lg:mt-2 -mb-1">
+            <div class="hero-photo-aura"></div>
+            <img id="heroPhotoImg" src="hero-vsr1.png" alt="Israel Ferreira"
+              class="hero-photo relative z-10 w-[138px] sm:w-[156px] lg:w-[270px] max-w-none object-contain select-none">
+          </div>
+
+          <!-- Headline estilo VSR1 -->
+          <div class="pb-4 lg:pb-0 lg:order-1 flex flex-col justify-center self-center lg:text-left">
+            <h1 class="font-display text-[22px] sm:text-[26px] lg:text-[38px] font-bold uppercase tracking-tight leading-[1.04]">
+              <span class="block text-white">MENOS ACHISMO.</span>
+              <span class="block glow-blue-text">MAIS APROVAÇÃO.</span>
+            </h1>
+
+            <div class="mt-2.5 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white shrink-0 shadow shadow-sky-500/40">
+                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <p class="text-xs sm:text-[13px] font-semibold text-slate-300 truncate">
+                Israel Ferreira <span class="text-slate-500">·</span> <span class="text-sky-300/90">@israel.gferreira</span>
+              </p>
             </div>
           </div>
-          <span title="Perfil Verificado" class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-sky-500 border-2 border-[#0D1220] flex items-center justify-center text-white shadow-lg">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-          </span>
         </div>
 
-        <h1 id="profileTitle" class="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-white">
-          Estude comigo!
-        </h1>
-        <p id="profileBio" class="mt-1.5 text-sm font-semibold text-sky-300 tracking-wide">
-          Menos achismo, mais aprovação.
-        </p>
+        <!-- Barra de Redes Sociais integrada na base do Hero -->
+        <div class="relative z-20 px-4 pb-4 pt-3 lg:px-6 lg:pb-6 border-t border-white/[0.07] bg-[#070B16]/75 backdrop-blur-md">
+          <div class="grid grid-cols-3 gap-2">
+            <a id="socIg" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer"
+              class="group flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-white/[0.04] hover:bg-gradient-to-r hover:from-amber-500/20 hover:via-pink-500/20 hover:to-purple-600/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-slate-200 transition">
+              <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
 
-        <!-- Barra de Redes Sociais -->
-        <div class="mt-5 grid grid-cols-3 gap-2.5">
-          <a id="socIg" href="https://instagram.com/israel.gferreira" target="_blank" rel="noopener noreferrer"
-            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-gradient-to-r hover:from-amber-500/20 hover:via-pink-500/20 hover:to-purple-600/20 border border-white/10 hover:border-pink-400/40 text-xs font-bold text-slate-200 transition">
-            <svg class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-            </svg>
-            <span>Instagram</span>
-          </a>
+            <a id="socTt" href="https://tiktok.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
+              class="group flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-white/[0.04] hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs font-bold text-slate-200 transition">
+              <svg class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span>TikTok</span>
+            </a>
 
-          <a id="socTt" href="https://tiktok.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
-            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-cyan-500/15 border border-white/10 hover:border-cyan-400/40 text-xs font-bold text-slate-200 transition">
-            <svg class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
-            <span>TikTok</span>
-          </a>
-
-          <a id="socYt" href="https://youtube.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
-            class="group flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.05] hover:bg-red-500/15 border border-white/10 hover:border-red-400/40 text-xs font-bold text-slate-200 transition">
-            <svg class="w-4 h-4 text-red-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-            </svg>
-            <span>YouTube</span>
-          </a>
+            <a id="socYt" href="https://youtube.com/@israel.gferreira" target="_blank" rel="noopener noreferrer"
+              class="group flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-2xl bg-white/[0.04] hover:bg-red-500/15 border border-white/10 hover:border-red-400/40 text-xs font-bold text-slate-200 transition">
+              <svg class="w-4 h-4 text-red-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- Lista de Comandos -->
-      <div class="space-y-3">
-        <!-- 1. Anki -->
-        <button type="button" data-open-item="anki"
-          class="bento-card shimmer-btn w-full text-left rounded-[24px] p-4 border-cyan-400/45 bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-950/90 shadow-lg shadow-sky-500/15 group">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/30 shrink-0 group-hover:scale-105 transition-transform">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round">
-                <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/>
-              </svg>
+      <!-- ===================================================================
+           COLUNA DE COMANDOS / LAYOUT DE DETALHES
+           =================================================================== -->
+      <div>
+        <!-- PAINEL PRINCIPAL (APENAS OS COMANDOS) -->
+        <div id="homeView" class="space-y-3">
+          <!-- 1. Anki -->
+          <button type="button" data-open-item="anki"
+            class="stagger-item delay-2 bento-card shimmer-btn w-full text-left rounded-[22px] p-4 border-sky-400/40 bg-gradient-to-br from-sky-500/20 via-blue-600/18 to-indigo-950/90 shadow-lg shadow-blue-500/15 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1C2A44] to-[#0B1322] border-2 border-sky-300/60 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/30 shrink-0 group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round">
+                  <path d="M12 2.5l2.8 5.7 6.3.9-4.5 4.4 1.1 6.2L12 16.8l-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 2.5z"/>
+                </svg>
+              </div>
+              <h2 class="flex-1 min-w-0 font-display text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                Quer aprender a usar o Anki?
+              </h2>
+              <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </div>
             </div>
-            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
-              Quer aprender a usar o Anki?
-            </h2>
-            <div class="w-9 h-9 rounded-xl bg-sky-400/20 border border-sky-300/30 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </div>
-          </div>
-        </button>
+          </button>
 
-        <!-- 2. Cronograma -->
-        <button type="button" data-open-item="cronograma"
-          class="bento-card w-full text-left rounded-[24px] p-4 border-sky-400/30 bg-gradient-to-br from-sky-500/20 via-indigo-500/15 to-slate-900/80 group">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 shrink-0 group-hover:scale-105 transition-transform">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
-              </svg>
+          <!-- 2. Cronograma -->
+          <button type="button" data-open-item="cronograma"
+            class="stagger-item delay-3 bento-card w-full text-left rounded-[22px] p-4 border-blue-400/30 bg-gradient-to-br from-blue-500/18 via-indigo-500/14 to-slate-900/85 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+              </div>
+              <h2 class="flex-1 min-w-0 font-display text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                Download do meu cronograma de estudos
+              </h2>
+              <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </div>
             </div>
-            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
-              Download do meu cronograma de estudos
-            </h2>
-            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
+          </button>
+
+          <!-- 3. E-book -->
+          <button type="button" data-open-item="ebook"
+            class="stagger-item delay-4 bento-card w-full text-left rounded-[22px] p-4 border-amber-400/25 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-slate-900/85 group">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 shrink-0 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+              </div>
+              <h2 class="flex-1 min-w-0 font-display text-[16px] sm:text-[17px] font-bold text-white leading-snug">
+                Meu Ebook ensinando a estudar
+              </h2>
+              <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </div>
             </div>
-          </div>
-        </button>
+          </button>
 
-        <!-- 3. E-book -->
-        <button type="button" data-open-item="ebook"
-          class="bento-card w-full text-left rounded-[24px] p-4 border-amber-400/25 bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-slate-900/80 group">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 shrink-0 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-              </svg>
-            </div>
-            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
-              Meu Ebook ensinando a estudar
-            </h2>
-            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </div>
-          </div>
-        </button>
-
-        <!-- 4. Notion -->
-        <button type="button" data-open-item="notion"
-          class="bento-card w-full text-left rounded-[24px] p-4 border-purple-400/25 bg-gradient-to-br from-purple-500/15 via-indigo-500/10 to-slate-900/80 group">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-white text-slate-950 flex items-center justify-center font-display font-extrabold text-xl shadow-lg shrink-0 group-hover:scale-105 transition-transform">
-              N
-            </div>
-            <h2 class="flex-1 min-w-0 font-display text-[17px] font-bold text-white leading-snug">
-              Template de estudo do Notion
-            </h2>
-            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white group-hover:translate-x-1 transition-transform shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </div>
-          </div>
-        </button>
-      </div>
-    </div>
-
-    <!-- ===================================================================
-         LAYOUT DE DETALHES (ABRE AO CLICAR EM QUALQUER COMANDO)
-         =================================================================== -->
-    <div id="detailView" class="hidden space-y-4">
-      <!-- Barra Superior com Botão Voltar -->
-      <div class="flex items-center justify-between">
-        <button id="backBtn" type="button"
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-bold text-slate-200 active:scale-95 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/>
-          </svg>
-          <span>Voltar</span>
-        </button>
-
-        <span class="text-xs font-semibold text-slate-400">@israel.gferreira</span>
-      </div>
-
-      <!-- Card de Explicação + Botão de Ação -->
-      <section id="detailCard" class="bento-static rounded-[28px] p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br">
-        <div id="detailGlow" class="absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 flex flex-col items-start">
-          <div class="flex items-center justify-between w-full gap-3 mb-5">
-            <div id="detailIcon" class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shrink-0"></div>
-            <span id="detailBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"></span>
+          <!-- Separador discreto dos lançamentos em breve -->
+          <div class="pt-2 pb-0.5 flex items-center gap-3 stagger-item delay-5">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-500/35 to-transparent"></span>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">Em breve</span>
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-500/35 to-transparent"></span>
           </div>
 
-          <h2 id="detailTitle" class="font-display text-2xl font-bold text-white leading-tight"></h2>
+          <!-- 4. VSR1 (Cinza · Não clicável · Liberado em breve) -->
+          <div role="note" aria-disabled="true"
+            class="stagger-item delay-5 soon-card w-full rounded-[22px] p-4">
+            <div class="relative z-10 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-slate-500/25 border border-slate-300/25 flex items-center justify-center font-display font-extrabold text-sm tracking-tight text-slate-200 shrink-0">
+                VSR1
+              </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-display text-[16px] sm:text-[17px] font-bold text-slate-200 leading-snug">
+                  VSR1
+                </h2>
+                <span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-400/18 border border-slate-300/25 text-[10px] font-extrabold uppercase tracking-wider text-slate-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  Liberado em breve
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-slate-400/15 border border-slate-300/20 flex items-center justify-center text-slate-300 shrink-0" title="Liberado em breve">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
 
-          <p id="detailDescription" class="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed"></p>
-
-          <!-- Botão Principal (Vai para YouTube / Download / Amazon / Notion) -->
-          <a id="detailCta" href="#" target="_blank" rel="noopener noreferrer"
-            class="shimmer-btn mt-7 w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-2xl bg-gradient-to-r font-display text-sm sm:text-[15px] font-bold shadow-xl hover:brightness-110 active:scale-[0.99] transition">
-            <span id="detailCtaText"></span>
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
-            </svg>
-          </a>
-
+          <!-- 5. Template do Notion (Cinza · Não clicável · Liberado em breve) -->
+          <div role="note" aria-disabled="true"
+            class="stagger-item delay-6 soon-card w-full rounded-[22px] p-4">
+            <div class="relative z-10 flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-slate-500/25 border border-slate-300/25 flex items-center justify-center font-display font-extrabold text-xl text-slate-200 shrink-0">
+                N
+              </div>
+              <div class="flex-1 min-w-0">
+                <h2 class="font-display text-[16px] sm:text-[17px] font-bold text-slate-200 leading-snug">
+                  Template de estudo do Notion
+                </h2>
+                <span class="inline-flex items-center gap-1.5 mt-1 px-2.5 py-0.5 rounded-full bg-slate-400/18 border border-slate-300/25 text-[10px] font-extrabold uppercase tracking-wider text-slate-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                  Liberado em breve
+                </span>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-slate-400/15 border border-slate-300/20 flex items-center justify-center text-slate-300 shrink-0" title="Liberado em breve">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
 
+        <!-- LAYOUT DE DETALHES (ABRE AO CLICAR EM UM COMANDO ATIVO) -->
+        <div id="detailView" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <button id="backBtn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-bold text-slate-200 active:scale-95 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/>
+              </svg>
+              <span>Voltar</span>
+            </button>
+
+            <span class="text-xs font-semibold text-slate-400">@israel.gferreira</span>
+          </div>
+
+          <section id="detailCard" class="bento-static rounded-[28px] p-6 sm:p-7 relative overflow-hidden bg-gradient-to-br">
+            <div id="detailGlow" class="absolute -top-20 -right-20 w-52 h-52 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-start">
+              <div class="flex items-center justify-between w-full gap-3 mb-5">
+                <div id="detailIcon" class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg shrink-0"></div>
+                <span id="detailBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider"></span>
+              </div>
+
+              <h2 id="detailTitle" class="font-display text-2xl font-bold text-white leading-tight"></h2>
+
+              <p id="detailDescription" class="mt-3 text-sm sm:text-[15px] text-slate-200/90 leading-relaxed"></p>
+
+              <a id="detailCta" href="#" target="_blank" rel="noopener noreferrer"
+                class="shimmer-btn mt-7 w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-2xl bg-gradient-to-r font-display text-sm sm:text-[15px] font-bold shadow-xl hover:brightness-110 active:scale-[0.99] transition">
+                <span id="detailCtaText"></span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/>
+                </svg>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </div>
   </main>
 
   <!-- Rodapé discreto -->
@@ -453,17 +679,12 @@
     const detailCta = document.getElementById('detailCta');
     const detailCtaText = document.getElementById('detailCtaText');
 
-    // Aplica configurações iniciais do perfil e dos comandos
     (function initBio() {
-      document.getElementById('profileTitle').textContent = BIO_CONFIG.title;
-      document.getElementById('profileBio').textContent = BIO_CONFIG.bio;
-      document.getElementById('brandLogoImg').src = BIO_CONFIG.logoUrl;
-
+      document.getElementById('heroPhotoImg').src = BIO_CONFIG.heroPhotoUrl;
       document.getElementById('socIg').href = BIO_CONFIG.socials.instagram;
       document.getElementById('socTt').href = BIO_CONFIG.socials.tiktok;
       document.getElementById('socYt').href = BIO_CONFIG.socials.youtube;
 
-      // Sincroniza os textos dos botões do painel principal com BIO_CONFIG
       document.querySelectorAll('[data-open-item]').forEach((btn) => {
         const key = btn.getAttribute('data-open-item');
         const item = BIO_CONFIG.items[key];
@@ -497,7 +718,9 @@
       void detailView.offsetWidth;
       detailView.classList.add('view-animate');
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.innerWidth < 1024) {
+        detailView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
 
       if (pushHash && window.location.hash !== `#${key}`) {
         history.pushState({ item: key }, '', `#${key}`);
@@ -510,24 +733,19 @@
       void homeView.offsetWidth;
       homeView.classList.add('view-animate');
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
       if (pushHash && window.location.hash) {
         history.pushState({}, '', window.location.pathname + window.location.search);
       }
     }
 
-    // Eventos dos cards
     document.querySelectorAll('[data-open-item]').forEach((btn) => {
       btn.addEventListener('click', () => {
         openDetail(btn.getAttribute('data-open-item'));
       });
     });
 
-    // Botão de voltar
     document.getElementById('backBtn').addEventListener('click', () => closeDetail());
 
-    // Suporte ao botão Voltar do celular/navegador e abertura direta via #anki, #ebook etc.
     function syncFromHash() {
       const key = window.location.hash.replace('#', '');
       if (key && BIO_CONFIG.items[key]) {
@@ -544,7 +762,6 @@
     });
     if (window.location.hash) syncFromHash();
 
-    // Toast e botão de compartilhar
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
