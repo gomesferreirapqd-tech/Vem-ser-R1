@@ -4977,7 +4977,21 @@ let MONITORIA_LOCK_MODAL = false;
 let MONITORIA_LOCK_TARGET = 'monitoria';
 let MONITORIA_PENDING_IDX = null;
 let MONITORIA_ERR = '';
-const isAllUnlocked = () => { try { return localStorage.getItem('vemserr1_all_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
+const VIP_UNLOCK_EMAILS = ['mssantos.ped@gmail.com'];
+const getSignedInEmail = () => {
+  try {
+    const u = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase().user : null;
+    if (u && u.email) return String(u.email).trim().toLowerCase();
+    const cached = JSON.parse(localStorage.getItem('vemserr1_offline_user_v1') || 'null');
+    if (cached && cached.email) return String(cached.email).trim().toLowerCase();
+  } catch (e) {}
+  return '';
+};
+const isVipEmailUnlocked = (email) => {
+  const e = String(email !== undefined ? email : getSignedInEmail()).trim().toLowerCase();
+  return !!e && VIP_UNLOCK_EMAILS.includes(e);
+};
+const isAllUnlocked = () => { try { return isVipEmailUnlocked() || localStorage.getItem('vemserr1_all_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
 const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
 const isMonitoriaUnlocked = () => { try { return isAllUnlocked() || localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); } catch (e) {} };
@@ -12901,6 +12915,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           else applyOfflineMode();
           if (typeof plantaoEnsureOwnerImport === 'function') plantaoEnsureOwnerImport(currentUser);
           if (typeof maybeOpenOnboarding === 'function') maybeOpenOnboarding(currentUser);
+          if (typeof isVipEmailUnlocked === 'function' && isVipEmailUnlocked(currentUser.email) && typeof render === 'function') render();
         } else if (!navigator.onLine) {
           applyOfflineMode();
           try {
