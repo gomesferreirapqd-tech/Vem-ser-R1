@@ -19,9 +19,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Vem ser R1">
   <meta name="theme-color" id="meta-theme" content="#060911">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-  <link rel="icon" type="image/png" href="icon-192.png?v=2">
+  <link rel="manifest" href="manifest.json?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" href="app-icon-192.png?v=3">
   <title>Vem ser R1 · Planejamento de Residência</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3984,8 +3984,37 @@
     .auth-pwa-btn {
       border: 1px solid rgba(59, 130, 246, 0.55); background: rgba(37, 99, 235, 0.2); color: #93C5FD;
       border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .auth-pwa-btn:hover { background: rgba(37, 99, 235, 0.34); color: #fff; }
+    .app-pwa-btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 11px;
+      border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.45);
+      background: rgba(37, 99, 235, 0.14); color: var(--blue); font: inherit; font-size: 0.78rem;
+      font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 0.18s ease, transform 0.15s ease, color 0.18s ease;
+    }
+    .app-pwa-btn:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+    @media (max-width: 640px) {
+      .app-pwa-btn { padding: 0 9px; font-size: 0.72rem; height: 34px; }
+      .app-pwa-btn span { display: none; }
+    }
+    .pwa-modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .pwa-modal-ico {
+      width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); flex-shrink: 0; object-fit: contain;
+    }
+    .pwa-steps { display: grid; gap: 10px; margin: 12px 0 16px; }
+    .pwa-step {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: 12px; background: var(--card2, rgba(148, 163, 184, 0.08));
+      border: 1px solid var(--line); font-size: 0.84rem; line-height: 1.45;
+    }
+    .pwa-step-num {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--blue); color: #fff; font-size: 0.74rem; font-weight: 800;
+    }
     @media (max-width: 1080px) {
       #authGate { align-items: flex-start; }
       .auth-shell { grid-template-columns: 1fr; max-width: 560px; gap: 22px; }
@@ -4332,6 +4361,7 @@
       </div>
     </a>
     <nav class="top" id="nt"></nav>
+    <button type="button" class="app-pwa-btn" id="appPwaInstallBtn" style="display:none" aria-label="Instalar aplicativo no celular" title="Baixar como aplicativo no celular"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Instalar app</span></button>
     <button class="th" id="notifBtn" data-a="open-notifs" aria-label="Notificações do sistema" title="Notificações e novidades"></button>
     <button class="th" id="themeBtn" data-a="theme" aria-label="Alternar tema claro ou escuro" title="Alternar tema"></button>
     <button class="user-btn" id="userBtn" style="display:none" aria-label="Minha conta" title="Conta e sincronização na nuvem"></button>
@@ -4690,6 +4720,21 @@
       <button type="button" class="btn g" id="accSyncNow">Sincronizar agora</button>
       <button type="button" class="btn g" id="accSignOut" style="color:var(--bad);border-color:rgba(240,96,93,0.35)">Sair da conta</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="pwaInstallModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+  <div class="modal-card" style="max-width:420px">
+    <button type="button" class="modal-close" id="pwaModalClose" aria-label="Fechar">✕</button>
+    <div class="pwa-modal-head">
+      <img src="app-icon-192.png?v=3" alt="Ícone Vem ser R1" class="pwa-modal-ico">
+      <div>
+        <h2 id="pwaModalTitle" style="margin:0;font-size:1.15rem">Instalar Vem ser R1</h2>
+        <p style="margin:2px 0 0;color:var(--mut);font-size:0.82rem">Use em tela cheia e sem internet como app nativo.</p>
+      </div>
+    </div>
+    <div class="pwa-steps" id="pwaModalSteps"></div>
+    <button type="button" class="btn p" id="pwaModalOk" style="width:100%">Entendi</button>
   </div>
 </div>
 
@@ -12700,21 +12745,64 @@ if ('serviceWorker' in navigator) {
     }
   }
   let deferredPwaPrompt = null;
-  const pwaBtn = $('#authPwaInstallBtn');
+  const authPwaBtn = $('#authPwaInstallBtn');
+  const appPwaBtn = $('#appPwaInstallBtn');
+  const pwaModal = $('#pwaInstallModal');
+  const pwaSteps = $('#pwaModalSteps');
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const setPwaButtonsVisible = (show) => {
+    const disp = show ? 'inline-flex' : 'none';
+    if (authPwaBtn) authPwaBtn.style.display = disp;
+    if (appPwaBtn) appPwaBtn.style.display = disp;
+  };
+  const openPwaGuide = () => {
+    if (!pwaModal || !pwaSteps) return;
+    if (isIos()) {
+      pwaSteps.innerHTML = `
+        <div class="pwa-step"><span class="pwa-step-num">1</span><div>Toque no botão <b>Compartilhar</b> (ícone de quadrado com seta para cima) na barra do <b>Safari</b>.</div></div>
+        <div class="pwa-step"><span class="pwa-step-num">2</span><div>Role para baixo e toque em <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</div></div>`;
+    } else {
+      pwaSteps.innerHTML = `
+        <div class="pwa-step"><span class="pwa-step-num">1</span><div>Toque no menu <b>⋮</b> (três pontinhos) no canto superior do navegador.</div></div>
+        <div class="pwa-step"><span class="pwa-step-num">2</span><div>Selecione <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b> e confirme.</div></div>`;
+    }
+    pwaModal.style.display = 'flex';
+  };
+  const closePwaGuide = () => { if (pwaModal) pwaModal.style.display = 'none'; };
+  if (!isStandalone()) setPwaButtonsVisible(true);
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPwaPrompt = e;
-    if (pwaBtn) pwaBtn.style.display = 'inline-flex';
+    if (!isStandalone()) setPwaButtonsVisible(true);
   });
-  if (pwaBtn) {
-    pwaBtn.addEventListener('click', async () => {
-      if (!deferredPwaPrompt) return;
+  window.addEventListener('appinstalled', () => {
+    deferredPwaPrompt = null;
+    setPwaButtonsVisible(false);
+    closePwaGuide();
+    if (typeof toast === 'function') toast('Aplicativo Vem ser R1 instalado!');
+  });
+  const handlePwaInstallClick = async () => {
+    if (deferredPwaPrompt) {
       deferredPwaPrompt.prompt();
-      try { await deferredPwaPrompt.userChoice; } catch (err) {}
-      deferredPwaPrompt = null;
-      pwaBtn.style.display = 'none';
-    });
-  }
+      try {
+        const choice = await deferredPwaPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredPwaPrompt = null;
+          setPwaButtonsVisible(false);
+        }
+      } catch (err) {}
+      return;
+    }
+    openPwaGuide();
+  };
+  if (authPwaBtn) authPwaBtn.addEventListener('click', handlePwaInstallClick);
+  if (appPwaBtn) appPwaBtn.addEventListener('click', handlePwaInstallClick);
+  const pwaClose = $('#pwaModalClose');
+  const pwaOk = $('#pwaModalOk');
+  if (pwaClose) pwaClose.addEventListener('click', closePwaGuide);
+  if (pwaOk) pwaOk.addEventListener('click', closePwaGuide);
+  if (pwaModal) pwaModal.addEventListener('click', (e) => { if (e.target === pwaModal) closePwaGuide(); });
 })();
 </script>
 <!-- FIREBASE_CONFIG_AQUI -->
