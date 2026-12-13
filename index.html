@@ -4185,10 +4185,13 @@
       border: 1px solid var(--line-strong); background: #070d19; box-shadow: var(--shadow-md);
     }
     .ej-frame {
-      display: block; width: 100%; height: calc(100dvh - 190px); min-height: 700px; border: 0; background: #070d19;
+      display: block; width: 100%; height: 920px; min-height: 680px; border: 0; background: #070d19;
     }
     @media (max-width: 720px) {
-      .ej-frame { height: calc(100dvh - 210px); min-height: 620px; }
+      .ej-stage-bar { padding: 8px 10px; gap: 6px; border-radius: 14px; }
+      .ej-stage-title { display: none; }
+      .ej-frame-wrap { border-radius: 16px; }
+      .ej-frame { min-height: 600px; }
     }
   </style>
 </head>
@@ -8900,16 +8903,29 @@ function eemView() {
   </section>`;
 }
 
+if (!window.__vsr1GameHeightBound) {
+  window.__vsr1GameHeightBound = true;
+  window.addEventListener('message', (e) => {
+    const d = e && e.data;
+    if (!d || d.type !== 'vsr1-game-height') return;
+    const f = document.getElementById('ejGameFrame');
+    const h = Number(d.height);
+    if (f && Number.isFinite(h) && h >= 420 && h <= 6000) {
+      f.style.height = (Math.ceil(h) + 8) + 'px';
+    }
+  });
+}
+
 function estudeJogandoView(sub) {
   if (sub === 'vacinas') {
     return `<section class="gp-wrap">
       <div class="ej-stage-bar">
-        <a href="#estude-jogando" class="gp-back-btn">← Voltar para Estude jogando</a>
+        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
         <span class="ej-stage-title">💉 Caminhada da Vida Vacinal · SUS 2026</span>
         <a href="jogo_vacinas_sus_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
       </div>
       <div class="ej-frame-wrap">
-        <iframe class="ej-frame" src="jogo_vacinas_sus_vsr1.html" title="Caminhada da Vida Vacinal - SUS 2026" loading="eager"></iframe>
+        <iframe id="ejGameFrame" class="ej-frame" src="jogo_vacinas_sus_vsr1.html?embed=1" title="Caminhada da Vida Vacinal, SUS 2026" loading="eager" scrolling="no"></iframe>
       </div>
     </section>`;
   }
