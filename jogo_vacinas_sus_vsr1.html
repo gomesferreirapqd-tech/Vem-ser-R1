@@ -1079,7 +1079,7 @@
 
     <!-- Deck of 16 Vaccine Images -->
     <div class="deck-head">
-      <div class="deck-title">🧊 Geladeira do SUS — clique (ou arraste) as vacinas para a bandeja</div>
+      <div class="deck-title">🧊 Geladeira do SUS, clique (ou arraste) as vacinas para a bandeja</div>
       <button class="icon-btn" id="btn-shuffle" title="Embaralhar ordem das imagens">🔀 Embaralhar</button>
     </div>
     <div class="deck-grid" id="deck-grid"></div>
@@ -1115,7 +1115,7 @@
   <div class="modal-box">
     <div class="modal-head">
       <div>
-        <div style="font-size:17px; font-weight:900;">🖼️ Galeria de Mnemônicos — Vacinas do SUS 2026</div>
+        <div style="font-size:17px; font-weight:900;">🖼️ Galeria de Mnemônicos, Vacinas do SUS 2026</div>
         <div style="font-size:12px; color:var(--muted);">Cada imagem representa uma vacina do calendário pediátrico e adolescente do PNI</div>
       </div>
       <button class="icon-btn" id="btn-close-gallery">✕ Fechar</button>
@@ -1162,7 +1162,7 @@
       id: '2m', short: '2m', age: '2 meses', phase: 'LACTENTE', avatar: '🍼', badge: 'VPC20 · 2026',
       context: 'Primeira ida à UBS! Caderneta em dia com BCG e Hepatite B feitas ao nascer.',
       vaccines: ['penta', 'vip', 'vorh', 'pneumo'],
-      pearl: 'Quarteto clássico dos 2 meses: Penta (1ª), VIP (1ª), VORH (1ª — prazo ampliado pelo MS: 1m15d a 11m29d) e Pneumocócica conjugada (1ª — substituição gradual da VPC10 pela VPC20 em 2026 no esquema 2+1).'
+      pearl: 'Quarteto clássico dos 2 meses: Penta (1ª), VIP (1ª), VORH (1ª, prazo ampliado pelo MS: 1m15d a 11m29d) e Pneumocócica conjugada (1ª, substituição gradual da VPC10 pela VPC20 em 2026 no esquema 2+1).'
     },
     {
       id: '3m', short: '3m', age: '3 meses', phase: 'LACTENTE', avatar: '🧸',
@@ -1174,7 +1174,7 @@
       id: '4m', short: '4m', age: '4 meses', phase: 'LACTENTE', avatar: '🎀',
       context: 'Quarto mês de vida! Hora de consolidar a proteção básica da UBS.',
       vaccines: ['penta', 'vip', 'vorh', 'pneumo'],
-      pearl: 'Repete exatamente o quarteto dos 2 meses: Penta (2ª), VIP (2ª), VORH (2ª — prazo ampliado até 23m29d, intervalo mínimo 30d) e Pneumocócica (2ª).'
+      pearl: 'Repete exatamente o quarteto dos 2 meses: Penta (2ª), VIP (2ª), VORH (2ª, prazo ampliado até 23m29d, intervalo mínimo 30d) e Pneumocócica (2ª).'
     },
     {
       id: '5m', short: '5m', age: '5 meses', phase: 'LACTENTE', avatar: '🪁',
@@ -1204,19 +1204,19 @@
       id: '12m', short: '12m', age: '12 meses (1 ano)', phase: 'PRIMEIROS PASSOS', avatar: '🎂', badge: 'ACWY · SUS',
       context: 'Parabéns, 1 aninho! Atenção máxima à atualização do reforço meningocócico no SUS.',
       vaccines: ['pneumo', 'acwy', 'scr'],
-      pearl: 'Trio de 1 ano: Pneumocócica (reforço), Tríplice Viral SCR (1ª dose) e Meningocócica ACWY (reforço — desde julho/2025 o MS substituiu a Meningo C pela ACWY aos 12 meses!).'
+      pearl: 'Trio de 1 ano: Pneumocócica (reforço), Tríplice Viral SCR (1ª dose) e Meningocócica ACWY (reforço, desde julho/2025 o MS substituiu a Meningo C pela ACWY aos 12 meses!).'
     },
     {
       id: '15m', short: '15m', age: '15 meses', phase: 'CRIANÇA PEQUENA', avatar: '🚲', badge: 'SEM GOTINHA VOP',
       context: '1 ano e 3 meses! Caderneta completa aos 12m (incluindo 1ª dose de Tríplice Viral).',
       vaccines: ['dtp', 'vip', 'tetra', 'hepa'],
-      pearl: 'Aos 15 meses entram DTP (1º reforço), VIP (1º reforço — substituiu definitivamente a gotinha VOP no SUS!), Tetra Viral (SCR + Varicela; exige 1ª SCR prévia) e Hepatite A (dose única).'
+      pearl: 'Aos 15 meses entram DTP (1º reforço), VIP (1º reforço, substituiu definitivamente a gotinha VOP no SUS!), Tetra Viral (SCR + Varicela; exige 1ª SCR prévia) e Hepatite A (dose única).'
     },
     {
       id: '4a', short: '4 anos', age: '4 anos', phase: 'PRÉ-ESCOLAR', avatar: '🎒', badge: 'NOVO 2026 · NT 64',
       context: 'Criança na pré-escola! Atenção à novidade quente do Ministério da Saúde em 2026.',
       vaccines: ['dtp', 'vip', 'fa', 'varicela'],
-      pearl: 'Quarteto dos 4 anos atualizado em 2026: DTP (2º reforço), VIP (2º reforço — novidade da Nota Técnica nº 64/2026!), Febre Amarela (reforço) e Varicela (2ª dose).'
+      pearl: 'Quarteto dos 4 anos atualizado em 2026: DTP (2º reforço), VIP (2º reforço, novidade da Nota Técnica nº 64/2026!), Febre Amarela (reforço) e Varicela (2ª dose).'
     },
     {
       id: '9-14a', short: '9–14a', age: '9 a 14 anos', phase: 'ADOLESCÊNCIA', avatar: '🎧', badge: 'HPV DOSE ÚNICA',
@@ -1725,7 +1725,7 @@
     $('caderneta-grid').innerHTML = STAGES.map((st, idx) => {
       const res = state.results.find(r => r.stageIdx === idx);
       const cls = res ? (res.perfect ? 'perfect' : 'missed') : '';
-      const status = res ? (res.perfect ? '✅' : '⚠️') : '—';
+      const status = res ? (res.perfect ? '✅' : '⚠️') : '-';
       const imgs = st.vaccines.map(id => {
         const v = VAX_MAP[id];
         return `<div class="cad-mini" title="${v.name}"><img src="${imgUrl(v.file)}" alt="${v.name}" /></div>`;

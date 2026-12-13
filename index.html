@@ -5144,7 +5144,7 @@ const SYS_NOTIFS = [
     kind: 'Novidade',
     date: 'Novo',
     title: 'Nova aba Monitoria disponível no app',
-    body: 'Acesse métodos de estudo práticos para a Residência — começando pelo curso completo de Anki rodando direto dentro do Vem ser R1.'
+    body: 'Acesse métodos de estudo práticos para a Residência, começando pelo curso completo de Anki rodando direto dentro do Vem ser R1.'
   },
   {
     id: 'sys_menu_2026',
@@ -5266,10 +5266,10 @@ const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
           </table>
         </div>
         <ul>
-          <li><strong>Protocolo de Transfusão Maciça (PTM):</strong> definido como <strong>&gt; 10 CH em 24 h</strong> ou <strong>≥ 4 CH em 1 h</strong>. Realizar <strong>reanimação hemostática balanceada 1:1:1</strong> (CH : PFC : Plaquetas) ou sangue total — <strong>nunca aguardar exames laboratoriais</strong> para iniciar. Indicações: choque grave/Classe IV, resposta transitória/ausente ou <strong>ABC Score ≥ 2 pontos</strong> (<em>trauma penetrante de tronco, FAST+, PAS ≤ 90 mmHg, FC ≥ 120 bpm</em> — 1 ponto cada). <strong>Shock Index (FC/PAS):</strong> normal 0,5–0,7; valores elevados (&gt; 0,9–1,0) predizem PTM e mortalidade.</li>
+          <li><strong>Protocolo de Transfusão Maciça (PTM):</strong> definido como <strong>&gt; 10 CH em 24 h</strong> ou <strong>≥ 4 CH em 1 h</strong>. Realizar <strong>reanimação hemostática balanceada 1:1:1</strong> (CH : PFC : Plaquetas) ou sangue total, <strong>nunca aguardar exames laboratoriais</strong> para iniciar. Indicações: choque grave/Classe IV, resposta transitória/ausente ou <strong>ABC Score ≥ 2 pontos</strong> (<em>trauma penetrante de tronco, FAST+, PAS ≤ 90 mmHg, FC ≥ 120 bpm</em>, 1 ponto cada). <strong>Shock Index (FC/PAS):</strong> normal 0,5–0,7; valores elevados (&gt; 0,9–1,0) predizem PTM e mortalidade.</li>
           <li><strong>Ácido Tranexâmico (Estudo CRASH-2):</strong> antifibrinolítico (bloqueia ativação do plasminogênio em plasmina) que <strong>reduz mortalidade por sangramento sem aumentar eventos tromboembólicos</strong>. Indicação: <strong>até 3 horas após o trauma</strong> se FC &gt; 110 bpm ou PAS &lt; 90 mmHg. Dose: <strong>1 g IV em 10 min + 1 g IV em 8 h</strong>.</li>
           <li><strong>Hipotensão Permissiva:</strong> infusão restritiva mantendo PAS suficiente (<strong>≥ 70–90 mmHg</strong>) até controle cirúrgico para evitar rompimento de coágulos (<em>pop the clot</em>) e coagulopatia dilucional. Melhor indicação: <strong>trauma penetrante de tronco</strong>. <strong>Contraindicada no TCE</strong> (reduz perfusão cerebral) e mal tolerada em idosos.</li>
-          <li><strong>Tríade Letal / Diamante Letal e Controle de Danos:</strong> <strong>Acidose + Hipotermia + Coagulopatia</strong> (+ <strong>Hipocalcemia</strong> pelo citrato das bolsas = <strong>Diamante Letal</strong>). Na transfusão maciça, monitorar especialmente <strong>cálcio (hipocalcemia) e potássio (hipercalemia)</strong>. Aquecer fluidos a <strong>39 °C</strong> (hemácias somente em aquecedor de alto fluxo). <strong>TEG/ROTEM</strong> guiam transfusão em minutos. No paciente <em>in extremis</em>, fazer <strong>Cirurgia de Controle de Danos</strong> (empacotamento hepático, controle rápido de sangramento/contaminação, fechamento de cotos e peritoneostomia — sem anastomoses definitivas).</li>
+          <li><strong>Tríade Letal / Diamante Letal e Controle de Danos:</strong> <strong>Acidose + Hipotermia + Coagulopatia</strong> (+ <strong>Hipocalcemia</strong> pelo citrato das bolsas = <strong>Diamante Letal</strong>). Na transfusão maciça, monitorar especialmente <strong>cálcio (hipocalcemia) e potássio (hipercalemia)</strong>. Aquecer fluidos a <strong>39 °C</strong> (hemácias somente em aquecedor de alto fluxo). <strong>TEG/ROTEM</strong> guiam transfusão em minutos. No paciente <em>in extremis</em>, fazer <strong>Cirurgia de Controle de Danos</strong> (empacotamento hepático, controle rápido de sangramento/contaminação, fechamento de cotos e peritoneostomia, sem anastomoses definitivas).</li>
         </ul>
       </section>
 
@@ -6122,7 +6122,7 @@ function lojinhaView() {
     </div>
   </div>
 
-  ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>Sem preço — exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
+  ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>Sem preço, exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
 
   ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>Troque seus plantões por itens cada vez mais raros</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
 
@@ -6397,7 +6397,7 @@ function qCardHtml(q, spec, mat) {
   }).join('');
 
   const footHtml = ch
-    ? `<span class="q-fb ${ch === q.answer ? 'ok' : 'bad'}">${ch === q.answer ? `✓ Correta! Gabarito: ${q.answer}` : `✕ Incorreta — Você marcou ${ch} · Gabarito: ${q.answer}`}</span>
+    ? `<span class="q-fb ${ch === q.answer ? 'ok' : 'bad'}">${ch === q.answer ? `✓ Correta! Gabarito: ${q.answer}` : `✕ Incorreta, Você marcou ${ch} · Gabarito: ${q.answer}`}</span>
        <button class="btn g" data-a="qredo" data-qid="${q.id}">Refazer questão</button>`
     : `<span style="color:var(--mut);font-size:0.84rem">Selecione uma alternativa para conferir o gabarito.</span>`;
 
@@ -6553,7 +6553,7 @@ function questoesView(sub) {
           <span class="spec-pct ${s.total && s.ans === s.total ? 'done' : ''}">${s.total ? p + '%' : 'Em breve'}</span>
         </div>
         <div class="bar"><i class="ok" style="width:${s.total ? (s.ok / s.total) * 100 : 0}%"></i><i class="bad" style="width:${s.total ? (s.bad / s.total) * 100 : 0}%"></i></div>
-        <div class="spec-ft"><span><b>${sp.materias.length}</b> ${sp.materias.length === 1 ? 'matéria' : 'matérias'} · <b>${s.total}</b> questões</span><span>${s.total ? 'Abrir ›' : '—'}</span></div>
+        <div class="spec-ft"><span><b>${sp.materias.length}</b> ${sp.materias.length === 1 ? 'matéria' : 'matérias'} · <b>${s.total}</b> questões</span><span>${s.total ? 'Abrir ›' : '-'}</span></div>
       </a>`;
     }).join('')}</section>`}`;
   }
@@ -6588,7 +6588,7 @@ function questoesView(sub) {
     ${spec.materias.some(m => !isQbankMatLocked(spec, m.slug) && (m.questions || []).length) ? `<div class="qmix-cta">
       <div>
         <div class="qmix-cta-title">🔀 Mix de Questões · ${E(spec.name)}</div>
-        <span class="qmix-cta-sub">Escolha as matérias que quer misturar e o número de questões — com gabarito e comentário na hora ao responder</span>
+        <span class="qmix-cta-sub">Escolha as matérias que quer misturar e o número de questões, com gabarito e comentário na hora ao responder</span>
       </div>
       <button type="button" class="btn p" data-a="mix-open" data-spec="${E(spec.slug)}">🔀 Montar Mix ›</button>
     </div>` : ""}
@@ -6790,7 +6790,7 @@ function qMixView(spec) {
       </div>
       <div>
         <h1>🔀 Mix de Questões · ${E(spec.name)}</h1>
-        <small style="color:var(--mut)">Escolha as matérias e a quantidade — gabarito e comentário aparecem imediatamente ao responder</small>
+        <small style="color:var(--mut)">Escolha as matérias e a quantidade, gabarito e comentário aparecem imediatamente ao responder</small>
       </div>
     </div>
 
@@ -7241,7 +7241,7 @@ function simuladoView() {
             <span class="q-num">#${idx + 1} · ${E(it.specName)}</span>
             <span class="q-code">${E(it.matName)}</span>
           </div>
-          <span class="q-fb ${isOk ? 'ok' : 'bad'}">${isOk ? '✓ Acertou (' + ch + ')' : (ch ? '✕ Marcou ' + ch + ' · Gabarito ' + q.answer : '— Em branco · Gabarito ' + q.answer)}</span>
+          <span class="q-fb ${isOk ? 'ok' : 'bad'}">${isOk ? '✓ Acertou (' + ch + ')' : (ch ? '✕ Marcou ' + ch + ' · Gabarito ' + q.answer : 'Em branco · Gabarito ' + q.answer)}</span>
         </div>
         <div class="q-stem">${E(q.stem)}</div>
         <div style="font-size:0.86rem;color:var(--ok);font-weight:700;margin-top:8px">Gabarito oficial: ${q.answer}) ${E((q.options && q.options[q.answer]) || '')}</div>
@@ -8031,7 +8031,7 @@ const GP_DATA = {
     classes: [
       {
         id: 'penicilinas', name: 'Penicilinas', short: 'β-lactâmicos · 1ª linha', target: 'Parede celular', effect: 'Bactericida', color: '#4f46e5',
-        summary: 'Base do tratamento ambulatorial e hospitalar no Brasil — excelentes contra estreptococos, sífilis e infecções respiratórias comuns.',
+        summary: 'Base do tratamento ambulatorial e hospitalar no Brasil, excelentes contra estreptococos, sífilis e infecções respiratórias comuns.',
         mechanism: 'Ligam-se às PBPs (proteínas ligadoras de penicilina), bloqueando a transpeptidação do peptideoglicano e causando lise da parede celular.',
         uses: ['Faringoamigdalite estreptocócica, OMA e rinossinusite', 'Sífilis (Penicilina G Benzatina = padrão-ouro)', 'PAC ambulatorial e celulites', 'Infecções hospitalares graves e Pseudomonas (Pipetazo)'],
         microbes: [{ n: 'Streptococcus (S. pyogenes, S. pneumoniae)', k: 1 }, { n: 'Treponema pallidum (Sífilis)', k: 1 }, { n: 'MSSA (Oxacilina)', k: 1 }, { n: 'Enterococcus / Listeria (Ampicilina)' }, { n: 'Pseudomonas (Pipetazo)', k: 1 }, { n: 'Anaeróbios (c/ inib. β-lactamase)' }],
@@ -8040,7 +8040,7 @@ const GP_DATA = {
           { name: 'Amoxicilina + Clavulanato', sub: 'Inib. β-lactamase · VO', sus: 'ubs', use: 'Produtores de β-lactamase e anaeróbios (mordeduras, PAC c/ comorbidades, sinusite refratária).' },
           { name: 'Penicilina G Benzatina', sub: 'Natural · IM (21 dias)', sus: 'ubs', use: 'Padrão-ouro em sífilis, faringite estreptocócica e profilaxia de febre reumática (aplicada na UBS).' },
           { name: 'Penicilina G Cristalina', sub: 'Natural · IV', sus: 'hosp', use: 'Neurossífilis, sífilis congênita e endocardite por estreptococo sensível.' },
-          { name: 'Oxacilina', sub: 'Anti-estafilocócica · IV', sus: 'hosp', use: 'Escolha para S. aureus sensível (MSSA) — celulite grave, osteomielite, endocardite.' },
+          { name: 'Oxacilina', sub: 'Anti-estafilocócica · IV', sus: 'hosp', use: 'Escolha para S. aureus sensível (MSSA), celulite grave, osteomielite, endocardite.' },
           { name: 'Ampicilina + Sulbactam', sub: 'Inib. β-lactamase · IV', sus: 'hosp', use: 'Pneumonia aspirativa, infecções intra-abdominais e PAC internada.' },
           { name: 'Piperacilina + Tazobactam', sub: 'Ureidopenicilina · IV', sus: 'hosp', use: 'Amplo espectro hospitalar com Pseudomonas e anaeróbios (sepse, PAV, neutropenia febril).' }
         ],
@@ -8058,14 +8058,14 @@ const GP_DATA = {
           { name: 'Cefuroxima', sub: '2ª Geração · VO / IV', sus: 'hosp', use: 'PAC, sinusite e profilaxia cirúrgica.' },
           { name: 'Ceftriaxona', sub: '3ª Geração · IV / IM', sus: 'ubs', use: 'Curinga de UPA e enfermaria: meningite, PAC internada, pielonefrite, PBE e gonorreia (dose única IM).' },
           { name: 'Ceftazidima', sub: '3ª Geração · IV', sus: 'hosp', use: 'Forte ação contra Pseudomonas aeruginosa (perde cobertura para Gram +).' },
-          { name: 'Cefepime', sub: '4ª Geração · IV', sus: 'hosp', use: 'Amplo espectro (Gram + e − + Pseudomonas) — neutropenia febril e PAV.' },
+          { name: 'Cefepime', sub: '4ª Geração · IV', sus: 'hosp', use: 'Amplo espectro (Gram + e − + Pseudomonas), neutropenia febril e PAV.' },
           { name: 'Ceftarolina', sub: '5ª Geração · IV', sus: 'no', use: 'Única cefalosporina com cobertura para MRSA (não cobre Pseudomonas).' }
         ],
-        pearl: 'Nenhuma cefalosporina cobre Enterococcus nem Listeria — associe Ampicilina na meningite em idosos, gestantes e recém-nascidos.'
+        pearl: 'Nenhuma cefalosporina cobre Enterococcus nem Listeria, associe Ampicilina na meningite em idosos, gestantes e recém-nascidos.'
       },
       {
         id: 'carbapenemicos', name: 'Carbapenêmicos', short: 'Espectro ultramplo · ESBL', target: 'Parede celular', effect: 'Bactericida', color: '#7c3aed',
-        summary: 'Os β-lactâmicos de maior espectro hospitalar — escolha principal para bactérias produtoras de ESBL e sepse grave.',
+        summary: 'Os β-lactâmicos de maior espectro hospitalar, escolha principal para bactérias produtoras de ESBL e sepse grave.',
         mechanism: 'Ligam-se com altíssima afinidade às PBPs e resistem à maioria das β-lactamases, incluindo ESBL e AmpC.',
         uses: ['Sepse grave e infecções hospitalares em UTI', 'Enterobactérias produtoras de ESBL', 'PAV e neutropenia febril', 'Infecções intra-abdominais graves polimicrobianas'],
         microbes: [{ n: 'Gram − ESBL', k: 1 }, { n: 'Pseudomonas (exceto Ertapeném)', k: 1 }, { n: 'Anaeróbios (B. fragilis)', k: 1 }, { n: 'Gram + (MSSA, Estrepto)' }],
@@ -8105,11 +8105,11 @@ const GP_DATA = {
         id: 'quinolonas', name: 'Quinolonas', short: 'ITU complicada e respiratórias', target: 'DNA / Folato', effect: 'Bactericida', color: '#d97706',
         summary: 'Alta biodisponibilidade oral e ótima penetração em próstata, osso e pulmão. Grupo Alerta da RENAME (uso criterioso).',
         mechanism: 'Inibem DNA girase (topoisomerase II) e topoisomerase IV, bloqueando replicação e reparo do DNA bacteriano.',
-        uses: ['Pielonefrite, ITU complicada e prostatite (Ciprofloxacino)', 'PAC com comorbidades ou alergia a β-lactâmico (Levofloxacino)', 'Osteomielite por Gram − e diarreia bacteriana grave', 'Tuberculose resistente (Levofloxacino — 2ª linha)'],
+        uses: ['Pielonefrite, ITU complicada e prostatite (Ciprofloxacino)', 'PAC com comorbidades ou alergia a β-lactâmico (Levofloxacino)', 'Osteomielite por Gram − e diarreia bacteriana grave', 'Tuberculose resistente (Levofloxacino, 2ª linha)'],
         microbes: [{ n: 'Gram − entéricos (E. coli, Klebsiella)', k: 1 }, { n: 'Pseudomonas (Cipro / Levo)', k: 1 }, { n: 'Pneumococo e Atípicos (Levo / Moxi)', k: 1 }, { n: 'Anaeróbios (só Moxifloxacino)' }],
         drugs: [
           { name: 'Ciprofloxacino', sub: '2ª Geração · VO / IV', sus: 'ubs', use: 'Forte contra Gram − e Pseudomonas (pielonefrite, prostatite). NÃO usar isolado para pneumonia.' },
-          { name: 'Levofloxacino', sub: 'Respiratória · VO / IV', sus: 'hosp', use: 'Cobre Gram +, Gram − e atípicos (PAC e TB resistente — Estratégico no SUS).' },
+          { name: 'Levofloxacino', sub: 'Respiratória · VO / IV', sus: 'hosp', use: 'Cobre Gram +, Gram − e atípicos (PAC e TB resistente, Estratégico no SUS).' },
           { name: 'Moxifloxacino', sub: 'Respiratória · VO / IV', sus: 'no', use: 'Cobre anaeróbios, mas NÃO atinge boa concentração urinária (não usar em ITU!).' }
         ],
         pearl: 'Evitar em gestantes e crianças. Efeitos de prova: tendinite/ruptura do tendão de Aquiles, QT longo, delirium em idosos e dissecção de aorta.'
@@ -8186,13 +8186,13 @@ const GP_DATA = {
           { name: 'Nitrofurantoína', sub: 'Nitrofurano · VO (5 dias)', sus: 'ubs', use: '1ª escolha no SUS para cistite não complicada (evitar após 38 semanas de gestação).' },
           { name: 'Fosfomicina trometamol', sub: 'Fosfônico · VO (dose única 3g)', sus: 'no', use: 'Dose única, ótima adesão e segura na gestação, mas fora da RENAME básica.' }
         ],
-        pearl: 'NUNCA use Nitrofurantoína ou Fosfomicina em pielonefrite — não atingem concentração no parênquima renal!'
+        pearl: 'NUNCA use Nitrofurantoína ou Fosfomicina em pielonefrite, não atingem concentração no parênquima renal!'
       },
       {
         id: 'reserva', name: 'Reserva Hospitalar (MDR)', short: 'MRSA, VRE, KPC', target: 'Membrana', effect: 'Último recurso', color: '#dc2626',
         summary: 'Antibióticos do grupo Reservado (OMS/RENAME) para bactérias multirresistentes em UTI: MRSA resistente, VRE, KPC e Acinetobacter.',
         mechanism: 'Linezolida (50S); Daptomicina (despolariza membrana de Gram +); Polimixinas (rompem membrana externa de Gram −).',
-        uses: ['Pneumonia por MRSA e VRE (Linezolida)', 'Bacteremia/endocardite direita por MRSA/VRE (Daptomicina)', 'Gram − pan-resistentes — KPC e Acinetobacter (Polimixinas)'],
+        uses: ['Pneumonia por MRSA e VRE (Linezolida)', 'Bacteremia/endocardite direita por MRSA/VRE (Daptomicina)', 'Gram − pan-resistentes, KPC e Acinetobacter (Polimixinas)'],
         microbes: [{ n: 'MRSA e VRE', k: 1 }, { n: 'KPC / Pseudomonas MDR', k: 1 }, { n: 'Acinetobacter baumannii MDR', k: 1 }],
         drugs: [
           { name: 'Linezolida', sub: 'Oxazolidinona · VO / IV', sus: 'hosp', use: 'Grupo Reservado RENAME 2024 (MRSA pulmonar, VRE, TB XDR). Monitorar plaquetas (>14d).' },
@@ -8215,7 +8215,7 @@ const GP_DATA = {
         id: 'isrs', name: 'Antidepressivos · ISRS', short: '1ª linha depressão e ansiedade', target: 'Antidepressivos', effect: 'Seletivo 5-HT', color: '#3b82f6',
         summary: 'Primeira escolha tanto no SUS quanto no privado para depressão maior e transtornos de ansiedade por aliarem alta eficácia e excelente perfil de segurança.',
         mechanism: 'Inibem seletivamente o transportador de serotonina (SERT), aumentando a disponibilidade de 5-HT na fenda sináptica sem bloqueio relevante de H1, α1 ou muscarínicos.',
-        uses: ['Transtorno depressivo maior (TDM)', 'TAG, síndrome do pânico, fobia social e TEPT', 'TOC (doses mais altas — destaque Fluvoxamina e Sertralina)', 'Bulimia nervosa e transtorno disfórico pré-menstrual'],
+        uses: ['Transtorno depressivo maior (TDM)', 'TAG, síndrome do pânico, fobia social e TEPT', 'TOC (doses mais altas, destaque Fluvoxamina e Sertralina)', 'Bulimia nervosa e transtorno disfórico pré-menstrual'],
         microbes: [{ n: 'Bloqueio seletivo de SERT (↑ 5-HT)', k: 1 }, { n: 'Baixa afinidade H1 / α1 / M' }, { n: 'Efeito pleno em 2–6 semanas' }],
         drugs: [
           { name: 'Fluoxetina', sub: 'ISRS · VO (meia-vida longa)', sus: 'ubs', use: 'Único ISRS na RENAME nacional (UBS): TDM, ansiedade, bulimia e adolescentes. Menor síndrome de retirada.' },
@@ -8234,7 +8234,7 @@ const GP_DATA = {
         uses: ['Depressão maior (1ª linha privado ou falha a ISRS)', 'TAG, síndrome do pânico e fobia social', 'Dor neuropática diabética e fibromialgia (Duloxetina)', 'Sintomas vasomotores / fogachos da menopausa (Desvenlafaxina / Venlafaxina)'],
         microbes: [{ n: 'Bloqueio de SERT (↑ 5-HT)', k: 1 }, { n: 'Bloqueio de NET (↑ NE)', k: 1 }, { n: 'Via descendente da dor' }],
         drugs: [
-          { name: 'Venlafaxina', sub: 'IRSN · VO · 1ª linha privado', sus: 'no', use: 'Em doses baixas age mais em 5-HT; em doses médias/altas (≥150 mg) ativa NE — monitorar PA diastólica.' },
+          { name: 'Venlafaxina', sub: 'IRSN · VO · 1ª linha privado', sus: 'no', use: 'Em doses baixas age mais em 5-HT; em doses médias/altas (≥150 mg) ativa NE, monitorar PA diastólica.' },
           { name: 'Desvenlafaxina', sub: 'IRSN · VO · 1ª linha privado', sus: 'no', use: 'Metabólito ativo da venlafaxina; muito prescrita no privado pela menor interação hepática (CYP) e dose prática (50–100 mg).' },
           { name: 'Duloxetina', sub: 'IRSN · VO · 1ª linha dor + TDM', sus: 'no', use: 'Referência em depressão ou TAG associados a dor neuropática diabética, fibromialgia ou lombalgia crônica.' }
         ],
@@ -8242,7 +8242,7 @@ const GP_DATA = {
       },
       {
         id: 'atipicos_ad', name: 'Antidepressivos · Atípicos e Novos', short: 'Multimodais, cognição e refratários', target: 'Antidepressivos', effect: 'Mecanismos únicos', color: '#0ea5e9',
-        summary: 'Antidepressivos com mecanismos diferenciados e opções mais modernas aprovadas pela ANVISA — destaque no privado para menor disfunção sexual, cognição, sono e depressão resistente.',
+        summary: 'Antidepressivos com mecanismos diferenciados e opções mais modernas aprovadas pela ANVISA, destaque no privado para menor disfunção sexual, cognição, sono e depressão resistente.',
         mechanism: 'Bupropiona inibe DAT/NET; Mirtazapina bloqueia α2 e 5-HT2/3; Vortioxetina é multimodal (SERT + 5-HT1A/3/7); Agomelatina ativa MT1/MT2; Vilazodona combina SERT + 5-HT1A; Escetamina antagoniza NMDA.',
         uses: ['Depressão com fadiga/anedonia e tabagismo (Bupropiona)', 'Depressão com insônia e perda de peso (Mirtazapina)', 'Depressão com prejuízo cognitivo (Vortioxetina)', 'Depressão resistente grave / risco suicida agudo (Escetamina)'],
         microbes: [{ n: 'DAT / NET (Bupropiona)', k: 1 }, { n: 'Multimodal 5-HT (Vortioxetina / Vilazodona)', k: 1 }, { n: 'MT1/MT2 (Agomelatina)' }, { n: 'Antagonista NMDA (Escetamina)', k: 1 }],
@@ -8266,14 +8266,14 @@ const GP_DATA = {
         drugs: [
           { name: 'Amitriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: dor neuropática, profilaxia de enxaqueca, fibromialgia e depressão (mais sedativa e anticolinérgica).' },
           { name: 'Nortriptilina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: menos efeitos anticolinérgicos e hipotensão postural que a amitriptilina (preferida em idosos).' },
-          { name: 'Clomipramina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: altíssima potência serotoninérgica — referência clássica no TOC resistente a ISRS.' },
+          { name: 'Clomipramina', sub: 'ADT · VO', sus: 'ubs', use: 'Na UBS: altíssima potência serotoninérgica, referência clássica no TOC resistente a ISRS.' },
           { name: 'Imipramina', sub: 'ADT · VO', sus: 'no', use: 'Depressão, pânico e enurese noturna (fora da RENAME 2024).' }
         ],
         pearl: 'Intoxicação por ADT é emergência letal (bloqueio de canais de Na⁺ cardíacos → QRS alargado e arritmias): o antídoto de prova é Bicarbonato de Sódio IV!'
       },
       {
         id: 'ap_tipicos', name: 'Antipsicóticos · 1ª Geração (Típicos)', short: 'Psicose e agitação aguda', target: 'Antipsicóticos', effect: 'Antagonista D2', color: '#e11d48',
-        summary: 'Potentes no controle de sintomas positivos (delírios, alucinações), delirium e agitação psicomotora aguda — amplamente disponíveis na UBS e no pronto-socorro.',
+        summary: 'Potentes no controle de sintomas positivos (delírios, alucinações), delirium e agitação psicomotora aguda, amplamente disponíveis na UBS e no pronto-socorro.',
         mechanism: 'Bloqueio potente de receptores dopaminérgicos D2 na via mesolímbica (melhora psicose) e nigroestriatal (gera sintomas extrapiramidais).',
         uses: ['Esquizofrenia e surto psicótico agudo', 'Agitação psicomotora grave (Haloperidol IM ± Prometazina)', 'Delirium hiperativo hospitalar (Haloperidol em dose baixa)', 'Manutenção em baixa adesão (Haloperidol Decanoato IM mensal)'],
         microbes: [{ n: 'Bloqueio D2 mesolímbico', k: 1 }, { n: '↑ SEP (alta potência: Haldol)', k: 1 }, { n: '↑ Sedação / H1 / α1 (baixa potência)' }],
@@ -8288,7 +8288,7 @@ const GP_DATA = {
       },
       {
         id: 'ap_atipicos', name: 'Antipsicóticos · 2ª e 3ª Geração (Atípicos)', short: '1ª linha esquizofrenia e TAB', target: 'Antipsicóticos', effect: 'D2 + 5-HT2A / Parcial D2', color: '#db2777',
-        summary: 'Primeira linha atual na esquizofrenia e no transtorno bipolar por reduzirem sintomas extrapiramidais — inclui os agonistas parciais de 3ª geração e injetáveis de longa ação.',
+        summary: 'Primeira linha atual na esquizofrenia e no transtorno bipolar por reduzirem sintomas extrapiramidais, inclui os agonistas parciais de 3ª geração e injetáveis de longa ação.',
         mechanism: '2ª geração: antagonismo D2 + 5-HT2A (reduz SEP). 3ª geração (Aripiprazol, Brexpiprazol): agonismo parcial D2/5-HT1A, modulando a dopamina com baixo impacto metabólico.',
         uses: ['Esquizofrenia (1ª linha e refratária com Clozapina)', 'Depressão bipolar (1ª linha: Quetiapina e Lurasidona) e mania aguda', 'Irritabilidade no TEA (Risperidona / Aripiprazol)', 'Potencialização de antidepressivos na depressão resistente (Aripiprazol / Brexpiprazol / Quetiapina)'],
         microbes: [{ n: 'Antagonismo D2 + 5-HT2A (2ª ger.)', k: 1 }, { n: 'Agonista parcial D2/5-HT1A (3ª ger.)', k: 1 }, { n: 'Perfil metabólico neutro (Lurasidona / Aripiprazol / Brexpiprazol)' }],
@@ -8307,7 +8307,7 @@ const GP_DATA = {
       },
       {
         id: 'humor', name: 'Estabilizadores do Humor', short: 'Transtorno Afetivo Bipolar', target: 'Estabilizadores', effect: 'Antimaníaco / Profilaxia', color: '#f59e0b',
-        summary: 'Pilar do tratamento do Transtorno Afetivo Bipolar (mania aguda, depressão bipolar e prevenção de recaídas) — maioria disponível direto na UBS.',
+        summary: 'Pilar do tratamento do Transtorno Afetivo Bipolar (mania aguda, depressão bipolar e prevenção de recaídas), maioria disponível direto na UBS.',
         mechanism: 'Modulam vias intracelulares (inositol/GSK-3β no Lítio), aumentam GABA e bloqueiam canais de Na⁺/Ca²⁺ (Valproato, Carbamazepina, Oxcarbazepina, Lamotrigina).',
         uses: ['Mania aguda e manutenção no TAB (Lítio e Valproato/Divalproato)', 'Prevenção de comportamento suicida no TAB (Lítio)', 'Manutenção do polo depressivo no TAB (Lamotrigina)', 'Epilepsia e neuralgia do trigêmeo (Carbamazepina / Oxcarbazepina)'],
         microbes: [{ n: 'Sinalização IP3 / GSK-3β (Lítio)', k: 1 }, { n: '↑ GABA e Block Na⁺/Ca²⁺ (Valproato)', k: 1 }, { n: 'Block Na⁺ (Lamotrigina / Carbamazepina)' }],
@@ -8324,13 +8324,13 @@ const GP_DATA = {
         id: 'bzd', name: 'Ansiolíticos e Hipnóticos', short: 'Ansiedade aguda e insônia', target: 'Ansiedade / Sono', effect: 'GABAa / α2δ / Orexina', color: '#10b981',
         summary: 'Abrange benzodiazepínicos de resgate, ansiolíticos não-BZD de 1ª linha no privado (Pregabalina) e os hipnóticos modernos para insônia, incluindo o novo DORA (Lemborexante).',
         mechanism: 'BZD modulam GABAa (↑ frequência de Cl⁻); Drogas Z são seletivas α1 GABAa; Pregabalina bloqueia canais Ca²⁺ α2δ; Lemborexante bloqueia receptores de orexina (DORA).',
-        uses: ['TAG no privado sem risco de dependência de BZD (Pregabalina / Buspirona)', 'Crise aguda de pânico, ponte inicial com ISRS e abstinência alcoólica (BZD)', 'Insônia crônica com menor risco de dependência (Lemborexante)', 'Insônia de curto prazo (Zolpidem / Eszopiclona — após TCC-I)'],
-        microbes: [{ n: 'Modulador GABAa (BZD / Drogas Z)', k: 1 }, { n: 'Canal Ca²⁺ α2δ (Pregabalina)', k: 1 }, { n: 'Antagonista de Orexina — DORA (Lemborexante)', k: 1 }, { n: 'Antídoto BZD: Flumazenil IV' }],
+        uses: ['TAG no privado sem risco de dependência de BZD (Pregabalina / Buspirona)', 'Crise aguda de pânico, ponte inicial com ISRS e abstinência alcoólica (BZD)', 'Insônia crônica com menor risco de dependência (Lemborexante)', 'Insônia de curto prazo (Zolpidem / Eszopiclona, após TCC-I)'],
+        microbes: [{ n: 'Modulador GABAa (BZD / Drogas Z)', k: 1 }, { n: 'Canal Ca²⁺ α2δ (Pregabalina)', k: 1 }, { n: 'Antagonista de Orexina, DORA (Lemborexante)', k: 1 }, { n: 'Antídoto BZD: Flumazenil IV' }],
         drugs: [
           { name: 'Diazepam', sub: 'BZD longa ação · VO / IV', sus: 'ubs', use: 'Na UBS e PS: abstinência alcoólica (padrão-ouro), convulsão aguda e espasmos musculares.' },
           { name: 'Clonazepam', sub: 'BZD longa ação · VO / Gotas', sus: 'ubs', use: 'Na UBS: crises de pânico/ansiedade aguda (curto prazo) e transtorno comportamental do sono REM.' },
           { name: 'Midazolam', sub: 'BZD ultracurta · IV / IM', sus: 'hosp', use: 'Hospitalar/PS: sedação para procedimentos, intubação e estado de mal epiléptico.' },
-          { name: 'Lorazepam', sub: 'BZD ação curta · VO', sus: 'no', use: 'Glicuronidação direta (sem metabólitos ativos) — escolha em hepatopatas, idosos (L-O-T) e na catatonia.' },
+          { name: 'Lorazepam', sub: 'BZD ação curta · VO', sus: 'no', use: 'Glicuronidação direta (sem metabólitos ativos), escolha em hepatopatas, idosos (L-O-T) e na catatonia.' },
           { name: 'Alprazolam', sub: 'BZD ação média · VO', sus: 'no', use: 'Início rápido no pânico, mas alto potencial de dependência e ansiedade rebote.' },
           { name: 'Pregabalina', sub: 'Gabapentinoide (α2δ) · VO · 1ª linha privado', sus: 'no', use: '1ª linha no privado para TAG (especialmente com dor neuropática ou insônia), sem dependência típica de BZD.' },
           { name: 'Buspirona', sub: 'Agonista parcial 5-HT1A · VO', sus: 'no', use: 'Ansiolítico para TAG sem sedação e sem dependência (latência de 2–4 semanas).' },
@@ -8341,10 +8341,10 @@ const GP_DATA = {
       },
       {
         id: 'tdah', name: 'TDAH (Estimulantes e Não Estimulantes)', short: '1ª linha infantil e adulto', target: 'TDAH', effect: 'DA + NE pré-frontal', color: '#14b8a6',
-        summary: 'Fármacos de 1ª linha aprovados pela ANVISA no Brasil para TDAH em crianças (>6 anos) e adultos — combinando psicoestimulantes e o não estimulante Atomoxetina.',
+        summary: 'Fármacos de 1ª linha aprovados pela ANVISA no Brasil para TDAH em crianças (>6 anos) e adultos, combinando psicoestimulantes e o não estimulante Atomoxetina.',
         mechanism: 'Metilfenidato inibe DAT/NET; Lisdexanfetamina (pró-fármaco) aumenta liberação e inibe recaptação de DA/NE; Atomoxetina inibe seletivamente NET no córtex pré-frontal.',
-        uses: ['TDAH em crianças (≥6 anos), adolescentes e adultos (1ª linha: estimulantes)', 'TDAH com ansiedade grave, tiques ou risco de abuso de substâncias (Atomoxetina)', 'Transtorno da Compulsão Alimentar moderado/grave em adultos (Lisdexanfetamina)', 'TDAH adulto com depressão ou tabagismo associado (Bupropiona — 2ª linha)'],
-        microbes: [{ n: 'Inibição DAT / NET (Metilfenidato)', k: 1 }, { n: '↑ Liberação DA / NE (Lisdexanfetamina)', k: 1 }, { n: 'Inibição seletiva NET — não estimulante (Atomoxetina)', k: 1 }],
+        uses: ['TDAH em crianças (≥6 anos), adolescentes e adultos (1ª linha: estimulantes)', 'TDAH com ansiedade grave, tiques ou risco de abuso de substâncias (Atomoxetina)', 'Transtorno da Compulsão Alimentar moderado/grave em adultos (Lisdexanfetamina)', 'TDAH adulto com depressão ou tabagismo associado (Bupropiona, 2ª linha)'],
+        microbes: [{ n: 'Inibição DAT / NET (Metilfenidato)', k: 1 }, { n: '↑ Liberação DA / NE (Lisdexanfetamina)', k: 1 }, { n: 'Inibição seletiva NET, não estimulante (Atomoxetina)', k: 1 }],
         drugs: [
           { name: 'Metilfenidato (IR / LA / OROS)', sub: 'Psicoestimulante · VO · 1ª linha (Receita A)', sus: 'no', use: 'Ritalina® (4h), Ritalina LA® (8h) e Concerta® OROS (10–12h): 1ª linha no TDAH. Fora da RENAME nacional (alguns estados/municípios fornecem).' },
           { name: 'Lisdexanfetamina', sub: 'Pró-fármaco anfetamínico · VO · 1ª linha (Receita A)', sus: 'no', use: 'Venvanse® e genéricos: duração longa (10–14h) com menor pico/rebote; 1ª linha no TDAH e na compulsão alimentar periódica.' },
@@ -8361,7 +8361,7 @@ const GP_DATA = {
         microbes: [{ n: 'Antagonista opioide μ (Naltrexona / Naloxona)', k: 1 }, { n: 'Modulador NMDA/GABA (Acamprosato)', k: 1 }, { n: 'Receptor nicotínico α4β2 (TRN / Vareniclina)', k: 1 }, { n: 'Agonista μ pleno/parcial (Metadona / Buprenorfina)' }],
         drugs: [
           { name: 'Naltrexona', sub: 'Antagonista opioide μ · VO · 1ª linha álcool', sus: 'no', use: '1ª escolha no etilismo (reduz fissura e beber pesado); não exige abstinência prévia. Evitar em hepatopatia grave ou uso de opioides.' },
-          { name: 'Acamprosato', sub: 'Modulador NMDA/GABA · VO · 1ª linha álcool', sus: 'no', use: '1ª escolha na manutenção da abstinência alcoólica; excreção renal — opção segura em cirróticos e hepatopatas!' },
+          { name: 'Acamprosato', sub: 'Modulador NMDA/GABA · VO · 1ª linha álcool', sus: 'no', use: '1ª escolha na manutenção da abstinência alcoólica; excreção renal, opção segura em cirróticos e hepatopatas!' },
           { name: 'Topiramato', sub: 'Anticonvulsivante · VO · Privado (off-label)', sus: 'esp', use: 'Alta eficácia no privado para reduzir fissura e dias de consumo pesado de álcool. No SUS (CEAF) é fornecido para epilepsia.' },
           { name: 'Dissulfiram', sub: 'Inibidor aldeído desidrogenase · VO', sus: 'no', use: '2ª linha aversiva no etilismo (reação grave se ingerir álcool); exige paciente altamente motivado e abstinente.' },
           { name: 'Nicotina (Adesivo / Goma)', sub: 'Reposição nicotínica (TRN) · 1ª linha', sus: 'ubs', use: 'Gratuita na UBS pelo Programa Nacional de Controle do Tabagismo (pode associar adesivo + goma ou com Bupropiona).' },
@@ -8547,7 +8547,7 @@ const EEM_DOMAINS = [
   {
     num: 3, name: 'Atitude', group: 'contato', color: '#F59E0B',
     question: 'Como se relaciona com o examinador?',
-    explain: 'Avalia a postura interpessoal do paciente diante de você durante a consulta — se facilita a entrevista ou se impõe barreiras.',
+    explain: 'Avalia a postura interpessoal do paciente diante de você durante a consulta, se facilita a entrevista ou se impõe barreiras.',
     terms: [
       ['Cooperativo / Colaborativo', 'Responde às perguntas, mantém vínculo e facilita a avaliação.'],
       ['Desconfiado', 'Cauteloso, questiona intenções, comum em quadros paranoides.'],
@@ -8564,9 +8564,9 @@ const EEM_DOMAINS = [
     question: 'Consegue concentrar-se?',
     explain: 'Mede a capacidade de focar (tenacidade) e de alternar o foco quando necessário (vigilância) ao longo da conversa ou de testes simples.',
     terms: [
-      ['Euprosexia', 'Atenção normal — mantém o foco e acompanha a entrevista sem dificuldade.'],
+      ['Euprosexia', 'Atenção normal, mantém o foco e acompanha a entrevista sem dificuldade.'],
       ['Hipoprosexia', 'Diminuição global da atenção (comum na depressão, fadiga e delirium).'],
-      ['Aprosexia', 'Ausência de atenção — não consegue fixar o foco em nenhum estímulo.'],
+      ['Aprosexia', 'Ausência de atenção, não consegue fixar o foco em nenhum estímulo.'],
       ['Hiperprosexia', 'Atenção aumentada ou excessivamente fixa em um foco específico (ex.: ansiedade intensa).'],
       ['Distraibilidade', 'Atenção facilmente desviada por qualquer estímulo externo irrelevante (clássica na mania e TDAH).']
     ],
@@ -8579,8 +8579,8 @@ const EEM_DOMAINS = [
     explain: 'Verifica se o paciente consegue se situar em relação a si mesmo e ao mundo ao redor. Em quadros orgânicos, a orientação temporal costuma ser a primeira a falhar.',
     terms: [
       ['Autopsíquica', 'Orientação em relação à própria pessoa: sabe quem é, nome, idade e dados básicos de sua história.'],
-      ['Alopsíquica — Tempo', 'Sabe o dia da semana, dia do mês, mês, ano e período do dia.'],
-      ['Alopsíquica — Espaço', 'Sabe onde está (hospital, consultório, cidade) e reconhece o ambiente.']
+      ['Alopsíquica, Tempo', 'Sabe o dia da semana, dia do mês, mês, ano e período do dia.'],
+      ['Alopsíquica, Espaço', 'Sabe onde está (hospital, consultório, cidade) e reconhece o ambiente.']
     ],
     tip: 'Pessoa = autopsíquica (auto = eu mesmo). Tempo e espaço = alopsíquica (alo = o outro / mundo externo).',
     chart: 'Orientado autopsiquicamente e alopsiquicamente (no tempo e no espaço).'
@@ -8610,7 +8610,7 @@ const EEM_DOMAINS = [
           ['Tangencialidade', 'Responde de forma oblíqua, passando perto do tema sem nunca chegar ao ponto central.'],
           ['Circunstancialidade', 'Dá voltas excessivas com muitos detalhes desnecessários, mas no fim chega à resposta.'],
           ['Perseveração', 'Repete persistentemente a mesma ideia ou resposta mesmo quando o assunto muda.'],
-          ['Incoerência / Desagregação', 'Perda grave da estrutura lógica e gramatical — o discurso vira uma "salada de palavras".']
+          ['Incoerência / Desagregação', 'Perda grave da estrutura lógica e gramatical, o discurso vira uma "salada de palavras".']
         ]
       },
       {
@@ -8679,7 +8679,7 @@ const EEM_DOMAINS = [
   {
     num: 11, name: 'Humor', group: 'emocao', color: '#0284C7',
     question: 'Como se sente internamente?',
-    explain: 'É o estado emocional sustentado e subjetivo — ou seja, como o próprio paciente relata estar se sentindo por dentro ao longo dos últimos dias.',
+    explain: 'É o estado emocional sustentado e subjetivo, ou seja, como o próprio paciente relata estar se sentindo por dentro ao longo dos últimos dias.',
     terms: [
       ['Eutímico', 'Humor normal, equilibrado e sem extremos patológicos.'],
       ['Depressivo', 'Tristeza persistente, vazio, desânimo ou perda de prazer.'],
@@ -8728,7 +8728,7 @@ const EEM_DOMAINS = [
     terms: [
       ['Normobulia', 'Vontade e iniciativa preservadas.'],
       ['Hipobulia', 'Redução da vontade e da iniciativa (muito comum na depressão e nos sintomas negativos da esquizofrenia).'],
-      ['Abulia', 'Ausência de iniciativa — o paciente não consegue dar o primeiro passo para agir.'],
+      ['Abulia', 'Ausência de iniciativa, o paciente não consegue dar o primeiro passo para agir.'],
       ['Hiperbulia', 'Aumento exagerado da iniciativa e do impulso para iniciar múltiplos projetos (comum na mania).'],
       ['Negativismo', 'Resistência involuntária ou oposição às solicitações e comandos.']
     ],
@@ -8760,7 +8760,7 @@ const EEM_QUIZ = [
   { q: 'Qual termo define a atenção normal no Exame do Estado Mental?', opts: ['Hipoprosexia', 'Aprosexia', 'Euprosexia', 'Hiperbulia'], ans: 2, exp: 'Prosexia = atenção. EUPROSEXIA significa atenção normal.' },
   { q: 'Paciente com Síndrome de Korsakoff preenche falhas de memória inventando histórias detalhadas, sem intenção de enganar o médico. Esse fenômeno é:', opts: ['Mentira patológica', 'Delírio de grandeza', 'Confabulação', 'Ideia obsessiva'], ans: 2, exp: 'CONFABULAÇÃO consiste em falsas lembranças para preencher lacunas de memória, sem intenção consciente de mentir.' },
   { q: 'Após um trauma craniano, o paciente lembra da infância perfeitamente, mas não consegue gravar nada do que aconteceu depois do acidente. Trata-se de:', opts: ['Amnésia retrógrada', 'Amnésia anterógrada', 'Hipermnésia', 'Hipobulia'], ans: 1, exp: 'AMNÉSIA ANTERÓGRADA é a incapacidade de formar novas memórias após o evento (para frente).' },
-  { q: 'Paciente deprimido relata que não sente vontade nem consegue iniciar atividades básicas do dia. Qual domínio está alterado e como se chama?', opts: ['Volição — Hipobulia / Abulia', 'Atenção — Distraibilidade', 'Discurso — Logorreia', 'Crítica — Ausente'], ans: 0, exp: 'VOLIÇÃO avalia a vontade e a iniciativa. Hipobulia é a redução da vontade e Abulia é a ausência de iniciativa.' },
+  { q: 'Paciente deprimido relata que não sente vontade nem consegue iniciar atividades básicas do dia. Qual domínio está alterado e como se chama?', opts: ['Volição, Hipobulia / Abulia', 'Atenção, Distraibilidade', 'Discurso, Logorreia', 'Crítica, Ausente'], ans: 0, exp: 'VOLIÇÃO avalia a vontade e a iniciativa. Hipobulia é a redução da vontade e Abulia é a ausência de iniciativa.' },
   { q: 'Qual das opções abaixo descreve corretamente o domínio CRÍTICA (insight)?', opts: ['Capacidade de resolver problemas matemáticos', 'Consciência da própria doença/alteração e da necessidade de tratamento', 'Velocidade com que o paciente fala', 'Nível de despertar entre vigil e coma'], ans: 1, exp: 'CRÍTICA é a consciência da própria doença (insight): preservada, parcialmente preservada ou ausente. Não confundir com juízo crítico.' },
   { q: 'Paciente ri alegremente enquanto relata o falecimento recente de um familiar querido. Qual característica do AFETO está alterada?', opts: ['Congruência (afeto incongruente)', 'Amplitude (afeto amplo)', 'Orientação autopsíquica', 'Pragmatismo'], ans: 0, exp: 'A CONGRUÊNCIA avalia se a expressão emocional observada é compatível com o humor/conteúdo relatado.' },
   { q: 'No domínio Consciência, um paciente que só responde a estímulos intensos e repetidos encontra-se em:', opts: ['Vigil', 'Sonolento', 'Estupor', 'Eutímico'], ans: 2, exp: 'Na escala do nível de despertar: Vigil → Sonolento → Obnubilado → Estupor (responde só a estímulos intensos) → Coma.' },
@@ -8917,7 +8917,7 @@ function estudeJogandoView(sub) {
     <article class="gp-intro-card">
       <span class="gp-intro-badge">🎮 Aprendizado Ativo · Gamificação</span>
       <h1>Estude jogando</h1>
-      <p>Fixe os temas mais cobrados na residência médica de forma interativa, visual e leve — escolhendo condutas e esquemas na prática.</p>
+      <p>Fixe os temas mais cobrados na residência médica de forma interativa, visual e leve, escolhendo condutas e esquemas na prática.</p>
     </article>
     <div class="gp-hub-stack">
       <a href="#estude-jogando-vacinas" class="gp-hub-card">
@@ -11437,7 +11437,7 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'share-wa') {
     const appUrl = location.href.split('#')[0];
-    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ' — e siga o criador no Instagram: @israel.gferreira';
+    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ', e siga o criador no Instagram: @israel.gferreira';
     if (navigator.share) {
       navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => { location.href = 'whatsapp://send?text=' + encodeURIComponent(txt); });
     } else {
@@ -11446,7 +11446,7 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'share-ig') {
     const appUrl = location.href.split('#')[0];
-    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ' — e siga o criador no Instagram: @israel.gferreira';
+    const txt = 'Estou usando o app Vem ser R1 para organizar meus estudos para a Residência Médica! Acesse aqui: ' + appUrl + ', e siga o criador no Instagram: @israel.gferreira';
     if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(() => {}); }
     if (navigator.share) {
       navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => {});
