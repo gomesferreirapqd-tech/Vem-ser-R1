@@ -1,7 +1,8 @@
-const CACHE_NAME = 'vsr1-offline-v3';
+const CACHE_NAME = 'vsr1-offline-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './jogo_vacinas_sus_vsr1.html',
   './manifest.json?v=3',
   './icon-192.png?v=2',
   './icon-512.png?v=2',
@@ -61,18 +62,18 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // HTML navigation: Network-First, fallback to cached index.html when offline
+  // HTML navigation: Network-First, caching each HTML page under its own URL
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => {
           if (res && res.ok) {
             const clone = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./index.html', clone)).catch(() => {});
+            caches.open(CACHE_NAME).then(c => c.put(req, clone)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+        .catch(() => caches.match(req).then(r => r || caches.match('./index.html') || caches.match('./')))
     );
     return;
   }
