@@ -8907,11 +8907,21 @@ if (!window.__vsr1GameHeightBound) {
   window.__vsr1GameHeightBound = true;
   window.addEventListener('message', (e) => {
     const d = e && e.data;
-    if (!d || d.type !== 'vsr1-game-height') return;
+    if (!d) return;
     const f = document.getElementById('ejGameFrame');
-    const h = Number(d.height);
-    if (f && Number.isFinite(h) && h >= 420 && h <= 6000) {
-      f.style.height = (Math.ceil(h) + 8) + 'px';
+    if (!f) return;
+    if (d.type === 'vsr1-game-height') {
+      const h = Number(d.height);
+      if (Number.isFinite(h) && h >= 420 && h <= 6000) {
+        f.style.height = (Math.ceil(h) + 8) + 'px';
+      }
+    } else if (d.type === 'vsr1-game-scroll-to') {
+      const y = Number(d.y);
+      if (Number.isFinite(y)) {
+        const rect = f.getBoundingClientRect();
+        const target = Math.max(0, window.scrollY + rect.top + y - 76);
+        window.scrollTo({ top: target, behavior: 'smooth' });
+      }
     }
   });
 }
