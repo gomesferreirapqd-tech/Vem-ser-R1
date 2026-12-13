@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vem ser R1 (Projeto Dura) - Anki Add-on Video Demos</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --card: #111c33;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(59,155,255,0.18), transparent 60%),
+      radial-gradient(750px 500px at 85% 0%, rgba(139,108,255,0.16), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    padding: 28px 16px 56px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  .badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: rgba(59,155,255,0.14); border: 1px solid rgba(103,232,249,0.35);
+    color: var(--cyan); font-size: 12px; font-weight: 800; margin-bottom: 10px;
+  }
+  h1 {
+    margin: 0 0 8px; font-size: clamp(24px, 4vw, 36px); font-weight: 900;
+    background: linear-gradient(90deg, #fff, var(--cyan), #c4b5fd);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  header p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .grid { display: grid; gap: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,0.42);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 800; color: var(--cyan); }
+  video {
+    width: 100%; border-radius: 14px; background: #000; display: block;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cta-bar {
+    margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    text-decoration: none; font-weight: 800; font-size: 14.5px; padding: 13px 24px;
+    border-radius: 14px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff;
+    box-shadow: 0 10px 28px rgba(59,155,255,0.35);
+  }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="badge">Anki Desktop 23.10+ · 6 Languages (EN, PT, ES, FR, DE, IT)</div>
+      <h1>Vem ser R1 (Projeto Dura) in Action</h1>
+      <p>Watch the real screen recordings of the RPG progression panel, 100 levels, modern VSR1 dark theme, and the built-in AI Card Explainer inside Anki Desktop.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>🎬 Demo 1 · Full Experience Inside Anki</h2>
+        <video controls playsinline preload="metadata" poster="painel_rpg.jpg">
+          <source src="demo_1.mov" type="video/mp4" />
+          <source src="demo_1.mov" type="video/quicktime" />
+        </video>
+      </article>
+
+      <article class="card">
+        <h2>🎬 Demo 2 · RPG Levels, Stats & Navigation</h2>
+        <video controls playsinline preload="metadata" poster="niveis_100.jpg">
+          <source src="demo_2.mov" type="video/mp4" />
+          <source src="demo_2.mov" type="video/quicktime" />
+        </video>
+      </article>
+
+      <article class="card">
+        <h2>🎬 Demo 3 · AI Tutor & Reviewer HUD</h2>
+        <video controls playsinline preload="metadata" poster="revisor_ia.jpg">
+          <source src="demo_3.mov" type="video/mp4" />
+          <source src="demo_3.mov" type="video/quicktime" />
+        </video>
+      </article>
+    </section>
+
+    <div class="cta-bar">
+      <a class="btn btn-primary" href="https://vemserr1.com.br" target="_blank" rel="noopener">🚀 Visit Vem ser R1</a>
+      <a class="btn btn-secondary" href="https://www.instagram.com/israel.gferreira/" target="_blank" rel="noopener">📸 @israel.gferreira</a>
+    </div>
+  </main>
+</body>
+</html>
