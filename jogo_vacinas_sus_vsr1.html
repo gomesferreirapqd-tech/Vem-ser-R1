@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>VSR1 · Caminhada da Vida Vacinal (SUS 2026)</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg2: #0c1527;
+    --card: #111c33;
+    --card2: #162442;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-hi: rgba(59, 155, 255, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(59,155,255,0.16), transparent 60%),
+      radial-gradient(750px 500px at 88% 0%, rgba(139,108,255,0.14), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.84);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: .5px;
+    box-shadow: 0 6px 20px rgba(59,155,255,0.35);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; line-height: 1.15; }
+  .brand-sub { font-size: 11.5px; color: var(--cyan); font-weight: 600; }
+
+  .hud-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill.score { color: var(--cyan); border-color: rgba(103,232,249,0.28); }
+  .pill.combo { color: var(--amber); border-color: rgba(245,158,11,0.3); }
+  .pill.lives { color: #fda4af; border-color: rgba(244,63,94,0.3); }
+
+  .icon-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .18s ease;
+  }
+  .icon-btn:hover { background: rgba(59,155,255,0.16); border-color: var(--border-hi); }
+  .icon-btn.active { background: rgba(139,108,255,0.22); border-color: var(--violet); color: #e9d5ff; }
+
+  /* ===== MAIN CONTAINER ===== */
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 18px 42px;
+  }
+
+  /* ===== START SCREEN ===== */
+  .hero {
+    background: linear-gradient(155deg, rgba(17,28,51,0.95), rgba(12,21,39,0.92));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: radial-gradient(600px 220px at 50% 0%, rgba(59,155,255,0.16), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(16,185,129,0.14);
+    border: 1px solid rgba(16,185,129,0.35);
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #ffffff, var(--cyan), #c4b5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    margin: 0 auto 22px;
+    max-width: 660px;
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto 22px;
+    text-align: left;
+  }
+  @media (max-width: 780px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-card {
+    background: rgba(7,13,25,0.65);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all .2s ease;
+    position: relative;
+  }
+  .mode-card:hover { transform: translateY(-2px); border-color: rgba(59,155,255,0.45); }
+  .mode-card.selected {
+    border-color: var(--cyan);
+    background: rgba(59,155,255,0.12);
+    box-shadow: 0 0 0 3px rgba(103,232,249,0.14);
+  }
+  .mode-icon { font-size: 24px; margin-bottom: 6px; }
+  .mode-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .mode-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .mode-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(139,108,255,0.2);
+    color: #ddd6fe;
+  }
+
+  .preview-strip {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 auto 22px;
+    max-width: 820px;
+  }
+  .preview-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 3px;
+    border: 2px solid rgba(255,255,255,0.15);
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    transition: transform .2s ease;
+  }
+  .preview-thumb:hover { transform: scale(1.16) rotate(-2deg); }
+  .preview-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(59,155,255,0.35);
+    transition: transform .15s ease, filter .15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--border-hi); }
+
+  /* ===== LIFE WALK ROADMAP ===== */
+  .roadmap-card {
+    background: linear-gradient(180deg, rgba(17,28,51,0.95), rgba(12,21,39,0.92));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px 16px 14px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roadmap-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .roadmap-title {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .progress-track {
+    width: 150px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--emerald), var(--cyan));
+    transition: width .45s cubic-bezier(.22,1,.36,1);
+  }
+
+  .road-scroll {
+    overflow-x: auto;
+    padding: 26px 8px 10px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148,163,184,0.3) transparent;
+    scroll-behavior: smooth;
+  }
+  .road-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 860px;
+    padding: 0 18px;
+  }
+  .road-line-bg {
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    top: 23px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(148,163,184,0.16);
+    z-index: 1;
+  }
+  .road-line-fill {
+    position: absolute;
+    left: 34px;
+    top: 23px;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--emerald), var(--blue), var(--cyan));
+    z-index: 2;
+    transition: width .55s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 0 14px rgba(103,232,249,0.45);
+  }
+
+  .walker {
+    position: absolute;
+    top: -24px;
+    z-index: 6;
+    transform: translateX(-50%);
+    transition: left .55s cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .walker-avatar {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+    animation: bob 1.4s ease-in-out infinite;
+  }
+  .walker.walking .walker-avatar {
+    animation: hop .38s ease-in-out 2;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes hop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-13px) scale(1.15); }
+  }
+
+  .node {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 64px;
+  }
+  .node-dot {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 3px solid rgba(148,163,184,0.28);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--muted);
+    transition: all .25s ease;
+  }
+  .node.done .node-dot {
+    background: rgba(16,185,129,0.2);
+    border-color: var(--emerald);
+    color: #6ee7b7;
+  }
+  .node.warn .node-dot {
+    background: rgba(245,158,11,0.2);
+    border-color: var(--amber);
+    color: #fde68a;
+  }
+  .node.current .node-dot {
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    border-color: var(--cyan);
+    color: #fff;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 6px rgba(59,155,255,0.2), 0 0 20px rgba(103,232,249,0.5);
+  }
+  .node-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .node.current .node-label { color: #fff; font-weight: 800; }
+  .node.done .node-label { color: #a7f3d0; }
+
+  /* ===== STAGE + TRAY ===== */
+  .stage-card {
+    background: linear-gradient(160deg, rgba(17,28,51,0.96), rgba(12,21,39,0.95));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 860px) {
+    .stage-card { grid-template-columns: 1fr; padding: 16px; }
+  }
+  .stage-card.shake { animation: shake .42s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .patient-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .patient-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 22px;
+    background: radial-gradient(circle at 30% 25%, rgba(103,232,249,0.28), rgba(59,155,255,0.12) 60%, rgba(139,108,255,0.18));
+    border: 1px solid rgba(103,232,249,0.35);
+    display: grid;
+    place-items: center;
+    font-size: 44px;
+    flex-shrink: 0;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+  }
+  .age-eyebrow {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .new-pill {
+    background: rgba(245,158,11,0.18);
+    border: 1px solid rgba(245,158,11,0.42);
+    color: #fde68a;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: .5px;
+  }
+  .age-big {
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin: 3px 0 6px;
+    letter-spacing: -0.6px;
+  }
+  .patient-context {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Selected Tray */
+  .tray-panel {
+    background: rgba(7,13,25,0.62);
+    border: 1.5px dashed rgba(103,232,249,0.3);
+    border-radius: 18px;
+    padding: 14px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .tray-panel.drag-over {
+    border-color: var(--cyan);
+    background: rgba(59,155,255,0.14);
+  }
+  .tray-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tray-label {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    color: #cbd5e1;
+  }
+  .tray-hint {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+  .tray-slots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 82px;
+  }
+  .slot-empty {
+    width: 74px;
+    height: 74px;
+    border-radius: 15px;
+    border: 2px dashed rgba(148,163,184,0.26);
+    background: rgba(255,255,255,0.02);
+    display: grid;
+    place-items: center;
+    color: rgba(148,163,184,0.45);
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .slot-filled {
+    position: relative;
+    width: 74px;
+    height: 74px;
+    border-radius: 15px;
+    background: #fff;
+    padding: 4px;
+    border: 2.5px solid var(--cyan);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(59,155,255,0.28);
+    animation: popIn .22s cubic-bezier(.22,1,.36,1);
+    transition: transform .15s ease;
+  }
+  .slot-filled:hover { transform: scale(1.06); }
+  .slot-filled img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 10px; }
+  .slot-remove {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--rose);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--bg);
+  }
+  .slot-cap {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: rgba(7,13,25,0.84);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 2px 3px;
+    border-radius: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .tray-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .timer-pill {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--amber);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* ===== FEEDBACK BANNER ===== */
+  .feedback-box {
+    border-radius: 20px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border);
+    animation: popIn .24s ease;
+  }
+  .feedback-box.ok {
+    background: linear-gradient(145deg, rgba(16,185,129,0.16), rgba(12,21,39,0.95));
+    border-color: rgba(16,185,129,0.5);
+  }
+  .feedback-box.err {
+    background: linear-gradient(145deg, rgba(244,63,94,0.15), rgba(12,21,39,0.95));
+    border-color: rgba(244,63,94,0.5);
+  }
+  .fb-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .fb-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .fb-pearl {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    margin: 0 0 12px;
+  }
+  .fb-diff {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .fb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .fb-chip img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #fff;
+    padding: 2px;
+    object-fit: contain;
+  }
+  .fb-chip.hit { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.45); color: #a7f3d0; }
+  .fb-chip.miss { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.45); color: #fde68a; }
+  .fb-chip.extra { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.45); color: #fecdd3; }
+
+  /* ===== VACCINE DECK (16 MNEMONIC CARDS) ===== */
+  .deck-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .deck-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .deck-grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  }
+
+  .vax-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 8px;
+    cursor: pointer;
+    transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    position: relative;
+    user-select: none;
+  }
+  .vax-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59,155,255,0.55);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .vax-card.selected {
+    border-color: var(--cyan);
+    background: linear-gradient(180deg, rgba(59,155,255,0.22), rgba(17,28,51,0.98));
+    box-shadow: 0 0 0 3px rgba(103,232,249,0.22), 0 12px 26px rgba(59,155,255,0.25);
+    transform: translateY(-3px);
+  }
+  .vax-card.disabled { pointer-events: none; opacity: 0.72; }
+
+  .vax-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 13px;
+    background: #ffffff;
+    padding: 5px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .vax-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform .2s ease;
+  }
+  .vax-card:hover .vax-img-wrap img { transform: scale(1.05); }
+
+  .vax-check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cyan);
+    color: #070d19;
+    font-size: 13px;
+    font-weight: 900;
+    display: none;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+  .vax-card.selected .vax-check { display: grid; }
+
+  .vax-name {
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    color: var(--text);
+    min-height: 15px;
+  }
+  .vax-sub {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.15;
+    margin-top: -4px;
+  }
+  .hide-names .vax-name,
+  .hide-names .vax-sub { display: none; }
+
+  /* ===== SUMMARY / CADERNETA ===== */
+  .summary-card {
+    background: linear-gradient(155deg, rgba(17,28,51,0.96), rgba(12,21,39,0.96));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 26px 22px;
+    text-align: center;
+  }
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(59,155,255,0.2));
+    border: 1px solid rgba(103,232,249,0.4);
+    color: var(--cyan);
+    font-weight: 900;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 760px;
+    margin: 18px auto 24px;
+  }
+  @media (max-width: 640px) {
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: rgba(7,13,25,0.65);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 10px;
+  }
+  .kpi-val { font-size: 24px; font-weight: 900; color: #fff; }
+  .kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+  .caderneta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 12px;
+    text-align: left;
+    margin: 18px 0 24px;
+  }
+  .cad-item {
+    background: rgba(7,13,25,0.62);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .cad-item.perfect { border-color: rgba(16,185,129,0.4); }
+  .cad-item.missed { border-color: rgba(245,158,11,0.45); }
+  .cad-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .cad-imgs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cad-mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #fff;
+    padding: 2px;
+    border: 1.5px solid rgba(148,163,184,0.3);
+  }
+  .cad-mini img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* ===== MODAL GALERIA / TABELA ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(4, 8, 18, 0.78);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%;
+    max-width: 920px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--bg2);
+    border: 1px solid var(--border-hi);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    position: sticky;
+    top: -20px;
+    background: var(--bg2);
+    padding: 4px 0 12px;
+    border-bottom: 1px solid var(--border);
+    z-index: 2;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 12px;
+  }
+  .gal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gal-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px;
+  }
+  .gal-title { font-size: 13.5px; font-weight: 800; }
+  .gal-ages { font-size: 11.5px; color: var(--cyan); font-weight: 700; }
+  .gal-note { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
+  /* Confetti Canvas */
+  #confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">VSR1</div>
+      <div>
+        <div class="brand-title">Caminhada da Vida Vacinal</div>
+        <div class="brand-sub">PNI · Ministério da Saúde 2026 (Exclusivo SUS)</div>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <div class="pill score" id="hud-score">⭐ 0 pts</div>
+      <div class="pill combo" id="hud-combo">🔥 x1</div>
+      <div class="pill lives hidden" id="hud-lives">❤️❤️❤️</div>
+      <button class="icon-btn" id="btn-gallery" title="Ver todas as imagens e idades">🖼️ Mnemônicos</button>
+      <button class="icon-btn" id="btn-mute" title="Ativar/desativar som">🔊 Som</button>
+      <button class="icon-btn hidden" id="btn-home" title="Voltar ao início">🏠 Menu</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ===== START SCREEN ===== -->
+  <section id="screen-start" class="hero">
+    <div class="hero-tag">🩺 Calendário PNI / SUS Atualizado 2026</div>
+    <h1>Acompanhe a criança do nascimento aos 14 anos</h1>
+    <p>
+      Em cada etapa da vida, escolha na bandeja as <strong>imagens das vacinas do SUS</strong> que devem ser aplicadas naquela idade.
+      Acerte para avançar na caminhada e completar a caderneta!
+    </p>
+
+    <div class="preview-strip" id="preview-strip"></div>
+
+    <div class="mode-grid">
+      <div class="mode-card selected" data-mode="treino">
+        <div class="mode-icon">🎓</div>
+        <div class="mode-title">Modo Treino</div>
+        <div class="mode-desc">Mostra imagem + nome da vacina e quantas doses entram na idade. Ideal para fixar o calendário.</div>
+      </div>
+      <div class="mode-card" data-mode="mnemonico">
+        <span class="mode-badge">VISUAL</span>
+        <div class="mode-icon">🧠</div>
+        <div class="mode-title">Só Mnemônico</div>
+        <div class="mode-desc">Esconde o nome das vacinas! Você escolhe reconhecendo apenas as suas imagens mnemônicas.</div>
+      </div>
+      <div class="mode-card" data-mode="plantao">
+        <span class="mode-badge">R1 HARD</span>
+        <div class="mode-icon">🔥</div>
+        <div class="mode-title">Plantão R1</div>
+        <div class="mode-desc">Sem dica de quantidade, 3 vidas, bônus de velocidade e nomes ocultos. Teste nível prova!</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-primary" id="btn-start">🚀 Começar Caminhada</button>
+      <button class="btn-secondary" id="btn-open-gallery-start">🖼️ Estudar os 16 Mnemônicos</button>
+    </div>
+    <div id="best-banner" style="margin-top:16px; font-size:12.5px; color:var(--muted); font-weight:700;"></div>
+  </section>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <section id="screen-game" class="hidden">
+    <!-- Roadmap -->
+    <div class="roadmap-card">
+      <div class="roadmap-head">
+        <div class="roadmap-title">🗺️ Linha da Vida · Sala de Vacina SUS</div>
+        <div class="progress-wrap">
+          <span id="step-counter">Etapa 1 de 12</span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="road-scroll" id="road-scroll">
+        <div class="road-track" id="road-track">
+          <div class="road-line-bg"></div>
+          <div class="road-line-fill" id="road-line-fill" style="width:0%"></div>
+          <div class="walker" id="walker"><div class="walker-avatar" id="walker-avatar">👶</div></div>
+          <!-- Nodes injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Stage + Tray -->
+    <div class="stage-card" id="stage-card">
+      <div class="patient-box">
+        <div class="patient-avatar" id="patient-avatar">👶</div>
+        <div>
+          <div class="age-eyebrow">
+            <span id="stage-phase">MATERNIDADE</span>
+            <span class="new-pill hidden" id="stage-badge">ATUALIZADO 2026</span>
+          </div>
+          <div class="age-big" id="stage-age">Ao nascer</div>
+          <div class="patient-context" id="stage-context"></div>
+        </div>
+      </div>
+
+      <div class="tray-panel" id="tray-panel">
+        <div class="tray-head">
+          <div class="tray-label">💉 Bandeja desta consulta</div>
+          <div class="tray-hint" id="tray-hint">Escolha 2 vacinas</div>
+        </div>
+        <div class="tray-slots" id="tray-slots"></div>
+        <div class="tray-actions">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button class="icon-btn" id="btn-clear">🧹 Limpar</button>
+            <button class="icon-btn" id="btn-toggle-names" title="Mostrar ou esconder nomes das vacinas">👁️ Nomes</button>
+            <span class="timer-pill hidden" id="stage-timer">⏱️ 0s</span>
+          </div>
+          <button class="btn-primary" id="btn-apply" disabled>💉 Aplicar Vacinas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Box -->
+    <div class="feedback-box hidden" id="feedback-box">
+      <div class="fb-top">
+        <div class="fb-title" id="fb-title"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary hidden" id="btn-retry-stage">🔄 Tentar esta idade de novo</button>
+          <button class="btn-primary" id="btn-next">Avançar na caminhada →</button>
+        </div>
+      </div>
+      <div class="fb-diff" id="fb-diff"></div>
+      <p class="fb-pearl" id="fb-pearl"></p>
+    </div>
+
+    <!-- Deck of 16 Vaccine Images -->
+    <div class="deck-head">
+      <div class="deck-title">🧊 Geladeira do SUS — clique (ou arraste) as vacinas para a bandeja</div>
+      <button class="icon-btn" id="btn-shuffle" title="Embaralhar ordem das imagens">🔀 Embaralhar</button>
+    </div>
+    <div class="deck-grid" id="deck-grid"></div>
+  </section>
+
+  <!-- ===== SUMMARY SCREEN ===== -->
+  <section id="screen-summary" class="summary-card hidden">
+    <div class="rank-badge" id="sum-rank">🏆 Chefe da Sala de Vacina</div>
+    <h1 id="sum-title" style="margin:0 0 6px; font-size:clamp(24px,4vw,34px); font-weight:900;">Jornada Completa!</h1>
+    <p id="sum-sub" style="color:var(--muted); margin:0 auto; max-width:600px; font-size:14.5px;"></p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val" id="sum-score">0</div><div class="kpi-lbl">Pontuação</div></div>
+      <div class="kpi"><div class="kpi-val" id="sum-acc">0%</div><div class="kpi-lbl">Etapas de 1ª</div></div>
+      <div class="kpi"><div class="kpi-val" id="sum-combo">x1</div><div class="kpi-lbl">Maior Combo</div></div>
+      <div class="kpi"><div class="kpi-val" id="sum-best">0</div><div class="kpi-lbl">Recorde</div></div>
+    </div>
+
+    <h3 style="text-align:left; margin:0 0 10px; font-size:14px; text-transform:uppercase; letter-spacing:.8px; color:var(--cyan);">
+      📒 Sua Caderneta Vacinal SUS 2026
+    </h3>
+    <div class="caderneta-grid" id="caderneta-grid"></div>
+
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-primary" id="btn-play-again">🔁 Nova Caminhada</button>
+      <button class="btn-secondary" id="btn-back-menu">🏠 Mudar Modo</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== MODAL GALERIA DE MNEMÔNICOS ===== -->
+<div class="modal-backdrop" id="modal-gallery">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div style="font-size:17px; font-weight:900;">🖼️ Galeria de Mnemônicos — Vacinas do SUS 2026</div>
+        <div style="font-size:12px; color:var(--muted);">Cada imagem representa uma vacina do calendário pediátrico e adolescente do PNI</div>
+      </div>
+      <button class="icon-btn" id="btn-close-gallery">✕ Fechar</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const IMG_DIR = 'imagens_vacina/';
+  const imgUrl = (file) => encodeURI(IMG_DIR + file);
+
+  // ===== 16 VACINAS (VERSÃO OTIMIZADA EM "imagens_vacina") =====
+  const VACCINES = [
+    { id: 'bcg',      name: 'BCG',               short: 'BCG',       file: 'BGC.jpg',           ages: 'Ao nascer',               note: 'Dose única (ID deltoide D). Adiar se RN < 2.000 g.' },
+    { id: 'hepb',     name: 'Hepatite B',        short: 'Hep B',     file: 'hepatite b.jpg',    ages: 'Ao nascer',               note: '1ª dose ao nascer (ideal ≤ 12–24h; até 30 dias).' },
+    { id: 'penta',    name: 'Pentavalente',      short: 'Penta',     file: 'penta.jpg',         ages: '2m · 4m · 6m',            note: 'DTP + Hib + Hepatite B.' },
+    { id: 'vip',      name: 'VIP (Pólio)',       short: 'VIP',       file: 'VIP.jpg',           ages: '2m · 4m · 6m · 15m · 4a', note: 'Inativada injetável. Substituiu a VOP; 2º reforço aos 4a (NT 64/2026).' },
+    { id: 'vorh',     name: 'Rotavírus (VORH)',  short: 'VORH',      file: 'vorch.jpg',         ages: '2m · 4m',                 note: 'Oral. Prazos ampliados: 1ª até 11m29d e 2ª até 23m29d.' },
+    { id: 'pneumo',   name: 'Pneumocócica',      short: 'Pneumo',    file: 'pneumo.jpg',        ages: '2m · 4m · 12m',           note: 'VPC10 em transição para VPC20 no SUS em 2026 (esquema 2+1).' },
+    { id: 'menc',     name: 'Meningocócica C',   short: 'Meningo C', file: 'meningo C.jpg',     ages: '3m · 5m',                 note: 'Meses ímpares (3m e 5m). Reforço de 12m passou para ACWY.' },
+    { id: 'covid',    name: 'Covid-19',          short: 'Covid-19',  file: 'Covid.jpg',         ages: '6m · 7m · 9m',            note: 'Esquema primário infantil Comirnaty em 3 doses.' },
+    { id: 'fa',       name: 'Febre Amarela',     short: 'Febre Am.', file: 'febre amarela.jpg', ages: '9m · 4a',                 note: '1ª dose aos 9m e reforço aos 4 anos.' },
+    { id: 'acwy',     name: 'Meningo ACWY',      short: 'ACWY',      file: 'acwy.jpg',          ages: '12m · 11–14a',            note: 'Substituiu Meningo C no reforço de 12m (desde jul/2025) + 11–14a.' },
+    { id: 'scr',      name: 'Tríplice Viral',    short: 'Tríplice',  file: 'triplice.jpg',      ages: '12m',                     note: 'Sarampo, Caxumba e Rubéola (1ª dose aos 12m).' },
+    { id: 'dtp',      name: 'DTP',               short: 'DTP',       file: 'dtp.jpg',           ages: '15m · 4a',                note: '1º reforço aos 15m e 2º reforço aos 4 anos.' },
+    { id: 'tetra',    name: 'Tetra Viral',       short: 'Tetra',     file: 'tetraviral.jpg',    ages: '15m',                     note: 'SCR + Varicela (exige 1ª dose prévia de Tríplice Viral).' },
+    { id: 'hepa',     name: 'Hepatite A',        short: 'Hep A',     file: 'hepatite A.jpg',    ages: '15m',                     note: 'Dose única no SUS aos 15 meses.' },
+    { id: 'varicela', name: 'Varicela',          short: 'Varicela',  file: 'varicela.jpg',      ages: '4a',                      note: '2ª dose de varicela aos 4 anos.' },
+    { id: 'hpv',      name: 'HPV Quadrivalente', short: 'HPV',       file: 'hpv.jpg',           ages: '9–14 anos',               note: 'Dose única no SUS para meninas e meninos de 9 a 14 anos.' },
+  ];
+  const VAX_MAP = Object.fromEntries(VACCINES.map(v => [v.id, v]));
+
+  // ===== 12 ETAPAS DA CAMINHADA DA VIDA (MS / PNI SUS 2026) =====
+  const STAGES = [
+    {
+      id: '0d', short: '0d', age: 'Ao nascer', phase: 'MATERNIDADE', avatar: '👶',
+      context: 'Recém-nascido a termo, 3.250 g, saudável, ainda na maternidade antes da alta.',
+      vaccines: ['bcg', 'hepb'],
+      pearl: 'Na maternidade entram BCG (dose única, intradérmica no deltoide direito; adiar se RN < 2.000 g) e Hepatite B (preferencialmente nas primeiras 12–24h, até 30 dias de vida).'
+    },
+    {
+      id: '2m', short: '2m', age: '2 meses', phase: 'LACTENTE', avatar: '🍼', badge: 'VPC20 · 2026',
+      context: 'Primeira ida à UBS! Caderneta em dia com BCG e Hepatite B feitas ao nascer.',
+      vaccines: ['penta', 'vip', 'vorh', 'pneumo'],
+      pearl: 'Quarteto clássico dos 2 meses: Penta (1ª), VIP (1ª), VORH (1ª — prazo ampliado pelo MS: 1m15d a 11m29d) e Pneumocócica conjugada (1ª — substituição gradual da VPC10 pela VPC20 em 2026 no esquema 2+1).'
+    },
+    {
+      id: '3m', short: '3m', age: '3 meses', phase: 'LACTENTE', avatar: '🧸',
+      context: 'Retorno rápido no mês ímpar. Bebê ativo, afebril, ganhando peso bem.',
+      vaccines: ['menc'],
+      pearl: 'Meses ímpares (3m e 5m) no SUS = Meningocócica C! Aqui entra a 1ª dose.'
+    },
+    {
+      id: '4m', short: '4m', age: '4 meses', phase: 'LACTENTE', avatar: '🎀',
+      context: 'Quarto mês de vida! Hora de consolidar a proteção básica da UBS.',
+      vaccines: ['penta', 'vip', 'vorh', 'pneumo'],
+      pearl: 'Repete exatamente o quarteto dos 2 meses: Penta (2ª), VIP (2ª), VORH (2ª — prazo ampliado até 23m29d, intervalo mínimo 30d) e Pneumocócica (2ª).'
+    },
+    {
+      id: '5m', short: '5m', age: '5 meses', phase: 'LACTENTE', avatar: '🪁',
+      context: 'Mais um mês ímpar! Mãe trouxe a caderneta toda em dia.',
+      vaccines: ['menc'],
+      pearl: '2ª dose da Meningocócica C aos 5 meses. Lembre: o reforço de 12 meses agora é feito com Meningo ACWY!'
+    },
+    {
+      id: '6m', short: '6m', age: '6 meses', phase: 'INTRODUÇÃO ALIMENTAR', avatar: '🥣',
+      context: 'Meio aninho de vida! Fecha o esquema primário injetável e inicia proteção contra Covid-19.',
+      vaccines: ['penta', 'vip', 'covid'],
+      pearl: 'Aos 6 meses entram Penta (3ª), VIP (3ª) e Covid-19 (1ª dose). Lembrete de prova: na campanha anual também entra Influenza trivalente (6m a 5a11m; primovacinação = 2 doses com intervalo de 30d).'
+    },
+    {
+      id: '7m', short: '7m', age: '7 meses', phase: 'LACTENTE', avatar: '🐣',
+      context: 'Quatro semanas após a consulta dos 6 meses. Qual dose entra aqui no SUS?',
+      vaccines: ['covid'],
+      pearl: 'Aos 7 meses entra a 2ª dose da Covid-19 (intervalo de 4 semanas após a 1ª dose).'
+    },
+    {
+      id: '9m', short: '9m', age: '9 meses', phase: 'ENGATINHANDO', avatar: '🐾',
+      context: 'Bebê já engatinhando pela sala! Hora da primeira vacina de vírus vivo atenuado injetável + fim da Covid-19.',
+      vaccines: ['fa', 'covid'],
+      pearl: 'Aos 9 meses entram Febre Amarela (1ª dose) e Covid-19 (3ª dose, 8 semanas após a 2ª). (Entre 6 e 8m a FA só entra em situação excepcional de surto, sem substituir a rotina).'
+    },
+    {
+      id: '12m', short: '12m', age: '12 meses (1 ano)', phase: 'PRIMEIROS PASSOS', avatar: '🎂', badge: 'ACWY · SUS',
+      context: 'Parabéns, 1 aninho! Atenção máxima à atualização do reforço meningocócico no SUS.',
+      vaccines: ['pneumo', 'acwy', 'scr'],
+      pearl: 'Trio de 1 ano: Pneumocócica (reforço), Tríplice Viral SCR (1ª dose) e Meningocócica ACWY (reforço — desde julho/2025 o MS substituiu a Meningo C pela ACWY aos 12 meses!).'
+    },
+    {
+      id: '15m', short: '15m', age: '15 meses', phase: 'CRIANÇA PEQUENA', avatar: '🚲', badge: 'SEM GOTINHA VOP',
+      context: '1 ano e 3 meses! Caderneta completa aos 12m (incluindo 1ª dose de Tríplice Viral).',
+      vaccines: ['dtp', 'vip', 'tetra', 'hepa'],
+      pearl: 'Aos 15 meses entram DTP (1º reforço), VIP (1º reforço — substituiu definitivamente a gotinha VOP no SUS!), Tetra Viral (SCR + Varicela; exige 1ª SCR prévia) e Hepatite A (dose única).'
+    },
+    {
+      id: '4a', short: '4 anos', age: '4 anos', phase: 'PRÉ-ESCOLAR', avatar: '🎒', badge: 'NOVO 2026 · NT 64',
+      context: 'Criança na pré-escola! Atenção à novidade quente do Ministério da Saúde em 2026.',
+      vaccines: ['dtp', 'vip', 'fa', 'varicela'],
+      pearl: 'Quarteto dos 4 anos atualizado em 2026: DTP (2º reforço), VIP (2º reforço — novidade da Nota Técnica nº 64/2026!), Febre Amarela (reforço) e Varicela (2ª dose).'
+    },
+    {
+      id: '9-14a', short: '9–14a', age: '9 a 14 anos', phase: 'ADOLESCÊNCIA', avatar: '🎧', badge: 'HPV DOSE ÚNICA',
+      context: 'Chegamos à adolescência! Quais vacinas de rotina do SUS fecham a caminhada pediátrica?',
+      vaccines: ['hpv', 'acwy'],
+      pearl: 'Na adolescência entram HPV quadrivalente (DOSE ÚNICA de 9 a 14 anos no SUS) e Meningo ACWY (11 a 14 anos). Em municípios selecionados, também entra Dengue Qdenga (10–14 anos, 2 doses com intervalo de 3m).'
+    }
+  ];
+
+  // ===== STATE =====
+  const BEST_KEY = 'vsr1_caminhada_vacina_best_v1';
+  let state = {
+    mode: 'treino', // 'treino' | 'mnemonico' | 'plantao'
+    hideNames: false,
+    muted: false,
+    stageIdx: 0,
+    selected: new Set(),
+    deckOrder: VACCINES.map(v => v.id),
+    score: 0,
+    combo: 1,
+    maxCombo: 1,
+    lives: 3,
+    locked: false,
+    results: [], // { stageId, perfect, attempts }
+    attemptsOnStage: 0,
+    stageSec: 0,
+    timerId: null
+  };
+
+  // ===== AUDIO (Web Audio API) =====
+  let audioCtx = null;
+  function tone(freq, dur = 0.11, type = 'sine', vol = 0.08, delay = 0) {
+    if (state.muted) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + delay);
+      o.stop(audioCtx.currentTime + delay + dur);
+    } catch {}
+  }
+  const sfxPick = () => tone(520, 0.07, 'triangle', 0.07);
+  const sfxRemove = () => tone(310, 0.07, 'sine', 0.05);
+  const sfxWin = () => { tone(523, 0.1, 'triangle', 0.09, 0); tone(659, 0.1, 'triangle', 0.09, 0.08); tone(784, 0.18, 'triangle', 0.1, 0.16); };
+  const sfxErr = () => { tone(210, 0.14, 'sawtooth', 0.06, 0); tone(165, 0.2, 'sawtooth', 0.06, 0.11); };
+  const sfxFinish = () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 'triangle', 0.1, i * 0.09)); };
+
+  // ===== CONFETTI =====
+  function launchConfetti(count = 55) {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#3b9bff', '#67e8f9', '#8b6cff', '#10b981', '#f59e0b', '#f43f5e'];
+    const parts = Array.from({ length: count }, () => ({
+      x: canvas.width * (0.25 + Math.random() * 0.5),
+      y: canvas.height * 0.32,
+      vx: (Math.random() - 0.5) * 11,
+      vy: -Math.random() * 10 - 3,
+      size: 5 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 12,
+      life: 1
+    }));
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      parts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        if (p.life > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      });
+      if (++frame < 75) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    tick();
+  }
+
+  // ===== DOM REFS =====
+  const $ = (id) => document.getElementById(id);
+  const screenStart = $('screen-start');
+  const screenGame = $('screen-game');
+  const screenSummary = $('screen-summary');
+
+  // ===== INIT PREVIEW & GALLERY =====
+  function initStaticUI() {
+    $('preview-strip').innerHTML = VACCINES.map(v =>
+      `<div class="preview-thumb" title="${v.name}"><img src="${imgUrl(v.file)}" alt="${v.name}" decoding="async" /></div>`
+    ).join('');
+
+    $('gallery-grid').innerHTML = VACCINES.map(v => `
+      <div class="gal-card">
+        <img src="${imgUrl(v.file)}" alt="${v.name}" loading="lazy" decoding="async" />
+        <div class="gal-title">${v.name}</div>
+        <div class="gal-ages">📅 ${v.ages}</div>
+        <div class="gal-note">${v.note}</div>
+      </div>
+    `).join('');
+
+    updateBestBanner();
+  }
+
+  function updateBestBanner() {
+    const best = Number(localStorage.getItem(BEST_KEY) || 0);
+    $('best-banner').textContent = best > 0 ? `🏆 Seu recorde atual: ${best} pontos` : '';
+  }
+
+  // ===== START / RESET =====
+  function startGame() {
+    clearInterval(state.timerId);
+    state.stageIdx = 0;
+    state.selected.clear();
+    state.score = 0;
+    state.combo = 1;
+    state.maxCombo = 1;
+    state.lives = 3;
+    state.locked = false;
+    state.results = [];
+    state.attemptsOnStage = 0;
+    state.hideNames = (state.mode === 'mnemonico' || state.mode === 'plantao');
+    state.deckOrder = shuffleArray(VACCINES.map(v => v.id));
+
+    screenStart.classList.add('hidden');
+    screenSummary.classList.add('hidden');
+    screenGame.classList.remove('hidden');
+    $('btn-home').classList.remove('hidden');
+    $('hud-lives').classList.toggle('hidden', state.mode !== 'plantao');
+    $('stage-timer').classList.toggle('hidden', state.mode !== 'plantao');
+
+    buildRoadmap();
+    renderDeck();
+    loadStage(0, false);
+    updateHUD();
+  }
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // ===== ROADMAP =====
+  function buildRoadmap() {
+    const track = $('road-track');
+    track.querySelectorAll('.node').forEach(n => n.remove());
+    STAGES.forEach((st, idx) => {
+      const node = document.createElement('div');
+      node.className = 'node';
+      node.dataset.idx = idx;
+      node.innerHTML = `
+        <div class="node-dot">${st.short}</div>
+        <div class="node-label">${st.short}</div>
+      `;
+      track.appendChild(node);
+    });
+  }
+
+  function updateRoadmap(animateWalk = false) {
+    const nodes = [...$('road-track').querySelectorAll('.node')];
+    nodes.forEach((n, idx) => {
+      n.classList.remove('current', 'done', 'warn');
+      const res = state.results.find(r => r.stageIdx === idx);
+      if (idx === state.stageIdx) {
+        n.classList.add('current');
+        n.querySelector('.node-dot').textContent = STAGES[idx].short;
+      } else if (res) {
+        n.classList.add(res.perfect ? 'done' : 'warn');
+        n.querySelector('.node-dot').textContent = res.perfect ? '✓' : '!';
+      } else {
+        n.querySelector('.node-dot').textContent = STAGES[idx].short;
+      }
+    });
+
+    const curNode = nodes[state.stageIdx];
+    if (curNode) {
+      const center = curNode.offsetLeft + curNode.offsetWidth / 2;
+      const walker = $('walker');
+      $('walker-avatar').textContent = STAGES[state.stageIdx].avatar;
+      walker.style.left = center + 'px';
+      if (animateWalk) {
+        walker.classList.remove('walking');
+        void walker.offsetWidth;
+        walker.classList.add('walking');
+      }
+
+      const firstCenter = nodes[0].offsetLeft + nodes[0].offsetWidth / 2;
+      const fillWidth = Math.max(0, center - firstCenter);
+      $('road-line-fill').style.width = fillWidth + 'px';
+
+      // Auto-center scroll on mobile/smaller screens
+      const scroller = $('road-scroll');
+      const targetScroll = center - scroller.clientWidth / 2;
+      scroller.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+    }
+
+    $('step-counter').textContent = `Etapa ${state.stageIdx + 1} de ${STAGES.length}`;
+    $('progress-fill').style.width = `${(state.stageIdx / STAGES.length) * 100}%`;
+  }
+
+  // ===== LOAD STAGE =====
+  function loadStage(idx, animateWalk = true) {
+    state.stageIdx = idx;
+    state.selected.clear();
+    state.locked = false;
+    state.attemptsOnStage = 0;
+
+    const st = STAGES[idx];
+    $('patient-avatar').textContent = st.avatar;
+    $('stage-phase').textContent = st.phase;
+    $('stage-age').textContent = st.age;
+    $('stage-context').textContent = st.context;
+
+    const badge = $('stage-badge');
+    if (st.badge) {
+      badge.textContent = st.badge;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+
+    $('feedback-box').classList.add('hidden');
+    $('stage-card').classList.remove('shake');
+
+    // Timer for Plantão mode
+    clearInterval(state.timerId);
+    state.stageSec = 0;
+    if (state.mode === 'plantao') {
+      $('stage-timer').textContent = '⏱️ 0s';
+      state.timerId = setInterval(() => {
+        state.stageSec++;
+        $('stage-timer').textContent = `⏱️ ${state.stageSec}s`;
+      }, 1000);
+    }
+
+    renderTray();
+    syncDeckSelection();
+    requestAnimationFrame(() => updateRoadmap(animateWalk));
+  }
+
+  // ===== RENDER DECK =====
+  function renderDeck() {
+    const grid = $('deck-grid');
+    grid.classList.toggle('hide-names', state.hideNames);
+    $('btn-toggle-names').classList.toggle('active', !state.hideNames);
+    $('btn-toggle-names').textContent = state.hideNames ? '🙈 Nomes ocultos' : '👁️ Nomes visíveis';
+
+    grid.innerHTML = state.deckOrder.map(id => {
+      const v = VAX_MAP[id];
+      return `
+        <div class="vax-card" data-id="${v.id}" draggable="true">
+          <div class="vax-img-wrap">
+            <img src="${imgUrl(v.file)}" alt="${v.name}" decoding="async" draggable="false" />
+            <div class="vax-check">✓</div>
+          </div>
+          <div class="vax-name">${v.short}</div>
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.vax-card').forEach(card => {
+      const id = card.dataset.id;
+      card.addEventListener('click', () => toggleVaccine(id));
+      card.addEventListener('dragstart', (e) => {
+        if (state.locked) { e.preventDefault(); return; }
+        e.dataTransfer.setData('text/plain', id);
+      });
+    });
+    syncDeckSelection();
+  }
+
+  function syncDeckSelection() {
+    $('deck-grid').querySelectorAll('.vax-card').forEach(card => {
+      const id = card.dataset.id;
+      card.classList.toggle('selected', state.selected.has(id));
+      card.classList.toggle('disabled', state.locked);
+    });
+  }
+
+  function toggleVaccine(id) {
+    if (state.locked) return;
+    if (state.selected.has(id)) {
+      state.selected.delete(id);
+      sfxRemove();
+    } else {
+      state.selected.add(id);
+      sfxPick();
+    }
+    renderTray();
+    syncDeckSelection();
+  }
+
+  // ===== RENDER TRAY =====
+  function renderTray() {
+    const st = STAGES[state.stageIdx];
+    const showCount = state.mode !== 'plantao';
+    const expectedCount = st.vaccines.length;
+
+    if (showCount) {
+      $('tray-hint').textContent = `Selecione ${expectedCount} ${expectedCount === 1 ? 'vacina' : 'vacinas'} (${state.selected.size}/${expectedCount})`;
+    } else {
+      $('tray-hint').textContent = `${state.selected.size} selecionada${state.selected.size === 1 ? '' : 's'} (sem dica de qtd)`;
+    }
+
+    const slotsEl = $('tray-slots');
+    let html = '';
+    const selArr = [...state.selected];
+
+    selArr.forEach(id => {
+      const v = VAX_MAP[id];
+      const cap = state.hideNames ? '' : `<div class="slot-cap">${v.short}</div>`;
+      html += `
+        <div class="slot-filled" data-id="${v.id}" title="Clique para remover">
+          <img src="${imgUrl(v.file)}" alt="${v.name}" />
+          ${cap}
+          <div class="slot-remove">×</div>
+        </div>
+      `;
+    });
+
+    if (showCount) {
+      const remaining = Math.max(0, expectedCount - selArr.length);
+      for (let i = 0; i < remaining; i++) {
+        html += `<div class="slot-empty">+</div>`;
+      }
+    } else if (selArr.length === 0) {
+      html = `<div style="color:var(--muted); font-size:13px; padding:14px 4px;">Clique ou arraste as imagens da geladeira para montar a bandeja...</div>`;
+    }
+
+    slotsEl.innerHTML = html;
+    slotsEl.querySelectorAll('.slot-filled').forEach(el => {
+      el.addEventListener('click', () => toggleVaccine(el.dataset.id));
+    });
+
+    $('btn-apply').disabled = state.selected.size === 0 || state.locked;
+  }
+
+  // ===== CHECK ANSWER =====
+  function applyVaccines() {
+    if (state.locked || state.selected.size === 0) return;
+    clearInterval(state.timerId);
+    state.locked = true;
+    state.attemptsOnStage++;
+
+    const st = STAGES[state.stageIdx];
+    const expected = new Set(st.vaccines);
+    const hits = [...state.selected].filter(id => expected.has(id));
+    const extras = [...state.selected].filter(id => !expected.has(id));
+    const missed = st.vaccines.filter(id => !state.selected.has(id));
+    const isExact = extras.length === 0 && missed.length === 0;
+
+    const fbBox = $('feedback-box');
+    const fbTitle = $('fb-title');
+    const fbDiff = $('fb-diff');
+    const fbPearl = $('fb-pearl');
+    const btnRetry = $('btn-retry-stage');
+    const btnNext = $('btn-next');
+
+    fbBox.classList.remove('hidden', 'ok', 'err');
+
+    if (isExact) {
+      sfxWin();
+      launchConfetti(45);
+      const speedBonus = (state.mode === 'plantao' && state.stageSec <= 12) ? 40 : 0;
+      const basePts = state.attemptsOnStage === 1 ? 100 : 50;
+      const gained = (basePts + speedBonus) * state.combo;
+      state.score += gained;
+      state.combo++;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+
+      recordResult(state.stageIdx, state.attemptsOnStage === 1);
+
+      fbBox.classList.add('ok');
+      fbTitle.innerHTML = `✅ Perfeito! +${gained} pts${speedBonus ? ' ⚡' : ''}`;
+      btnRetry.classList.add('hidden');
+      btnNext.textContent = state.stageIdx === STAGES.length - 1 ? '🏆 Ver Caderneta Final' : 'Avançar na caminhada →';
+      btnNext.classList.remove('hidden');
+    } else {
+      sfxErr();
+      $('stage-card').classList.add('shake');
+      state.combo = 1;
+      if (state.mode === 'plantao') {
+        state.lives = Math.max(0, state.lives - 1);
+      }
+
+      recordResult(state.stageIdx, false);
+
+      fbBox.classList.add('err');
+      fbTitle.innerHTML = state.mode === 'plantao' && state.lives === 0
+        ? '💔 Fim do plantão! Você perdeu as 3 vidas'
+        : '⚠️ Quase! Revise a bandeja desta idade';
+
+      if (state.mode === 'plantao' && state.lives === 0) {
+        btnRetry.classList.add('hidden');
+        btnNext.textContent = '📊 Ver Resultado';
+      } else {
+        btnRetry.classList.remove('hidden');
+        btnNext.textContent = state.stageIdx === STAGES.length - 1 ? '🏆 Finalizar Caderneta' : 'Seguir mesmo assim →';
+      }
+      btnNext.classList.remove('hidden');
+    }
+
+    // Build visual diff with mnemonic thumbnails
+    let diffHtml = '';
+    hits.forEach(id => {
+      const v = VAX_MAP[id];
+      diffHtml += `<div class="fb-chip hit"><img src="${imgUrl(v.file)}" alt="${v.name}" /> ✓ ${v.name}</div>`;
+    });
+    missed.forEach(id => {
+      const v = VAX_MAP[id];
+      diffHtml += `<div class="fb-chip miss"><img src="${imgUrl(v.file)}" alt="${v.name}" /> Faltou: ${v.name}</div>`;
+    });
+    extras.forEach(id => {
+      const v = VAX_MAP[id];
+      diffHtml += `<div class="fb-chip extra"><img src="${imgUrl(v.file)}" alt="${v.name}" /> Não entra: ${v.name}</div>`;
+    });
+    fbDiff.innerHTML = diffHtml;
+    fbPearl.innerHTML = `<strong>💡 Dica MS 2026:</strong> ${st.pearl}`;
+
+    updateHUD();
+    syncDeckSelection();
+    renderTray();
+    fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function recordResult(stageIdx, perfect) {
+    const existing = state.results.find(r => r.stageIdx === stageIdx);
+    if (!existing) {
+      state.results.push({ stageIdx, perfect });
+    } else if (perfect && !existing.perfect) {
+      // Keep first-try accuracy honest
+    }
+  }
+
+  function nextStep() {
+    if (state.mode === 'plantao' && state.lives === 0) {
+      showSummary();
+      return;
+    }
+    if (state.stageIdx < STAGES.length - 1) {
+      loadStage(state.stageIdx + 1, true);
+    } else {
+      showSummary();
+    }
+  }
+
+  function retryCurrentStage() {
+    state.selected.clear();
+    state.locked = false;
+    $('feedback-box').classList.add('hidden');
+    $('stage-card').classList.remove('shake');
+    renderTray();
+    syncDeckSelection();
+  }
+
+  // ===== SUMMARY =====
+  function showSummary() {
+    clearInterval(state.timerId);
+    sfxFinish();
+    launchConfetti(90);
+
+    screenGame.classList.add('hidden');
+    screenSummary.classList.remove('hidden');
+
+    const perfectCount = state.results.filter(r => r.perfect).length;
+    const acc = Math.round((perfectCount / STAGES.length) * 100);
+    const prevBest = Number(localStorage.getItem(BEST_KEY) || 0);
+    const best = Math.max(prevBest, state.score);
+    localStorage.setItem(BEST_KEY, String(best));
+
+    let rank = '🩺 Interno em Pediatria';
+    if (acc === 100) rank = '👑 Lenda do PNI / SUS 2026';
+    else if (acc >= 80) rank = '🏆 Chefe da Sala de Vacina';
+    else if (acc >= 60) rank = '💉 R1 de Pediatria';
+
+    $('sum-rank').textContent = rank;
+    $('sum-title').textContent = (state.mode === 'plantao' && state.lives === 0)
+      ? 'Plantão encerrado!'
+      : 'Caminhada Vacinal Concluída!';
+    $('sum-sub').textContent = `Você acertou ${perfectCount} de ${STAGES.length} idades de primeira no calendário SUS 2026.`;
+
+    $('sum-score').textContent = state.score;
+    $('sum-acc').textContent = acc + '%';
+    $('sum-combo').textContent = 'x' + state.maxCombo;
+    $('sum-best').textContent = best;
+
+    $('caderneta-grid').innerHTML = STAGES.map((st, idx) => {
+      const res = state.results.find(r => r.stageIdx === idx);
+      const cls = res ? (res.perfect ? 'perfect' : 'missed') : '';
+      const status = res ? (res.perfect ? '✅' : '⚠️') : '—';
+      const imgs = st.vaccines.map(id => {
+        const v = VAX_MAP[id];
+        return `<div class="cad-mini" title="${v.name}"><img src="${imgUrl(v.file)}" alt="${v.name}" /></div>`;
+      }).join('');
+      return `
+        <div class="cad-item ${cls}">
+          <div class="cad-head"><span>${st.avatar} ${st.age}</span><span>${status}</span></div>
+          <div class="cad-imgs">${imgs}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function updateHUD() {
+    $('hud-score').textContent = `⭐ ${state.score} pts`;
+    $('hud-combo').textContent = `🔥 x${state.combo}`;
+    $('hud-lives').textContent = '❤️'.repeat(state.lives) + '🖤'.repeat(3 - state.lives);
+  }
+
+  // ===== EVENTS =====
+  document.querySelectorAll('.mode-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.mode = card.dataset.mode;
+      sfxPick();
+    });
+  });
+
+  $('btn-start').addEventListener('click', startGame);
+  $('btn-play-again').addEventListener('click', startGame);
+  $('btn-apply').addEventListener('click', applyVaccines);
+  $('btn-next').addEventListener('click', nextStep);
+  $('btn-retry-stage').addEventListener('click', retryCurrentStage);
+
+  $('btn-clear').addEventListener('click', () => {
+    if (state.locked) return;
+    state.selected.clear();
+    sfxRemove();
+    renderTray();
+    syncDeckSelection();
+  });
+
+  $('btn-toggle-names').addEventListener('click', () => {
+    state.hideNames = !state.hideNames;
+    renderDeck();
+    renderTray();
+  });
+
+  $('btn-shuffle').addEventListener('click', () => {
+    state.deckOrder = shuffleArray(state.deckOrder);
+    renderDeck();
+    sfxPick();
+  });
+
+  $('btn-mute').addEventListener('click', () => {
+    state.muted = !state.muted;
+    $('btn-mute').textContent = state.muted ? '🔇 Mudo' : '🔊 Som';
+  });
+
+  function goHome() {
+    clearInterval(state.timerId);
+    screenGame.classList.add('hidden');
+    screenSummary.classList.add('hidden');
+    screenStart.classList.remove('hidden');
+    $('btn-home').classList.add('hidden');
+    $('hud-lives').classList.add('hidden');
+    updateBestBanner();
+  }
+  $('btn-home').addEventListener('click', goHome);
+  $('btn-back-menu').addEventListener('click', goHome);
+
+  // Gallery modal
+  const openGallery = () => $('modal-gallery').classList.add('open');
+  const closeGallery = () => $('modal-gallery').classList.remove('open');
+  $('btn-gallery').addEventListener('click', openGallery);
+  $('btn-open-gallery-start').addEventListener('click', openGallery);
+  $('btn-close-gallery').addEventListener('click', closeGallery);
+  $('modal-gallery').addEventListener('click', (e) => {
+    if (e.target === $('modal-gallery')) closeGallery();
+  });
+
+  // Drag & Drop onto Tray
+  const trayPanel = $('tray-panel');
+  trayPanel.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    if (!state.locked) trayPanel.classList.add('drag-over');
+  });
+  trayPanel.addEventListener('dragleave', () => trayPanel.classList.remove('drag-over'));
+  trayPanel.addEventListener('drop', (e) => {
+    e.preventDefault();
+    trayPanel.classList.remove('drag-over');
+    if (state.locked) return;
+    const id = e.dataTransfer.getData('text/plain');
+    if (id && VAX_MAP[id] && !state.selected.has(id)) {
+      state.selected.add(id);
+      sfxPick();
+      renderTray();
+      syncDeckSelection();
+    }
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (screenGame.classList.contains('hidden')) return;
+    if (e.key === 'Enter') {
+      if (!state.locked && state.selected.size > 0) applyVaccines();
+      else if (state.locked && !$('feedback-box').classList.contains('hidden')) nextStep();
+    }
+  });
+
+  initStaticUI();
+})();
+</script>
+</body>
+</html>
