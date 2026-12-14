@@ -1852,8 +1852,12 @@
 
       recordResult(state.stageIdx, state.attemptsOnStage === 1);
 
+      if (isEmbedded) {
+        try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'vacinas' }, '*'); } catch {}
+      }
+
       fbBox.classList.add('ok');
-      fbTitle.innerHTML = `✅ Perfeito! +${gained} pts${speedBonus ? ' ⚡' : ''}`;
+      fbTitle.innerHTML = `✅ Perfeito! +${gained} pts${speedBonus ? ' ⚡' : ''} · +1 plantão no VSR1`;
       btnRetry.classList.add('hidden');
       btnNext.textContent = state.stageIdx === STAGES.length - 1 ? '🏆 Ver Caderneta Final' : 'Avançar na caminhada →';
       btnNext.classList.remove('hidden');
@@ -1867,10 +1871,14 @@
 
       recordResult(state.stageIdx, false);
 
+      if (isEmbedded) {
+        try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'vacinas' }, '*'); } catch {}
+      }
+
       fbBox.classList.add('err');
-      fbTitle.innerHTML = state.mode === 'plantao' && state.lives === 0
+      fbTitle.innerHTML = (state.mode === 'plantao' && state.lives === 0
         ? '💔 Fim do plantão! Você perdeu as 3 vidas'
-        : '⚠️ Quase! Revise a bandeja desta idade';
+        : '⚠️ Quase! Revise a bandeja desta idade') + ' · -1 plantão no VSR1';
 
       if (state.mode === 'plantao' && state.lives === 0) {
         btnRetry.classList.add('hidden');

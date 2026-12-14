@@ -20,7 +20,6 @@
     --emerald: #10b981;
     --amber: #f59e0b;
     --rose: #f43f5e;
-    --radius: 18px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -68,7 +67,10 @@
     background: linear-gradient(135deg, var(--blue), var(--violet));
     display: grid;
     place-items: center;
-    font-size: 20px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #fff;
     box-shadow: 0 6px 18px rgba(59,155,255,0.28);
   }
   .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
@@ -149,14 +151,14 @@
     background: var(--card);
     color: var(--muted);
     border-radius: 12px;
-    padding: 7px 11px;
+    padding: 7px 12px;
     font: inherit;
     font-size: 12px;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     transition: all 0.15s ease;
   }
   .age-chip.on {
@@ -192,14 +194,17 @@
     gap: 12px;
   }
   .stage-avatar {
-    width: 54px;
+    min-width: 54px;
     height: 54px;
+    padding: 0 10px;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(59,155,255,0.22), rgba(139,108,255,0.22));
-    border: 1px solid rgba(103,232,249,0.28);
+    border: 1px solid rgba(103,232,249,0.3);
     display: grid;
     place-items: center;
-    font-size: 28px;
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--cyan);
     flex-shrink: 0;
   }
   .stage-age {
@@ -258,6 +263,27 @@
     line-height: 1.45;
   }
 
+  .step-banner {
+    margin-bottom: 12px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    background: rgba(59,155,255,0.1);
+    border: 1px solid rgba(59,155,255,0.28);
+    font-size: 12.8px;
+    font-weight: 700;
+    color: #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .step-banner.warn {
+    background: rgba(245,158,11,0.12);
+    border-color: rgba(245,158,11,0.38);
+    color: #fde68a;
+  }
+
   /* 4 Domain Slots */
   .slots-grid {
     display: grid;
@@ -269,7 +295,7 @@
     background: rgba(7,13,25,0.52);
     border-radius: 16px;
     padding: 12px;
-    min-height: 92px;
+    min-height: 94px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -281,15 +307,16 @@
     font: inherit;
   }
   .slot:hover { border-color: var(--blue); background: rgba(59,155,255,0.08); }
-  .slot.ready {
-    border-color: var(--cyan);
-    background: rgba(103,232,249,0.09);
-    box-shadow: 0 0 0 2px rgba(103,232,249,0.14);
-  }
   .slot.filled {
     border-style: solid;
-    border-color: rgba(59,155,255,0.45);
+    border-color: rgba(59,155,255,0.42);
     background: rgba(22,36,66,0.78);
+  }
+  .slot.active {
+    border-style: solid;
+    border-color: var(--cyan);
+    background: rgba(59,155,255,0.16);
+    box-shadow: 0 0 0 3px rgba(103,232,249,0.2);
   }
   .slot.ok {
     border-style: solid;
@@ -310,7 +337,6 @@
   .dom-badge {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
@@ -334,10 +360,22 @@
     color: var(--muted);
     font-style: italic;
   }
-  .slot-remove {
-    font-size: 11px;
+  .slot-clear {
+    border: 1px solid rgba(148,163,184,0.28);
+    background: rgba(15,23,42,0.7);
     color: var(--muted);
+    border-radius: 8px;
+    padding: 2px 8px;
+    font: inherit;
+    font-size: 11px;
     font-weight: 700;
+    cursor: pointer;
+  }
+  .slot-clear:hover { color: #fff; border-color: var(--rose); }
+  .slot-sel-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cyan);
   }
 
   /* Tray */
@@ -376,13 +414,9 @@
     flex-direction: column;
     gap: 6px;
   }
-  .m-card:hover { border-color: var(--blue); transform: translateY(-2px); }
-  .m-card.selected {
-    border-color: var(--cyan);
-    background: rgba(59,155,255,0.2);
-    box-shadow: 0 0 0 3px rgba(103,232,249,0.2);
-  }
-  .m-card.used { opacity: 0.35; pointer-events: none; }
+  .m-card:hover:not(.used) { border-color: var(--blue); transform: translateY(-2px); }
+  .m-card.ready:hover:not(.used) { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(103,232,249,0.16); }
+  .m-card.used { opacity: 0.32; pointer-events: none; }
   .m-card-txt { font-size: 13px; font-weight: 700; line-height: 1.38; }
   .m-card-tag { font-size: 11px; color: var(--muted); font-weight: 700; }
 
@@ -529,7 +563,6 @@
   .hidden { display: none !important; }
   button { touch-action: manipulation; }
 
-  /* Embedded */
   .is-embedded body { min-height: auto; }
   .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
   .is-embedded .brand { display: none; }
@@ -547,25 +580,25 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <div class="brand-badge">👶</div>
+      <div class="brand-badge">SBP</div>
       <div>
         <div class="brand-title">Marcos do Desenvolvimento · SBP</div>
         <div class="brand-sub">Vem ser R1 · Pediatria de Residência</div>
       </div>
     </div>
     <div class="hud-bar">
-      <span class="hud-pill">⭐ XP: <b id="hudXp">0</b></span>
-      <span class="hud-pill streak">🔥 Sequência: <b id="hudStreak">0</b></span>
-      <span class="hud-pill">🎯 Etapas: <b id="hudDone">0/11</b></span>
+      <span class="hud-pill">XP: <b id="hudXp">0</b></span>
+      <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
+      <span class="hud-pill">Etapas: <b id="hudDone">0/11</b></span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="mode-tabs" role="tablist">
-    <button type="button" class="mode-tab on" data-mode="timeline">🧩 Linha do Tempo SBP</button>
-    <button type="button" class="mode-tab" data-mode="quiz">🩺 Modo Residência (20)</button>
-    <button type="button" class="mode-tab" data-mode="guide">⚡ Guia &amp; Macetes</button>
+    <button type="button" class="mode-tab on" data-mode="timeline">Linha do Tempo SBP</button>
+    <button type="button" class="mode-tab" data-mode="quiz">Modo Residência (20)</button>
+    <button type="button" class="mode-tab" data-mode="guide">Guia &amp; Macetes</button>
   </div>
 
   <section id="view-timeline"></section>
@@ -594,17 +627,17 @@
   }
 
   const DOMAINS = [
-    { key: 'mg', label: 'Motor Grosso', cls: 'dom-mg', ico: '🏃' },
-    { key: 'mf', label: 'Motor Fino', cls: 'dom-mf', ico: '✋' },
-    { key: 'lg', label: 'Linguagem', cls: 'dom-lg', ico: '🗣️' },
-    { key: 'ps', label: 'Pessoal-Social', cls: 'dom-ps', ico: '😊' }
+    { key: 'mg', label: 'Motor Grosso', cls: 'dom-mg' },
+    { key: 'mf', label: 'Motor Fino', cls: 'dom-mf' },
+    { key: 'lg', label: 'Linguagem', cls: 'dom-lg' },
+    { key: 'ps', label: 'Pessoal-Social', cls: 'dom-ps' }
   ];
 
   const STAGES = [
     {
       id: 'rn',
+      short: 'RN/1m',
       age: 'RN a 1 mês',
-      avatar: '👶',
       sub: 'Postura flexora fisiológica e reflexos primitivos',
       hint: 'No 1º mês predominam a flexão generalizada, punhos cerrados, fixação breve na face humana e choro.',
       alert: 'Alerta SBP: ausência de reação a sons intensos (reflexo cócleo-palpebral) ou hipotonia acentuada.',
@@ -621,8 +654,8 @@
     },
     {
       id: '2m',
+      short: '2m',
       age: '2 meses',
-      avatar: '🍼',
       sub: 'O marco mais clássico do 1º trimestre: sorriso social',
       hint: 'Aos 2 meses surge o sorriso social, a criança acompanha objetos na linha média e emite sons guturais ("arrulhos").',
       alert: 'Alerta SBP: ausência de sorriso social até 2 a 3 meses exige atenção e reavaliação.',
@@ -639,8 +672,8 @@
     },
     {
       id: '4m',
+      short: '4m',
       age: '3 a 4 meses',
-      avatar: '🐣',
       sub: 'Controle cervical completo e mãos na linha média',
       hint: 'Aos 4 meses o controle cervical é firme, leva as mãos à linha média/boca, dá gargalhadas e o Moro começa a desaparecer.',
       alert: 'Alerta SBP: não sustentar a cabeça aos 4 meses ou persistência forte de Moro/RTCA após 6 meses.',
@@ -657,8 +690,8 @@
     },
     {
       id: '6m',
+      short: '6m',
       age: '6 meses',
-      avatar: '🧸',
       sub: 'Senta com apoio, transfere objetos e inicia lalação',
       hint: '6 meses: senta com apoio (tripé), transfere objeto entre as mãos e faz polissílabos ("dadada", "mamama").',
       alert: 'Alerta SBP: não rola ou não tenta alcançar objetos; persistência de reflexos primitivos > 6 meses.',
@@ -675,8 +708,8 @@
     },
     {
       id: '9m',
+      short: '9m',
       age: '9 meses',
-      avatar: 'Crawling'.replace('Crawling', '🐥'),
       sub: 'Senta sem apoio, pinça inferior e esconde-achou',
       hint: '9 meses: senta sem apoio firme, engatinha, faz pinça inferior (tesoura), brinca de esconde-achou, bate palmas e dá tchau.',
       alert: 'Alerta SBP: não sentar sem apoio aos 9 meses é sinal clássico de alerta motor.',
@@ -693,8 +726,8 @@
     },
     {
       id: '12m',
+      short: '12m',
       age: '12 meses (1 ano)',
-      avatar: '🎂',
       sub: 'Pinça superior, aponta com indicador e 1as palavras',
       hint: '1 ano: anda com apoio (ou inicia marcha), pinça fina perfeita (polegar + ponta do indicador), aponta com o indicador e fala 1 a 3 palavras.',
       alert: 'Alerta SBP: não apontar ou não responder ao chamado até 12 a 15 meses (atenção para TEA).',
@@ -711,8 +744,8 @@
     },
     {
       id: '15m',
+      short: '15m',
       age: '15 meses',
-      avatar: '👣',
       sub: 'Marcha independente firme e torre de 2 cubos',
       hint: '15 meses: anda sozinho com firmeza, faz torre de 2 cubos, rabisca espontaneamente e fala 3 a 6 palavras.',
       alert: 'Alerta SBP: atenção se não inicia marcha independente; limite máximo aceitável é 18 meses.',
@@ -729,8 +762,8 @@
     },
     {
       id: '18m',
+      short: '18m',
       age: '18 meses',
-      avatar: '🏃',
       sub: 'Corre com rigidez, torre de 3 a 4 cubos e imita tarefas',
       hint: '18 meses: corre, torre de 3 a 4 cubos, aponta partes do corpo (10 a 20 palavras) e imita tarefas da casa. Idade chave do M-CHAT!',
       alert: 'Alerta SBP: não andar sem apoio ou não falar palavras isoladas aos 18 meses; aplicar M-CHAT.',
@@ -747,8 +780,8 @@
     },
     {
       id: '24m',
+      short: '2a',
       age: '2 anos (24 meses)',
-      avatar: '⚽',
       sub: 'Frases de 2 palavras, torre de 6 cubos e chuta bola',
       hint: '2 anos: junta 2 palavras ("quer água"), torre de 6 cubos, chuta bola, pula com os dois pés e sobe escada sem alternar.',
       alert: 'Alerta SBP: não juntar 2 palavras com significado aos 24 meses = atraso de linguagem.',
@@ -765,10 +798,10 @@
     },
     {
       id: '36m',
+      short: '3a',
       age: '3 anos',
-      avatar: '🚲',
       sub: 'Pedala triciclo, copia círculo e faz-de-conta',
-      hint: '3 anos: tudo em torno do 3! Torre alta (8-9 cubos), copia CÍRCULO, frases de 3+ palavras, pedala triciclo e alterna pés na escada.',
+      hint: '3 anos: torre alta (8-9 cubos), copia CÍRCULO, frases de 3+ palavras, pedala triciclo e alterna pés na escada.',
       alert: 'Alerta SBP: fala ininteligível para familiares ou ausência de brincadeira simbólica/interação.',
       items: {
         mg: 'Pedala triciclo, sobe escadas alternando os pés e fica em 1 pé por 1 a 2 s',
@@ -783,8 +816,8 @@
     },
     {
       id: '48m',
+      short: '4-5a',
       age: '4 a 5 anos',
-      avatar: '🎨',
       sub: 'Pula em 1 pé, copia cruz (4a) e triângulo (5a)',
       hint: '4 anos = pula em 1 pé, copia CRUZ (+), figura humana 3+ partes. 5 anos = equilibra 5-10s em 1 pé, copia TRIÂNGULO e amarra cadarço.',
       alert: 'Alerta SBP: perda de marcos previamente adquiridos em qualquer idade exige investigação imediata.',
@@ -945,12 +978,12 @@
   ];
 
   const MACETES = [
-    { t: '🧱 Regra das Torres', p: '15 meses = 2 cubos · 18 meses = 3 a 4 cubos · 24 meses (2 anos) = 6 cubos · 3 anos = 8 a 9 cubos.' },
-    { t: '✏️ Regra das Figuras', p: '3 anos = Círculo (O) · 4 anos = Cruz (+) · 5 anos = Triângulo (△). Muito cobrado em provas práticas e teóricas!' },
-    { t: '🤏 Evolução da Pinça', p: '4m: mãos à linha média · 6m: transfere entre mãos · 9m: pinça inferior (tesoura) · 12m: pinça superior (polegar + ponta do indicador).' },
-    { t: '🗣️ Evolução da Fala', p: '2m: arrulhos · 6m: lalação ("dadada") · 12m: 1 a 3 palavras · 18m: 10 a 20 palavras + partes do corpo · 24m: frases de 2 palavras · 3a: frases completas.' },
-    { t: '⚡ Reflexos Primitivos', p: 'Marcha e sucção: até ~2-3m · Moro, RTCA (esgrimista) e preensão palmar: até ~4-6m · Cutâneo-plantar em extensão: até ~12-18m.' },
-    { t: '🚨 Sinais de Alerta (Red Flags)', p: 'Sem sorriso social (3m) · Sem controle cervical (4m) · Não senta sem apoio (9m) · Não aponta / M-CHAT (12-18m) · Não anda (18m) · Sem palavras (18m) ou frases 2 palavras (24m) · Qualquer regressão!' }
+    { t: 'Regra das Torres', p: '15 meses = 2 cubos · 18 meses = 3 a 4 cubos · 24 meses (2 anos) = 6 cubos · 3 anos = 8 a 9 cubos.' },
+    { t: 'Regra das Figuras', p: '3 anos = Círculo (O) · 4 anos = Cruz (+) · 5 anos = Triângulo (△). Muito cobrado em provas práticas e teóricas.' },
+    { t: 'Evolução da Pinça', p: '4m: mãos à linha média · 6m: transfere entre mãos · 9m: pinça inferior (tesoura) · 12m: pinça superior (polegar + ponta do indicador).' },
+    { t: 'Evolução da Fala', p: '2m: arrulhos · 6m: lalação ("dadada") · 12m: 1 a 3 palavras · 18m: 10 a 20 palavras + partes do corpo · 24m: frases de 2 palavras · 3a: frases completas.' },
+    { t: 'Reflexos Primitivos', p: 'Marcha e sucção: até ~2-3m · Moro, RTCA (esgrimista) e preensão palmar: até ~4-6m · Cutâneo-plantar em extensão: até ~12-18m.' },
+    { t: 'Sinais de Alerta (Red Flags)', p: 'Sem sorriso social (3m) · Sem controle cervical (4m) · Não senta sem apoio (9m) · Não aponta / M-CHAT (12-18m) · Não anda (18m) · Sem palavras (18m) ou frases 2 palavras (24m) · Qualquer regressão.' }
   ];
 
   const STORAGE_KEY = 'vsr1_marcos_sbp_v1';
@@ -960,7 +993,8 @@
     xp: 0,
     streak: 0,
     doneIds: [],
-    selectedCard: null,
+    selectedSlot: null,
+    needSlotWarn: false,
     slots: { mg: null, mf: null, lg: null, ps: null },
     checked: false,
     showHint: false,
@@ -1020,7 +1054,8 @@
 
   function selectStage(idx) {
     state.stageIdx = idx;
-    state.selectedCard = null;
+    state.selectedSlot = null;
+    state.needSlotWarn = false;
     state.slots = { mg: null, mf: null, lg: null, ps: null };
     state.checked = false;
     state.showHint = false;
@@ -1033,6 +1068,7 @@
     const st = STAGES[state.stageIdx];
     const usedIds = new Set(Object.values(state.slots).filter(Boolean).map(c => c.id));
     const allFilled = DOMAINS.every(d => !!state.slots[d.key]);
+    const activeDomain = DOMAINS.find(d => d.key === state.selectedSlot);
 
     let correctCount = 0;
     if (state.checked) {
@@ -1045,7 +1081,6 @@
       <div class="age-strip">
         ${STAGES.map((s, i) => `
           <button type="button" class="age-chip ${i === state.stageIdx ? 'on' : ''} ${state.doneIds.includes(s.id) ? 'done' : ''}" data-stage="${i}">
-            <span>${s.avatar}</span>
             <span>${s.age}</span>
             ${state.doneIds.includes(s.id) ? '<span>✓</span>' : ''}
           </button>
@@ -1055,40 +1090,54 @@
       <article class="stage-card">
         <div class="stage-head">
           <div class="stage-id">
-            <div class="stage-avatar">${st.avatar}</div>
+            <div class="stage-avatar">${st.short}</div>
             <div>
               <div class="stage-age">${st.age}</div>
               <div class="stage-sub">${st.sub}</div>
             </div>
           </div>
           <div class="stage-actions">
-            <button type="button" class="btn" id="btnHint">${state.showHint ? 'Ocultar dica' : '💡 Dica SBP'}</button>
-            <button type="button" class="btn" id="btnResetStage">↺ Limpar</button>
+            <button type="button" class="btn" id="btnHint">${state.showHint ? 'Ocultar dica' : 'Dica SBP'}</button>
+            <button type="button" class="btn" id="btnResetStage">Limpar</button>
             <button type="button" class="btn primary" id="btnCheckStage" ${!allFilled || state.checked ? 'disabled' : ''}>Verificar Etapa</button>
           </div>
         </div>
 
         ${state.showHint ? `<div class="hint-box"><strong>Macete SBP:</strong> ${st.hint}</div>` : ''}
 
+        ${!state.checked ? `
+          <div class="step-banner ${state.needSlotWarn && !activeDomain ? 'warn' : ''}">
+            <span>
+              ${activeDomain
+                ? `Marco selecionado: <strong style="color:var(--cyan)">${activeDomain.label}</strong>. Agora toque em um cartão abaixo para encaixar.`
+                : state.needSlotWarn
+                  ? 'Selecione primeiro um dos 4 marcos abaixo (ex.: Motor Grosso) antes de escolher o cartão.'
+                  : 'Passo 1: toque em um marco abaixo (ex.: Motor Grosso). Passo 2: escolha o cartão correspondente.'}
+            </span>
+          </div>
+        ` : ''}
+
         <div class="slots-grid">
           ${DOMAINS.map(d => {
             const placed = state.slots[d.key];
+            const isSel = !state.checked && state.selectedSlot === d.key;
             const isOk = state.checked && placed && placed.dom === d.key;
             const isBad = state.checked && (!placed || placed.dom !== d.key);
-            const cls = isOk ? 'ok' : isBad ? 'bad' : placed ? 'filled' : state.selectedCard ? 'ready' : '';
+            const cls = isOk ? 'ok' : isBad ? 'bad' : isSel ? 'active' : placed ? 'filled' : '';
             return `
-              <button type="button" class="slot ${cls}" data-slot="${d.key}">
+              <div class="slot ${cls}" data-slot="${d.key}" role="button" tabindex="0">
                 <div class="slot-top">
-                  <span class="dom-badge ${d.cls}">${d.ico} ${d.label}</span>
-                  ${placed && !state.checked ? '<span class="slot-remove">Toque p/ remover</span>' : ''}
-                  ${isOk ? '<span style="color:#6ee7b7;font-size:12px;font-weight:800">✓ Correto</span>' : ''}
-                  ${isBad ? '<span style="color:#fda4af;font-size:12px;font-weight:800">✕ Revisar</span>' : ''}
+                  <span class="dom-badge ${d.cls}">${d.label}</span>
+                  ${isSel ? '<span class="slot-sel-tag">Selecionado</span>' : ''}
+                  ${placed && !state.checked ? `<button type="button" class="slot-clear" data-clear="${d.key}">Remover</button>` : ''}
+                  ${isOk ? '<span style="color:#6ee7b7;font-size:12px;font-weight:800">Correto</span>' : ''}
+                  ${isBad ? '<span style="color:#fda4af;font-size:12px;font-weight:800">Revisar</span>' : ''}
                 </div>
                 ${placed
                   ? `<div class="slot-val">${placed.text}</div>`
-                  : `<div class="slot-placeholder">${state.selectedCard ? 'Toque aqui para encaixar o cartão selecionado' : 'Selecione um cartão abaixo e toque aqui'}</div>`
+                  : `<div class="slot-placeholder">${isSel ? 'Agora selecione um cartão abaixo' : 'Toque para selecionar este marco'}</div>`
                 }
-              </button>
+              </div>
             `;
           }).join('')}
         </div>
@@ -1097,8 +1146,8 @@
           <div class="fb-box ${correctCount === 4 ? 'ok' : 'warn'}" id="stageFeedback">
             <div class="fb-title">
               ${correctCount === 4
-                ? `🎉 Perfeito! Você dominou os 4 domínios de ${st.age}! (+40 XP)`
-                : `Resultado: ${correctCount} de 4 domínios corretos em ${st.age}`}
+                ? `Perfeito! Você dominou os 4 domínios de ${st.age} (+40 XP · +1 plantão no VSR1).`
+                : `Resultado: ${correctCount} de 4 domínios corretos em ${st.age} (-1 plantão no VSR1)`}
             </div>
             ${correctCount < 4 ? `
               <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Gabarito SBP completo para ${st.age}:</div>
@@ -1106,7 +1155,7 @@
                 ${DOMAINS.map(d => `<li><strong>${d.label}:</strong> ${st.items[d.key]}</li>`).join('')}
               </ul>
             ` : ''}
-            <div class="fb-alert">🚨 <strong>${st.alert}</strong></div>
+            <div class="fb-alert"><strong>${st.alert}</strong></div>
             <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
               ${state.stageIdx < STAGES.length - 1
                 ? `<button type="button" class="btn emerald" id="btnNextStage">Próxima faixa etária ›</button>`
@@ -1120,18 +1169,17 @@
       <div class="tray-card">
         <div class="tray-head">
           <div>
-            <div class="tray-title">🃏 Cartões de Marcos (4 corretos + 2 pegadinhas de outra idade)</div>
-            <div class="tray-sub">Toque em um cartão e depois toque no domínio correspondente acima.</div>
+            <div class="tray-title">Cartões de Marcos (4 corretos + 2 pegadinhas de outra idade)</div>
+            <div class="tray-sub">${activeDomain ? `Escolha o cartão que pertence a ${activeDomain.label}.` : 'Selecione um marco acima para habilitar o encaixe.'}</div>
           </div>
         </div>
         <div class="tray-grid">
           ${currentDeck.map(c => {
             const isUsed = usedIds.has(c.id);
-            const isSel = state.selectedCard && state.selectedCard.id === c.id;
             return `
-              <button type="button" class="m-card ${isUsed ? 'used' : ''} ${isSel ? 'selected' : ''}" data-card="${c.id}">
+              <button type="button" class="m-card ${isUsed ? 'used' : ''} ${activeDomain ? 'ready' : ''}" data-card="${c.id}">
                 <div class="m-card-txt">${c.text}</div>
-                <div class="m-card-tag">${isSel ? '✨ Selecionado (toque no domínio acima)' : 'Toque para selecionar'}</div>
+                <div class="m-card-tag">${activeDomain ? `Colocar em ${activeDomain.label}` : 'Selecione um marco acima primeiro'}</div>
               </button>
             `;
           }).join('')}
@@ -1140,24 +1188,42 @@
     `;
 
     el.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => selectStage(Number(b.dataset.stage)));
+
+    el.querySelectorAll('[data-clear]').forEach(b => b.onclick = (e) => {
+      e.stopPropagation();
+      if (state.checked) return;
+      const key = b.dataset.clear;
+      state.slots[key] = null;
+      state.selectedSlot = key;
+      state.needSlotWarn = false;
+      renderTimeline();
+    });
+
+    el.querySelectorAll('[data-slot]').forEach(b => {
+      const pickSlot = () => {
+        if (state.checked) return;
+        const key = b.dataset.slot;
+        state.selectedSlot = (state.selectedSlot === key) ? null : key;
+        state.needSlotWarn = false;
+        renderTimeline();
+      };
+      b.onclick = pickSlot;
+      b.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSlot(); } };
+    });
+
     el.querySelectorAll('[data-card]').forEach(b => b.onclick = () => {
       if (state.checked) return;
       const card = currentDeck.find(x => x.id === b.dataset.card);
       if (!card) return;
-      state.selectedCard = (state.selectedCard && state.selectedCard.id === card.id) ? null : card;
-      renderTimeline();
-    });
-    el.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
-      if (state.checked) return;
-      const key = b.dataset.slot;
-      if (state.selectedCard) {
-        state.slots[key] = state.selectedCard;
-        state.selectedCard = null;
+      if (!state.selectedSlot) {
+        state.needSlotWarn = true;
         renderTimeline();
-      } else if (state.slots[key]) {
-        state.slots[key] = null;
-        renderTimeline();
+        return;
       }
+      state.slots[state.selectedSlot] = card;
+      state.selectedSlot = null;
+      state.needSlotWarn = false;
+      renderTimeline();
     });
 
     const hintBtn = document.getElementById('btnHint');
@@ -1167,6 +1233,7 @@
     const checkBtn = document.getElementById('btnCheckStage');
     if (checkBtn) checkBtn.onclick = () => {
       state.checked = true;
+      state.selectedSlot = null;
       let ok = 0;
       DOMAINS.forEach(d => {
         if (state.slots[d.key] && state.slots[d.key].dom === d.key) ok++;
@@ -1175,9 +1242,15 @@
         state.xp += 40;
         state.streak += 1;
         if (!state.doneIds.includes(st.id)) state.doneIds.push(st.id);
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'marcos' }, '*'); } catch {}
+        }
       } else {
         state.xp += ok * 5;
         state.streak = 0;
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'marcos' }, '*'); } catch {}
+        }
       }
       save();
       updateHud();
@@ -1203,10 +1276,9 @@
     if (isFinished) {
       el.innerHTML = `
         <article class="quiz-card" style="text-align:center">
-          <div style="font-size:44px;margin-bottom:8px">🏆</div>
           <h2 style="margin:0 0 8px">Simulado de Marcos SBP Concluído!</h2>
           <p style="color:var(--muted);margin:0 0 18px">Você acertou <strong style="color:var(--cyan)">${state.quizScore} de ${QUIZ.length}</strong> questões de alta incidência na residência.</p>
-          <button type="button" class="btn primary" id="btnRestartQuiz">↺ Refazer as 20 questões</button>
+          <button type="button" class="btn primary" id="btnRestartQuiz">Refazer as 20 questões</button>
         </article>
       `;
       document.getElementById('btnRestartQuiz').onclick = () => {
@@ -1244,7 +1316,7 @@
         </div>
         ${state.quizAnswered ? `
           <div class="fb-box ${state.quizPicked === q.ans ? 'ok' : 'warn'}" id="quizFeedback">
-            <div class="fb-title">${state.quizPicked === q.ans ? '✓ Resposta certa! (+15 XP)' : '✕ Atenção ao gabarito SBP'}</div>
+            <div class="fb-title">${state.quizPicked === q.ans ? 'Resposta certa! (+15 XP)' : 'Atenção ao gabarito SBP'}</div>
             <div style="font-size:13.2px;line-height:1.5;color:#dbeafe">${q.exp}</div>
             <div style="margin-top:12px">
               <button type="button" class="btn primary" id="btnNextQ">${state.quizIdx < QUIZ.length - 1 ? 'Próxima questão ›' : 'Ver resultado final ›'}</button>
@@ -1300,7 +1372,7 @@
       <div class="guide-filters">
         <button type="button" class="age-chip ${f === 'all' ? 'on' : ''}" data-gf="all">Todas as idades</button>
         ${STAGES.map(s => `
-          <button type="button" class="age-chip ${f === s.id ? 'on' : ''}" data-gf="${s.id}">${s.avatar} ${s.age}</button>
+          <button type="button" class="age-chip ${f === s.id ? 'on' : ''}" data-gf="${s.id}">${s.age}</button>
         `).join('')}
       </div>
 
@@ -1308,18 +1380,18 @@
         ${filteredStages.map(s => `
           <article class="guide-age-card">
             <div class="guide-age-head">
-              <div class="guide-age-title"><span>${s.avatar}</span><span>${s.age}</span></div>
+              <div class="guide-age-title"><span>${s.age}</span></div>
               <span style="font-size:12px;color:var(--muted);font-weight:700">${s.sub}</span>
             </div>
             <div class="guide-4">
               ${DOMAINS.map(d => `
                 <div class="guide-cell">
-                  <div style="margin-bottom:4px"><span class="dom-badge ${d.cls}">${d.ico} ${d.label}</span></div>
+                  <div style="margin-bottom:4px"><span class="dom-badge ${d.cls}">${d.label}</span></div>
                   <div>${s.items[d.key]}</div>
                 </div>
               `).join('')}
             </div>
-            <div class="fb-alert">🚨 ${s.alert}</div>
+            <div class="fb-alert">${s.alert}</div>
           </article>
         `).join('')}
       </div>

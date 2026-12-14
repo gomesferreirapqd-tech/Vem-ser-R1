@@ -5932,7 +5932,7 @@ const nQOk = () => {
   for (const k in ans) if (ans[k] && Q_ANS_MAP[k] && ans[k] === Q_ANS_MAP[k]) ok++;
   return ok;
 };
-const totalPts = () => nC() * 10 + nQOk();
+const totalPts = () => Math.max(0, nC() * 10 + nQOk() + (Number(SHOP && SHOP.gameDelta) || 0));
 const toast = m => {
   const t = $('#ts');
   if (!t) return;
@@ -5943,17 +5943,34 @@ const toast = m => {
 };
 
 /* ================= LOJINHA DE ACESSÓRIOS DO AVATAR ================= */
-let SHOP = { owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {} };
+let SHOP = { owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 };
 try {
   const _sh = JSON.parse(localStorage.getItem('vemserr1_shop_v1'));
   if (_sh && typeof _sh === 'object') {
-    SHOP = Object.assign({ owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {} }, _sh);
+    SHOP = Object.assign({ owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 }, _sh);
     if (!SHOP.owned) SHOP.owned = {};
     if (!SHOP.equipped) SHOP.equipped = { hand: '', head: '' };
     if (!SHOP.missions) SHOP.missions = {};
+    SHOP.gameDelta = Number(SHOP.gameDelta) || 0;
   }
 } catch (e) {}
 const saveShop = () => { try { localStorage.setItem('vemserr1_shop_v1', JSON.stringify(SHOP)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
+function applyGamePlantao(delta, game) {
+  const d = Number(delta) || 0;
+  if (!d) return;
+  const curBal = shopBalance();
+  const actual = d > 0 ? d : Math.max(-curBal, d);
+  SHOP.gameDelta = (Number(SHOP.gameDelta) || 0) + actual;
+  saveShop();
+  if (d > 0) {
+    toast(`+1 plantão conquistado no jogo! Saldo: ${fmtPlantao(shopBalance())}`);
+  } else if (actual < 0) {
+    toast(`-1 plantão no jogo. Saldo: ${fmtPlantao(shopBalance())}`);
+  } else {
+    toast('Saldo em 0 plantões.');
+  }
+  if (ROUTE === 'painel' || ROUTE === 'lojinha' || ROUTE === 'diagnostico') render();
+}
 let SHOP_TAB = 'all';
 
 const SHOP_ITEMS = [
@@ -6374,7 +6391,10 @@ function dash() {
       </div>
       <p class="hero-status"><span class="dot-pulse"></span><span>${none ? 'Crie suas especialidades para começar a ganhar pontos.' : td.length ? `Meta de hoje: ${wd} de ${td.length} matérias concluídas.` : 'Nada planejado para hoje. Organize sua semana e ganhe pontos!'}</span></p>
     </div>
-    <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
+      <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
+      <a class="btn" href="#diagnostico" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);justify-content:center">Diagnóstico</a>
+    </div>
   </section>
 
   <section class="grid kpis kpis-3">
@@ -6581,6 +6601,7 @@ function questoesView(sub) {
       <div>
         <h1>Banco de Questões</h1>
         <small style="color:var(--mut)">${QBANK.length} especialidades · ${st.total.toLocaleString('pt-BR')} questões disponíveis</small>
+        <div style="margin-top:4px;font-size:0.8rem;font-weight:700;color:var(--ok)">✓ Questões reais de provas de residência médica · Nenhuma questão foi gerada por IA.</div>
       </div>
       <div style="margin-left:auto">
         <button class="rep-btn" data-a="open-report" data-spec="" data-mat="" data-qnum="" data-qid="">⚑ Relatar problema</button>
@@ -7699,6 +7720,256 @@ function conquistas() {
         ${ok ? `<button type="button" class="ach-share-btn" data-a="share-ach-q" data-idx="${idx}">📸 Stories</button>` : ''}
       </article>`;
     }).join('')}
+  </section>`;
+}
+
+function diagnosticoView() {
+  const all = allT();
+  const C = all.filter(t => mk(t.id).c).length;
+  const R = all.filter(t => mk(t.id).r).length;
+  const V = all.filter(t => mk(t.id).v).length;
+  const editalPct = pc(C, all.length);
+
+  const qst = qGlobalStats();
+  const errIds = qErrorIds();
+  const specRows = QBANK.filter(sp => sp._loaded).map(sp => {
+    const st = qSpecStats(sp);
+    return { name: sp.name, slug: sp.slug, ans: st.ans, ok: st.ok, bad: st.bad, rate: st.rate, total: st.total };
+  }).filter(x => x.ans > 0);
+  specRows.sort((a, b) => a.rate - b.rate);
+  const worstSpec = specRows.find(x => x.ans >= 3) || specRows[0] || null;
+  const bestSpec = specRows.length ? specRows[specRows.length - 1] : null;
+
+  const sabeTotal = SABE_BANK.reduce((acc, s) => acc + (s.cards ? s.cards.length : 0), 0);
+  const sabeKnow = SABE_BANK.reduce((acc, s) => acc + (s.cards ? s.cards.filter(c => SABE_PROG[c.id] === 'know').length : 0), 0);
+  const sabeMiss = SABE_BANK.reduce((acc, s) => acc + (s.cards ? s.cards.filter(c => SABE_PROG[c.id] === 'miss').length : 0), 0);
+
+  const allSec = plantaoAllTimeSec();
+  const weekSec = plantaoWeekSec();
+  const todaySec = plantaoTodaySec();
+  const streak = plantaoStreak();
+  const goalSec = (Number(PLANTAO.goalMin) || 120) * 60;
+
+  const subjMap = {};
+  if (PLANTAO.legacyBase && PLANTAO.legacyBase.bySubj) {
+    Object.entries(PLANTAO.legacyBase.bySubj).forEach(([k, v]) => {
+      subjMap[k] = (subjMap[k] || 0) + (Number(v) || 0);
+    });
+  }
+  Object.values(PLANTAO.days || {}).forEach(rec => {
+    if (rec && rec.bySubj) {
+      Object.entries(rec.bySubj).forEach(([k, v]) => {
+        subjMap[k] = (subjMap[k] || 0) + (Number(v) || 0);
+      });
+    }
+  });
+  const subjList = Object.entries(subjMap).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+
+  const resDone = RESUMOS.filter(r => RES_DONE[r.slug]).length;
+  const resTotal = RESUMOS.length;
+
+  let marcosData = { xp: 0, streak: 0, doneIds: [] };
+  try { marcosData = Object.assign(marcosData, JSON.parse(localStorage.getItem('vsr1_marcos_sbp_v1') || '{}') || {}); } catch (e) {}
+  const marcosDone = Array.isArray(marcosData.doneIds) ? marcosData.doneIds.length : 0;
+  let vacBest = 0;
+  try { vacBest = Number(localStorage.getItem('vsr1_caminhada_vacina_best_v1') || 0); } catch (e) {}
+
+  const areaRows = (S.areas || []).map(a => {
+    const ts = all.filter(t => t.areaId === a.id);
+    const done = ts.filter(t => mk(t.id).c).length;
+    return { title: a.title, done, total: ts.length, pct: pc(done, ts.length) };
+  }).sort((a, b) => a.pct - b.pct);
+  const weakArea = areaRows.find(a => a.total > 0 && a.pct < 100) || null;
+
+  const P = totalPts();
+  const bal = shopBalance();
+  const si = stage(P);
+  const gameDelta = Number(SHOP.gameDelta) || 0;
+
+  const recs = [];
+  if (R >= 5) {
+    recs.push({
+      prio: 'Alta prioridade',
+      color: 'var(--bad)',
+      title: `Zerar ${R} revisões pendentes`,
+      desc: 'Você acumulou revisões marcadas no edital. Limpar essas pendências antes de avançar para temas novos protege sua retenção de longo prazo.',
+      href: '#revisar',
+      cta: 'Ir para Revisar'
+    });
+  } else if (R > 0) {
+    recs.push({
+      prio: 'Manutenção',
+      color: 'var(--warn)',
+      title: `Concluir ${R} ${R === 1 ? 'revisão pendente' : 'revisões pendentes'}`,
+      desc: 'Poucas revisões em aberto. Resolva hoje mesmo para manter o ciclo em dia.',
+      href: '#revisar',
+      cta: 'Revisar agora'
+    });
+  }
+
+  if (errIds.length >= 10) {
+    recs.push({
+      prio: 'Alta prioridade',
+      color: 'var(--bad)',
+      title: `Atacar o Caderno de Erros (${errIds.length} questões)`,
+      desc: 'Refazer questões que você já errou é uma das formas mais rápidas de subir sua nota líquida nas provas.',
+      href: '#caderno-erros',
+      cta: 'Abrir Caderno de Erros'
+    });
+  } else if (errIds.length > 0) {
+    recs.push({
+      prio: 'Reforço',
+      color: 'var(--blue)',
+      title: `Revisar ${errIds.length} ${errIds.length === 1 ? 'questão errada' : 'questões erradas'}`,
+      desc: 'Aproveite que a lista está enxuta para revisar seus erros recentes enquanto o raciocínio está fresco.',
+      href: '#caderno-erros',
+      cta: 'Ver erros'
+    });
+  }
+
+  if (qst.ans === 0) {
+    recs.push({
+      prio: 'Próximo passo',
+      color: 'var(--blue)',
+      title: 'Iniciar prática no Banco de Questões',
+      desc: 'Você ainda não registrou questões no VSR1. Comece com blocos curtos de 10 a 15 questões reais por tema para calibrar seu nível.',
+      href: '#questoes',
+      cta: 'Resolver questões'
+    });
+  } else if (worstSpec && worstSpec.rate < 65) {
+    recs.push({
+      prio: 'Ponto de atenção',
+      color: 'var(--warn)',
+      title: `Reforçar ${worstSpec.name} (${worstSpec.rate}% de acerto)`,
+      desc: `Em ${worstSpec.ans} questões respondidas nessa especialidade, seu aproveitamento está abaixo de 65%. Vale revisar o resumo e fazer uma bateria focada.`,
+      href: `#questoes/${worstSpec.slug}`,
+      cta: 'Treinar especialidade'
+    });
+  } else if (C > 5 && qst.ans < C * 10) {
+    recs.push({
+      prio: 'Equilíbrio',
+      color: 'var(--blue)',
+      title: 'Aumentar volume de questões em relação à teoria',
+      desc: `Você concluiu ${C} matérias no edital e respondeu ${qst.ans} questões. Tente parear cada matéria concluída com pelo menos 15 a 20 questões reais.`,
+      href: '#questoes',
+      cta: 'Ir para Questões'
+    });
+  }
+
+  if (weekSec === 0) {
+    recs.push({
+      prio: 'Hábito',
+      color: 'var(--vio)',
+      title: 'Registrar horas no Assumir o Plantão',
+      desc: 'Nenhum minuto registrado nos últimos 7 dias. Use o cronômetro do plantão para medir seu tempo líquido real e identificar matérias negligenciadas.',
+      href: '#plantao',
+      cta: 'Assumir o Plantão'
+    });
+  } else if (todaySec < goalSec) {
+    recs.push({
+      prio: 'Meta de hoje',
+      color: 'var(--blue)',
+      title: `Faltam ${plantaoFmtShort(goalSec - todaySec)} para a meta diária`,
+      desc: `Você já somou ${plantaoFmtShort(weekSec)} nos últimos 7 dias${streak > 1 ? ` e mantém ${streak} dias seguidos de constância` : ''}.`,
+      href: '#plantao',
+      cta: 'Continuar plantão'
+    });
+  }
+
+  if (weakArea && all.length > 0) {
+    recs.push({
+      prio: 'Planejamento',
+      color: 'var(--vio)',
+      title: `Dar atenção a ${weakArea.title} (${weakArea.pct}% concluído)`,
+      desc: `É a área do seu edital com menor avanço (${weakArea.done} de ${weakArea.total} matérias). Inclua blocos dela na sua próxima semana.`,
+      href: '#semana-' + (CUR + 1),
+      cta: 'Planejar semana'
+    });
+  }
+
+  if (resDone === 0 && resTotal > 0) {
+    recs.push({
+      prio: 'Retenção rápida',
+      color: 'var(--ok)',
+      title: 'Usar os Resumos Estratégicos',
+      desc: `Você ainda não marcou nenhum dos ${resTotal} resumos disponíveis. Eles funcionam muito bem para revisão pré-prova.`,
+      href: '#resumos',
+      cta: 'Ver Resumos'
+    });
+  }
+
+  if (marcosDone < 11 || vacBest === 0) {
+    recs.push({
+      prio: 'Estude Jogando',
+      color: 'var(--ok)',
+      title: 'Fixar Pediatria e SUS jogando (e ganhar plantões)',
+      desc: `Marcos SBP: ${marcosDone}/11 fases concluídas. Vacinas SUS: melhor pontuação ${vacBest} pts. Cada fase concluída rende +1 plantão no VSR1.`,
+      href: '#estude-jogando',
+      cta: 'Abrir Estude Jogando'
+    });
+  }
+
+  return `<div class="bar2">
+    <div class="nv"><a href="#painel">‹ Painel</a></div>
+    <div>
+      <h1>Diagnóstico de Estudo</h1>
+      <small style="color:var(--mut)">Raio-X completo do seu uso no VSR1 e recomendações práticas para evoluir</small>
+    </div>
+  </div>
+
+  <section class="grid kpis kpis-4" style="margin-bottom:18px">
+    <div class="card kpi a">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${editalPct}%</span></div>
+      <div><b>${C}<small> / ${all.length}</small></b><small>matérias no edital (${R} revisões, ${V} aulas)</small></div>
+    </div>
+    <div class="card kpi b">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.spark}</span><span class="kpi-tag">${qst.ans ? qst.rate + '%' : '0%'}</span></div>
+      <div><b>${qst.ans}</b><small>questões reais (${qst.ok} acertos · ${errIds.length} no caderno de erros)</small></div>
+    </div>
+    <div class="card kpi c">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.clock}</span><span class="kpi-tag">${streak}d</span></div>
+      <div><b>${plantaoFmtShort(weekSec)}</b><small>nos últimos 7 dias (${plantaoFmtShort(allSec)} no total)</small></div>
+    </div>
+    <div class="card kpi d">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.trophy}</span><span class="kpi-tag">${ST[si][1]}</span></div>
+      <div><b>${fmtPlantao(bal)}</b><small>${P} pts acumulados${gameDelta ? ` (${gameDelta > 0 ? '+' : ''}${gameDelta} nos jogos)` : ''}</small></div>
+    </div>
+  </section>
+
+  <h2><span class="h2-l">Plano de Melhorias Recomendado</span><small>${recs.length} ações sugeridas</small></h2>
+  <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:22px">
+    ${recs.map(rec => `<article class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+      <div>
+        <span style="display:inline-block;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:${rec.color};margin-bottom:6px">${E(rec.prio)}</span>
+        <h3 style="margin:0 0 6px;font-size:1.02rem">${E(rec.title)}</h3>
+        <p style="margin:0;color:var(--mut);font-size:0.88rem;line-height:1.5">${E(rec.desc)}</p>
+      </div>
+      <div><a class="btn g" href="${rec.href}" style="font-size:0.84rem;padding:8px 14px">${E(rec.cta)} ›</a></div>
+    </article>`).join('')}
+  </section>
+
+  <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+    <article class="card">
+      <h3 style="margin:0 0 10px">Desempenho por Módulo</h3>
+      <div style="display:grid;gap:10px;font-size:0.9rem">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Resumos Estratégicos</span><b>${resDone} / ${resTotal}</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Sabe ou não sabe? (ENAMED)</span><b>${sabeKnow} / ${sabeTotal} dominados (${sabeMiss} revisar)</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Jogo Marcos SBP</span><b>${marcosDone} / 11 fases (${marcosData.xp || 0} XP)</b></div>
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px"><span>Jogo Vacinas SUS</span><b>${vacBest} pts recorde</b></div>
+        <div style="display:flex;justify-content:space-between"><span>Monitoria (Anki)</span><b>${isMonitoriaUnlocked() ? `${ANKI_LESSONS.length} aulas liberadas` : 'Bloqueada'}</b></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 10px">Matérias Mais Estudadas (Plantão) & Especialidades</h3>
+      ${subjList.length ? `<div style="display:grid;gap:8px;font-size:0.88rem;margin-bottom:14px">
+        ${subjList.slice(0, 5).map(([name, sec]) => `<div style="display:flex;justify-content:space-between"><span>${E(name)}</span><b>${plantaoFmtShort(sec)}</b></div>`).join('')}
+      </div>` : `<p style="color:var(--mut);font-size:0.88rem;margin:0 0 14px">Nenhuma hora registrada por matéria ainda no Assumir o Plantão.</p>`}
+      ${specRows.length ? `<div style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:0.86rem">
+        ${bestSpec ? `<div>Melhor taxa: <b>${E(bestSpec.name)}</b> (${bestSpec.rate}% em ${bestSpec.ans} q.)</div>` : ''}
+        ${worstSpec && worstSpec !== bestSpec ? `<div>Menor taxa: <b>${E(worstSpec.name)}</b> (${worstSpec.rate}% em ${worstSpec.ans} q.)</div>` : ''}
+      </div>` : `<p style="color:var(--mut);font-size:0.86rem;margin:0;border-top:1px solid var(--line);padding-top:10px">Abra e resolva especialidades no Banco de Questões para gerar o comparativo de acerto.</p>`}
+    </article>
   </section>`;
 }
 
@@ -9012,6 +9283,8 @@ if (!window.__vsr1GameHeightBound) {
         const target = Math.max(0, window.scrollY + rect.top + y - 76);
         window.scrollTo({ top: target, behavior: 'smooth' });
       }
+    } else if (d.type === 'vsr1-game-plantao') {
+      applyGamePlantao(Number(d.delta) || 0, d.game);
     }
   });
 }
@@ -10488,18 +10761,18 @@ function render() {
     html = plantaoView();
   }
   else if (h == 'conquistas') { k = 'painel'; html = conquistas(); }
+  else if (h == 'diagnostico') { k = 'painel'; html = diagnosticoView(); }
   else if (h == 'lojinha') { k = 'painel'; html = lojinhaView(); }
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
-  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico', 'estude-jogando'];
+  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico', 'estude-jogando', 'monitoria'];
   const menuActive = MENU_OPEN || menuRoutes.includes(k);
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const plLiveDot = (PLANTAO.running && !PLANTAO.paused) ? '<span class="pl-nav-dot" id="plNavDot"></span>' : '';
   const L = [
     ['painel', 'Painel geral'],
     ['semana-' + (CUR + 1), 'Planejar semana'],
-    ['monitoria', 'Monitoria'],
     ['plantao', plLiveDot + 'Assumir o Plantão']
   ];
   const nav = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
