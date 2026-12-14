@@ -3549,6 +3549,11 @@
       color: var(--ink); text-shadow: 0 6px 26px rgba(59, 155, 255, 0.22);
     }
     .pl-clock-stage.live .pl-clock { text-shadow: 0 6px 28px rgba(16, 185, 129, 0.32); }
+    .pl-clock-today {
+      font-size: 0.78rem; font-weight: 600; color: var(--mut); opacity: 0.82;
+      margin-top: 2px; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    }
+    .pl-clock-today span { color: var(--ink); font-weight: 700; opacity: 0.9; }
     .pl-pomo-pill {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; padding: 5px 13px;
       border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: 0.8rem; font-weight: 700;
@@ -3714,6 +3719,82 @@
       border-radius: 8px; padding: 6px 9px; cursor: pointer; font-weight: 800; font-size: 0.82rem;
     }
     .pl-ed-del:hover { background: rgba(239,68,68,.2); }
+    .pl-hero-sub-actions {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      flex-wrap: wrap; margin-top: 10px;
+    }
+    .pl-stats-btn {
+      border: 1px solid var(--line); border-radius: 12px; padding: 9px 16px;
+      font: inherit; font-size: 0.82rem; font-weight: 800; color: var(--ink);
+      background: var(--card2); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .pl-stats-btn:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .pl-ed-date-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin: 10px 0 12px; padding: 8px 10px; border-radius: 12px;
+      background: var(--card2); border: 1px solid var(--line);
+    }
+    .pl-ed-date-bar input[type="date"], .pl-st-filter input[type="date"], .pl-st-filter input[type="month"] {
+      padding: 6px 10px; font-size: 0.84rem; font-weight: 700; min-width: 138px;
+    }
+    .pl-nav-mini {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 0.82rem;
+      font-weight: 800; cursor: pointer; line-height: 1.2;
+    }
+    .pl-nav-mini:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+    .pl-nav-mini:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pl-st-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      margin: 10px 0 12px; padding: 4px; border-radius: 12px;
+      background: var(--card2); border: 1px solid var(--line);
+    }
+    .pl-st-tab {
+      border: 0; background: transparent; color: var(--mut); border-radius: 9px;
+      padding: 7px 6px; font: inherit; font-size: 0.8rem; font-weight: 800;
+      cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pl-st-tab.on { background: linear-gradient(115deg, var(--blue), var(--vio)); color: #fff; }
+    .pl-st-filter {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      flex-wrap: wrap; margin-bottom: 14px; font-size: 0.82rem; font-weight: 700; color: var(--ink);
+    }
+    .pl-st-kpis {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px;
+    }
+    .pl-st-kpi {
+      padding: 10px 12px; border-radius: 12px; background: var(--card2);
+      border: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px;
+    }
+    .pl-st-kpi small { font-size: 0.72rem; color: var(--mut); font-weight: 700; }
+    .pl-st-kpi b { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pl-st-chart-wrap {
+      padding: 12px 10px 8px; border-radius: 12px; background: var(--card2);
+      border: 1px solid var(--line); margin-bottom: 14px; overflow-x: auto;
+    }
+    .pl-st-chart {
+      display: flex; align-items: flex-end; gap: 6px; height: 128px; min-width: 100%;
+    }
+    .pl-st-col {
+      flex: 1 0 26px; display: flex; flex-direction: column; align-items: center;
+      gap: 4px; height: 100%; justify-content: flex-end; background: transparent;
+      border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--mut);
+    }
+    .pl-st-col:hover .pl-st-bar { filter: brightness(1.15); }
+    .pl-st-bar-track {
+      width: 100%; max-width: 30px; flex: 1; display: flex; align-items: flex-end;
+      justify-content: center;
+    }
+    .pl-st-bar {
+      width: 100%; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--blue), var(--vio));
+      min-height: 3px; transition: height 0.2s ease;
+    }
+    .pl-st-bar.empty { background: var(--line); opacity: 0.45; min-height: 3px; }
+    .pl-st-val { font-size: 0.66rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .pl-st-lbl { font-size: 0.68rem; font-weight: 700; color: var(--mut); white-space: nowrap; }
     .pl-shift-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 11px; border-radius: 10px; background: var(--card2); font-size: 0.8rem;
@@ -9317,12 +9398,13 @@ const savePlantao = () => {
   try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
   if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush();
 };
-const plantaoEnsureTodaySessions = () => {
-  const k = plantaoDayKey();
+const plantaoEnsureDaySessions = (dayKey) => {
+  const k = dayKey || plantaoDayKey();
   if (!PLANTAO.days[k]) PLANTAO.days[k] = { totalSec: 0, bySubj: {}, sessions: [] };
   const rec = PLANTAO.days[k];
   if (!rec.bySubj) rec.bySubj = {};
   if (!Array.isArray(rec.sessions)) rec.sessions = [];
+  const baseTs = k === plantaoDayKey() ? Date.now() : plantaoParseDayKey(k).getTime();
   const sessBySubj = {};
   rec.sessions.forEach(s => {
     const nm = String(s.subj || 'Estudo').trim() || 'Estudo';
@@ -9331,17 +9413,16 @@ const plantaoEnsureTodaySessions = () => {
   Object.entries(rec.bySubj).forEach(([nm, sec]) => {
     const diff = Math.round((Number(sec) || 0) - (sessBySubj[nm] || 0));
     if (diff > 0) {
-      const now = Date.now();
-      rec.sessions.push({ subj: nm, start: now - diff * 1000, end: now, sec: diff, manual: true });
+      rec.sessions.push({ subj: nm, start: baseTs - diff * 1000, end: baseTs, sec: diff, manual: true });
     }
   });
   if (!rec.sessions.length && (Number(rec.totalSec) || 0) > 0) {
-    const now = Date.now();
     const sec = Math.round(Number(rec.totalSec));
-    rec.sessions.push({ subj: PLANTAO.subject || 'Estudo', start: now - sec * 1000, end: now, sec, manual: true });
+    rec.sessions.push({ subj: PLANTAO.subject || 'Estudo', start: baseTs - sec * 1000, end: baseTs, sec, manual: true });
   }
   return rec;
 };
+const plantaoEnsureTodaySessions = () => plantaoEnsureDaySessions(plantaoDayKey());
 const plantaoRecalcDay = (k) => {
   const key = k || plantaoDayKey();
   if (!PLANTAO.days[key]) PLANTAO.days[key] = { totalSec: 0, bySubj: {}, sessions: [] };
@@ -9367,6 +9448,13 @@ const PLANTAO_UI = {
   activeRoom: 'general',
   statsRange: 'today',
   modal: '',
+  editDay: '',
+  statsModalMode: 'week',
+  statsDay: '',
+  statsWeekOffset: 0,
+  statsMonth: '',
+  statsFrom: '',
+  statsTo: '',
   prefillCode: '',
   liveGeneral: [],
   liveRooms: {},
@@ -9379,6 +9467,92 @@ const plantaoDayKey = (d = new Date()) => {
   const m = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   return `${y}-${m}-${dd}`;
+};
+const plantaoParseDayKey = (k) => {
+  const parts = String(k || '').split('-').map(Number);
+  if (parts.length === 3 && parts[0] && parts[1] && parts[2]) {
+    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+  }
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+};
+const plantaoShiftDay = (k, delta) => {
+  const d = plantaoParseDayKey(k);
+  d.setDate(d.getDate() + (Number(delta) || 0));
+  return plantaoDayKey(d);
+};
+const plantaoFmtDateBr = (k) => {
+  const p = String(k || '').split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : String(k || '');
+};
+const plantaoFmtShortDate = (k) => {
+  const p = String(k || '').split('-');
+  return p.length === 3 ? `${p[2]}/${p[1]}` : String(k || '');
+};
+const plantaoWeekdayShort = (k) => {
+  const names = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  return names[plantaoParseDayKey(k).getDay()] || '';
+};
+const plantaoDayTotalSec = (k) => {
+  const rec = PLANTAO.days[k];
+  const base = (rec && Number(rec.totalSec)) || 0;
+  return base + (k === plantaoDayKey() ? plantaoElapsedSec() : 0);
+};
+const plantaoRangeStats = (fromKey, toKey) => {
+  let a = fromKey <= toKey ? fromKey : toKey;
+  let b = fromKey <= toKey ? toKey : fromKey;
+  const days = [];
+  const bySubj = {};
+  let totalSec = 0;
+  let activeDays = 0;
+  let bestDay = { key: a, sec: 0 };
+  const todayK = plantaoDayKey();
+  const liveSec = plantaoElapsedSec();
+  let cur = a;
+  let guard = 0;
+  while (cur <= b && guard < 366) {
+    const rec = PLANTAO.days[cur];
+    const sec = plantaoDayTotalSec(cur);
+    days.push({ key: cur, sec });
+    totalSec += sec;
+    if (sec > 0) activeDays++;
+    if (sec > bestDay.sec) bestDay = { key: cur, sec };
+    if (rec && rec.bySubj) {
+      Object.entries(rec.bySubj).forEach(([s, v]) => {
+        const vv = Number(v) || 0;
+        if (vv > 0) bySubj[s] = (bySubj[s] || 0) + vv;
+      });
+    }
+    if (cur === todayK && liveSec > 0) {
+      const liveSubj = PLANTAO.subject || 'Estudo';
+      bySubj[liveSubj] = (bySubj[liveSubj] || 0) + liveSec;
+    }
+    cur = plantaoShiftDay(cur, 1);
+    guard++;
+  }
+  const n = days.length || 1;
+  return {
+    days,
+    totalSec,
+    activeDays,
+    avgAllSec: totalSec / n,
+    avgActiveSec: activeDays ? totalSec / activeDays : 0,
+    bySubj,
+    bestDay
+  };
+};
+window.plSetEditDate = (val) => {
+  if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
+  PLANTAO_UI.editDay = val;
+  plantaoEnsureDaySessions(val);
+  render();
+};
+window.plSetStatsFilter = (field, val) => {
+  if (!val) return;
+  PLANTAO_UI[field] = val;
+  if (field === 'statsFrom' && PLANTAO_UI.statsTo && val > PLANTAO_UI.statsTo) PLANTAO_UI.statsTo = val;
+  if (field === 'statsTo' && PLANTAO_UI.statsFrom && val < PLANTAO_UI.statsFrom) PLANTAO_UI.statsFrom = val;
+  render();
 };
 const plantaoElapsedSec = () => {
   if (!PLANTAO.running) return 0;
@@ -9677,6 +9851,8 @@ setInterval(() => {
   const todayEl = $('#plTodayVal');
   const tot = plantaoTodaySec();
   if (todayEl) todayEl.textContent = plantaoFmtShort(tot);
+  const clockTodayEl = $('#plClockToday');
+  if (clockTodayEl) clockTodayEl.innerHTML = `Total hoje: <span>${plantaoFmtShort(tot)}</span>`;
   const goalSec = Math.max(60, (PLANTAO.goalMin || 240) * 60);
   const pct = Math.min(100, Math.round((tot / goalSec) * 100));
   const barEl = $('#plGoalBar');
@@ -9929,9 +10105,13 @@ function plantaoView() {
       </div>
     </div>
   </div>` : PLANTAO_UI.modal === 'edit-today' ? (() => {
-    const edRec = plantaoEnsureTodaySessions();
+    const todayK = plantaoDayKey();
+    const edKey = PLANTAO_UI.editDay || todayK;
+    const isEdToday = edKey === todayK;
+    const edRec = plantaoEnsureDaySessions(edKey);
     const allS = plantaoAllSubjects();
     const edSessions = edRec.sessions || [];
+    const edLabel = isEdToday ? `hoje (${plantaoFmtDateBr(edKey)})` : `${plantaoWeekdayShort(edKey)}, ${plantaoFmtDateBr(edKey)}`;
     const subjOpts = (cur) => {
       const list = allS.includes(cur) ? allS : [cur, ...allS];
       return list.map(s => `<option value="${E(s)}" ${s === cur ? 'selected' : ''}>${E(s)}</option>`).join('');
@@ -9939,8 +10119,15 @@ function plantaoView() {
     return `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:560px">
       <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
-      <h3>✏️ Editar tempo estudado de hoje</h3>
-      <p style="margin:4px 0 12px;color:var(--mut);font-size:0.86rem">Total registrado hoje: <strong style="color:var(--ink)">${plantaoFmtShort(edRec.totalSec || 0)}</strong>. Altere a matéria, ajuste a duração, adicione ou apague blocos.${PLANTAO.running ? ' <span style="color:var(--blue)">(O cronômetro ativo continua contando normalmente.)</span>' : ''}</p>
+      <h3>✏️ Editar tempo estudado</h3>
+      <div class="pl-ed-date-bar">
+        <button type="button" class="pl-nav-mini" data-a="pl-ed-prev" title="Dia anterior">‹</button>
+        <input type="date" class="inp" id="plEdDate" value="${edKey}" max="${todayK}" onchange="window.plSetEditDate(this.value)">
+        <button type="button" class="pl-nav-mini" data-a="pl-ed-next" title="Próximo dia" ${edKey >= todayK ? 'disabled' : ''}>›</button>
+        ${!isEdToday ? `<button type="button" class="pl-nav-mini" data-a="pl-ed-today">Hoje</button>` : ''}
+        <span style="margin-left:auto;font-size:0.78rem;color:var(--mut);font-weight:700">${isEdToday ? 'Hoje' : plantaoWeekdayShort(edKey)}</span>
+      </div>
+      <p style="margin:4px 0 12px;color:var(--mut);font-size:0.86rem">Total registrado em <strong style="color:var(--ink)">${edLabel}</strong>: <strong style="color:var(--ink)">${plantaoFmtShort(edRec.totalSec || 0)}</strong>.${isEdToday && PLANTAO.running ? ' <span style="color:var(--blue)">(O cronômetro ativo continua contando normalmente.)</span>' : ''}</p>
       <div class="pl-ed-box">
         <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)">➕ Adicionar tempo manualmente</div>
         <div class="pl-ed-add-row">
@@ -9950,7 +10137,7 @@ function plantaoView() {
           <button type="button" class="btn p" data-a="pl-ed-add" style="padding:8px 12px">+ Adicionar</button>
         </div>
       </div>
-      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:8px">📋 Blocos estudados hoje (${edSessions.length})</div>
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:8px">📋 Blocos estudados (${edSessions.length})</div>
       ${edSessions.length ? `<div class="pl-ed-list">${edSessions.map((s, idx) => {
         const totMin = Math.max(1, Math.round((Number(s.sec) || 0) / 60));
         const sh = Math.floor(totMin / 60);
@@ -9961,13 +10148,130 @@ function plantaoView() {
           <span class="pl-ed-time"><input type="number" class="inp pl-ed-num pl-ed-m" min="0" max="59" value="${sm}">min</span>
           <button type="button" class="pl-ed-del" data-a="pl-ed-del" data-i="${idx}" title="Apagar este bloco">🗑</button>
         </div>`;
-      }).join('')}</div>` : `<div style="padding:14px;border-radius:10px;background:var(--card2);color:var(--mut);font-size:0.86rem;text-align:center">Nenhum bloco estudado hoje ainda. Use o campo acima para adicionar.</div>`}
+      }).join('')}</div>` : `<div style="padding:14px;border-radius:10px;background:var(--card2);color:var(--mut);font-size:0.86rem;text-align:center">Nenhum bloco registrado nesta data. Use o campo acima para adicionar.</div>`}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:space-between;align-items:center">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           ${edSessions.length ? `<button type="button" class="btn p" data-a="pl-ed-save">Salvar alterações</button>` : ''}
           <button type="button" class="btn g" data-a="pl-close-modal">Fechar</button>
         </div>
-        ${edSessions.length ? `<button type="button" class="btn danger" data-a="pl-ed-clear" style="padding:8px 12px;font-size:0.82rem">🗑 Zerar hoje</button>` : ''}
+        ${edSessions.length ? `<button type="button" class="btn danger" data-a="pl-ed-clear" style="padding:8px 12px;font-size:0.82rem">🗑 ${isEdToday ? 'Zerar hoje' : 'Zerar dia'}</button>` : ''}
+      </div>
+    </div>
+  </div>`;
+  })() : PLANTAO_UI.modal === 'stats' ? (() => {
+    const todayK = plantaoDayKey();
+    const mode = PLANTAO_UI.statsModalMode || 'week';
+    const stDay = PLANTAO_UI.statsDay || todayK;
+    const stMonth = PLANTAO_UI.statsMonth || todayK.slice(0, 7);
+    let fromK = todayK;
+    let toK = todayK;
+    let filterHtml = '';
+    if (mode === 'day') {
+      fromK = stDay; toK = stDay;
+      filterHtml = `
+        <button type="button" class="pl-nav-mini" data-a="pl-st-prev" title="Dia anterior">‹</button>
+        <input type="date" class="inp" value="${stDay}" max="${todayK}" onchange="window.plSetStatsFilter('statsDay', this.value)">
+        <button type="button" class="pl-nav-mini" data-a="pl-st-next" title="Próximo dia" ${stDay >= todayK ? 'disabled' : ''}>›</button>
+        ${stDay !== todayK ? `<button type="button" class="pl-nav-mini" data-a="pl-st-today">Hoje</button>` : ''}`;
+    } else if (mode === 'week') {
+      const ref = plantaoParseDayKey(todayK);
+      const dow = (ref.getDay() + 6) % 7;
+      const mon = plantaoShiftDay(todayK, -dow + (PLANTAO_UI.statsWeekOffset || 0) * 7);
+      const sun = plantaoShiftDay(mon, 6);
+      fromK = mon; toK = sun;
+      filterHtml = `
+        <button type="button" class="pl-nav-mini" data-a="pl-st-prev" title="Semana anterior">‹</button>
+        <span>${plantaoFmtShortDate(fromK)} a ${plantaoFmtShortDate(toK)}</span>
+        <button type="button" class="pl-nav-mini" data-a="pl-st-next" title="Próxima semana" ${(PLANTAO_UI.statsWeekOffset || 0) >= 0 ? 'disabled' : ''}>›</button>
+        ${(PLANTAO_UI.statsWeekOffset || 0) !== 0 ? `<button type="button" class="pl-nav-mini" data-a="pl-st-today">Esta semana</button>` : ''}`;
+    } else if (mode === 'month') {
+      const [my, mm] = stMonth.split('-').map(Number);
+      const lastDay = new Date(my, mm, 0).getDate();
+      fromK = `${stMonth}-01`;
+      toK = `${stMonth}-${String(lastDay).padStart(2, '0')}`;
+      const curMonth = todayK.slice(0, 7);
+      filterHtml = `
+        <button type="button" class="pl-nav-mini" data-a="pl-st-prev" title="Mês anterior">‹</button>
+        <input type="month" class="inp" value="${stMonth}" max="${curMonth}" onchange="window.plSetStatsFilter('statsMonth', this.value)">
+        <button type="button" class="pl-nav-mini" data-a="pl-st-next" title="Próximo mês" ${stMonth >= curMonth ? 'disabled' : ''}>›</button>
+        ${stMonth !== curMonth ? `<button type="button" class="pl-nav-mini" data-a="pl-st-today">Este mês</button>` : ''}`;
+    } else {
+      fromK = PLANTAO_UI.statsFrom || plantaoShiftDay(todayK, -13);
+      toK = PLANTAO_UI.statsTo || todayK;
+      filterHtml = `
+        <span style="color:var(--mut)">De</span>
+        <input type="date" class="inp" value="${fromK}" max="${todayK}" onchange="window.plSetStatsFilter('statsFrom', this.value)">
+        <span style="color:var(--mut)">Até</span>
+        <input type="date" class="inp" value="${toK}" max="${todayK}" onchange="window.plSetStatsFilter('statsTo', this.value)">`;
+    }
+    const st = plantaoRangeStats(fromK, toK);
+    const maxDaySec = Math.max(60, ...st.days.map(x => x.sec));
+    const subjEntries = Object.entries(st.bySubj).sort((a, b) => b[1] - a[1]);
+    const goalSec = Math.max(60, (PLANTAO.goalMin || 240) * 60);
+    const dayMetaPct = Math.round((st.totalSec / goalSec) * 100);
+    const dayBlocksCount = (PLANTAO.days[stDay] && Array.isArray(PLANTAO.days[stDay].sessions)) ? PLANTAO.days[stDay].sessions.length : 0;
+    return `<div class="modal-backdrop" data-a="pl-close-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:620px">
+      <button class="modal-close" data-a="pl-close-modal" aria-label="Fechar">✕</button>
+      <h3>📊 Estatísticas de estudo</h3>
+      <div class="pl-st-tabs" role="tablist">
+        <button type="button" class="pl-st-tab ${mode === 'day' ? 'on' : ''}" data-a="pl-st-mode" data-m="day">Dia</button>
+        <button type="button" class="pl-st-tab ${mode === 'week' ? 'on' : ''}" data-a="pl-st-mode" data-m="week">Semana</button>
+        <button type="button" class="pl-st-tab ${mode === 'month' ? 'on' : ''}" data-a="pl-st-mode" data-m="month">Mês</button>
+        <button type="button" class="pl-st-tab ${mode === 'period' ? 'on' : ''}" data-a="pl-st-mode" data-m="period">Período</button>
+      </div>
+      <div class="pl-st-filter">${filterHtml}</div>
+      <div class="pl-st-kpis">
+        <div class="pl-st-kpi">
+          <small>Total estudado</small>
+          <b>${plantaoFmtShort(st.totalSec)}</b>
+        </div>
+        ${mode === 'day' ? `
+        <div class="pl-st-kpi">
+          <small>Meta diária</small>
+          <b>${dayMetaPct}%</b>
+        </div>
+        <div class="pl-st-kpi">
+          <small>Blocos</small>
+          <b>${dayBlocksCount}</b>
+        </div>` : `
+        <div class="pl-st-kpi">
+          <small>Média por dia</small>
+          <b>${plantaoFmtShort(Math.round(st.avgAllSec))}</b>
+        </div>
+        <div class="pl-st-kpi">
+          <small>Dias estudados</small>
+          <b>${st.activeDays} / ${st.days.length}</b>
+        </div>`}
+      </div>
+      ${st.days.length > 1 ? `<div class="pl-st-chart-wrap">
+        <div class="pl-st-chart">
+          ${st.days.map(d => {
+            const pct = d.sec > 0 ? Math.max(6, Math.round((d.sec / maxDaySec) * 100)) : 0;
+            const lbl = mode === 'week' ? plantaoWeekdayShort(d.key) : (mode === 'month' ? d.key.slice(8) : plantaoFmtShortDate(d.key));
+            const valTxt = d.sec > 0 ? (d.sec >= 3600 ? (d.sec / 3600).toFixed(1).replace('.0', '') + 'h' : Math.round(d.sec / 60) + 'm') : '';
+            return `<button type="button" class="pl-st-col" data-a="pl-st-pick-day" data-day="${d.key}" title="${plantaoFmtDateBr(d.key)}: ${plantaoFmtShort(d.sec)} (clique para ver o dia)">
+              <span class="pl-st-val">${valTxt}</span>
+              <span class="pl-st-bar-track"><span class="pl-st-bar ${d.sec > 0 ? '' : 'empty'}" style="height:${d.sec > 0 ? pct + '%' : '3px'}"></span></span>
+              <span class="pl-st-lbl">${lbl}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:6px;font-size:0.72rem;color:var(--mut);text-align:center">Clique em qualquer barra para ver ou editar aquele dia</div>
+      </div>` : ''}
+      <div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin-bottom:8px">Por matéria (${subjEntries.length})</div>
+      ${subjEntries.length ? `<div class="pl-subj-list" style="max-height:220px;overflow-y:auto;padding-right:4px">
+        ${subjEntries.map(([s, sc]) => {
+          const p = Math.max(2, Math.round((sc / Math.max(1, st.totalSec)) * 100));
+          return `<div class="pl-subj-row">
+            <div class="pl-subj-top"><span>${E(s)}</span><span>${plantaoFmtShort(sc)} (${(sc / Math.max(1, st.totalSec) * 100).toFixed(1)}%)</span></div>
+            <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:${p}%"></div></div>
+          </div>`;
+        }).join('')}
+      </div>` : `<div style="padding:14px;border-radius:10px;background:var(--card2);color:var(--mut);font-size:0.86rem;text-align:center">Nenhum tempo registrado neste período.</div>`}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:space-between;align-items:center">
+        <div>${mode === 'day' ? `<button type="button" class="btn p" data-a="pl-st-edit-day" data-day="${stDay}">✏️ Editar este dia</button>` : ''}</div>
+        <button type="button" class="btn g" data-a="pl-close-modal">Fechar</button>
       </div>
     </div>
   </div>`;
@@ -9992,6 +10296,7 @@ function plantaoView() {
       <div class="pl-clock-stage ${statusCls}">
         <div class="pl-sub-pill">${E(PLANTAO.subject)}</div>
         <div class="pl-clock" id="plClock">${plantaoFmt(sec)}</div>
+        <div class="pl-clock-today" id="plClockToday">Total hoje: <span>${plantaoFmtShort(todaySec)}</span></div>
         ${pomoTxt ? `<div class="pl-pomo-pill" id="plPomoInfo">${E(pomoTxt)}</div>` : ''}
       </div>
       <div class="pl-search-wrap" id="plSearchWrap">
@@ -10009,7 +10314,8 @@ function plantaoView() {
             ? `<button type="button" class="pl-btn-main" data-a="pl-resume">Retomar plantão</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`
             : `<button type="button" class="pl-btn-pause" data-a="pl-pause">Pausar</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`}
       </div>
-      <div style="display:flex;justify-content:center;margin-top:10px">
+      <div class="pl-hero-sub-actions">
+        <button type="button" class="pl-stats-btn" data-a="pl-open-stats">📊 Estatísticas</button>
         <button type="button" data-a="pl-share-ig" style="border:0;border-radius:12px;padding:9px 16px;font-size:0.82rem;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(220,39,67,0.3)">📸 Compartilhar nos Stories</button>
       </div>
     </article>
@@ -11861,8 +12167,26 @@ document.addEventListener('click', e => {
     if (d.g) { PLANTAO.goalMin = Number(d.g) || 240; savePlantao(); render(); }
     return;
   } else if (a == 'pl-open-edit-today') {
-    plantaoEnsureTodaySessions();
+    const k = plantaoDayKey();
+    PLANTAO_UI.editDay = k;
+    plantaoEnsureDaySessions(k);
     PLANTAO_UI.modal = 'edit-today';
+    render();
+  } else if (a == 'pl-ed-prev') {
+    const k = plantaoShiftDay(PLANTAO_UI.editDay || plantaoDayKey(), -1);
+    PLANTAO_UI.editDay = k;
+    plantaoEnsureDaySessions(k);
+    render();
+  } else if (a == 'pl-ed-next') {
+    const todayK = plantaoDayKey();
+    const k = plantaoShiftDay(PLANTAO_UI.editDay || todayK, 1);
+    PLANTAO_UI.editDay = k > todayK ? todayK : k;
+    plantaoEnsureDaySessions(PLANTAO_UI.editDay);
+    render();
+  } else if (a == 'pl-ed-today') {
+    const k = plantaoDayKey();
+    PLANTAO_UI.editDay = k;
+    plantaoEnsureDaySessions(k);
     render();
   } else if (a == 'pl-ed-add') {
     const subjEl = $('#plEdAddSubj');
@@ -11873,17 +12197,17 @@ document.addEventListener('click', e => {
     const m = Math.max(0, Math.min(59, parseInt(mEl ? mEl.value : '0', 10) || 0));
     const sec = (h * 3600) + (m * 60);
     if (sec <= 0) { toast('Informe pelo menos 1 minuto para adicionar.'); return; }
-    const k = plantaoDayKey();
-    const rec = plantaoEnsureTodaySessions();
-    const now = Date.now();
-    rec.sessions.unshift({ subj, start: now - sec * 1000, end: now, sec, manual: true });
+    const k = PLANTAO_UI.editDay || plantaoDayKey();
+    const rec = plantaoEnsureDaySessions(k);
+    const baseTs = k === plantaoDayKey() ? Date.now() : plantaoParseDayKey(k).getTime();
+    rec.sessions.unshift({ subj, start: baseTs - sec * 1000, end: baseTs, sec, manual: true });
     plantaoRecalcDay(k);
     render();
-    toast(`+${plantaoFmtShort(sec)} adicionados em ${subj}.`);
+    toast(`+${plantaoFmtShort(sec)} adicionados em ${subj} (${plantaoFmtDateBr(k)}).`);
   } else if (a == 'pl-ed-del') {
     const idx = parseInt(d.i, 10);
-    const k = plantaoDayKey();
-    const rec = plantaoEnsureTodaySessions();
+    const k = PLANTAO_UI.editDay || plantaoDayKey();
+    const rec = plantaoEnsureDaySessions(k);
     if (!isNaN(idx) && idx >= 0 && idx < rec.sessions.length) {
       const removed = rec.sessions.splice(idx, 1)[0];
       plantaoRecalcDay(k);
@@ -11891,15 +12215,16 @@ document.addEventListener('click', e => {
       toast(`Bloco de ${removed ? removed.subj : 'estudo'} removido.`);
     }
   } else if (a == 'pl-ed-clear') {
-    if (!confirm('Tem certeza que deseja apagar todo o tempo estudado de hoje?')) return;
-    const k = plantaoDayKey();
+    const k = PLANTAO_UI.editDay || plantaoDayKey();
+    const isToday = k === plantaoDayKey();
+    if (!confirm(`Tem certeza que deseja apagar todo o tempo estudado de ${isToday ? 'hoje' : plantaoFmtDateBr(k)}?`)) return;
     PLANTAO.days[k] = { totalSec: 0, bySubj: {}, sessions: [] };
     plantaoRecalcDay(k);
     render();
-    toast('Tempo estudado de hoje zerado.');
+    toast(`Tempo estudado de ${isToday ? 'hoje' : plantaoFmtDateBr(k)} zerado.`);
   } else if (a == 'pl-ed-save') {
-    const k = plantaoDayKey();
-    const rec = plantaoEnsureTodaySessions();
+    const k = PLANTAO_UI.editDay || plantaoDayKey();
+    const rec = plantaoEnsureDaySessions(k);
     const rows = document.querySelectorAll('.pl-ed-row');
     rows.forEach(row => {
       const idx = parseInt(row.getAttribute('data-ed-idx'), 10);
@@ -11919,7 +12244,65 @@ document.addEventListener('click', e => {
     plantaoRecalcDay(k);
     PLANTAO_UI.modal = null;
     render();
-    toast('Tempo estudado de hoje atualizado!');
+    toast(`Tempo estudado de ${k === plantaoDayKey() ? 'hoje' : plantaoFmtDateBr(k)} atualizado!`);
+  } else if (a == 'pl-open-stats') {
+    const todayK = plantaoDayKey();
+    if (!PLANTAO_UI.statsDay) PLANTAO_UI.statsDay = todayK;
+    if (!PLANTAO_UI.statsMonth) PLANTAO_UI.statsMonth = todayK.slice(0, 7);
+    if (!PLANTAO_UI.statsFrom) PLANTAO_UI.statsFrom = plantaoShiftDay(todayK, -13);
+    if (!PLANTAO_UI.statsTo) PLANTAO_UI.statsTo = todayK;
+    PLANTAO_UI.modal = 'stats';
+    render();
+  } else if (a == 'pl-st-mode') {
+    if (d.m) { PLANTAO_UI.statsModalMode = d.m; render(); }
+  } else if (a == 'pl-st-prev') {
+    const todayK = plantaoDayKey();
+    const m = PLANTAO_UI.statsModalMode || 'week';
+    if (m === 'day') {
+      PLANTAO_UI.statsDay = plantaoShiftDay(PLANTAO_UI.statsDay || todayK, -1);
+    } else if (m === 'week') {
+      PLANTAO_UI.statsWeekOffset = (PLANTAO_UI.statsWeekOffset || 0) - 1;
+    } else if (m === 'month') {
+      const [y, mo] = (PLANTAO_UI.statsMonth || todayK.slice(0, 7)).split('-').map(Number);
+      const dt = new Date(y, mo - 2, 1);
+      PLANTAO_UI.statsMonth = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+    }
+    render();
+  } else if (a == 'pl-st-next') {
+    const todayK = plantaoDayKey();
+    const m = PLANTAO_UI.statsModalMode || 'week';
+    if (m === 'day') {
+      const nxt = plantaoShiftDay(PLANTAO_UI.statsDay || todayK, 1);
+      PLANTAO_UI.statsDay = nxt > todayK ? todayK : nxt;
+    } else if (m === 'week') {
+      PLANTAO_UI.statsWeekOffset = Math.min(0, (PLANTAO_UI.statsWeekOffset || 0) + 1);
+    } else if (m === 'month') {
+      const curM = todayK.slice(0, 7);
+      const [y, mo] = (PLANTAO_UI.statsMonth || curM).split('-').map(Number);
+      const dt = new Date(y, mo, 1);
+      const nxtM = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+      PLANTAO_UI.statsMonth = nxtM > curM ? curM : nxtM;
+    }
+    render();
+  } else if (a == 'pl-st-today') {
+    const todayK = plantaoDayKey();
+    const m = PLANTAO_UI.statsModalMode || 'week';
+    if (m === 'day') PLANTAO_UI.statsDay = todayK;
+    else if (m === 'week') PLANTAO_UI.statsWeekOffset = 0;
+    else if (m === 'month') PLANTAO_UI.statsMonth = todayK.slice(0, 7);
+    render();
+  } else if (a == 'pl-st-pick-day') {
+    if (d.day) {
+      PLANTAO_UI.statsDay = d.day;
+      PLANTAO_UI.statsModalMode = 'day';
+      render();
+    }
+  } else if (a == 'pl-st-edit-day') {
+    const k = d.day || PLANTAO_UI.statsDay || plantaoDayKey();
+    PLANTAO_UI.editDay = k;
+    plantaoEnsureDaySessions(k);
+    PLANTAO_UI.modal = 'edit-today';
+    render();
   } else if (a == 'pl-open-goal') {
     PLANTAO_UI.modal = 'goal';
     render();

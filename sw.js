@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsr1-offline-v6';
+const CACHE_NAME = 'vsr1-offline-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
