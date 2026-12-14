@@ -5098,7 +5098,7 @@ let PROFILE = Object.assign({}, DEF_PROFILE);
 try { const _p = JSON.parse(localStorage.getItem('vemserr1_profile_v1')); if (_p && typeof _p === 'object') PROFILE = Object.assign({}, DEF_PROFILE, _p); } catch (e) {}
 const saveProfile = () => { try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let REPORT_MODAL = null;
-const REPORT_EMAIL = 'gomesferreirapqd@gmail.com';
+const REPORT_EMAIL = ['gomesferreirapqd', 'gmail.com'].join('@');
 
 let MENU_OPEN = false;
 let NOTIF_MODAL = false;
@@ -5108,12 +5108,22 @@ let STORY_ACH = null;
 let PROTO_MODAL = false;
 let ANKI_SHOW_COURSE = false;
 let ANKI_IDX = 0;
-const MONITORIA_PASS = '12345';
+const vsrHash = s => {
+  s = String(s || '');
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b1;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ (c + 0x13), 0x85ebca6b) >>> 0;
+  }
+  return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+};
+const MONITORIA_PASS_HASH = '43c2c0d8a1e52b87';
 let MONITORIA_LOCK_MODAL = false;
 let MONITORIA_LOCK_TARGET = 'monitoria';
 let MONITORIA_PENDING_IDX = null;
 let MONITORIA_ERR = '';
-const VIP_UNLOCK_EMAILS = ['mssantos.ped@gmail.com'];
+const VIP_UNLOCK_HASHES = ['632fcef3bb8df299'];
 const getSignedInEmail = () => {
   try {
     const u = window.VSR_CLOUD && window.VSR_CLOUD.getFirebase ? window.VSR_CLOUD.getFirebase().user : null;
@@ -5125,14 +5135,15 @@ const getSignedInEmail = () => {
 };
 const isVipEmailUnlocked = (email) => {
   const e = String(email !== undefined ? email : getSignedInEmail()).trim().toLowerCase();
-  return !!e && VIP_UNLOCK_EMAILS.includes(e);
+  return !!e && VIP_UNLOCK_HASHES.includes(vsrHash(e));
 };
-const isAllUnlocked = () => { try { return isVipEmailUnlocked() || localStorage.getItem('vemserr1_all_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
-const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
-const isMonitoriaUnlocked = () => { try { return isAllUnlocked() || localStorage.getItem('vemserr1_monitoria_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
-const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', MONITORIA_PASS); } catch (e) {} };
-const isAtbUnlocked = () => { try { return isAllUnlocked() || localStorage.getItem('vemserr1_atb_pass_v1') === MONITORIA_PASS; } catch (e) { return false; } };
-const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', MONITORIA_PASS); } catch (e) {} };
+const isPassFlagOk = k => { try { const v = localStorage.getItem(k); return v === 'ok' || vsrHash(v) === MONITORIA_PASS_HASH; } catch (e) { return false; } };
+const isAllUnlocked = () => isVipEmailUnlocked() || isPassFlagOk('vemserr1_all_pass_v1');
+const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', 'ok'); localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
+const isMonitoriaUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_monitoria_pass_v1');
+const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); } catch (e) {} };
+const isAtbUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_atb_pass_v1');
+const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
 
 const FREE_QBANK_PER_SPEC = 3;
 const FREE_RESUMOS_PER_AREA = 3;
@@ -9555,7 +9566,7 @@ const plantaoAllTimeSec = () => {
   });
   return tot;
 };
-const PLANTAO_OWNER_EMAIL = 'gomesferreirapqd@gmail.com';
+const PLANTAO_OWNER_HASH = '51cc728030a14cec';
 const PLANTAO_OWNER_TODAY_SEED = {
   dayKey: '2026-12-11',
   totalSec: 12780,
@@ -9625,7 +9636,7 @@ const PLANTAO_OWNER_YPT = {
 };
 function plantaoEnsureOwnerImport(user) {
   const email = ((user && user.email) || '').trim().toLowerCase();
-  if (email !== PLANTAO_OWNER_EMAIL) {
+  if (vsrHash(email) !== PLANTAO_OWNER_HASH) {
     if (PLANTAO.yptOwnerEmail && PLANTAO.yptOwnerEmail !== email) {
       delete PLANTAO.legacyBase;
       delete PLANTAO.yptImportedV1;
@@ -12129,7 +12140,7 @@ document.addEventListener('click', e => {
   } else if (a == 'mon-unlock') {
     const inp = $('#monPassInput');
     const val = (inp && inp.value ? inp.value : '').trim();
-    if (val === MONITORIA_PASS) {
+    if (vsrHash(val) === MONITORIA_PASS_HASH) {
       const target = MONITORIA_LOCK_TARGET;
       MONITORIA_LOCK_MODAL = false;
       MONITORIA_ERR = '';
