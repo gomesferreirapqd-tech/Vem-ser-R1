@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>VSR1 · Marcos do Desenvolvimento Infantil (SBP)</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg2: #0c1527;
+    --card: #111c33;
+    --card2: #162442;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-hi: rgba(59, 155, 255, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(59,155,255,0.16), transparent 60%),
+      radial-gradient(750px 500px at 88% 0%, rgba(139,108,255,0.14), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.86);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  .hud-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .hud-pill b { color: var(--cyan); }
+  .hud-pill.streak b { color: var(--amber); }
+
+  .wrap {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 16px 42px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .mode-tab.on {
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+
+  /* Timeline Progress */
+  .age-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .age-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 7px 11px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+  .age-chip.on {
+    border-color: var(--blue);
+    background: rgba(59,155,255,0.16);
+    color: #fff;
+  }
+  .age-chip.done {
+    border-color: rgba(16,185,129,0.45);
+    color: #6ee7b7;
+  }
+
+  /* Stage Card */
+  .stage-card {
+    background: linear-gradient(160deg, rgba(22,36,66,0.92), rgba(17,28,51,0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+  .stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .stage-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stage-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(59,155,255,0.22), rgba(139,108,255,0.22));
+    border: 1px solid rgba(103,232,249,0.28);
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+  .stage-age {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .stage-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .stage-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.primary {
+    border: 0;
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+  .btn.emerald {
+    border: 0;
+    background: linear-gradient(120deg, #10b981, #059669);
+    color: #fff;
+  }
+
+  .hint-box {
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(245,158,11,0.11);
+    border: 1px solid rgba(245,158,11,0.34);
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  /* 4 Domain Slots */
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .slot {
+    border: 1.5px dashed rgba(148,163,184,0.3);
+    background: rgba(7,13,25,0.52);
+    border-radius: 16px;
+    padding: 12px;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+  .slot:hover { border-color: var(--blue); background: rgba(59,155,255,0.08); }
+  .slot.ready {
+    border-color: var(--cyan);
+    background: rgba(103,232,249,0.09);
+    box-shadow: 0 0 0 2px rgba(103,232,249,0.14);
+  }
+  .slot.filled {
+    border-style: solid;
+    border-color: rgba(59,155,255,0.45);
+    background: rgba(22,36,66,0.78);
+  }
+  .slot.ok {
+    border-style: solid;
+    border-color: var(--emerald);
+    background: rgba(16,185,129,0.13);
+  }
+  .slot.bad {
+    border-style: solid;
+    border-color: var(--rose);
+    background: rgba(244,63,94,0.13);
+  }
+  .slot-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dom-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .dom-mg { background: rgba(59,155,255,0.16); color: #93c5fd; }
+  .dom-mf { background: rgba(139,108,255,0.18); color: #c4b5fd; }
+  .dom-lg { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+  .dom-ps { background: rgba(245,158,11,0.18); color: #fcd34d; }
+
+  .slot-val {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    color: var(--text);
+  }
+  .slot-placeholder {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .slot-remove {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* Tray */
+  .tray-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .tray-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tray-title { font-size: 14px; font-weight: 800; }
+  .tray-sub { font-size: 12px; color: var(--muted); }
+  .tray-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .m-card {
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .m-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .m-card.selected {
+    border-color: var(--cyan);
+    background: rgba(59,155,255,0.2);
+    box-shadow: 0 0 0 3px rgba(103,232,249,0.2);
+  }
+  .m-card.used { opacity: 0.35; pointer-events: none; }
+  .m-card-txt { font-size: 13px; font-weight: 700; line-height: 1.38; }
+  .m-card-tag { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+  /* Feedback */
+  .fb-box {
+    margin-top: 14px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: rgba(12,21,39,0.92);
+  }
+  .fb-box.ok { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
+  .fb-box.warn { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.09); }
+  .fb-title { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+  .fb-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: #dbeafe; }
+  .fb-alert {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(244,63,94,0.12);
+    border: 1px solid rgba(244,63,94,0.35);
+    color: #fecdd3;
+    font-size: 12.8px;
+    line-height: 1.45;
+  }
+
+  /* Quiz Mode */
+  .quiz-card {
+    background: linear-gradient(160deg, rgba(22,36,66,0.92), rgba(17,28,51,0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+  }
+  .quiz-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .quiz-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(59,155,255,0.16);
+    color: #93c5fd;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .quiz-q {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.52;
+    margin-bottom: 16px;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 9px;
+  }
+  .q-opt {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--blue); background: rgba(59,155,255,0.12); }
+  .q-opt.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); color: #ecfdf5; }
+  .q-opt.bad { border-color: var(--rose); background: rgba(244,63,94,0.18); color: #fff1f2; }
+  .q-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* Guide Mode */
+  .guide-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .macetes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .macete-card {
+    background: linear-gradient(145deg, rgba(22,36,66,0.9), rgba(17,28,51,0.95));
+    border: 1px solid rgba(103,232,249,0.22);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .macete-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--cyan); }
+  .macete-card p { margin: 0; font-size: 12.8px; line-height: 1.5; color: #dbeafe; }
+
+  .guide-list { display: grid; gap: 12px; }
+  .guide-age-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 15px;
+  }
+  .guide-age-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .guide-age-title { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .guide-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .guide-cell {
+    background: rgba(7,13,25,0.48);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12.6px;
+    line-height: 1.45;
+  }
+
+  .hidden { display: none !important; }
+  button { touch-action: manipulation; }
+
+  /* Embedded */
+  .is-embedded body { min-height: auto; }
+  .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
+  .is-embedded .brand { display: none; }
+  .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
+
+  @media (max-width: 700px) {
+    .slots-grid, .guide-4 { grid-template-columns: 1fr; }
+    .mode-tabs { grid-template-columns: 1fr; }
+    .topbar { position: static; }
+    .stage-card, .quiz-card, .tray-card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">👶</div>
+      <div>
+        <div class="brand-title">Marcos do Desenvolvimento · SBP</div>
+        <div class="brand-sub">Vem ser R1 · Pediatria de Residência</div>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <span class="hud-pill">⭐ XP: <b id="hudXp">0</b></span>
+      <span class="hud-pill streak">🔥 Sequência: <b id="hudStreak">0</b></span>
+      <span class="hud-pill">🎯 Etapas: <b id="hudDone">0/11</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab on" data-mode="timeline">🧩 Linha do Tempo SBP</button>
+    <button type="button" class="mode-tab" data-mode="quiz">🩺 Modo Residência (20)</button>
+    <button type="button" class="mode-tab" data-mode="guide">⚡ Guia &amp; Macetes</button>
+  </div>
+
+  <section id="view-timeline"></section>
+  <section id="view-quiz" class="hidden"></section>
+  <section id="view-guide" class="hidden"></section>
+</main>
+
+<script>
+(() => {
+  const isEmbedded = (window.self !== window.top) || new URLSearchParams(window.location.search).get('embed') === '1';
+  if (isEmbedded) document.documentElement.classList.add('is-embedded');
+
+  function postHeight() {
+    if (!isEmbedded) return;
+    const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    window.parent.postMessage({ type: 'vsr1-game-height', height: h }, '*');
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    if (isEmbedded) {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      window.parent.postMessage({ type: 'vsr1-game-scroll-to', y }, '*');
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  const DOMAINS = [
+    { key: 'mg', label: 'Motor Grosso', cls: 'dom-mg', ico: '🏃' },
+    { key: 'mf', label: 'Motor Fino', cls: 'dom-mf', ico: '✋' },
+    { key: 'lg', label: 'Linguagem', cls: 'dom-lg', ico: '🗣️' },
+    { key: 'ps', label: 'Pessoal-Social', cls: 'dom-ps', ico: '😊' }
+  ];
+
+  const STAGES = [
+    {
+      id: 'rn',
+      age: 'RN a 1 mês',
+      avatar: '👶',
+      sub: 'Postura flexora fisiológica e reflexos primitivos',
+      hint: 'No 1º mês predominam a flexão generalizada, punhos cerrados, fixação breve na face humana e choro.',
+      alert: 'Alerta SBP: ausência de reação a sons intensos (reflexo cócleo-palpebral) ou hipotonia acentuada.',
+      items: {
+        mg: 'Postura em flexão generalizada; em prono, vira a cabeça para o lado',
+        mf: 'Punhos predominantemente cerrados; fixa o rosto a ~20 a 30 cm',
+        lg: 'Choro como comunicação; reage a sons (sobresalto / cócleo-palpebral)',
+        ps: 'Prefere a face humana e acalma-se com a voz e o colo'
+      },
+      distractors: [
+        'Sorriso social espontâneo ao ver o examinador',
+        'Sustenta firme a cabeça (controle cervical completo)'
+      ]
+    },
+    {
+      id: '2m',
+      age: '2 meses',
+      avatar: '🍼',
+      sub: 'O marco mais clássico do 1º trimestre: sorriso social',
+      hint: 'Aos 2 meses surge o sorriso social, a criança acompanha objetos na linha média e emite sons guturais ("arrulhos").',
+      alert: 'Alerta SBP: ausência de sorriso social até 2 a 3 meses exige atenção e reavaliação.',
+      items: {
+        mg: 'Em prono, eleva brevemente a cabeça (~45 graus)',
+        mf: 'Acompanha rosto/objeto na linha média; mãos começam a abrir',
+        lg: 'Emite sons guturais / vogais ("aaa", "ooo" / arrulhos)',
+        ps: 'Sorriso social em resposta à face e à voz humana'
+      },
+      distractors: [
+        'Transfere objetos de uma mão para a outra',
+        'Rola completamente de supino para prono'
+      ]
+    },
+    {
+      id: '4m',
+      age: '3 a 4 meses',
+      avatar: '🐣',
+      sub: 'Controle cervical completo e mãos na linha média',
+      hint: 'Aos 4 meses o controle cervical é firme, leva as mãos à linha média/boca, dá gargalhadas e o Moro começa a desaparecer.',
+      alert: 'Alerta SBP: não sustentar a cabeça aos 4 meses ou persistência forte de Moro/RTCA após 6 meses.',
+      items: {
+        mg: 'Controle cervical firme; apoia-se nos antebraços em prono e inicia rolamento',
+        mf: 'Leva as mãos à linha média e à boca; alcança objetos',
+        lg: 'Balbucia consoante-vogal simples e vira a cabeça para o som',
+        ps: 'Dá gargalhadas (ri alto) e observa as próprias mãos'
+      },
+      distractors: [
+        'Senta sem apoio com firmeza e faz pinça inferior',
+        'Brinca de esconde-achou e estranha desconhecidos'
+      ]
+    },
+    {
+      id: '6m',
+      age: '6 meses',
+      avatar: '🧸',
+      sub: 'Senta com apoio, transfere objetos e inicia lalação',
+      hint: '6 meses: senta com apoio (tripé), transfere objeto entre as mãos e faz polissílabos ("dadada", "mamama").',
+      alert: 'Alerta SBP: não rola ou não tenta alcançar objetos; persistência de reflexos primitivos > 6 meses.',
+      items: {
+        mg: 'Senta com apoio (posição em tripé); rola nos dois sentidos',
+        mf: 'Transfere objetos de uma mão para a outra (preensão palmar)',
+        lg: 'Lalação / polissílabos ("mamama", "dadada" sem significado específico)',
+        ps: 'Reconhece familiares e inicia estranhamento de desconhecidos'
+      },
+      distractors: [
+        'Pinça superior (polegar-indicador) e aponta com o indicador',
+        'Anda sozinho com firmeza e faz torre de 2 cubos'
+      ]
+    },
+    {
+      id: '9m',
+      age: '9 meses',
+      avatar: 'Crawling'.replace('Crawling', '🐥'),
+      sub: 'Senta sem apoio, pinça inferior e esconde-achou',
+      hint: '9 meses: senta sem apoio firme, engatinha, faz pinça inferior (tesoura), brinca de esconde-achou, bate palmas e dá tchau.',
+      alert: 'Alerta SBP: não sentar sem apoio aos 9 meses é sinal clássico de alerta motor.',
+      items: {
+        mg: 'Senta sem apoio com firmeza; engatinha e fica de pé com apoio',
+        mf: 'Pinça inferior / em tesoura (polegar + face lateral do indicador)',
+        lg: 'Entende o "não" e busca objeto escondido (permanência do objeto)',
+        ps: 'Brinca de esconde-achou, bate palmas, dá tchau e estranha estranhos'
+      },
+      distractors: [
+        'Faz frases com 2 palavras e chuta bola',
+        'Copia círculo e pedala triciclo'
+      ]
+    },
+    {
+      id: '12m',
+      age: '12 meses (1 ano)',
+      avatar: '🎂',
+      sub: 'Pinça superior, aponta com indicador e 1as palavras',
+      hint: '1 ano: anda com apoio (ou inicia marcha), pinça fina perfeita (polegar + ponta do indicador), aponta com o indicador e fala 1 a 3 palavras.',
+      alert: 'Alerta SBP: não apontar ou não responder ao chamado até 12 a 15 meses (atenção para TEA).',
+      items: {
+        mg: 'Anda com apoio (móveis/mão) ou inicia primeiros passos sem apoio',
+        mf: 'Pinça superior / fina (polegar + ponta do indicador); solta objeto em recipiente',
+        lg: 'Fala 1 a 3 palavras com significado (além de mamã/papá); obedece comando com gesto',
+        ps: 'Aponta com o indicador para pedir ou mostrar algo; bebe no copo com ajuda'
+      },
+      distractors: [
+        'Torre de 6 cubos e frases de 2 palavras',
+        'Sobe escadas alternando os pés'
+      ]
+    },
+    {
+      id: '15m',
+      age: '15 meses',
+      avatar: '👣',
+      sub: 'Marcha independente firme e torre de 2 cubos',
+      hint: '15 meses: anda sozinho com firmeza, faz torre de 2 cubos, rabisca espontaneamente e fala 3 a 6 palavras.',
+      alert: 'Alerta SBP: atenção se não inicia marcha independente; limite máximo aceitável é 18 meses.',
+      items: {
+        mg: 'Anda sozinho com firmeza; abaixa-se e levanta sem apoio',
+        mf: 'Faz torre de 2 cubos e rabisca espontaneamente',
+        lg: 'Vocabulário de 3 a 6 palavras; entende comandos simples sem gesto',
+        ps: 'Usa a colher (derramando um pouco) e compartilha interesse apontando'
+      },
+      distractors: [
+        'Faz torre de 6 cubos e pula com os dois pés',
+        'Sustenta apenas a cabeça sem sentar'
+      ]
+    },
+    {
+      id: '18m',
+      age: '18 meses',
+      avatar: '🏃',
+      sub: 'Corre com rigidez, torre de 3 a 4 cubos e imita tarefas',
+      hint: '18 meses: corre, torre de 3 a 4 cubos, aponta partes do corpo (10 a 20 palavras) e imita tarefas da casa. Idade chave do M-CHAT!',
+      alert: 'Alerta SBP: não andar sem apoio ou não falar palavras isoladas aos 18 meses; aplicar M-CHAT.',
+      items: {
+        mg: 'Corre com rigidez e sobe escadas segurando na mão',
+        mf: 'Faz torre de 3 a 4 cubos e vira 2 a 3 páginas de livro por vez',
+        lg: 'Vocabulário de 10 a 20 palavras; identifica partes do corpo',
+        ps: 'Imita tarefas domésticas (varrer, limpar) e tira peças simples de roupa'
+      },
+      distractors: [
+        'Copia cruz e desenha figura humana com 3 partes',
+        'Pedala triciclo e faz frases completas'
+      ]
+    },
+    {
+      id: '24m',
+      age: '2 anos (24 meses)',
+      avatar: '⚽',
+      sub: 'Frases de 2 palavras, torre de 6 cubos e chuta bola',
+      hint: '2 anos: junta 2 palavras ("quer água"), torre de 6 cubos, chuta bola, pula com os dois pés e sobe escada sem alternar.',
+      alert: 'Alerta SBP: não juntar 2 palavras com significado aos 24 meses = atraso de linguagem.',
+      items: {
+        mg: 'Chuta bola, pula com os dois pés juntos e sobe/desce escadas sem alternar',
+        mf: 'Faz torre de 6 cubos, copia traço vertical e vira página uma a uma',
+        lg: 'Forma frases de 2 palavras ("dá bola", "quer água"); > 50 palavras',
+        ps: 'Tira a própria roupa, lava/seca as mãos e inicia controle esfincteriano'
+      },
+      distractors: [
+        'Copia triângulo e amarra o cadarço',
+        'Sobe escadas alternando os pés e pedala triciclo'
+      ]
+    },
+    {
+      id: '36m',
+      age: '3 anos',
+      avatar: '🚲',
+      sub: 'Pedala triciclo, copia círculo e faz-de-conta',
+      hint: '3 anos: tudo em torno do 3! Torre alta (8-9 cubos), copia CÍRCULO, frases de 3+ palavras, pedala triciclo e alterna pés na escada.',
+      alert: 'Alerta SBP: fala ininteligível para familiares ou ausência de brincadeira simbólica/interação.',
+      items: {
+        mg: 'Pedala triciclo, sobe escadas alternando os pés e fica em 1 pé por 1 a 2 s',
+        mf: 'Copia círculo e empilha 8 a 9 cubos com preensão trípode',
+        lg: 'Frases completas (3+ palavras), fala compreensível e diz nome/idade',
+        ps: 'Brinca de faz-de-conta e interage com outras crianças'
+      },
+      distractors: [
+        'Copia triângulo e pula alternando os pés (galope)',
+        'Apenas sorriso social e controle cervical'
+      ]
+    },
+    {
+      id: '48m',
+      age: '4 a 5 anos',
+      avatar: '🎨',
+      sub: 'Pula em 1 pé, copia cruz (4a) e triângulo (5a)',
+      hint: '4 anos = pula em 1 pé, copia CRUZ (+), figura humana 3+ partes. 5 anos = equilibra 5-10s em 1 pé, copia TRIÂNGULO e amarra cadarço.',
+      alert: 'Alerta SBP: perda de marcos previamente adquiridos em qualquer idade exige investigação imediata.',
+      items: {
+        mg: 'Pula em um pé só (4 anos) e equilibra-se em 1 pé por 5 a 10 s (5 anos)',
+        mf: 'Copia cruz (4 anos) e triângulo (5 anos); desenha figura humana (3 a 6+ partes)',
+        lg: 'Conta histórias, fala 100% inteligível, usa plural, passado e reconhece cores',
+        ps: 'Brinca em grupo seguindo regras, vai ao banheiro e veste-se sozinho'
+      },
+      distractors: [
+        'Pinça inferior em tesoura e senta com apoio',
+        'Transfere objetos de uma mão para a outra'
+      ]
+    }
+  ];
+
+  const QUIZ = [
+    {
+      tag: '1º Trimestre · SBP',
+      q: 'Lactente de 2 meses chega à consulta de puericultura. Qual marco pessoal-social é esperado nesta idade e sua ausência até 3 meses configura sinal de alerta?',
+      opts: ['Brincar de esconde-achou', 'Sorriso social espontâneo', 'Estranhar desconhecidos', 'Apontar com o indicador'],
+      ans: 1,
+      exp: 'O sorriso social surge entre 1 e 2 meses. Sua ausência aos 2 a 3 meses é sinal de alerta para investigação neurológica/sensorial ou do vínculo.'
+    },
+    {
+      tag: 'Controle Motor · 4 meses',
+      q: 'Em qual idade espera-se que o lactente já tenha controle cervical completo (sustenta firme a cabeça) e leve as mãos à linha média?',
+      opts: ['1 mês', '2 meses', '4 meses', '9 meses'],
+      ans: 2,
+      exp: 'Aos 3 a 4 meses o lactente já sustenta a cabeça firmemente, apoia-se nos antebraços em prono, leva as mãos à linha média/boca e dá gargalhadas.'
+    },
+    {
+      tag: 'Reflexos Primitivos',
+      q: 'Em relação aos reflexos primitivos na avaliação pediátrica pela SBP, quando deve desaparecer o reflexo de Moro e o tônico-cervical assimétrico (esgrimista)?',
+      opts: ['Até 1 mês', 'Entre 4 e 6 meses', 'Aos 12 meses', 'Aos 24 meses'],
+      ans: 1,
+      exp: 'Moro e RTCA (esgrimista) desaparecem tipicamente entre 4 e 6 meses. A persistência após 6 meses é sinal de alerta para lesão do SNC.'
+    },
+    {
+      tag: 'Motor Fino · 6 meses',
+      q: 'Qual marco motor fino é classicamente cobrado como típico dos 6 meses de idade?',
+      opts: ['Pinça superior (polegar-indicador)', 'Transferir objetos de uma mão para a outra', 'Fazer torre de 3 cubos', 'Copiar um círculo'],
+      ans: 1,
+      exp: 'Aos 6 meses o lactente transfere objetos de uma mão para a outra, senta com apoio (tripé), rola e emite lalação polissilábica ("dadada", "mamama").'
+    },
+    {
+      tag: '9 meses · Residência',
+      q: 'Durante consulta de rotina, um bebê de 9 meses senta sem apoio com firmeza, pega um grão usando polegar e face lateral do indicador, bate palmas e estranha o pediatra. Esse desenvolvimento está:',
+      opts: ['Atrasado na linguagem por ainda não falar 3 palavras', 'Adequado para a idade (pinça inferior, sentar sem apoio e ansiedade de estranhos)', 'Atrasado no motor grosso por ainda não andar', 'Alterado pela presença de estranhamento'],
+      ans: 1,
+      exp: 'Tudo esperado para 9 meses! Senta sem apoio, faz pinça inferior (em tesoura), brinca de esconde-achou, bate palmas, dá tchau e estranha desconhecidos.'
+    },
+    {
+      tag: 'Sinais de Alerta · Motor',
+      q: 'Qual é a idade limite máxima considerada aceitável antes de caracterizar atraso caso a criança ainda NÃO sente sem apoio?',
+      opts: ['4 meses', '6 meses', '9 meses', '15 meses'],
+      ans: 2,
+      exp: 'Senta com apoio aos 6 meses e sem apoio entre 7 e 9 meses. Não sentar sem apoio aos 9 meses é sinal de alerta clássico nas provas.'
+    },
+    {
+      tag: '12 meses · Pinça e Linguagem',
+      q: 'Comparando os 9 meses com os 12 meses, qual evolução ocorre no domínio motor fino e na comunicação?',
+      opts: ['Passa de pinça superior para palmar e fala frases de 2 palavras', 'Passa de pinça inferior para pinça superior (fina) e aponta com o indicador', 'Inicia transferência entre mãos e sorriso social', 'Faz torre de 6 cubos e anda sem apoio'],
+      ans: 1,
+      exp: 'Aos 12 meses surge a pinça superior/fina (polegar + ponta do indicador), o apontar com o indicador e as primeiras 1 a 3 palavras com significado.'
+    },
+    {
+      tag: 'TEA / Rastreio SBP',
+      q: 'Segundo a SBP e a Lei 13.438/2017, em quais idades deve-se aplicar rotineiramente o questionário M-CHAT-R/F para rastreio de Transtorno do Espectro Autista?',
+      opts: ['6 e 12 meses', '12 e 15 meses', '18 e 24 meses', '36 e 48 meses'],
+      ans: 2,
+      exp: 'O M-CHAT deve ser aplicado em todas as crianças aos 18 e 24 meses (além de sinais precoces como não apontar ou não responder ao nome aos 12 a 15 meses).'
+    },
+    {
+      tag: 'Sinal de Alerta · Marcha',
+      q: 'Criança de 18 meses ainda não anda sem apoio. Qual é a conduta correta frente a esse achado?',
+      opts: ['Tranquilizar os pais pois o normal vai até 24 meses', 'Considerar sinal de alerta motor e investigar imediatamente', 'Aguardar até 21 meses antes de qualquer avaliação', 'Solicitar apenas M-CHAT e reavaliar em 1 ano'],
+      ans: 1,
+      exp: 'A marcha independente ocorre entre 12 e 15 meses. Não andar sem apoio até os 18 meses é sinal de alerta motor que demanda investigação.'
+    },
+    {
+      tag: 'Regra das Torres',
+      q: 'Na avaliação do desenvolvimento motor fino com cubos, qual sequência corresponde respectivamente às idades de 15 meses, 18 meses e 24 meses?',
+      opts: ['2 cubos, 3 a 4 cubos e 6 cubos', '1 cubo, 2 cubos e 10 cubos', '4 cubos, 6 cubos e 12 cubos', '3 cubos, 5 cubos e 8 cubos'],
+      ans: 0,
+      exp: 'Regra de ouro das torres: 15 meses = 2 cubos; 18 meses = 3 a 4 cubos; 24 meses (2 anos) = 6 cubos.'
+    },
+    {
+      tag: 'Linguagem · 2 anos',
+      q: 'Qual é o marco de linguagem mais cobrado para uma criança de 24 meses (2 anos)?',
+      opts: ['Lalação polissilábica', '1 palavra com significado', 'Juntar 2 palavras formando frases curtas ("quer água")', 'Contar histórias completas com plural e passado'],
+      ans: 2,
+      exp: 'Aos 2 anos a criança deve combinar 2 palavras ("dá bola", "quer água") e ter > 50 palavras. Não juntar 2 palavras aos 24 meses é alerta de linguagem.'
+    },
+    {
+      tag: 'Motor Grosso · 2 vs 3 anos',
+      q: 'Qual habilidade motora diferencia classicamente uma criança de 3 anos de uma de 2 anos ao subir escadas?',
+      opts: ['Sobe engatinhando aos 3 anos', 'Sobe colocando os dois pés em cada degrau aos 3 anos', 'Sobe alternando os pés e pedala triciclo aos 3 anos', 'Só sobe com apoio nas duas mãos aos 3 anos'],
+      ans: 2,
+      exp: 'Aos 2 anos sobe/desce escadas colocando os dois pés em cada degrau e chuta bola. Aos 3 anos sobe alternando os pés e pedala triciclo.'
+    },
+    {
+      tag: 'Regra das Figuras',
+      q: 'Qual é a sequência correta de cópia de figuras geométricas aos 3 anos, 4 anos e 5 anos?',
+      opts: ['Cruz (3a), Círculo (4a), Triângulo (5a)', 'Círculo (3a), Cruz (4a), Triângulo (5a)', 'Triângulo (3a), Círculo (4a), Quadrado (5a)', 'Quadrado (3a), Triângulo (4a), Círculo (5a)'],
+      ans: 1,
+      exp: 'Macete infalível de prova: 3 anos = Círculo (O); 4 anos = Cruz (+); 5 anos = Triângulo (△).'
+    },
+    {
+      tag: 'Reflexo Plantar',
+      q: 'Até que idade o reflexo cutâneo-plantar em extensão (sinal de Babinski fisiológico) pode ser considerado normal na criança?',
+      opts: ['Somente até 2 meses', 'Até cerca de 12 a 18 meses (com a mielinização e marcha)', 'Até os 5 anos de idade', 'Nunca é fisiológico após o nascimento'],
+      ans: 1,
+      exp: 'Diferente do adulto, no lactente o reflexo cutâneo-plantar em extensão é fisiológico e torna-se flexor conforme a maturação piramidal e aquisição da marcha (~12 a 18 meses).'
+    },
+    {
+      tag: 'Pessoal-Social · 18 meses',
+      q: 'Em consulta de 18 meses, a mãe relata que o filho tenta varrer o chão imitando-a, aponta para figuras em livros e identifica nariz e olho. Isso indica:',
+      opts: ['Comportamento repetitivo patológico', 'Desenvolvimento esperado para 18 meses', 'Atraso por não formar frases de 3 palavras', 'Precocidade motora patológica'],
+      ans: 1,
+      exp: 'Aos 18 meses é clássico imitar tarefas domésticas, identificar partes do corpo e ter vocabulário de 10 a 20 palavras.'
+    },
+    {
+      tag: 'Sinal de Alerta Máximo',
+      q: 'Uma criança de 2 anos e 6 meses falava frases curtas e andava bem, mas há 2 meses parou de falar e passou a cair com frequência. Segundo a SBP, isso representa:',
+      opts: ['Variação normal por nascimento de irmão', 'Regressão do desenvolvimento (bandeira vermelha absoluta)', 'Atraso leve sem necessidade de investigação', 'Padrão esperado do desfralde'],
+      ans: 1,
+      exp: 'Perda de marcos previamente adquiridos (regressão) em QUALQUER idade é bandeira vermelha absoluta para investigação neurológica/metabólica urgente.'
+    },
+    {
+      tag: 'Linguagem · 18 meses',
+      q: 'Qual é o sinal de alerta de linguagem aos 18 meses?',
+      opts: ['Não contar até 10', 'Não falar nenhuma palavra isolada com significado', 'Não usar plural e tempo passado', 'Não falar frases de 4 palavras'],
+      ans: 1,
+      exp: 'Aos 12 meses espera-se 1 a 3 palavras; aos 18 meses, 10 a 20 palavras. Ausência de palavras isoladas aos 18 meses é sinal de alerta.'
+    },
+    {
+      tag: '4 anos · Motor e Desenho',
+      q: 'O que se espera de uma criança de 4 anos no exame físico do desenvolvimento?',
+      opts: ['Pular em um pé só, copiar cruz (+) e desenhar figura humana com 3+ partes', 'Apenas sentar sem apoio e falar "mamama"', 'Copiar triângulo e amarrar cadarço sozinha', 'Engatinhar e brincar de esconde-achou'],
+      ans: 0,
+      exp: 'Aos 4 anos a criança pula em 1 pé só, copia cruz (+), desenha figura humana com 3 ou mais partes e conta histórias.'
+    },
+    {
+      tag: 'Permanência do Objeto',
+      q: 'A partir de qual idade a criança procura um brinquedo que foi escondido sob um pano na sua frente (permanência do objeto) e brinca de esconde-achou?',
+      opts: ['2 meses', '4 meses', '9 meses', '3 anos'],
+      ans: 2,
+      exp: 'A noção de permanência do objeto consolida-se por volta dos 8 a 9 meses, junto com a brincadeira de esconde-achou e a ansiedade de separação.'
+    },
+    {
+      tag: 'Prematuridade · Idade Corrigida',
+      q: 'Lactente nascido com 32 semanas de idade gestacional comparece à consulta com 6 meses de idade cronológica. Como avaliar seus marcos do desenvolvimento segundo a SBP?',
+      opts: ['Usar sempre a idade cronológica sem correção', 'Corrigir a idade descontando as semanas que faltaram para 40 semanas (idade corrigida ~4 meses) até os 2 anos', 'Aguardar 3 anos para iniciar avaliação', 'Comparar com crianças de 9 meses'],
+      ans: 1,
+      exp: 'Em prematuros (< 37 sem), deve-se usar a IDADE CORRIGIDA (cronológica menos semanas faltantes para 40 sem) na avaliação dos marcos do desenvolvimento até os 2 anos de vida.'
+    }
+  ];
+
+  const MACETES = [
+    { t: '🧱 Regra das Torres', p: '15 meses = 2 cubos · 18 meses = 3 a 4 cubos · 24 meses (2 anos) = 6 cubos · 3 anos = 8 a 9 cubos.' },
+    { t: '✏️ Regra das Figuras', p: '3 anos = Círculo (O) · 4 anos = Cruz (+) · 5 anos = Triângulo (△). Muito cobrado em provas práticas e teóricas!' },
+    { t: '🤏 Evolução da Pinça', p: '4m: mãos à linha média · 6m: transfere entre mãos · 9m: pinça inferior (tesoura) · 12m: pinça superior (polegar + ponta do indicador).' },
+    { t: '🗣️ Evolução da Fala', p: '2m: arrulhos · 6m: lalação ("dadada") · 12m: 1 a 3 palavras · 18m: 10 a 20 palavras + partes do corpo · 24m: frases de 2 palavras · 3a: frases completas.' },
+    { t: '⚡ Reflexos Primitivos', p: 'Marcha e sucção: até ~2-3m · Moro, RTCA (esgrimista) e preensão palmar: até ~4-6m · Cutâneo-plantar em extensão: até ~12-18m.' },
+    { t: '🚨 Sinais de Alerta (Red Flags)', p: 'Sem sorriso social (3m) · Sem controle cervical (4m) · Não senta sem apoio (9m) · Não aponta / M-CHAT (12-18m) · Não anda (18m) · Sem palavras (18m) ou frases 2 palavras (24m) · Qualquer regressão!' }
+  ];
+
+  const STORAGE_KEY = 'vsr1_marcos_sbp_v1';
+  let state = {
+    mode: 'timeline',
+    stageIdx: 0,
+    xp: 0,
+    streak: 0,
+    doneIds: [],
+    selectedCard: null,
+    slots: { mg: null, mf: null, lg: null, ps: null },
+    checked: false,
+    showHint: false,
+    quizIdx: 0,
+    quizAnswered: false,
+    quizPicked: -1,
+    quizScore: 0,
+    guideFilter: 'all'
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (typeof saved.xp === 'number') state.xp = saved.xp;
+    if (typeof saved.streak === 'number') state.streak = saved.streak;
+    if (Array.isArray(saved.doneIds)) state.doneIds = saved.doneIds;
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        xp: state.xp,
+        streak: state.streak,
+        doneIds: state.doneIds
+      }));
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let currentDeck = [];
+  function buildDeckForStage(idx) {
+    const st = STAGES[idx];
+    const cards = [
+      { id: 'c_mg', dom: 'mg', text: st.items.mg },
+      { id: 'c_mf', dom: 'mf', text: st.items.mf },
+      { id: 'c_lg', dom: 'lg', text: st.items.lg },
+      { id: 'c_ps', dom: 'ps', text: st.items.ps },
+      { id: 'd_1', dom: 'dist', text: st.distractors[0] },
+      { id: 'd_2', dom: 'dist', text: st.distractors[1] }
+    ];
+    currentDeck = shuffle(cards);
+  }
+  buildDeckForStage(0);
+
+  function updateHud() {
+    document.getElementById('hudXp').textContent = state.xp;
+    document.getElementById('hudStreak').textContent = state.streak;
+    document.getElementById('hudDone').textContent = `${state.doneIds.length}/${STAGES.length}`;
+  }
+
+  function selectStage(idx) {
+    state.stageIdx = idx;
+    state.selectedCard = null;
+    state.slots = { mg: null, mf: null, lg: null, ps: null };
+    state.checked = false;
+    state.showHint = false;
+    buildDeckForStage(idx);
+    renderTimeline();
+  }
+
+  function renderTimeline() {
+    const el = document.getElementById('view-timeline');
+    const st = STAGES[state.stageIdx];
+    const usedIds = new Set(Object.values(state.slots).filter(Boolean).map(c => c.id));
+    const allFilled = DOMAINS.every(d => !!state.slots[d.key]);
+
+    let correctCount = 0;
+    if (state.checked) {
+      DOMAINS.forEach(d => {
+        if (state.slots[d.key] && state.slots[d.key].dom === d.key) correctCount++;
+      });
+    }
+
+    el.innerHTML = `
+      <div class="age-strip">
+        ${STAGES.map((s, i) => `
+          <button type="button" class="age-chip ${i === state.stageIdx ? 'on' : ''} ${state.doneIds.includes(s.id) ? 'done' : ''}" data-stage="${i}">
+            <span>${s.avatar}</span>
+            <span>${s.age}</span>
+            ${state.doneIds.includes(s.id) ? '<span>✓</span>' : ''}
+          </button>
+        `).join('')}
+      </div>
+
+      <article class="stage-card">
+        <div class="stage-head">
+          <div class="stage-id">
+            <div class="stage-avatar">${st.avatar}</div>
+            <div>
+              <div class="stage-age">${st.age}</div>
+              <div class="stage-sub">${st.sub}</div>
+            </div>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn" id="btnHint">${state.showHint ? 'Ocultar dica' : '💡 Dica SBP'}</button>
+            <button type="button" class="btn" id="btnResetStage">↺ Limpar</button>
+            <button type="button" class="btn primary" id="btnCheckStage" ${!allFilled || state.checked ? 'disabled' : ''}>Verificar Etapa</button>
+          </div>
+        </div>
+
+        ${state.showHint ? `<div class="hint-box"><strong>Macete SBP:</strong> ${st.hint}</div>` : ''}
+
+        <div class="slots-grid">
+          ${DOMAINS.map(d => {
+            const placed = state.slots[d.key];
+            const isOk = state.checked && placed && placed.dom === d.key;
+            const isBad = state.checked && (!placed || placed.dom !== d.key);
+            const cls = isOk ? 'ok' : isBad ? 'bad' : placed ? 'filled' : state.selectedCard ? 'ready' : '';
+            return `
+              <button type="button" class="slot ${cls}" data-slot="${d.key}">
+                <div class="slot-top">
+                  <span class="dom-badge ${d.cls}">${d.ico} ${d.label}</span>
+                  ${placed && !state.checked ? '<span class="slot-remove">Toque p/ remover</span>' : ''}
+                  ${isOk ? '<span style="color:#6ee7b7;font-size:12px;font-weight:800">✓ Correto</span>' : ''}
+                  ${isBad ? '<span style="color:#fda4af;font-size:12px;font-weight:800">✕ Revisar</span>' : ''}
+                </div>
+                ${placed
+                  ? `<div class="slot-val">${placed.text}</div>`
+                  : `<div class="slot-placeholder">${state.selectedCard ? 'Toque aqui para encaixar o cartão selecionado' : 'Selecione um cartão abaixo e toque aqui'}</div>`
+                }
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.checked ? `
+          <div class="fb-box ${correctCount === 4 ? 'ok' : 'warn'}" id="stageFeedback">
+            <div class="fb-title">
+              ${correctCount === 4
+                ? `🎉 Perfeito! Você dominou os 4 domínios de ${st.age}! (+40 XP)`
+                : `Resultado: ${correctCount} de 4 domínios corretos em ${st.age}`}
+            </div>
+            ${correctCount < 4 ? `
+              <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Gabarito SBP completo para ${st.age}:</div>
+              <ul class="fb-list">
+                ${DOMAINS.map(d => `<li><strong>${d.label}:</strong> ${st.items[d.key]}</li>`).join('')}
+              </ul>
+            ` : ''}
+            <div class="fb-alert">🚨 <strong>${st.alert}</strong></div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              ${state.stageIdx < STAGES.length - 1
+                ? `<button type="button" class="btn emerald" id="btnNextStage">Próxima faixa etária ›</button>`
+                : `<button type="button" class="btn emerald" id="btnGoQuiz">Ir para o Modo Residência ›</button>`}
+              ${correctCount < 4 ? `<button type="button" class="btn" id="btnRetryStage">Tentar esta etapa novamente</button>` : ''}
+            </div>
+          </div>
+        ` : ''}
+      </article>
+
+      <div class="tray-card">
+        <div class="tray-head">
+          <div>
+            <div class="tray-title">🃏 Cartões de Marcos (4 corretos + 2 pegadinhas de outra idade)</div>
+            <div class="tray-sub">Toque em um cartão e depois toque no domínio correspondente acima.</div>
+          </div>
+        </div>
+        <div class="tray-grid">
+          ${currentDeck.map(c => {
+            const isUsed = usedIds.has(c.id);
+            const isSel = state.selectedCard && state.selectedCard.id === c.id;
+            return `
+              <button type="button" class="m-card ${isUsed ? 'used' : ''} ${isSel ? 'selected' : ''}" data-card="${c.id}">
+                <div class="m-card-txt">${c.text}</div>
+                <div class="m-card-tag">${isSel ? '✨ Selecionado (toque no domínio acima)' : 'Toque para selecionar'}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+
+    el.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => selectStage(Number(b.dataset.stage)));
+    el.querySelectorAll('[data-card]').forEach(b => b.onclick = () => {
+      if (state.checked) return;
+      const card = currentDeck.find(x => x.id === b.dataset.card);
+      if (!card) return;
+      state.selectedCard = (state.selectedCard && state.selectedCard.id === card.id) ? null : card;
+      renderTimeline();
+    });
+    el.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
+      if (state.checked) return;
+      const key = b.dataset.slot;
+      if (state.selectedCard) {
+        state.slots[key] = state.selectedCard;
+        state.selectedCard = null;
+        renderTimeline();
+      } else if (state.slots[key]) {
+        state.slots[key] = null;
+        renderTimeline();
+      }
+    });
+
+    const hintBtn = document.getElementById('btnHint');
+    if (hintBtn) hintBtn.onclick = () => { state.showHint = !state.showHint; renderTimeline(); };
+    const resetBtn = document.getElementById('btnResetStage');
+    if (resetBtn) resetBtn.onclick = () => selectStage(state.stageIdx);
+    const checkBtn = document.getElementById('btnCheckStage');
+    if (checkBtn) checkBtn.onclick = () => {
+      state.checked = true;
+      let ok = 0;
+      DOMAINS.forEach(d => {
+        if (state.slots[d.key] && state.slots[d.key].dom === d.key) ok++;
+      });
+      if (ok === 4) {
+        state.xp += 40;
+        state.streak += 1;
+        if (!state.doneIds.includes(st.id)) state.doneIds.push(st.id);
+      } else {
+        state.xp += ok * 5;
+        state.streak = 0;
+      }
+      save();
+      updateHud();
+      renderTimeline();
+      setTimeout(() => scrollToEl(document.getElementById('stageFeedback')), 60);
+    };
+    const nextBtn = document.getElementById('btnNextStage');
+    if (nextBtn) nextBtn.onclick = () => selectStage(state.stageIdx + 1);
+    const retryBtn = document.getElementById('btnRetryStage');
+    if (retryBtn) retryBtn.onclick = () => selectStage(state.stageIdx);
+    const goQuizBtn = document.getElementById('btnGoQuiz');
+    if (goQuizBtn) goQuizBtn.onclick = () => switchMode('quiz');
+
+    postHeight();
+  }
+
+  function renderQuiz() {
+    const el = document.getElementById('view-quiz');
+    const q = QUIZ[state.quizIdx];
+    const letters = ['A', 'B', 'C', 'D'];
+    const isFinished = state.quizIdx >= QUIZ.length;
+
+    if (isFinished) {
+      el.innerHTML = `
+        <article class="quiz-card" style="text-align:center">
+          <div style="font-size:44px;margin-bottom:8px">🏆</div>
+          <h2 style="margin:0 0 8px">Simulado de Marcos SBP Concluído!</h2>
+          <p style="color:var(--muted);margin:0 0 18px">Você acertou <strong style="color:var(--cyan)">${state.quizScore} de ${QUIZ.length}</strong> questões de alta incidência na residência.</p>
+          <button type="button" class="btn primary" id="btnRestartQuiz">↺ Refazer as 20 questões</button>
+        </article>
+      `;
+      document.getElementById('btnRestartQuiz').onclick = () => {
+        state.quizIdx = 0;
+        state.quizScore = 0;
+        state.quizAnswered = false;
+        state.quizPicked = -1;
+        renderQuiz();
+      };
+      postHeight();
+      return;
+    }
+
+    el.innerHTML = `
+      <article class="quiz-card">
+        <div class="quiz-meta">
+          <span class="quiz-pill">${q.tag}</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--muted)">Questão ${state.quizIdx + 1} de ${QUIZ.length} · Acertos: ${state.quizScore}</span>
+        </div>
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-opts">
+          ${q.opts.map((opt, idx) => {
+            let cls = '';
+            if (state.quizAnswered) {
+              if (idx === q.ans) cls = 'ok';
+              else if (idx === state.quizPicked) cls = 'bad';
+            }
+            return `
+              <button type="button" class="q-opt ${cls}" data-opt="${idx}" ${state.quizAnswered ? 'disabled' : ''}>
+                <span class="q-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${state.quizAnswered ? `
+          <div class="fb-box ${state.quizPicked === q.ans ? 'ok' : 'warn'}" id="quizFeedback">
+            <div class="fb-title">${state.quizPicked === q.ans ? '✓ Resposta certa! (+15 XP)' : '✕ Atenção ao gabarito SBP'}</div>
+            <div style="font-size:13.2px;line-height:1.5;color:#dbeafe">${q.exp}</div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn primary" id="btnNextQ">${state.quizIdx < QUIZ.length - 1 ? 'Próxima questão ›' : 'Ver resultado final ›'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+
+    el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+      if (state.quizAnswered) return;
+      const pick = Number(b.dataset.opt);
+      state.quizAnswered = true;
+      state.quizPicked = pick;
+      if (pick === q.ans) {
+        state.quizScore += 1;
+        state.xp += 15;
+        state.streak += 1;
+      } else {
+        state.streak = 0;
+      }
+      save();
+      updateHud();
+      renderQuiz();
+      setTimeout(() => scrollToEl(document.getElementById('quizFeedback')), 50);
+    });
+
+    const nextQ = document.getElementById('btnNextQ');
+    if (nextQ) nextQ.onclick = () => {
+      state.quizIdx += 1;
+      state.quizAnswered = false;
+      state.quizPicked = -1;
+      renderQuiz();
+    };
+    postHeight();
+  }
+
+  function renderGuide() {
+    const el = document.getElementById('view-guide');
+    const f = state.guideFilter;
+    const filteredStages = f === 'all' ? STAGES : STAGES.filter(s => s.id === f);
+
+    el.innerHTML = `
+      <div class="macetes-grid">
+        ${MACETES.map(m => `
+          <article class="macete-card">
+            <h4>${m.t}</h4>
+            <p>${m.p}</p>
+          </article>
+        `).join('')}
+      </div>
+
+      <div class="guide-filters">
+        <button type="button" class="age-chip ${f === 'all' ? 'on' : ''}" data-gf="all">Todas as idades</button>
+        ${STAGES.map(s => `
+          <button type="button" class="age-chip ${f === s.id ? 'on' : ''}" data-gf="${s.id}">${s.avatar} ${s.age}</button>
+        `).join('')}
+      </div>
+
+      <div class="guide-list">
+        ${filteredStages.map(s => `
+          <article class="guide-age-card">
+            <div class="guide-age-head">
+              <div class="guide-age-title"><span>${s.avatar}</span><span>${s.age}</span></div>
+              <span style="font-size:12px;color:var(--muted);font-weight:700">${s.sub}</span>
+            </div>
+            <div class="guide-4">
+              ${DOMAINS.map(d => `
+                <div class="guide-cell">
+                  <div style="margin-bottom:4px"><span class="dom-badge ${d.cls}">${d.ico} ${d.label}</span></div>
+                  <div>${s.items[d.key]}</div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="fb-alert">🚨 ${s.alert}</div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+
+    el.querySelectorAll('[data-gf]').forEach(b => b.onclick = () => {
+      state.guideFilter = b.dataset.gf;
+      renderGuide();
+    });
+    postHeight();
+  }
+
+  function switchMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
+    document.getElementById('view-timeline').classList.toggle('hidden', mode !== 'timeline');
+    document.getElementById('view-quiz').classList.toggle('hidden', mode !== 'quiz');
+    document.getElementById('view-guide').classList.toggle('hidden', mode !== 'guide');
+    if (mode === 'timeline') renderTimeline();
+    if (mode === 'quiz') renderQuiz();
+    if (mode === 'guide') renderGuide();
+  }
+
+  document.querySelectorAll('.mode-tab').forEach(t => t.onclick = () => switchMode(t.dataset.mode));
+
+  updateHud();
+  renderTimeline();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.body);
+  }
+  window.addEventListener('resize', postHeight);
+})();
+</script>
+</body>
+</html>

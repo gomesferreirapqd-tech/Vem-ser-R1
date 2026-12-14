@@ -239,6 +239,7 @@
       margin: 0 auto;
       padding: 26px 20px 76px;
     }
+    main:has(.modal-backdrop) { z-index: 80; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -1173,13 +1174,14 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 80;
       background: rgba(6, 9, 17, 0.72);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      display: grid;
-      place-items: center;
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(18px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       animation: fadeIn 0.2s ease;
@@ -1188,6 +1190,7 @@
     .modal-card {
       width: 100%;
       max-width: 470px;
+      margin: auto;
       background: var(--card);
       border: 1px solid var(--line-strong);
       border-radius: 26px;
@@ -3724,13 +3727,19 @@
       flex-wrap: wrap; margin-top: 10px;
     }
     .pl-stats-btn {
-      border: 1px solid var(--line); border-radius: 12px; padding: 9px 16px;
+      border: 1px solid rgba(59, 155, 255, 0.36); border-radius: 12px; padding: 9px 16px;
       font: inherit; font-size: 0.82rem; font-weight: 800; color: var(--ink);
-      background: var(--card2); cursor: pointer;
+      background: linear-gradient(135deg, rgba(59, 155, 255, 0.14), rgba(139, 92, 246, 0.12));
+      box-shadow: 0 2px 10px rgba(59, 155, 255, 0.12); cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
-    .pl-stats-btn:hover { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+    .pl-stats-btn:hover {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, rgba(59, 155, 255, 0.24), rgba(139, 92, 246, 0.2));
+      box-shadow: 0 4px 14px rgba(59, 155, 255, 0.2);
+      transform: translateY(-1px);
+    }
     .pl-ed-date-bar {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       margin: 10px 0 12px; padding: 8px 10px; border-radius: 12px;
@@ -9020,6 +9029,18 @@ function estudeJogandoView(sub) {
       </div>
     </section>`;
   }
+  if (sub === 'marcos') {
+    return `<section class="gp-wrap">
+      <div class="ej-stage-bar">
+        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
+        <span class="ej-stage-title">👶 Marcos do Desenvolvimento · SBP</span>
+        <a href="jogo_marcos_sbp_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
+      </div>
+      <div class="ej-frame-wrap">
+        <iframe id="ejGameFrame" class="ej-frame" src="jogo_marcos_sbp_vsr1.html?embed=1" title="Marcos do Desenvolvimento Infantil, SBP" loading="eager" scrolling="no"></iframe>
+      </div>
+    </section>`;
+  }
   return `<section class="gp-wrap">
     <article class="gp-intro-card">
       <span class="gp-intro-badge">🎮 Aprendizado Ativo · Gamificação</span>
@@ -9036,6 +9057,19 @@ function estudeJogandoView(sub) {
               <span class="gp-hub-count">Pediatria · PNI/MS 2026 · 16 mnemônicos</span>
             </div>
             <p class="gp-hub-desc">Acompanhe a criança do nascimento aos 14 anos e escolha as vacinas certas do SUS em cada etapa usando suas imagens mnemônicas. Inclui Modo Treino, Só Mnemônico e Plantão R1.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">Jogar agora ›</span>
+      </a>
+      <a href="#estude-jogando-marcos" class="gp-hub-card">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">👶</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Marcos do Desenvolvimento Infantil (SBP)</span>
+              <span class="gp-hub-count">Pediatria · SBP · 11 faixas etárias + Residência</span>
+            </div>
+            <p class="gp-hub-desc">Domine os marcos motores, de linguagem e pessoal-sociais do RN aos 5 anos, reflexos primitivos e sinais de alerta mais cobrados nas provas de residência. Inclui Linha do Tempo, Modo Residência e Guia Rápido.</p>
           </div>
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
@@ -10315,7 +10349,7 @@ function plantaoView() {
             : `<button type="button" class="pl-btn-pause" data-a="pl-pause">Pausar</button><button type="button" class="pl-btn-finish" data-a="pl-finish">Passar o Plantão</button>`}
       </div>
       <div class="pl-hero-sub-actions">
-        <button type="button" class="pl-stats-btn" data-a="pl-open-stats">📊 Estatísticas</button>
+        <button type="button" class="pl-stats-btn" data-a="pl-open-stats">📈 Estatísticas</button>
         <button type="button" data-a="pl-share-ig" style="border:0;border-radius:12px;padding:9px 16px;font-size:0.82rem;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f09433 0%,#dc2743 50%,#bc1888 100%);display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(220,39,67,0.3)">📸 Compartilhar nos Stories</button>
       </div>
     </article>
