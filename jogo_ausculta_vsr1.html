@@ -368,11 +368,21 @@
   .is-embedded .brand { display: none; }
   .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
 
+  .is-embedded .btn-back-vsr1 { display: none !important; }
+  .btn-back-vsr1 { background: rgba(59,155,255,0.16); border-color: rgba(103,232,249,0.45); color: var(--cyan); padding: 6px 11px; font-size: 12px; }
+
   @media (max-width: 680px) {
+    .wrap { padding: 12px 10px 32px; }
+    .topbar-inner { padding: 10px 12px; gap: 8px; }
+    .hud-bar { width: 100%; justify-content: center; }
     .mode-tabs { grid-template-columns: 1fr; }
     .topbar { position: static; }
-    .card { padding: 14px; }
+    .card { padding: 14px; border-radius: 18px; }
+    .player-box { flex-direction: column; align-items: stretch; gap: 10px; }
+    .play-btn { width: 100%; justify-content: center; min-height: 46px; }
+    .btn, .opt-btn, .mode-tab, .filter-pill { min-height: 42px; }
   }
+
 </style>
 </head>
 <body>
@@ -389,6 +399,7 @@
       <span class="hud-pill">Pontos: <b id="hudPts">0</b></span>
       <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
       <span class="hud-pill">Dominados: <b id="hudMastered">0/19</b></span>
+      <button type="button" class="btn btn-back-vsr1" id="btnBackVsr1" title="Voltar à tela normal no VSR1">↙ Tela normal</button>
     </div>
   </div>
 </header>
@@ -979,6 +990,14 @@
   updateHud();
   startNewRound();
   renderQuiz();
+
+  const backVsr1 = document.getElementById('btnBackVsr1');
+  if (backVsr1) {
+    backVsr1.onclick = () => {
+      if (window.opener && !window.opener.closed) { window.close(); }
+      setTimeout(() => { window.location.href = 'index.html#estude-jogando-ausculta'; }, 120);
+    };
+  }
 
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(postHeight).observe(document.body);

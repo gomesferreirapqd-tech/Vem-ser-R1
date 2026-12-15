@@ -955,6 +955,8 @@
   .hidden { display: none !important; }
   button, .vax-card, .slot-filled { touch-action: manipulation; }
   .mobile-dock { display: none; }
+  .is-embedded .btn-back-vsr1 { display: none !important; }
+  .btn-back-vsr1 { background: rgba(59,155,255,0.16); border-color: rgba(103,232,249,0.45); color: var(--cyan); }
 
   /* ===== EMBEDDED MODE (DENTRO DO VSR1) ===== */
   .is-embedded body { min-height: auto; }
@@ -1155,6 +1157,7 @@
       <button class="icon-btn" id="btn-gallery" title="Ver todas as imagens e idades">🖼️ Mnemônicos</button>
       <button class="icon-btn" id="btn-mute" title="Ativar/desativar som">🔊 Som</button>
       <button class="icon-btn hidden" id="btn-home" title="Voltar ao início">🏠 Menu</button>
+      <button class="icon-btn btn-back-vsr1" id="btn-back-vsr1" title="Voltar à tela normal no VSR1">↙ Tela normal</button>
     </div>
   </div>
 </header>
@@ -2059,6 +2062,10 @@
   }
   $('btn-home').addEventListener('click', goHome);
   $('btn-back-menu').addEventListener('click', goHome);
+  $('btn-back-vsr1').addEventListener('click', () => {
+    if (window.opener && !window.opener.closed) { window.close(); }
+    setTimeout(() => { window.location.href = 'index.html#estude-jogando-vacinas'; }, 120);
+  });
 
   // Gallery modal
   const openGallery = () => $('modal-gallery').classList.add('open');

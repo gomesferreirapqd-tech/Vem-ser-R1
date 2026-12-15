@@ -9,7 +9,21 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-PQ0S8QEM5N');
-    window.addEventListener('hashchange', function() {
+    window.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && EJ_FS) {
+    EJ_FS = false;
+    document.body.style.overflow = '';
+    if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen().catch(() => {}); } catch (e) {} }
+    render();
+  }
+});
+window.addEventListener('hashchange', () => {
+  if (EJ_FS && !location.hash.startsWith('#estude-jogando-')) {
+    EJ_FS = false;
+    document.body.style.overflow = '';
+  }
+});
+window.addEventListener('hashchange', function() {
       gtag('event', 'page_view', { page_path: location.pathname + location.hash });
     });
   </script>
@@ -4516,6 +4530,168 @@
       color: var(--ink);
     }
 
+  
+    /* ===== MELHORIAS: RELATAR/SUGERIR, TELA CHEIA JOGOS & RESPONSIVIDADE GLOBAL ===== */
+    .rep-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .rep-tab {
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--mut);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .rep-tab.on {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--ink);
+      box-shadow: 0 0 0 2px rgba(59, 155, 255, 0.18);
+    }
+    .rep-form select,
+    .rep-form textarea,
+    .rep-form input {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card2);
+      color: var(--ink);
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 0.92rem;
+    }
+    .rep-form textarea { min-height: 110px; resize: vertical; }
+    .side-report-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.1);
+      color: #fde68a;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.15s ease;
+    }
+    .side-report-btn:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.18);
+    }
+
+    /* Tela cheia embutida para jogos */
+    .ej-stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ej-fs-btn {
+      background: rgba(59, 155, 255, 0.16);
+      border-color: rgba(103, 232, 249, 0.45);
+      color: var(--cyan, #67e8f9);
+    }
+    .ej-stage-shell.is-fs {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      background: #070d19;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+    .ej-fs-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(12, 21, 39, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      flex-shrink: 0;
+    }
+    .ej-stage-shell.is-fs .ej-fs-bar { display: flex; }
+    .ej-fs-exit {
+      border: 1px solid rgba(103, 232, 249, 0.5);
+      background: linear-gradient(135deg, #3b9bff, #6366f1);
+      color: #fff;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+    .ej-fs-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #f1f5f9;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      text-align: center;
+    }
+    .ej-stage-shell.is-fs .ej-frame-wrap {
+      flex: 1 1 auto;
+      border-radius: 0;
+      border: 0;
+      height: auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ej-stage-shell.is-fs .ej-frame {
+      height: 100% !important;
+      min-height: 100%;
+    }
+
+    /* Responsividade consolidada: Celular, Tablet e Computador */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .modal-card { max-height: 90dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .wrap { padding-left: 18px; padding-right: 18px; }
+      .ej-frame { min-height: 74dvh; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      input, select, textarea { font-size: 16px !important; }
+      .btn, .gp-back-btn, .rep-btn, .side-item, .nav-btn { min-height: 40px; }
+    }
+
+    @media (max-width: 640px) {
+      .modal-backdrop { padding: 10px; }
+      .modal-card { padding: 18px 14px; border-radius: 18px; width: 100%; }
+      .rep-actions { flex-direction: column; }
+      .rep-actions .btn { width: 100%; justify-content: center; min-height: 44px; }
+      .ej-stage-bar { padding: 8px 10px; gap: 6px; }
+      .ej-stage-actions { width: 100%; justify-content: space-between; }
+      .ej-stage-actions .gp-back-btn,
+      .ej-stage-actions .rep-btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+      .ej-fs-title { font-size: 0.8rem; }
+      .ej-fs-exit { padding: 8px 11px; font-size: 0.8rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -5331,6 +5507,7 @@ let PROFILE = Object.assign({}, DEF_PROFILE);
 try { const _p = JSON.parse(localStorage.getItem('vemserr1_profile_v1')); if (_p && typeof _p === 'object') PROFILE = Object.assign({}, DEF_PROFILE, _p); } catch (e) {}
 const saveProfile = () => { try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let REPORT_MODAL = null;
+let EJ_FS = false;
 const REPORT_EMAIL = ['gomesferreirapqd', 'gmail.com'].join('@');
 
 let MENU_OPEN = false;
@@ -9839,51 +10016,48 @@ if (!window.__vsr1GameHeightBound) {
 }
 
 function estudeJogandoView(sub) {
-  if (sub === 'vacinas') {
+  const games = {
+    vacinas: {
+      title: '💉 Caminhada da Vida Vacinal · SUS 2026',
+      src: 'jogo_vacinas_sus_vsr1.html',
+      iframeTitle: 'Caminhada da Vida Vacinal, SUS 2026'
+    },
+    marcos: {
+      title: '👶 Marcos do Desenvolvimento · SBP',
+      src: 'jogo_marcos_sbp_vsr1.html',
+      iframeTitle: 'Marcos do Desenvolvimento Infantil, SBP'
+    },
+    raiox: {
+      title: '🩻 Treino de Raio-X · Tórax e Abdome (56 casos)',
+      src: 'jogo_raiox_vsr1.html',
+      iframeTitle: 'Treino de Raio-X VSR1'
+    },
+    ausculta: {
+      title: '🎧 Desafio de Ausculta · Cardíaca e Pulmonar',
+      src: 'jogo_ausculta_vsr1.html',
+      iframeTitle: 'Desafio de Ausculta Cardíaca e Pulmonar'
+    }
+  };
+  const g = games[sub];
+  if (g) {
     return `<section class="gp-wrap">
       <div class="ej-stage-bar">
         <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
-        <span class="ej-stage-title">💉 Caminhada da Vida Vacinal · SUS 2026</span>
-        <a href="jogo_vacinas_sus_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
+        <span class="ej-stage-title">${g.title}</span>
+        <div class="ej-stage-actions">
+          <button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Estude jogando · ${g.title}">⚑ Sugerir / Relatar</button>
+          <button type="button" class="gp-back-btn ej-fs-btn" data-a="ej-fs-toggle">${EJ_FS ? '↙ Tela normal' : '⛶ Tela cheia'}</button>
+        </div>
       </div>
-      <div class="ej-frame-wrap">
-        <iframe id="ejGameFrame" class="ej-frame" src="jogo_vacinas_sus_vsr1.html?embed=1" title="Caminhada da Vida Vacinal, SUS 2026" loading="eager" scrolling="no"></iframe>
-      </div>
-    </section>`;
-  }
-  if (sub === 'marcos') {
-    return `<section class="gp-wrap">
-      <div class="ej-stage-bar">
-        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
-        <span class="ej-stage-title">👶 Marcos do Desenvolvimento · SBP</span>
-        <a href="jogo_marcos_sbp_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
-      </div>
-      <div class="ej-frame-wrap">
-        <iframe id="ejGameFrame" class="ej-frame" src="jogo_marcos_sbp_vsr1.html?embed=1" title="Marcos do Desenvolvimento Infantil, SBP" loading="eager" scrolling="no"></iframe>
-      </div>
-    </section>`;
-  }
-  if (sub === 'raiox') {
-    return `<section class="gp-wrap">
-      <div class="ej-stage-bar">
-        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
-        <span class="ej-stage-title">🩻 Treino de Raio-X · Tórax e Abdome (56 casos)</span>
-        <a href="jogo_raiox_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
-      </div>
-      <div class="ej-frame-wrap">
-        <iframe id="ejGameFrame" class="ej-frame" src="jogo_raiox_vsr1.html?embed=1" title="Treino de Raio-X VSR1" loading="eager" scrolling="no"></iframe>
-      </div>
-    </section>`;
-  }
-  if (sub === 'ausculta') {
-    return `<section class="gp-wrap">
-      <div class="ej-stage-bar">
-        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
-        <span class="ej-stage-title">🎧 Desafio de Ausculta · Cardíaca e Pulmonar</span>
-        <a href="jogo_ausculta_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
-      </div>
-      <div class="ej-frame-wrap">
-        <iframe id="ejGameFrame" class="ej-frame" src="jogo_ausculta_vsr1.html?embed=1" title="Desafio de Ausculta Cardíaca e Pulmonar" loading="eager" scrolling="no"></iframe>
+      <div id="ejStageShell" class="ej-stage-shell ${EJ_FS ? 'is-fs' : ''}">
+        <div class="ej-fs-bar">
+          <button type="button" class="ej-fs-exit" data-a="ej-fs-toggle">↙ Voltar à tela normal</button>
+          <span class="ej-fs-title">${g.title}</span>
+          <a href="${g.src}" target="_blank" rel="noopener" class="gp-back-btn" style="min-height:38px">↗ Nova aba</a>
+        </div>
+        <div class="ej-frame-wrap">
+          <iframe id="ejGameFrame" class="ej-frame" src="${g.src}?embed=1" title="${g.iframeTitle}" loading="eager" scrolling="${EJ_FS ? 'yes' : 'no'}"></iframe>
+        </div>
       </div>
     </section>`;
   }
@@ -9892,6 +10066,7 @@ function estudeJogandoView(sub) {
       <span class="gp-intro-badge">🎮 Aprendizado Ativo · Gamificação</span>
       <h1>Estude jogando</h1>
       <p>Fixe os temas mais cobrados na residência médica de forma interativa, visual e leve, escolhendo condutas e esquemas na prática.</p>
+      <div style="margin-top:12px"><button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Estude jogando (Hub)">⚑ Sugerir melhoria ou relatar problema</button></div>
     </article>
     <div class="gp-hub-stack">
       <a href="#estude-jogando-vacinas" class="gp-hub-card">
@@ -11389,39 +11564,57 @@ function render() {
       </div>
     </div>
   </div>` : '';
+  const repKind = (REPORT_MODAL && REPORT_MODAL.kind === 'sugestao') ? 'sugestao' : 'bug';
+  const repCtxText = REPORT_MODAL
+    ? (REPORT_MODAL.qid
+      ? `<strong>${E(REPORT_MODAL.spec)}</strong> · ${E(REPORT_MODAL.mat)} · <strong>Questão ${E(REPORT_MODAL.qnum)}</strong> (#${E(REPORT_MODAL.qid)})`
+      : REPORT_MODAL.ctx
+        ? `<strong>${E(REPORT_MODAL.ctx)}</strong>`
+        : REPORT_MODAL.mat
+          ? `<strong>${E(REPORT_MODAL.spec)}</strong> · ${E(REPORT_MODAL.mat)}`
+          : REPORT_MODAL.spec
+            ? `<strong>${E(REPORT_MODAL.spec)}</strong>`
+            : `<strong>App VSR1</strong> (${E(location.hash || '#especialidades')})`)
+    : '';
+  const repOptionsHtml = repKind === 'sugestao'
+    ? `
+      <option value="Sugestão de melhoria na interface / celular">Sugestão de melhoria na interface / celular</option>
+      <option value="Sugestão de novo jogo ou conteúdo">Sugestão de novo jogo ou conteúdo</option>
+      <option value="Melhoria no Banco de Questões">Melhoria no Banco de Questões</option>
+      <option value="Outra sugestão">Outra sugestão</option>
+    `
+    : `
+      <option value="Erro no gabarito">Erro no gabarito</option>
+      <option value="Erro no enunciado ou alternativas">Erro no enunciado ou alternativas</option>
+      <option value="Questão precisa de imagem">Questão precisa de imagem</option>
+      <option value="Problema em jogo / áudio / imagem">Problema em jogo / áudio / imagem</option>
+      <option value="Layout / formatação no celular ou tablet">Layout / formatação no celular ou tablet</option>
+      <option value="Outro problema">Outro problema</option>
+    `;
   const repModalHtml = REPORT_MODAL ? `<div class="modal-backdrop" data-a="close-report" role="dialog" aria-modal="true" aria-labelledby="repModalTitle">
     <div class="modal-card">
-      <button class="modal-close" data-a="close-report" aria-label="Fechar">✕</button>
-      <div class="lv-pill" style="background:var(--bad2);border-color:rgba(240,96,93,.35);color:var(--bad);margin-bottom:12px">⚑ Relatar problema</div>
-      <h2 id="repModalTitle" style="margin:0 0 8px;font-size:1.3rem">Reportar erro no Banco de Questões</h2>
-      <div class="rep-ctx">
-        ${REPORT_MODAL.qid
-          ? `<strong>${E(REPORT_MODAL.spec)}</strong> · ${E(REPORT_MODAL.mat)} · <strong>Questão ${E(REPORT_MODAL.qnum)}</strong> (#${E(REPORT_MODAL.qid)})`
-          : REPORT_MODAL.mat
-            ? `<strong>${E(REPORT_MODAL.spec)}</strong> · ${E(REPORT_MODAL.mat)}`
-            : REPORT_MODAL.spec
-              ? `<strong>${E(REPORT_MODAL.spec)}</strong>`
-              : `<strong>Banco de Questões</strong> (geral)`}
+      <button type="button" class="modal-close" data-a="close-report" aria-label="Fechar">✕</button>
+      <div class="lv-pill" style="background:var(--bad2);border-color:rgba(240,96,93,.35);color:var(--bad);margin-bottom:12px">⚑ Feedback VSR1</div>
+      <h2 id="repModalTitle" style="margin:0 0 10px;font-size:1.25rem">${repKind === 'sugestao' ? 'Sugerir melhoria no VSR1' : 'Relatar problema no VSR1'}</h2>
+      <div class="rep-tabs">
+        <button type="button" class="rep-tab ${repKind === 'bug' ? 'on' : ''}" data-a="rep-kind" data-kind="bug">🐞 Relatar problema</button>
+        <button type="button" class="rep-tab ${repKind === 'sugestao' ? 'on' : ''}" data-a="rep-kind" data-kind="sugestao">💡 Sugerir melhoria</button>
       </div>
+      <div class="rep-ctx">${repCtxText}</div>
       <div class="rep-form">
         <div>
-          <label for="repType">Tipo de problema</label>
-          <select id="repType">
-            <option value="Erro no gabarito">Erro no gabarito</option>
-            <option value="Erro no enunciado ou alternativas">Erro no enunciado ou alternativas</option>
-            <option value="Questão precisa de imagem">Questão precisa de imagem</option>
-            <option value="Matéria ou classificação incorreta">Matéria ou classificação incorreta</option>
-            <option value="Outro problema">Outro problema</option>
-          </select>
+          <label for="repType">Categoria</label>
+          <select id="repType">${repOptionsHtml}</select>
         </div>
         <div>
-          <label for="repDesc">Descrição do problema</label>
-          <textarea id="repDesc" placeholder="Descreva o que está incorreto ou o que precisa ser ajustado..."></textarea>
+          <label for="repDesc">${repKind === 'sugestao' ? 'Sua sugestão' : 'Descrição do problema'}</label>
+          <textarea id="repDesc" placeholder="${repKind === 'sugestao' ? 'Conte sua ideia de melhoria para o app, jogos ou questões...' : 'Descreva o que aconteceu ou o que precisa ser corrigido...'}">${E((REPORT_MODAL && REPORT_MODAL.draft) || '')}</textarea>
         </div>
-        <small style="color:var(--mut);font-size:.78rem">Será enviado para <strong style="color:var(--ink)">${REPORT_EMAIL}</strong></small>
+        <small style="color:var(--mut);font-size:.78rem">Destinatário: <strong style="color:var(--ink)">${REPORT_EMAIL}</strong></small>
         <div class="rep-actions">
-          <button class="btn p" data-a="send-report">Enviar por E-mail</button>
-          <button class="btn g" data-a="close-report">Cancelar</button>
+          <button type="button" class="btn p" data-a="send-report">✉️ Enviar por E-mail</button>
+          <button type="button" class="btn g" data-a="copy-report">📋 Copiar relato</button>
+          <button type="button" class="btn g" data-a="close-report">Cancelar</button>
         </div>
       </div>
     </div>
@@ -11459,6 +11652,7 @@ function render() {
       </div>
       <div class="side-foot">
         ${!isAllUnlocked() ? `<button type="button" class="side-unlock-btn" data-a="open-proto"><span class="side-item-l"><span>🔓</span><span>Quer liberar todos os acessos?</span></span><span>›</span></button>` : ''}
+        <button type="button" class="side-report-btn" data-a="open-report" data-kind="bug" data-ctx="Menu principal"><span class="side-item-l"><span>⚑</span><span>Relatar problema / Sugerir melhoria</span></span><span>›</span></button>
         <button type="button" class="side-support-btn" data-a="open-share"><span class="side-item-l">${ICO.spark}<span>Apoie o VSR1</span></span><span>↗</span></button>
         Vem ser R1 · Menos achismo. Mais aprovação.
       </div>
@@ -13558,8 +13752,36 @@ document.addEventListener('click', e => {
     plantaoFetchRooms(true);
     toast('Salas atualizadas.');
     return;
+  } else if (a == 'ej-fs-toggle') {
+    EJ_FS = !EJ_FS;
+    document.body.style.overflow = EJ_FS ? 'hidden' : '';
+    render();
+    const shell = $('#ejStageShell');
+    if (EJ_FS && shell && shell.requestFullscreen) {
+      try { shell.requestFullscreen().catch(() => {}); } catch (e) {}
+    } else if (!EJ_FS && document.fullscreenElement && document.exitFullscreen) {
+      try { document.exitFullscreen().catch(() => {}); } catch (e) {}
+    }
+    return;
   } else if (a == 'open-report') {
-    REPORT_MODAL = { spec: d.spec || '', mat: d.mat || '', qnum: d.qnum || '', qid: d.qid || '' };
+    MENU_OPEN = false;
+    REPORT_MODAL = {
+      kind: d.kind || 'bug',
+      ctx: d.ctx || '',
+      spec: d.spec || '',
+      mat: d.mat || '',
+      qnum: d.qnum || '',
+      qid: d.qid || '',
+      draft: ''
+    };
+    render();
+    const ta = $('#repDesc');
+    if (ta) ta.focus();
+    return;
+  } else if (a == 'rep-kind') {
+    if (!REPORT_MODAL) return;
+    REPORT_MODAL.kind = d.kind || 'bug';
+    REPORT_MODAL.draft = ($('#repDesc') && $('#repDesc').value) || '';
     render();
     const ta = $('#repDesc');
     if (ta) ta.focus();
@@ -13568,27 +13790,46 @@ document.addEventListener('click', e => {
     REPORT_MODAL = null;
     render();
     return;
-  } else if (a == 'send-report') {
-    const tipo = ($('#repType') && $('#repType').value) || 'Problema reportado';
+  } else if (a == 'copy-report' || a == 'send-report') {
+    const tipo = ($('#repType') && $('#repType').value) || 'Feedback';
     const desc = ($('#repDesc') && $('#repDesc').value.trim()) || '';
     if (!desc) {
-      toast('Descreva o problema antes de enviar.');
+      toast('Escreva uma descrição antes de enviar ou copiar.');
       const ta = $('#repDesc');
       if (ta) ta.focus();
       return;
     }
     const rm = REPORT_MODAL || {};
-    const subject = `[Vem ser R1 · Relato] ${tipo}${rm.qid ? ` (Q${rm.qnum} #${rm.qid})` : rm.mat ? ` (${rm.mat})` : ''}`;
+    const dev = window.innerWidth <= 640 ? 'Celular' : (window.innerWidth <= 1024 ? 'Tablet' : 'Computador');
+    const prefix = rm.kind === 'sugestao' ? 'Sugestão' : 'Relato';
+    const subject = `[Vem ser R1 · ${prefix}] ${tipo}${rm.qid ? ` (Q${rm.qnum} #${rm.qid})` : rm.mat ? ` (${rm.mat})` : rm.ctx ? ` (${rm.ctx})` : ''}`;
     const lines = [
       `Tipo: ${tipo}`,
+      rm.ctx ? `Tela: ${rm.ctx}` : '',
       rm.spec ? `Especialidade: ${rm.spec}` : '',
       rm.mat ? `Matéria: ${rm.mat}` : '',
       rm.qid ? `Questão: ${rm.qnum} (#${rm.qid})` : '',
+      `Dispositivo: ${dev} (${window.innerWidth}x${window.innerHeight})`,
+      `Rota: ${location.hash || '#especialidades'}`,
       '',
-      'Descrição do problema:',
+      rm.kind === 'sugestao' ? 'Sugestão:' : 'Descrição do problema:',
       desc
-    ].filter((v, idx, arr) => v !== '' || idx === arr.length - 3);
+    ].filter(Boolean);
     const body = lines.join('\n');
+    if (a == 'copy-report') {
+      const fullTxt = `${subject}\nPara: ${REPORT_EMAIL}\n\n${body}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullTxt).then(() => toast('Relato copiado! Cole no WhatsApp ou e-mail para ' + REPORT_EMAIL)).catch(() => toast('Não foi possível copiar automaticamente.'));
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = fullTxt;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); toast('Relato copiado!'); } catch (e) {}
+        tmp.remove();
+      }
+      return;
+    }
     const aEl = document.createElement('a');
     aEl.href = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     aEl.click();

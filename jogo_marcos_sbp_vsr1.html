@@ -397,7 +397,7 @@
   .tray-sub { font-size: 12px; color: var(--muted); }
   .tray-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
     gap: 10px;
   }
   .m-card {
@@ -567,12 +567,22 @@
   .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
   .is-embedded .brand { display: none; }
   .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
+  .is-embedded .btn-back-vsr1 { display: none !important; }
+  .btn-back-vsr1 { background: rgba(59,155,255,0.16); border-color: rgba(103,232,249,0.45); color: var(--cyan); padding: 6px 11px; font-size: 12px; }
 
   @media (max-width: 700px) {
+    .wrap { padding: 12px 10px 32px; }
+    .topbar-inner { padding: 10px 12px; gap: 8px; }
+    .hud-bar { width: 100%; justify-content: center; }
     .slots-grid, .guide-4 { grid-template-columns: 1fr; }
-    .mode-tabs { grid-template-columns: 1fr; }
     .topbar { position: static; }
-    .stage-card, .quiz-card, .tray-card { padding: 14px; }
+    .stage-card, .quiz-card, .tray-card { padding: 14px; border-radius: 18px; }
+    .stage-actions { width: 100%; }
+    .stage-actions .btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+    .btn, .q-opt, .m-card, .slot, .age-chip { min-height: 42px; }
+  }
+  @media (max-width: 560px) {
+    .mode-tabs { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -590,6 +600,7 @@
       <span class="hud-pill">Pontos: <b id="hudXp">0</b></span>
       <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
       <span class="hud-pill">Etapas: <b id="hudDone">0/11</b></span>
+      <button type="button" class="btn btn-back-vsr1" id="btnBackVsr1" title="Voltar à tela normal no VSR1">↙ Tela normal</button>
     </div>
   </div>
 </header>
@@ -1419,6 +1430,14 @@
 
   updateHud();
   renderTimeline();
+
+  const backVsr1 = document.getElementById('btnBackVsr1');
+  if (backVsr1) {
+    backVsr1.onclick = () => {
+      if (window.opener && !window.opener.closed) { window.close(); }
+      setTimeout(() => { window.location.href = 'index.html#estude-jogando-marcos'; }, 120);
+    };
+  }
 
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(postHeight).observe(document.body);
