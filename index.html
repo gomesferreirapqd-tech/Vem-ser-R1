@@ -5313,7 +5313,7 @@ const ACCEL_DEFAULT_CFG = {
   skipStop: false,
   stopwords: 'o, a, os, as, um, uma, uns, umas, de, do, da, dos, das, em, no, na, nos, nas, e, ou, que, para, com, por, se, the, a, an'
 };
-const ACCEL_DEFAULT_TEXT = 'Bem-vindo ao Acelerador de Leitura do Vem ser R1! Cole aqui qualquer texto, artigo, caso clínico ou carregue um dos resumos do aplicativo para ler mais rápido mantendo a compreensão. Use Espaço para pausar, setas esquerda e direita para navegar e setas para cima e para baixo para ajustar a velocidade em WPM.';
+const ACCEL_DEFAULT_TEXT = 'Bem-vindo ao Acelerador de Leitura do Vem ser R1! Cole aqui qualquer texto, artigo, caso clínico ou carregue um dos resumos do aplicativo para ler mais rápido mantendo a compreensão. Use Espaço para pausar, setas esquerda e direita para navegar e setas para cima e para baixo para ajustar a velocidade em PPM.';
 let ACCEL_CFG = (() => {
   try {
     const raw = JSON.parse(localStorage.getItem(ACCEL_KEY) || 'null');
@@ -5399,7 +5399,7 @@ function accelUpdateDisplay() {
   const mm = Math.floor(sec / 60), ss = sec % 60;
   if (etaEl) etaEl.textContent = `Restante: ${mm}m ${ss < 10 ? '0' : ''}${ss}s`;
   if (btnEl) btnEl.innerHTML = ACCEL_PLAYING ? '⏸ Pausar' : '▶ Ler';
-  if (wpmLbl) wpmLbl.textContent = `${ACCEL_CFG.wpm} WPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}`;
+  if (wpmLbl) wpmLbl.textContent = `${ACCEL_CFG.wpm} PPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}`;
 }
 
 function accelStepDelay(chunk) {
@@ -5498,7 +5498,7 @@ function accelView() {
     <div class="nv"><button type="button" class="btn g" data-a="accel-back">‹ Voltar para Monitoria</button></div>
     <div>
       <h1>Acelerador de Leitura</h1>
-      <small id="accelWpmMeta" style="color:var(--mut)">${ACCEL_CFG.wpm} WPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}</small>
+      <small id="accelWpmMeta" style="color:var(--mut)">${ACCEL_CFG.wpm} PPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}</small>
     </div>
   </div>
   <div class="accel-wrap">
@@ -5518,15 +5518,15 @@ function accelView() {
         <button type="button" class="btn g" data-a="accel-restart">↺ Reiniciar</button>
         <button type="button" class="btn g" data-a="accel-prev">◂ Voltar</button>
         <button type="button" class="btn g" data-a="accel-next">Avançar ▸</button>
-        <button type="button" class="btn g" data-a="accel-slower">-25 WPM</button>
-        <button type="button" class="btn g" data-a="accel-faster">+25 WPM</button>
+        <button type="button" class="btn g" data-a="accel-slower">-25 PPM</button>
+        <button type="button" class="btn g" data-a="accel-faster">+25 PPM</button>
         <button type="button" class="btn ${ACCEL_SETTINGS_OPEN ? 'p' : 'g'}" data-a="accel-settings-toggle">⚙ Configurações</button>
       </div>
       <div class="accel-shortcuts">
         <span><kbd>Espaço</kbd> Ler/Pausar</span>
         <span><kbd>R</kbd> Reiniciar</span>
         <span><kbd>←</kbd> <kbd>→</kbd> Voltar/Avançar</span>
-        <span><kbd>↑</kbd> <kbd>↓</kbd> ±25 WPM</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> ±25 PPM</span>
         <span><kbd>S</kbd> Configurações</span>
         <span><kbd>N</kbd> Novo texto</span>
       </div>
@@ -5538,7 +5538,7 @@ function accelView() {
         <button type="button" class="btn g" style="padding:6px 12px;font-size:0.82rem" data-a="accel-settings-reset">Restaurar padrão</button>
       </div>
       <div class="accel-settings-grid">
-        <div class="accel-field"><label for="cfgWpm">Palavras por minuto (WPM)</label><input id="cfgWpm" type="number" min="60" max="1500" step="25" value="${ACCEL_CFG.wpm}"></div>
+        <div class="accel-field"><label for="cfgWpm">Palavras por minuto (PPM)</label><input id="cfgWpm" type="number" min="60" max="1500" step="25" value="${ACCEL_CFG.wpm}"></div>
         <div class="accel-field"><label for="cfgChunk">Tamanho do bloco (palavras)</label><input id="cfgChunk" type="number" min="1" max="5" value="${ACCEL_CFG.chunk}"></div>
         <div class="accel-field"><label for="cfgWinW">Largura do visor (px)</label><input id="cfgWinW" type="number" min="280" max="1000" step="20" value="${ACCEL_CFG.winW}"></div>
         <div class="accel-field"><label for="cfgWinH">Altura do visor (px)</label><input id="cfgWinH" type="number" min="110" max="420" step="10" value="${ACCEL_CFG.winH}"></div>
@@ -8728,12 +8728,12 @@ function ankiView() {
       <article class="card">
         <div class="anki-card-head">
           <div class="anki-logo-box accel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
             <h3 style="font-size:1.02rem;margin:0">Acelerador de Leitura</h3>
-            <span class="accel-pill">RSVP · Leitura Dinâmica</span>
+            <span class="accel-pill">Leitura Dinâmica</span>
           </div>
         </div>
-        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de WPM, blocos, ponto focal e atalhos.</p>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM).</p>
         <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="accel-open">${ICO.play} Abrir acelerador</button>
       </article>
     </section>`;
