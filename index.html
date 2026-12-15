@@ -4283,6 +4283,192 @@
       .ej-frame-wrap { border-radius: 16px; }
       .ej-frame { min-height: 600px; }
     }
+  
+    /* Acelerador de Leitura (RSVP) */
+    .anki-logo-box.accel {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
+    }
+    .accel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .accel-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .accel-stage-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 16px;
+    }
+    .accel-viewer {
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 16px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--card2);
+      color: var(--ink);
+      max-width: 100%;
+      overflow: hidden;
+      user-select: none;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.14);
+    }
+    .accel-viewer::before,
+    .accel-viewer::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 2px;
+      height: 10px;
+      background: var(--blue);
+      opacity: 0.35;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .accel-viewer::before { top: 6px; }
+    .accel-viewer::after { bottom: 6px; }
+    .accel-word {
+      width: 100%;
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .accel-orp { color: var(--blue); }
+    .accel-progress-wrap {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .accel-progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card2);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .accel-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--vio));
+      transition: width 0.08s linear;
+    }
+    .accel-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--mut);
+    }
+    .accel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .accel-settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .accel-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.84rem;
+    }
+    .accel-field label {
+      color: var(--mut);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    .accel-field input[type="number"],
+    .accel-field input[type="text"],
+    .accel-field select {
+      background: var(--card2);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--ink);
+      width: 100%;
+    }
+    .accel-field input[type="color"] {
+      width: 100%;
+      height: 36px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--card2);
+      padding: 2px;
+      cursor: pointer;
+    }
+    .accel-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .accel-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .accel-check input { margin-top: 3px; accent-color: var(--blue); }
+    .accel-textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      background: var(--card2);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--ink);
+      font: 14px/1.55 "Inter", system-ui, sans-serif;
+    }
+    .accel-source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .accel-shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--mut);
+      justify-content: center;
+    }
+    .accel-shortcuts kbd {
+      background: var(--card2);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
   </style>
 </head>
 <body>
@@ -5107,6 +5293,300 @@ let STORY_MODAL = false;
 let STORY_ACH = null;
 let PROTO_MODAL = false;
 let ANKI_SHOW_COURSE = false;
+
+let ACCEL_SHOW = false;
+let ACCEL_SETTINGS_OPEN = false;
+const ACCEL_KEY = 'vemserr1_accel_v1';
+const ACCEL_DEFAULT_CFG = {
+  wpm: 300,
+  chunk: 1,
+  winW: 640,
+  winH: 180,
+  fontSize: 38,
+  fontColor: '',
+  bgColor: '',
+  align: 'center',
+  speedVar: true,
+  newChunkSent: true,
+  pauseSent: true,
+  orp: true,
+  skipStop: false,
+  stopwords: 'o, a, os, as, um, uma, uns, umas, de, do, da, dos, das, em, no, na, nos, nas, e, ou, que, para, com, por, se, the, a, an'
+};
+const ACCEL_DEFAULT_TEXT = 'Bem-vindo ao Acelerador de Leitura do Vem ser R1! Cole aqui qualquer texto, artigo, caso clínico ou carregue um dos resumos do aplicativo para ler mais rápido mantendo a compreensão. Use Espaço para pausar, setas esquerda e direita para navegar e setas para cima e para baixo para ajustar a velocidade em WPM.';
+let ACCEL_CFG = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(ACCEL_KEY) || 'null');
+    return raw ? { ...ACCEL_DEFAULT_CFG, ...raw } : { ...ACCEL_DEFAULT_CFG };
+  } catch { return { ...ACCEL_DEFAULT_CFG }; }
+})();
+let ACCEL_TEXT = ACCEL_DEFAULT_TEXT;
+let ACCEL_CHUNKS = [];
+let ACCEL_IDX = 0;
+let ACCEL_PLAYING = false;
+let ACCEL_TIMER = null;
+let ACCEL_RES_LIST_READY = false;
+
+function saveAccelCfg() {
+  try { localStorage.setItem(ACCEL_KEY, JSON.stringify(ACCEL_CFG)); } catch {}
+}
+
+function accelStop() {
+  ACCEL_PLAYING = false;
+  if (ACCEL_TIMER) { clearTimeout(ACCEL_TIMER); ACCEL_TIMER = null; }
+}
+
+function accelBuildChunks(text) {
+  const stopSet = new Set(
+    (ACCEL_CFG.stopwords || '').split(/[\s,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean)
+  );
+  const paras = String(text || '').replace(/\r\n/g, '\n').split(/\n+/);
+  const tokens = [];
+  paras.forEach((p, pIdx) => {
+    const words = p.trim().split(/\s+/).filter(Boolean);
+    words.forEach((w, wIdx) => {
+      const clean = w.toLowerCase().replace(/^[^a-zA-Z0-9À-ÿ]+|[^a-zA-Z0-9À-ÿ]+$/g, '');
+      if (ACCEL_CFG.skipStop && clean && stopSet.has(clean)) return;
+      const isLastInPara = wIdx === words.length - 1 && pIdx < paras.length - 1;
+      const isSentEnd = /[.!?;:…]["'”’)\]]*$/.test(w);
+      tokens.push({ w, endPara: isLastInPara, endSent: isSentEnd });
+    });
+  });
+  const chunkSz = Math.max(1, Math.min(5, parseInt(ACCEL_CFG.chunk, 10) || 1));
+  const chunks = [];
+  let i = 0;
+  while (i < tokens.length) {
+    const slice = [];
+    let endPause = false;
+    for (let k = 0; k < chunkSz && i < tokens.length; k++, i++) {
+      slice.push(tokens[i].w);
+      if (tokens[i].endSent || tokens[i].endPara) {
+        endPause = true;
+        if (ACCEL_CFG.newChunkSent) { i++; break; }
+      }
+    }
+    chunks.push({ text: slice.join(' '), pause: endPause, count: slice.length });
+  }
+  ACCEL_CHUNKS = chunks;
+  if (ACCEL_IDX >= ACCEL_CHUNKS.length) ACCEL_IDX = 0;
+}
+
+function accelFormatWord(chunkText) {
+  if (!chunkText) return 'Pronto para ler';
+  if (!ACCEL_CFG.orp || chunkText.includes(' ')) return E(chunkText);
+  const len = chunkText.length;
+  const orpIdx = len <= 1 ? 0 : len <= 5 ? 1 : len <= 9 ? 2 : len <= 13 ? 3 : 4;
+  const safeIdx = Math.min(orpIdx, len - 1);
+  return E(chunkText.slice(0, safeIdx)) + '<span class="accel-orp">' + E(chunkText[safeIdx]) + '</span>' + E(chunkText.slice(safeIdx + 1));
+}
+
+function accelUpdateDisplay() {
+  const wordEl = document.getElementById('accelWord');
+  const fillEl = document.getElementById('accelFill');
+  const countEl = document.getElementById('accelCount');
+  const etaEl = document.getElementById('accelEta');
+  const btnEl = document.getElementById('accelToggleBtn');
+  const wpmLbl = document.getElementById('accelWpmMeta');
+  if (!wordEl) return;
+  const total = ACCEL_CHUNKS.length;
+  const cur = total ? ACCEL_CHUNKS[Math.min(ACCEL_IDX, total - 1)] : null;
+  wordEl.innerHTML = cur ? accelFormatWord(cur.text) : 'Cole um texto abaixo para iniciar';
+  const pct = total > 1 ? Math.round((ACCEL_IDX / (total - 1)) * 100) : (total === 1 ? 100 : 0);
+  if (fillEl) fillEl.style.width = pct + '%';
+  if (countEl) countEl.textContent = total ? `Bloco ${Math.min(ACCEL_IDX + 1, total)} de ${total} (${pct}%)` : '0 blocos';
+  const remWords = ACCEL_CHUNKS.slice(ACCEL_IDX).reduce((s, c) => s + c.count, 0);
+  const sec = Math.ceil((remWords / Math.max(60, ACCEL_CFG.wpm)) * 60);
+  const mm = Math.floor(sec / 60), ss = sec % 60;
+  if (etaEl) etaEl.textContent = `Restante: ${mm}m ${ss < 10 ? '0' : ''}${ss}s`;
+  if (btnEl) btnEl.innerHTML = ACCEL_PLAYING ? '⏸ Pausar' : '▶ Ler';
+  if (wpmLbl) wpmLbl.textContent = `${ACCEL_CFG.wpm} WPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}`;
+}
+
+function accelStepDelay(chunk) {
+  const baseMs = (60000 / Math.max(60, ACCEL_CFG.wpm)) * chunk.count;
+  let ms = baseMs;
+  if (ACCEL_CFG.speedVar) {
+    const len = chunk.text.length;
+    if (len > 10) ms *= 1.15;
+    else if (len < 4) ms *= 0.88;
+  }
+  if (ACCEL_CFG.pauseSent && chunk.pause) ms += Math.min(350, baseMs * 0.65);
+  return Math.max(45, Math.round(ms));
+}
+
+function accelTick() {
+  if (!ACCEL_PLAYING) return;
+  if (!ACCEL_CHUNKS.length || ACCEL_IDX >= ACCEL_CHUNKS.length - 1) {
+    ACCEL_PLAYING = false;
+    accelUpdateDisplay();
+    return;
+  }
+  const cur = ACCEL_CHUNKS[ACCEL_IDX];
+  const delay = accelStepDelay(cur);
+  ACCEL_TIMER = setTimeout(() => {
+    if (!ACCEL_PLAYING) return;
+    ACCEL_IDX++;
+    accelUpdateDisplay();
+    accelTick();
+  }, delay);
+}
+
+function accelStartPause() {
+  const ta = document.getElementById('accelInput');
+  if (ta && ta.value !== ACCEL_TEXT) {
+    ACCEL_TEXT = ta.value;
+    accelBuildChunks(ACCEL_TEXT);
+  }
+  if (!ACCEL_CHUNKS.length) accelBuildChunks(ACCEL_TEXT);
+  if (!ACCEL_CHUNKS.length) { toast('Cole ou carregue um texto primeiro.'); return; }
+  if (ACCEL_PLAYING) {
+    accelStop();
+    accelUpdateDisplay();
+  } else {
+    if (ACCEL_IDX >= ACCEL_CHUNKS.length - 1) ACCEL_IDX = 0;
+    ACCEL_PLAYING = true;
+    accelUpdateDisplay();
+    accelTick();
+  }
+}
+
+function accelReadFromDOMCfg() {
+  const g = id => document.getElementById(id);
+  if (!g('cfgWpm')) return;
+  ACCEL_CFG.wpm = Math.max(60, Math.min(1500, parseInt(g('cfgWpm').value, 10) || 300));
+  ACCEL_CFG.chunk = Math.max(1, Math.min(5, parseInt(g('cfgChunk').value, 10) || 1));
+  ACCEL_CFG.winW = Math.max(280, Math.min(1000, parseInt(g('cfgWinW').value, 10) || 640));
+  ACCEL_CFG.winH = Math.max(110, Math.min(420, parseInt(g('cfgWinH').value, 10) || 180));
+  ACCEL_CFG.fontSize = Math.max(18, Math.min(76, parseInt(g('cfgFontSize').value, 10) || 38));
+  ACCEL_CFG.align = g('cfgAlign').value || 'center';
+  if (g('cfgUseTheme').checked) {
+    ACCEL_CFG.fontColor = '';
+    ACCEL_CFG.bgColor = '';
+  } else {
+    ACCEL_CFG.fontColor = g('cfgFontColor').value || '#F1F5FD';
+    ACCEL_CFG.bgColor = g('cfgBgColor').value || '#141D30';
+  }
+  ACCEL_CFG.speedVar = !!g('cfgSpeedVar').checked;
+  ACCEL_CFG.newChunkSent = !!g('cfgNewChunkSent').checked;
+  ACCEL_CFG.pauseSent = !!g('cfgPauseSent').checked;
+  ACCEL_CFG.orp = !!g('cfgOrp').checked;
+  ACCEL_CFG.skipStop = !!g('cfgSkipStop').checked;
+  ACCEL_CFG.stopwords = g('cfgStopwords').value || '';
+  saveAccelCfg();
+  accelBuildChunks(ACCEL_TEXT);
+}
+
+function accelView() {
+  if (!ACCEL_CHUNKS.length) accelBuildChunks(ACCEL_TEXT);
+  const viewerStyle = [
+    `width:${ACCEL_CFG.winW}px`,
+    `min-height:${ACCEL_CFG.winH}px`,
+    ACCEL_CFG.bgColor ? `background:${ACCEL_CFG.bgColor}` : '',
+    ACCEL_CFG.fontColor ? `color:${ACCEL_CFG.fontColor}` : ''
+  ].filter(Boolean).join(';');
+  const wordStyle = `font-size:${ACCEL_CFG.fontSize}px;text-align:${ACCEL_CFG.align}`;
+  const cur = ACCEL_CHUNKS.length ? ACCEL_CHUNKS[Math.min(ACCEL_IDX, ACCEL_CHUNKS.length - 1)] : null;
+  const total = ACCEL_CHUNKS.length;
+  const pct = total > 1 ? Math.round((ACCEL_IDX / (total - 1)) * 100) : (total === 1 ? 100 : 0);
+  const remWords = ACCEL_CHUNKS.slice(ACCEL_IDX).reduce((s, c) => s + c.count, 0);
+  const sec = Math.ceil((remWords / Math.max(60, ACCEL_CFG.wpm)) * 60);
+  const mm = Math.floor(sec / 60), ss = sec % 60;
+  const unlockedRes = (typeof RESUMOS !== 'undefined' && RESUMOS.length) ? RESUMOS.filter(r => typeof isResumoLocked !== 'function' || !isResumoLocked(r)) : [];
+  const resOpts = unlockedRes.map(r => `<option value="${E(r.slug)}">${E(r.area)} · ${E(r.title)}</option>`).join('');
+
+  return `<div class="bar2">
+    <div class="nv"><button type="button" class="btn g" data-a="accel-back">‹ Voltar para Monitoria</button></div>
+    <div>
+      <h1>Acelerador de Leitura</h1>
+      <small id="accelWpmMeta" style="color:var(--mut)">${ACCEL_CFG.wpm} WPM · Bloco de ${ACCEL_CFG.chunk} palavra${ACCEL_CFG.chunk > 1 ? 's' : ''}</small>
+    </div>
+  </div>
+  <div class="accel-wrap">
+    <section class="card accel-stage-card">
+      <div class="accel-viewer" style="${viewerStyle}">
+        <div id="accelWord" class="accel-word" style="${wordStyle}">${cur ? accelFormatWord(cur.text) : 'Cole um texto abaixo para iniciar'}</div>
+      </div>
+      <div class="accel-progress-wrap">
+        <div class="accel-progress-bar"><div id="accelFill" class="accel-progress-fill" style="width:${pct}%"></div></div>
+        <div class="accel-progress-meta">
+          <span id="accelCount">${total ? `Bloco ${Math.min(ACCEL_IDX + 1, total)} de ${total} (${pct}%)` : '0 blocos'}</span>
+          <span id="accelEta">Restante: ${mm}m ${ss < 10 ? '0' : ''}${ss}s</span>
+        </div>
+      </div>
+      <div class="accel-controls">
+        <button type="button" id="accelToggleBtn" class="btn p" data-a="accel-toggle">${ACCEL_PLAYING ? '⏸ Pausar' : '▶ Ler'}</button>
+        <button type="button" class="btn g" data-a="accel-restart">↺ Reiniciar</button>
+        <button type="button" class="btn g" data-a="accel-prev">◂ Voltar</button>
+        <button type="button" class="btn g" data-a="accel-next">Avançar ▸</button>
+        <button type="button" class="btn g" data-a="accel-slower">-25 WPM</button>
+        <button type="button" class="btn g" data-a="accel-faster">+25 WPM</button>
+        <button type="button" class="btn ${ACCEL_SETTINGS_OPEN ? 'p' : 'g'}" data-a="accel-settings-toggle">⚙ Configurações</button>
+      </div>
+      <div class="accel-shortcuts">
+        <span><kbd>Espaço</kbd> Ler/Pausar</span>
+        <span><kbd>R</kbd> Reiniciar</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> Voltar/Avançar</span>
+        <span><kbd>↑</kbd> <kbd>↓</kbd> ±25 WPM</span>
+        <span><kbd>S</kbd> Configurações</span>
+        <span><kbd>N</kbd> Novo texto</span>
+      </div>
+    </section>
+
+    ${ACCEL_SETTINGS_OPEN ? `<section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0;font-size:1.05rem">Configurações do Acelerador</h3>
+        <button type="button" class="btn g" style="padding:6px 12px;font-size:0.82rem" data-a="accel-settings-reset">Restaurar padrão</button>
+      </div>
+      <div class="accel-settings-grid">
+        <div class="accel-field"><label for="cfgWpm">Palavras por minuto (WPM)</label><input id="cfgWpm" type="number" min="60" max="1500" step="25" value="${ACCEL_CFG.wpm}"></div>
+        <div class="accel-field"><label for="cfgChunk">Tamanho do bloco (palavras)</label><input id="cfgChunk" type="number" min="1" max="5" value="${ACCEL_CFG.chunk}"></div>
+        <div class="accel-field"><label for="cfgWinW">Largura do visor (px)</label><input id="cfgWinW" type="number" min="280" max="1000" step="20" value="${ACCEL_CFG.winW}"></div>
+        <div class="accel-field"><label for="cfgWinH">Altura do visor (px)</label><input id="cfgWinH" type="number" min="110" max="420" step="10" value="${ACCEL_CFG.winH}"></div>
+        <div class="accel-field"><label for="cfgFontSize">Tamanho da fonte (px)</label><input id="cfgFontSize" type="number" min="18" max="76" step="2" value="${ACCEL_CFG.fontSize}"></div>
+        <div class="accel-field"><label for="cfgAlign">Alinhamento</label>
+          <select id="cfgAlign">
+            <option value="center" ${ACCEL_CFG.align === 'center' ? 'selected' : ''}>Centralizado</option>
+            <option value="left" ${ACCEL_CFG.align === 'left' ? 'selected' : ''}>Esquerda</option>
+            <option value="right" ${ACCEL_CFG.align === 'right' ? 'selected' : ''}>Direita</option>
+            <option value="justify" ${ACCEL_CFG.align === 'justify' ? 'selected' : ''}>Justificado</option>
+          </select>
+        </div>
+        <div class="accel-field"><label for="cfgFontColor">Cor do texto</label><input id="cfgFontColor" type="color" value="${ACCEL_CFG.fontColor || '#F1F5FD'}"></div>
+        <div class="accel-field"><label for="cfgBgColor">Cor de fundo</label><input id="cfgBgColor" type="color" value="${ACCEL_CFG.bgColor || '#141D30'}"></div>
+      </div>
+      <div class="accel-checks">
+        <label class="accel-check"><input id="cfgUseTheme" type="checkbox" ${!ACCEL_CFG.fontColor && !ACCEL_CFG.bgColor ? 'checked' : ''}> <span>Usar cores automáticas do tema do VSR1</span></label>
+        <label class="accel-check"><input id="cfgOrp" type="checkbox" ${ACCEL_CFG.orp ? 'checked' : ''}> <span>Destacar ponto focal central (ORP)</span></label>
+        <label class="accel-check"><input id="cfgSpeedVar" type="checkbox" ${ACCEL_CFG.speedVar ? 'checked' : ''}> <span>Variabilidade de velocidade (ajusta blocos maiores/menores)</span></label>
+        <label class="accel-check"><input id="cfgNewChunkSent" type="checkbox" ${ACCEL_CFG.newChunkSent ? 'checked' : ''}> <span>Iniciar novo bloco ao final de frases e parágrafos</span></label>
+        <label class="accel-check"><input id="cfgPauseSent" type="checkbox" ${ACCEL_CFG.pauseSent ? 'checked' : ''}> <span>Pausa leve no fim de frases e parágrafos</span></label>
+        <label class="accel-check"><input id="cfgSkipStop" type="checkbox" ${ACCEL_CFG.skipStop ? 'checked' : ''}> <span>Pular stopwords (palavras funcionais)</span></label>
+      </div>
+      <div class="accel-field" style="margin-top:12px">
+        <label for="cfgStopwords">Lista de stopwords (separadas por vírgula ou espaço)</label>
+        <input id="cfgStopwords" type="text" value="${E(ACCEL_CFG.stopwords)}">
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn p" data-a="accel-settings-save">Salvar e aplicar</button>
+      </div>
+    </section>` : ''}
+
+    <section class="card">
+      <div class="accel-source-bar">
+        <select id="accelResumoSelect" style="flex:1;min-width:220px;background:var(--card2);border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;color:var(--ink)">
+          <option value="">${resOpts ? 'Carregar resumo do VSR1...' : 'Carregando resumos do VSR1...'}</option>
+          ${resOpts}
+        </select>
+        <button type="button" class="btn g" data-a="accel-load-resumo">Carregar resumo</button>
+        <label class="btn g" style="margin:0;cursor:pointer">📄 Abrir .txt/.md<input id="accelFileInput" type="file" accept=".txt,.md,.csv,text/plain" style="display:none"></label>
+        <button type="button" class="btn g" data-a="accel-apply-text">Atualizar visor</button>
+        <button type="button" class="btn g" data-a="accel-clear">Limpar</button>
+      </div>
+      <textarea id="accelInput" class="accel-textarea" placeholder="Cole aqui o texto, caso clínico ou resumo para leitura rápida...">${E(ACCEL_TEXT)}</textarea>
+    </section>
+  </div>`;
+}
+
 let ANKI_IDX = 0;
 const vsrHash = s => {
   s = String(s || '');
@@ -8210,6 +8690,7 @@ function ankiView() {
   const spEmbed = ['https://', 'open.spotify.com/embed/playlist/', spId, '?utm_source=generator&theme=0&v=202612101938'].join('');
   const spLink = ['https://', 'open.spotify.com/playlist/', spId, '?si=4bda26485f3f4afc'].join('');
   const spotifySvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.623.623 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.224-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 1 1-.452-1.493c3.632-1.102 8.147-.568 11.232 1.33a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.936.936 0 1 1-.543-1.792c3.532-1.072 9.404-.865 13.115 1.338a.936.936 0 0 1-.954 1.611z"/></svg>`;
+  if (ACCEL_SHOW) return accelView();
   if (!ANKI_SHOW_COURSE) {
     return `<section class="anki-hero">
       <div>
@@ -8245,8 +8726,15 @@ function ankiView() {
         <a class="btn spotify-btn" style="padding:8px 14px;font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px" href="${spLink}" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
       </article>
       <article class="card">
-        <h3 style="font-size:1rem;margin-bottom:6px">Novos métodos em breve</h3>
-        <p style="margin:0;color:var(--mut);font-size:0.88rem">Em breve novas trilhas de revisão ativa, caderno de erros e organização semanal estarão disponíveis aqui na Monitoria.</p>
+        <div class="anki-card-head">
+          <div class="anki-logo-box accel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <h3 style="font-size:1.02rem;margin:0">Acelerador de Leitura</h3>
+            <span class="accel-pill">RSVP · Leitura Dinâmica</span>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de WPM, blocos, ponto focal e atalhos.</p>
+        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="accel-open">${ICO.play} Abrir acelerador</button>
       </article>
     </section>`;
   }
@@ -12125,6 +12613,104 @@ document.addEventListener('click', e => {
     render();
     window.scrollTo(0, 0);
     return;
+  } else if (a == 'accel-open') {
+    ACCEL_SHOW = true;
+    render();
+    window.scrollTo(0, 0);
+    if (typeof ensureResumos === 'function' && !RESUMOS_LOADED) {
+      ensureResumos().then(() => { if (ACCEL_SHOW) render(); });
+    }
+    return;
+  } else if (a == 'accel-back') {
+    accelStop();
+    ACCEL_SHOW = false;
+    render();
+    window.scrollTo(0, 0);
+    return;
+  } else if (a == 'accel-toggle') {
+    accelStartPause();
+    return;
+  } else if (a == 'accel-restart') {
+    accelStop();
+    ACCEL_IDX = 0;
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-prev') {
+    accelStop();
+    ACCEL_IDX = Math.max(0, ACCEL_IDX - 1);
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-next') {
+    accelStop();
+    ACCEL_IDX = Math.min(Math.max(0, ACCEL_CHUNKS.length - 1), ACCEL_IDX + 1);
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-slower') {
+    ACCEL_CFG.wpm = Math.max(60, ACCEL_CFG.wpm - 25);
+    saveAccelCfg();
+    const wEl = document.getElementById('cfgWpm'); if (wEl) wEl.value = ACCEL_CFG.wpm;
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-faster') {
+    ACCEL_CFG.wpm = Math.min(1500, ACCEL_CFG.wpm + 25);
+    saveAccelCfg();
+    const wEl = document.getElementById('cfgWpm'); if (wEl) wEl.value = ACCEL_CFG.wpm;
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-settings-toggle') {
+    if (ACCEL_SETTINGS_OPEN) accelReadFromDOMCfg();
+    ACCEL_SETTINGS_OPEN = !ACCEL_SETTINGS_OPEN;
+    render();
+    return;
+  } else if (a == 'accel-settings-save') {
+    accelReadFromDOMCfg();
+    ACCEL_SETTINGS_OPEN = false;
+    toast('Configurações salvas.');
+    render();
+    return;
+  } else if (a == 'accel-settings-reset') {
+    ACCEL_CFG = { ...ACCEL_DEFAULT_CFG };
+    saveAccelCfg();
+    accelBuildChunks(ACCEL_TEXT);
+    toast('Configurações restauradas.');
+    render();
+    return;
+  } else if (a == 'accel-apply-text') {
+    accelStop();
+    const ta = document.getElementById('accelInput');
+    if (ta) ACCEL_TEXT = ta.value;
+    ACCEL_IDX = 0;
+    accelBuildChunks(ACCEL_TEXT);
+    accelUpdateDisplay();
+    toast('Texto atualizado no visor.');
+    return;
+  } else if (a == 'accel-clear') {
+    accelStop();
+    ACCEL_TEXT = '';
+    ACCEL_IDX = 0;
+    accelBuildChunks('');
+    const ta = document.getElementById('accelInput');
+    if (ta) { ta.value = ''; ta.focus(); }
+    accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-load-resumo') {
+    const sel = document.getElementById('accelResumoSelect');
+    const slug = sel ? sel.value : '';
+    if (!slug) { toast('Selecione um resumo na lista.'); return; }
+    const r = (typeof RESUMOS !== 'undefined') ? RESUMOS.find(x => x.slug === slug) : null;
+    if (!r) { toast('Resumo não encontrado.'); return; }
+    const tmp = document.createElement('div');
+    tmp.innerHTML = r.html || '';
+    const plain = (r.title ? r.title + '\n\n' : '') + (tmp.innerText || tmp.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+    accelStop();
+    ACCEL_TEXT = plain;
+    ACCEL_IDX = 0;
+    accelBuildChunks(ACCEL_TEXT);
+    const ta = document.getElementById('accelInput');
+    if (ta) ta.value = ACCEL_TEXT;
+    accelUpdateDisplay();
+    toast('Resumo carregado no acelerador!');
+    return;
   } else if (a == 'mon-open-lock') {
     MONITORIA_LOCK_TARGET = 'monitoria';
     MONITORIA_PENDING_IDX = d.idx !== undefined ? Number(d.idx) : ANKI_IDX;
@@ -13263,7 +13849,42 @@ document.addEventListener('input', e => {
   }
 });
 
+document.addEventListener('change', e => {
+  if (e.target && e.target.id === 'accelFileInput' && e.target.files && e.target.files[0]) {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      accelStop();
+      ACCEL_TEXT = String(reader.result || '');
+      ACCEL_IDX = 0;
+      accelBuildChunks(ACCEL_TEXT);
+      const ta = document.getElementById('accelInput');
+      if (ta) ta.value = ACCEL_TEXT;
+      accelUpdateDisplay();
+      toast('Arquivo carregado no acelerador!');
+    };
+    reader.readAsText(file);
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  if (ACCEL_PLAYING) accelStop();
+});
+
 document.addEventListener('keydown', e => {
+  if (ACCEL_SHOW && location.hash.replace('#', '') === 'monitoria') {
+    const tag = e.target && e.target.tagName;
+    if (tag !== 'TEXTAREA' && tag !== 'INPUT' && tag !== 'SELECT') {
+      if (e.code === 'Space') { e.preventDefault(); accelStartPause(); return; }
+      if (e.key === 'r' || e.key === 'R') { e.preventDefault(); accelStop(); ACCEL_IDX = 0; accelUpdateDisplay(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); accelStop(); ACCEL_IDX = Math.max(0, ACCEL_IDX - 1); accelUpdateDisplay(); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); accelStop(); ACCEL_IDX = Math.min(Math.max(0, ACCEL_CHUNKS.length - 1), ACCEL_IDX + 1); accelUpdateDisplay(); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); ACCEL_CFG.wpm = Math.min(1500, ACCEL_CFG.wpm + 25); saveAccelCfg(); accelUpdateDisplay(); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); ACCEL_CFG.wpm = Math.max(60, ACCEL_CFG.wpm - 25); saveAccelCfg(); accelUpdateDisplay(); return; }
+      if (e.key === 's' || e.key === 'S') { e.preventDefault(); if (ACCEL_SETTINGS_OPEN) accelReadFromDOMCfg(); ACCEL_SETTINGS_OPEN = !ACCEL_SETTINGS_OPEN; render(); return; }
+      if (e.key === 'n' || e.key === 'N') { e.preventDefault(); accelStop(); const ta = document.getElementById('accelInput'); if (ta) { ta.focus(); ta.select(); } return; }
+    }
+  }
   if (e.key === 'Escape' && (STUDY_MODAL || REPORT_MODAL || MENU_OPEN || NOTIF_MODAL)) {
     STUDY_MODAL = false;
     REPORT_MODAL = null;
