@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino de Raio-X VSR1 | Tórax &amp; Abdome</title>
+<style>
+  :root {
+    --bg: #060d1b;
+    --card: #0c172c;
+    --card2: #11203b;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --purple: #8b6cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #0f2142 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 18px 22px; border-radius: 20px; background: linear-gradient(135deg, #0f2347, #0b1830);
+    border: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .brand h1 { margin: 0 0 4px; font-size: clamp(1.25rem, 2.5vw, 1.7rem); }
+  .brand p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat-pill {
+    background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border);
+    border-radius: 12px; padding: 8px 14px; text-align: center; min-width: 88px;
+  }
+  .stat-pill strong { display: block; font-size: 1.15rem; color: var(--cyan); }
+  .stat-pill span { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    appearance: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 9px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: all .15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+  .btn.active { background: linear-gradient(135deg, #2563eb, #0ea5e9); border-color: transparent; color: #fff; }
+  .btn.emerald { background: linear-gradient(135deg, #059669, #10b981); border-color: transparent; color: #fff; }
+  .btn.amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #fcd34d; }
+
+  .case-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .case-dot {
+    flex: 0 0 auto; min-width: 38px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .case-dot.current { border-color: var(--cyan); color: #fff; box-shadow: 0 0 0 2px rgba(34,211,238,0.25); }
+  .case-dot.done-ok { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: #6ee7b7; }
+  .case-dot.done-err { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fda4af; }
+
+  .main-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 18px; align-items: start;
+  }
+  @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px;
+  }
+  .case-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 999px; background: rgba(59,155,255,0.16); color: #93c5fd;
+  }
+  .badge.abd { background: rgba(139,108,255,0.18); color: #c4b5fd; }
+  .vignette {
+    background: var(--card2); border-left: 3px solid var(--cyan); border-radius: 10px;
+    padding: 10px 14px; font-size: 0.94rem; margin-bottom: 14px; color: #e2e8f0;
+  }
+
+  .viewer-box {
+    position: relative; background: #030712; border: 1px solid rgba(148,163,184,0.22);
+    border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
+  }
+  .viewer-box.inverted svg { filter: invert(1) contrast(1.08); }
+  .viewer-box.zoomed svg { transform: scale(1.28); }
+  .viewer-box svg { width: 100%; height: 100%; transition: transform .25s ease, filter .2s ease; }
+  .viewer-box img.real-rx { width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease, filter .2s ease; display: block; }
+  .viewer-box.inverted img.real-rx { filter: invert(1) contrast(1.08); }
+  .viewer-box.zoomed img.real-rx { transform: scale(1.28); }
+  .rx-credit { font-size: 0.74rem; color: var(--muted); margin-top: 6px; text-align: right; }
+  .overlay-banner {
+    position: absolute; bottom: 10px; left: 10px; right: 10px;
+    background: rgba(6, 13, 27, 0.88); border: 1px solid rgba(34, 211, 238, 0.45);
+    color: #67e8f9; font-size: 0.82rem; font-weight: 600; padding: 7px 12px; border-radius: 10px;
+    display: none; text-align: center;
+  }
+  .overlay-banner.show { display: block; }
+  .viewer-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .compare-wrap {
+    display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;
+  }
+  .compare-wrap.show { display: grid; }
+  .compare-card {
+    background: #030712; border: 1px solid var(--border); border-radius: 12px; padding: 8px; text-align: center;
+  }
+  .compare-card span { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .compare-card svg { width: 100%; height: auto; max-height: 210px; }
+
+  .checklist-box {
+    margin-top: 14px; background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+  }
+  .checklist-box summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--cyan); }
+  .chk-list { display: grid; gap: 7px; margin-top: 10px; }
+  .chk-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.86rem; color: #cbd5e1; cursor: pointer; }
+  .chk-item input { margin-top: 3px; accent-color: var(--emerald); }
+
+  .q-block { margin-bottom: 16px; }
+  .q-title { font-size: 0.92rem; font-weight: 700; margin: 0 0 8px; color: #e2e8f0; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    text-align: left; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border);
+    background: var(--card2); color: var(--text); font-size: 0.88rem; cursor: pointer; transition: all .15s ease;
+  }
+  .opt-btn:hover { border-color: var(--blue); }
+  .opt-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: #a7f3d0; }
+  .opt-btn.wrong { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fecdd3; }
+
+  .explain-box {
+    display: none; margin-top: 14px; padding: 14px; border-radius: 14px;
+    background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .explain-box.show { display: block; }
+  .explain-box h4 { margin: 0 0 4px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6ee7b7; }
+  .explain-box p { margin: 0 0 10px; font-size: 0.89rem; color: #e2e8f0; }
+  .explain-box p:last-child { margin-bottom: 0; }
+  .pitfall-box {
+    background: rgba(245, 158, 11, 0.1); border-left: 3px solid var(--amber);
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 10px;
+  }
+
+  .nav-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Treino de Raio-X VSR1</h1>
+      <p>56 casos essenciais (36 Tórax e 20 Abdome) para leitura segura no plantão e na prova</p>
+    </div>
+    <div class="stats">
+      <div class="stat-pill"><strong id="stPts">0</strong><span>Pontos</span></div>
+      <div class="stat-pill"><strong id="stScore">0/56</strong><span>Dominados</span></div>
+      <div class="stat-pill"><strong id="stStreak">0</strong><span>Sequência</span></div>
+      <div class="stat-pill"><strong id="stPct">0%</strong><span>Precisão</span></div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="filters">
+      <button class="btn active" data-filter="all">Todos (56)</button>
+      <button class="btn" data-filter="torax">Tórax (36)</button>
+      <button class="btn" data-filter="abdome">Abdome (20)</button>
+      <button class="btn" data-filter="pending">Pendentes</button>
+    </div>
+    <button class="btn" id="btnReset">Zerar progresso</button>
+  </div>
+
+  <div class="case-strip" id="caseStrip"></div>
+
+  <div class="main-grid">
+    <section class="panel">
+      <div class="case-header">
+        <div>
+          <span class="badge" id="caseRegionBadge">Tórax</span>
+          <span class="badge" id="caseTagBadge" style="margin-left:6px">Referência</span>
+        </div>
+        <strong id="caseCounter" style="color:var(--muted);font-size:0.86rem">Caso 1 de 18</strong>
+      </div>
+      <h2 id="caseTitle" style="margin:0 0 10px;font-size:1.2rem"></h2>
+      <div class="vignette" id="caseVignette"></div>
+
+      <div class="viewer-box" id="viewerBox">
+        <div id="svgStage" style="width:100%;height:100%"></div>
+        <div class="overlay-banner" id="overlayBanner"></div>
+      </div>
+
+      <div class="viewer-tools">
+        <button class="btn emerald" id="btnToggleFinding">Mostrar achado</button>
+        <button class="btn" id="btnCompare">Comparar com Normal</button>
+        <button class="btn" id="btnZoom">Zoom</button>
+        <button class="btn" id="btnInvert">Inverter tons</button>
+        <button class="btn" id="btnToggleMode">Ver esquema SVG</button>
+      </div>
+      <div class="rx-credit" id="rxCredit"></div>
+
+      <div class="compare-wrap" id="compareWrap">
+        <div class="compare-card">
+          <span>Padrão Normal</span>
+          <div id="compareNormalSvg"></div>
+        </div>
+        <div class="compare-card">
+          <span>Caso Atual</span>
+          <div id="compareCurrentSvg"></div>
+        </div>
+      </div>
+
+      <details class="checklist-box" open>
+        <summary id="checklistTitle">Checklist RIPE + ABCDE do Tórax</summary>
+        <div class="chk-list" id="checklistBody"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h3 style="margin:0 0 14px;font-size:1.05rem;color:var(--cyan)">Modo Plantão (3 perguntas rápidas)</h3>
+
+      <div class="q-block">
+        <p class="q-title">1. Este exame está normal ou alterado?</p>
+        <div class="opts" id="q1Opts"></div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title" id="q2Prompt">2. Qual o achado principal?</p>
+        <div class="opts" id="q2Opts"></div>
+      </div>
+
+      <div class="q-block">
+        <p class="q-title" id="q3Prompt">3. Qual a conduta imediata?</p>
+        <div class="opts" id="q3Opts"></div>
+      </div>
+
+      <button class="btn amber" id="btnRevealExplain" style="width:100%;justify-content:center">
+        Revelar explicação comentada
+      </button>
+
+      <div class="explain-box" id="explainBox">
+        <h4>Achado principal</h4>
+        <p id="exFinding"></p>
+        <div class="pitfall-box">
+          <h4 style="color:#fcd34d">Pegadinha comum</h4>
+          <p id="exPitfall" style="margin:0"></p>
+        </div>
+        <h4>Explicação comentada</h4>
+        <p id="exComment"></p>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn" id="btnPrev">Anterior</button>
+        <button class="btn active" id="btnNext">Próximo caso</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const isEmbedded = (window.self !== window.top) || new URLSearchParams(window.location.search).get("embed") === "1";
+if (isEmbedded) document.documentElement.classList.add("is-embedded");
+function postHeight() {
+  if (!isEmbedded) return;
+  const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+  try { window.parent.postMessage({ type: "vsr1-game-height", height: h }, "*"); } catch (_) {}
+}
+const CASES = [{"id": 1, "region": "torax", "title": "Tórax Normal (PA)", "tag": "Normal", "vignette": "Homem, 26 anos, exame admissional, assintomático.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Linha pleural periférica", "Seios costofrênicos livres, ICT < 0,5 e cúpula direita levemente mais alta", "Derrame pleural basal", "Broncograma aéreo difuso"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Solicitar TC de tórax", "Iniciar antibiótico", "Liberar paciente e usar como referência"], "answer": 2}, "finding": "Campos pulmonares simétricos, seios costofrênicos livres e agudos, traqueia centrada e ICT < 0,5.", "pitfall": "Confundir vasos hilares normais com infiltrado pulmonar.", "explanation": "Confira sempre o RIPE (Rotação, Inspiração, Penetração, Exposição) antes de procurar alterações.", "overlayLabel": "Cúpula D > E | Seios livres | ICT < 0,5"}, {"id": 2, "region": "torax", "title": "Tórax Normal (Controle Rotina)", "tag": "Normal", "vignette": "Mulher, 31 anos, atleta, check-up pré-competição, sem sintomas.", "svgType": "torax_normal", "q1": {"options": ["Normal (erro técnico)", "Alterado (doença aguda)"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Cavitação apical", "Pneumotórax", "Transparência pulmonar simétrica, arcos costais bem inspirados e mediastino centrado", "Cardiomegalia grave"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laudar como exame normal", "Repetir em decúbito lateral", "Solicitar broncoscopia"], "answer": 0}, "finding": "Pulmões expandidos (9 a 10 arcos posteriores), hilos normais e ângulos costofrênicos agudos.", "pitfall": "Achar que a sombra mamária simétrica nas bases é infiltrado bibasal.", "explanation": "Sombras de partes moles (mamas, mamilos, pregas) costumam ser simétricas e ultrapassam o limite do gradil costal.", "overlayLabel": "Exame normal bem inspirado"}, {"id": 3, "region": "torax", "title": "Tórax Normal com Eletrodos de ECG", "tag": "Normal", "vignette": "Homem, 48 anos, dor torácica atípica já resolvida, ECG normal.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Nódulos pulmonares múltiplos", "TB miliar", "Metástases calcificadas", "Campos pulmonares limpos com artefatos metálicos externos (eletrodos)"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Isolamento respiratório", "Reconhecer artefatos externos e tranquilizar o paciente", "Biópsia pulmonar"], "answer": 1}, "finding": "Parênquima pulmonar normal; pontos redondos densos correspondem a eletrodos cutâneos de ECG.", "pitfall": "Confundir eletrodos, botões ou colares com nódulos pulmonares.", "explanation": "Artefatos externos têm bordas muito nítidas, densidade metálica uniforme e projeção fora do parênquima.", "overlayLabel": "Artefatos de ECG | Pulmões normais"}, {"id": 4, "region": "torax", "title": "Tórax Normal (Pouca Inspiração e Rotação)", "tag": "Artefato Técnico", "vignette": "Idoso, 80 anos, rastreamento de rotina, assintomático.", "svgType": "torax_tecnica", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Exame rodado e pouco inspirado gerando falsa cardiomegalia", "Edema agudo de pulmão", "Pneumonia bibasal", "Derrame pericárdico"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Furosemida EV imediata", "Antibiótico empírico", "Correlacionar com a clínica e repetir em inspiração profunda se necessário"], "answer": 2}, "finding": "Apenas 5 arcos costais anteriores visíveis acima do diafragma e clavículas assimétricas.", "pitfall": "Diagnosticar congestão ou cardiomegalia em exame expirado.", "explanation": "Na expiração, o diafragma sobe, agrupa os vasos da base e alarga horizontalmente a silhueta cardíaca.", "overlayLabel": "Pouca inspiração + Rotação"}, {"id": 5, "region": "torax", "title": "Pseudocongestão Hilar por Expiração", "tag": "Artefato Técnico", "vignette": "Mulher, 45 anos, pré-operatório de colecistectomia, assintomática.", "svgType": "torax_tecnica", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Broncopneumonia", "Aumento aparente dos hilos e opacidades basais por inspiração insuficiente", "Insuficiência cardíaca descompensada", "Linfoma mediastinal"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Repetir radiografia com inspiração máxima antes de suspender cirurgia", "Internar em UTI", "Iniciar diurético"], "answer": 0}, "finding": "Agrupamento vascular fisiológico nas bases por hipoventilação momentânea durante o disparo.", "pitfall": "Confundir vasos agrupados na expiração com infiltrado ou congestão real.", "explanation": "Sempre conte os arcos costais antes de valorizar 'infiltrado basal' em paciente assintomático.", "overlayLabel": "Exame pouco inspirado"}, {"id": 6, "region": "torax", "title": "Tórax Normal com Fratura Costal Antiga", "tag": "Normal", "vignette": "Homem, 55 anos, sem queixas agudas, história de trauma torácico há 10 anos.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumonia lobar", "Derrame pleural", "Parênquima pulmonar limpo com calo ósseo antigo em arcos costais esquerdos", "Pneumotórax agudo"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Antibioticoterapia", "Considerar pulmão normal para queixas agudas", "Drenagem torácica"], "answer": 1}, "finding": "Pulmões expandidos, seios livres e alteração óssea crônica sem repercussão pleural.", "pitfall": "Confundir calo ósseo antigo de costela com nódulo pulmonar solitário.", "explanation": "Acompanhe o trajeto da costela: se a opacidade segue exatamente o arco costal, a origem é óssea.", "overlayLabel": "Pulmões normais | Calo ósseo antigo"}, {"id": 7, "region": "torax", "title": "Tórax Normal (Avaliação Pós-Tratamento)", "tag": "Normal", "vignette": "Jovem, 24 anos, controle 6 semanas após pneumonia tratada, assintomático.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Consolidação residual extensa", "Cavitação ativa", "Atelectasia total", "Resolução completa do infiltrado, seios costofrênicos livres"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Prolongar antibiótico por mais 14 dias", "Pedir broncoscopia", "Dar alta ambulatorial definitiva"], "answer": 2}, "finding": "Campos pulmonares limpos, confirmando cura radiológica completa.", "pitfall": "Exigir controle radiológico precoce (antes de 4 a 6 semanas) em paciente que já melhorou clinicamente.", "explanation": "A melhora radiológica demora mais que a melhora clínica (até 6 semanas). Em jovens hígidos, muitas vezes nem é preciso repetir.", "overlayLabel": "Resolução completa | Exame normal"}, {"id": 8, "region": "torax", "title": "Tórax Normal (Incidência AP no Leito)", "tag": "Artefato Técnico", "vignette": "Homem, 62 anos, pós-op ortopédico sem dispneia, Raio-X feito no leito.", "svgType": "torax_tecnica", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Magnificação cardíaca fisiológica pela incidência anteroposterior (AP)", "Cardiomegalia verdadeira grave", "Tamponamento cardíaco", "Pneumonia lobar"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Não usar ICT em AP para diagnosticar cardiomegalia isolada", "Iniciar furosemida", "Pericardiocentese"], "answer": 0}, "finding": "Na incidência AP o coração fica mais distante do filme, parecendo até 15% maior.", "pitfall": "Aplicar a regra do ICT > 0,5 em radiografia AP no leito.", "explanation": "O índice cardiotorácico (ICT < 0,5) só é válido em incidência PA em ortostase e inspiração adequada.", "overlayLabel": "Incidência AP magnifica coração"}, {"id": 9, "region": "torax", "title": "Tórax Normal (Paciente Jovem Feminina)", "tag": "Normal", "vignette": "Mulher, 21 anos, trauma leve em tórax esquerdo no futebol, dor local apenas à palpação.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Contusão pulmonar extensa", "Sem fraturas, sem pneumotórax e sem derrame pleural", "Pneumotórax hipertensivo", "Hemotórax maciço"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Internação hospitalar", "Analgesia simples e orientações de retorno", "Drenagem torácica"], "answer": 1}, "finding": "Trama vascular chega até a periferia, seios costofrênicos agudos e arcos costais íntegros.", "pitfall": "Confundir sombra da mama com velamento pleural na base.", "explanation": "Na dúvida entre mama e derrame, olhe o seio costofrênico lateral: no exame normal ele continua agudo e livre.", "overlayLabel": "Sem pneumotórax | Seios agudos"}, {"id": 10, "region": "torax", "title": "Tórax Normal (Abaulamento Hilar Normal vs. Massa)", "tag": "Normal", "vignette": "Homem, 39 anos, tabagista leve, tosse pós-viral já em melhora.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Aneurisma de aorta roto", "Derrame pleural", "Hilos vasculares normais (hilo esquerdo discretamente mais alto que o direito)", "Massa hilar direita"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Toracotomia exploradora", "Quimioterapia", "Tranquilizar e acompanhar clinicamente"], "answer": 2}, "finding": "Anatomicamente o hilo esquerdo é mais alto que o direito em cerca de 97% das pessoas.", "pitfall": "Achar que a assimetria normal entre hilo esquerdo e direito é adenomegalia.", "explanation": "Lembre: a artéria pulmonar esquerda passa por cima do brônquio fonte esquerdo, deixando o hilo E mais alto.", "overlayLabel": "Hilo E > Hilo D é normal"}, {"id": 11, "region": "torax", "title": "Pneumonia Lobar (Lobo Médio Direito)", "tag": "Pneumonia", "vignette": "Homem, 67 anos, febre alta, tosse produtiva e crepitações em terço médio direito.", "svgType": "torax_pneumonia_lobar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Derrame pleural livre", "Pneumotórax à direita", "TB miliar", "Consolidação homogênea em lobo médio direito apagando a borda cardíaca direita"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Antibioticoterapia para pneumonia adquirida na comunidade", "Drenagem torácica", "Diurético EV"], "answer": 0}, "finding": "Opacidade alveolar lobar com sinal da silhueta positivo na borda cardíaca direita.", "pitfall": "Não usar o sinal da silhueta para localizar o lobo médio.", "explanation": "Estruturas de mesma densidade que se encostam apagam suas bordas: coração direito encosta no lobo médio.", "overlayLabel": "Sinal da silhueta | Lobo médio D"}, {"id": 12, "region": "torax", "title": "Pneumonia Lobar (Lobo Superior Direito)", "tag": "Pneumonia", "vignette": "Mulher, 44 anos, febre de 39,2 °C, calafrios e dor torácica alta à direita.", "svgType": "torax_pneumonia_lobar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Consolidação densa em lobo superior direito delimitada inferiormente pela fissura horizontal", "Atelectasia total", "Pneumotórax hipertensivo", "Volvo de ceco"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Endoscopia", "Iniciar antibiótico empírico (ex.: amoxicilina-clavulanato ou ceftriaxona)", "Punção de alívio"], "answer": 1}, "finding": "Preenchimento alveolar denso respeitando a fissura menor, com broncograma aéreo.", "pitfall": "Confundir consolidação de lobo superior direito com massa tumoral ou TB sem olhar clínica aguda.", "explanation": "Início agudo (dias), febre alta e broncograma aéreo favorecem pneumonia bacteriana típica.", "overlayLabel": "Consolidação LSD | Fissura horizontal"}, {"id": 13, "region": "torax", "title": "Pneumonia de Lobo Inferior (Broncograma Aéreo)", "tag": "Pneumonia", "vignette": "Homem, 36 anos, febre há 2 dias, escarro ferruginoso e sopro tubário à ausculta.", "svgType": "torax_pneumonia_lobar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Exame normal", "Consolidação basal com broncograma aéreo e apagamento da cúpula diafragmática", "Pneumoperitônio", "Edema pulmonar simétrico"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Cirurgia abdominal", "Furosemida", "Antibioticoterapia direcionada a pneumococo"], "answer": 2}, "finding": "Consolidação em lobo inferior apaga a cúpula diafragmática mantendo a borda cardíaca visível.", "pitfall": "Confundir consolidação basal com derrame pleural sem checar se o seio costofrênico está agudo.", "explanation": "Na pneumonia de lobo inferior o broncograma aéreo fica nítido e a borda do coração não desaparece.", "overlayLabel": "Broncograma aéreo | Lobo inferior"}, {"id": 14, "region": "torax", "title": "Broncopneumonia Bilateral", "tag": "Pneumonia", "vignette": "Idosa, 78 anos, acamada, febre baixa, tosse e queda do estado geral.", "svgType": "torax_broncopneumonia", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Cavitação única", "Tórax normal", "Opacidades alveolares multifocais bilaterais mal definidas em bases", "Pneumotórax bilateral"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Avaliar CURB-65, hidratar e iniciar antibioticoterapia", "Alta sem medicação", "Drenagem pleural"], "answer": 0}, "finding": "Focos esparsos e assimétricos de consolidação peribronquiolar bilateral.", "pitfall": "Descartar pneumonia apenas porque não há bloco lobar único bem delimitado.", "explanation": "Broncopneumonia é o padrão mais comum em idosos e em pneumonias aspirativas/hospitalares.", "overlayLabel": "Múltiplos focos bilaterais"}, {"id": 15, "region": "torax", "title": "Pneumonia Atípica / Intersticial", "tag": "Pneumonia", "vignette": "Jovem, 22 anos, tosse seca há 10 dias, mialgia, cefaleia e febre baixa.", "svgType": "torax_intersticial", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Derrame pleural maciço", "Pneumotórax", "Atelectasia", "Infiltrado reticular/intersticial difuso bilateral (dissociação clínico-radiológica)"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Diurético", "Prescrever macrolídeo (azitromicina) ou doxiciclina", "Penicilina benzatina"], "answer": 1}, "finding": "Trama reticular acentuada em ambos os campos sem consolidação densa.", "pitfall": "Dar alta achando o exame normal em paciente com tosse persistente e febre.", "explanation": "Mycoplasma e vírus causam inflamação intersticial mais sutil no Raio-X do que a clínica sugere.", "overlayLabel": "Padrão intersticial | Germes atípicos"}, {"id": 16, "region": "torax", "title": "Pneumonia por Pneumocystis (Imunossuprimido)", "tag": "Pneumonia", "vignette": "Homem, 35 anos, HIV sem tratamento, dispneia progressiva, tosse seca e dessaturação aos esforços.", "svgType": "torax_intersticial", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Infiltrado intersticial/vidro fosco peri-hilar bilateral simétrico poupando periferia", "Pneumonia lobar típica", "Derrame pleural unilateral", "Exame normal"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta com amoxicilina", "Cirurgia torácica", "Iniciar sulfametoxazol-trimetoprima (SMX-TMP) + corticoide se hipoxemia"], "answer": 2}, "finding": "Opacidades reticulares e em vidro fosco bilaterais difusas, por vezes quase normais no início.", "pitfall": "Subestimar a gravidade por ausência de consolidação lobar clássica.", "explanation": "Em paciente com HIV e CD4 baixo, vidro fosco bilateral + hipoxemia = pensar em PCP imediatamente.", "overlayLabel": "Vidro fosco bilateral | PCP"}, {"id": 17, "region": "torax", "title": "Pneumonia Aspirativa (Lobo Inferior Direito)", "tag": "Pneumonia", "vignette": "Homem, 72 anos, sequela de AVC com disfagia, pico febril e secreção purulenta.", "svgType": "torax_broncopneumonia", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Opacidade alveolar mal definida em segmento basal posterior/superior de LID", "Pneumotórax esquerdo", "Volvo gástrico"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Antibioticoterapia cobrindo anaeróbios/gram-negativos conforme contexto e fonoaudiologia", "Apenas antitérmico", "Toracocentese"], "answer": 0}, "finding": "Infiltrado em região pendente (lobo inferior direito ou lobo superior posterior se deitado).", "pitfall": "Tratar o episódio sem investigar disfagia para evitar novas broncoaspirações.", "explanation": "Pelo trajeto mais vertical do brônquio fonte direito, aspirações caem preferencialmente no pulmão direito.", "overlayLabel": "Aspiração prefere pulmão direito"}, {"id": 18, "region": "torax", "title": "Pneumonia com Derrame Parapneumônico Pequeno", "tag": "Pneumonia", "vignette": "Mulher, 50 anos, pneumonia há 5 dias sem melhora da febre com antibiótico oral.", "svgType": "torax_pneumonia_lobar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["TB miliar", "Íleo paralítico", "Consolidação pulmonar associada a velamento do seio costofrênico ipsilateral", "Pneumotórax espontâneo"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta imediata", "Avaliar líquido pleural (USG/decúbito lateral/toracocentese) para afastar empiema", "Suspender antibiótico"], "answer": 1}, "finding": "Associação de consolidação parenquimatosa com apagamento do seio costofrênico.", "pitfall": "Manter antibiótico oral sem puncionar derrame parapneumônico em paciente que não melhora.", "explanation": "Derrame parapneumônico complicado/empiema não resolve só com ATB: precisa de drenagem.", "overlayLabel": "Consolidação + Seio apagado"}, {"id": 19, "region": "torax", "title": "Pneumonia Comunitária Grave (Multilobar)", "tag": "Pneumonia", "vignette": "Homem, 61 anos, etilista, confusão mental, FR 32 irpm, PA 88x56 mmHg.", "svgType": "torax_broncopneumonia", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Exame normal", "Pneumotórax simples", "Atelectasia isolada", "Consolidações extensas acometendo múltiplos lobos bilateralmente"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Tratamento ambulatorial", "Apenas inalação", "Internação em UTI, ressuscitação volêmica e ATB EV amplo (beta-lactâmico + macrolídeo)"], "answer": 2}, "finding": "Acometimento multilobar é critério de gravidade radiológica na PAC.", "pitfall": "Subestimar risco de choque séptico em paciente jovem/etilista com pneumonia multilobar.", "explanation": "CURB-65 alto + acometimento multilobar indica manejo intensivo imediato.", "overlayLabel": "Acometimento multilobar = Gravidade"}, {"id": 20, "region": "torax", "title": "Pneumonia Viral / Quadro Difuso", "tag": "Pneumonia", "vignette": "Mulher, 38 anos, 7º dia de síndrome gripal com piora da dispneia e SpO2 90%.", "svgType": "torax_intersticial", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Infiltrado intersticial-alveolar bilateral predominantemente periférico e basal", "Pneumotórax hipertensivo", "Cavitação única", "Normal"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Suporte de oxigênio, corticoide se hipoxemia e avaliação de gravidade", "Alta sem O2", "Drenagem pleural"], "answer": 0}, "finding": "Opacidades bilaterais difusas em vidro fosco/reticulares compatíveis com pneumonia viral.", "pitfall": "Esperar consolidação lobar clássica para diagnosticar pneumonia viral.", "explanation": "Pneumonias virais costumam dar padrão bilateral periférico/intersticial sem derrame pleural significativo.", "overlayLabel": "Padrão viral bilateral difuso"}, {"id": 21, "region": "torax", "title": "Tuberculose Pós-Primária (Cavitação Apical D)", "tag": "Tuberculose", "vignette": "Homem, 41 anos, tosse há 5 semanas, febre vespertina, sudorese noturna e perda ponderal.", "svgType": "torax_tb_apical", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Exame normal", "Infiltrado heterogêneo e cavitação de paredes espessas em ápice pulmonar direito", "Pneumonia comunitária simples", "Edema pulmonar"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta", "Isolamento para aerossóis + pesquisa de escarro (TRM-TB e BAAR)", "Tratar 7 dias com amoxicilina"], "answer": 1}, "finding": "Lesão fibroexsudativa apical com caverna típica de reativação tuberculosa.", "pitfall": "Não olhar com atenção a região atrás das clavículas (ápices).", "explanation": "Tosse >= 3 semanas + lesão apical cavitada é TB até prova em contrário.", "overlayLabel": "Cavitação apical + Infiltrado"}, {"id": 22, "region": "torax", "title": "Tuberculose Pulmonar Avançada Bilateral", "tag": "Tuberculose", "vignette": "Homem, 49 anos, abandono prévio de tratamento, tosse produtiva crônica e hemoptoicos.", "svgType": "torax_tb_apical", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Derrame pleural isolado", "Normal", "Infiltrados extensos em lobos superiores bilateralmente com cavitação direita", "Pneumotórax"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Apenas antitussígeno", "Diurético", "Isolamento respiratório, TRM-TB/cultura com teste de sensibilidade e esquema RIPE"], "answer": 2}, "finding": "Comprometimento bilateral predominante em terços superiores com destruição parenquimatosa.", "pitfall": "Esquecer de pedir cultura e teste de sensibilidade em paciente com histórico de abandono.", "explanation": "Abandono prévio aumenta muito o risco de TB drogarresistente: cultura + TS são obrigatórios.", "overlayLabel": "TB bilateral em lobos superiores"}, {"id": 23, "region": "torax", "title": "Tuberculose Cavernosa em Lobo Superior Esquerdo", "tag": "Tuberculose", "vignette": "Mulher, 28 anos, emagrecimento, febre baixa há 1 mês e contato domiciliar com TB.", "svgType": "torax_tb_apical", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Bolha enfisematosa simples", "Normal", "Volvo gástrico", "Cavitação bem definida em lobo superior esquerdo com infiltrado adjacente"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Precaução por aerossóis e confirmação bacteriológica no escarro", "Broncodilatador isolado", "Alta"], "answer": 0}, "finding": "Caverna de parede espessa em segmento apicoposterior esquerdo.", "pitfall": "Confundir caverna tuberculosa com bolha de enfisema (bolha tem parede muito fina).", "explanation": "Caverne de TB tem parede espessa e infiltrado ao redor; bolha tem parede quase imperceptível.", "overlayLabel": "Cavitação LSE de parede espessa"}, {"id": 24, "region": "torax", "title": "Tuberculose Miliar (Fase Inicial)", "tag": "Tuberculose", "vignette": "Homem, 32 anos, HIV positivo sem TARV, febre alta persistente e perda de peso.", "svgType": "torax_tb_miliar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Micronódulos de 1 a 3 mm distribuídos difusamente em ambos os pulmões", "Exame normal", "Derrame pleural", "Pneumonia lobar"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta", "Iniciar tratamento específico para TB miliar rapidamente e investigar SNC", "Apenas antipirético"], "answer": 1}, "finding": "Padrão miliar uniforme ('grãos de painço') do ápice à base.", "pitfall": "Olhar a imagem de longe sem dar zoom e laudar como normal.", "explanation": "Na TB miliar os micronódulos são tão pequenos e uniformes que passam batido sem zoom.", "overlayLabel": "Micronódulos difusos (1 a 3 mm)"}, {"id": 25, "region": "torax", "title": "Tuberculose Miliar Avançada", "tag": "Tuberculose", "vignette": "Mulher, 82 anos, febre prolongada, hiponatremia e insuficiência respiratória progressiva.", "svgType": "torax_tb_miliar", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Atelectasia", "Infiltrado reticulonodular miliar difuso bilateral coalescendo em algumas áreas", "Edema agudo cardiogênico", "Pneumotórax"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Diurético isolado", "Cirurgia", "Tratamento antituberculose + suporte ventilatório"], "answer": 2}, "finding": "Disseminação hematogênica maciça com padrão micronodular bilateral intenso.", "pitfall": "Confundir com congestão pulmonar apenas pela distribuição difusa.", "explanation": "Diferente do edema cardiogênico, não há cefalização típica nem cardiomegalia obrigatória.", "overlayLabel": "Disseminação hematogênica miliar"}, {"id": 26, "region": "torax", "title": "Tuberculose: Seta em Cavitação Apical", "tag": "Tuberculose", "vignette": "Homem, 37 anos, tosse seca que evoluiu para produtiva há 4 semanas, sudorese noturna.", "svgType": "torax_tb_apical", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Hérnia diafragmática", "Cavitação em lobo superior direito com perda de parênquima adjacente", "Pneumonia viral leve"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Coletar duas amostras de escarro e notificar caso confirmado", "Antibiótico para PAC por 5 dias", "Alta"], "answer": 0}, "finding": "Caverna tuberculosa clássica em ápice direito.", "pitfall": "Não notificar ou não convocar contatos domiciliares para rastreamento.", "explanation": "Todo caso de TB pulmonar cavitária é altamente bacilífero: exige isolamento e busca ativa de contatos.", "overlayLabel": "Caverna apical D bacilífera"}, {"id": 27, "region": "torax", "title": "Derrame Pleural Volumoso à Esquerda", "tag": "Diferencial", "vignette": "Mulher, 58 anos, dispneia progressiva aos mínimos esforços e macicez à percussão à esquerda.", "svgType": "torax_derrame", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Atelectasia total", "Exame normal", "Pneumotórax", "Velamento homogêneo de quase todo hemitórax esquerdo apagando seio costofrênico e coração"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta", "Toracocentese diagnóstica e de alívio (critérios de Light)", "Fisioterapia apenas"], "answer": 1}, "finding": "Grande coleção líquida pleural empurrando discretamente o mediastino para a direita.", "pitfall": "Confundir derrame volumoso com atelectasia total sem checar para onde foi o mediastino.", "explanation": "Derrame volumoso empurra a traqueia/mediastino para o lado oposto; atelectasia puxa para o mesmo lado.", "overlayLabel": "Velamento homogêneo + Desvio contralateral"}, {"id": 28, "region": "torax", "title": "Derrame Pleural Moderado (Parábola de Damoiseau)", "tag": "Diferencial", "vignette": "Homem, 63 anos, insuficiência cardíaca ou neoplasia, dispneia leve e dor pleurítica.", "svgType": "torax_derrame", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Opacidade basal homogênea com borda superior côncava ascendente lateralmente", "Pneumonia lobar", "Pneumotórax", "Normal"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Antibiótico empírico isolado", "Punção no 2º EIC", "Investigar etiologia (transudato vs. exsudato) com toracocentese se unilateral/atípico"], "answer": 2}, "finding": "Menisco clássico (parábola de Damoiseau) apagando o seio costofrênico.", "pitfall": "Tratar como pneumonia de base sem perceber que o seio costofrênico sumiu e não há broncograma aéreo.", "explanation": "Se o seio costofrênico desapareceu e a borda sobe pela lateral do tórax, há líquido na pleura.", "overlayLabel": "Parábola de Damoiseau"}, {"id": 29, "region": "torax", "title": "Pneumotórax Espontâneo à Esquerda", "tag": "Emergência", "vignette": "Jovem, 20 anos, alto e magro, dor torácica súbita à esquerda e dispneia em repouso.", "svgType": "torax_pneumotorax", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumonia lobar", "Linha pleural visceral visível com ausência total de trama vascular na periferia", "Exame normal", "Derrame pleural"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Avaliar estabilidade e tamanho: oxigênio / punção / drenagem em selo d'água", "Alta com analgésico", "Furosemida EV"], "answer": 0}, "finding": "Pulmão esquerdo colapsado medialmente com faixa preta periférica sem vasos.", "pitfall": "Confundir a borda medial da escápula com linha de pneumotórax.", "explanation": "A borda da escápula sai para fora do gradil costal e os vasos continuam além dela; no pneumotórax não há vasos após a linha.", "overlayLabel": "Linha pleural + Sem vasos periféricos"}, {"id": 30, "region": "torax", "title": "Pneumotórax com Desvio Mediastinal", "tag": "Emergência", "vignette": "Homem, 28 anos, taquicárdico, hipotenso e murmúrio vesicular abolido à esquerda.", "svgType": "torax_pneumotorax", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Edema pulmonar", "Hipertransparência extensa sem trama vascular + desvio da traqueia e coração para a direita", "Atelectasia esquerda"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Aguardar parecer ambulatorial", "Descompressão torácica imediata + drenagem pleural (emergência)", "Solicitar TC de tórax"], "answer": 1}, "finding": "Sinais radiológicos de pneumotórax hipertensivo (empurrando mediastino e rebaixando cúpula).", "pitfall": "Esperar Raio-X em paciente chocado com suspeita clínica de pneumotórax hipertensivo.", "explanation": "O diagnóstico do pneumotórax hipertensivo é clínico! Se chegou ao Raio-X, descomprima imediatamente.", "overlayLabel": "Desvio contralateral = Hipertensivo"}, {"id": 31, "region": "torax", "title": "Edema Agudo de Pulmão Cardiogênico", "tag": "Diferencial", "vignette": "Homem, 69 anos, hipertenso, ortopneia intensa, escarro róseo e crepitações difusas.", "svgType": "torax_edema", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumonia bacteriana simples", "Pneumotórax", "TB apical", "Cardiomegalia + infiltrado alveolar peri-hilar bilateral em 'asa de morcego'"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Soro fisiológico 1000 mL EV", "Antibiótico isolado", "Cabeceira elevada, VNI/O2, furosemida EV e nitrato se PA permitir"], "answer": 2}, "finding": "Congestão venocapilar pulmonar grave com extravasamento alveolar central simétrico.", "pitfall": "Dar volume achando que é sepse pulmonar por causa das opacidades bilaterais.", "explanation": "Asa de morcego + cardiomegalia + clínica de ortopneia súbita apontam para edema agudo cardiogênico.", "overlayLabel": "Asa de morcego + Cardiomegalia"}, {"id": 32, "region": "torax", "title": "Congestão Pulmonar com Linhas B de Kerley", "tag": "Diferencial", "vignette": "Homem, 83 anos, coronariopata prévio, dispneia aos esforços e edema de membros inferiores.", "svgType": "torax_edema", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Cardiomegalia, cefalização vascular e linhas B de Kerley na periferia das bases", "Pneumonia atípica", "Pneumotórax", "Normal"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Otimizar tratamento de insuficiência cardíaca (diurético e controle volêmico)", "Antibiótico EV", "Drenagem pleural"], "answer": 0}, "finding": "Linhas horizontais curtas (1 a 2 cm) tocando a pleura lateral nas bases = septos interlobulares edemaciados.", "pitfall": "Não procurar as linhas B de Kerley nos cantos inferiores laterais do pulmão.", "explanation": "Linhas B de Kerley são um dos sinais mais específicos de congestão intersticial na IC.", "overlayLabel": "Linhas B de Kerley + Cardiomegalia"}, {"id": 33, "region": "torax", "title": "Edema Pulmonar Não Cardiogênico (HAPE / SDRA)", "tag": "Diferencial", "vignette": "Adulto jovem, 30 anos, dispneia aguda após subida rápida a grande altitude, sem cardiopatia.", "svgType": "torax_edema", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Infiltrados alveolares algodonosos bilaterais com área cardíaca de tamanho normal", "Pneumotórax", "Cavitação apical"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Trombólise", "Oxigenoterapia, descida de altitude / suporte ventilatório conforme gravidade", "Digitálico"], "answer": 1}, "finding": "Edema pulmonar por aumento de permeabilidade capilar (coração normal).", "pitfall": "Achar que todo edema pulmonar precisa ter cardiomegalia.", "explanation": "Coração normal + infiltrado alveolar difuso sugere edema não cardiogênico (SDRA, afogamento, neurogênico, HAPE).", "overlayLabel": "Edema alveolar sem cardiomegalia"}, {"id": 34, "region": "torax", "title": "Edema Pulmonar Neurogênico", "tag": "Diferencial", "vignette": "Paciente após hemorragia subaracnóidea aguda com hipoxemia súbita e secreção rósea.", "svgType": "torax_edema", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Atelectasia", "Normal", "Opacidades em vidro fosco difusas bilaterais com coração normal", "Tuberculose miliar"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta hospitalar", "Antibiótico isolado", "Suporte ventilatório protetor e controle da hipertensão intracraniana"], "answer": 2}, "finding": "Descarga simpática maciça levando a edema pulmonar agudo neurogênico.", "pitfall": "Confundir com broncoaspiração precoce sem considerar a simetria difusa.", "explanation": "Distribuição difusa bilateral imediata após injúria neurológica grave caracteriza o edema neurogênico.", "overlayLabel": "Vidro fosco difuso neurogênico"}, {"id": 35, "region": "torax", "title": "Atelectasia do Pulmão Direito", "tag": "Diferencial", "vignette": "Mulher, 64 anos, pós-op abdominal, dessaturação súbita e murmúrio abolido à direita.", "svgType": "torax_atelectasia", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Derrame pleural volumoso", "Pneumotórax hipertensivo", "Normal", "Opacidade homogênea à direita com desvio da traqueia e mediastino PARA a direita"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Fisioterapia respiratória, analgesia e broncoscopia se rolha mucosa persistente", "Drenagem torácica imediata", "Furosemida"], "answer": 0}, "finding": "Colapso pulmonar reduzindo o volume do hemitórax e puxando traqueia/mediastino para o mesmo lado.", "pitfall": "Confundir com derrame pleural maciço e tentar puncionar um pulmão colapsado.", "explanation": "Olhe sempre a traqueia: na atelectasia ela é puxada para o lado branco; no derrame ela é empurrada para o outro lado.", "overlayLabel": "Perda de volume | Traqueia puxada"}, {"id": 36, "region": "torax", "title": "Pulmão Hiperinsuflado (DPOC / Bronquiectasias)", "tag": "Diferencial", "vignette": "Menino, 12 anos (ou tabagista crônico), tosse crônica e tórax em tonel.", "svgType": "torax_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Retificação das cúpulas diafragmáticas e 9º arco costal anterior cruzando o diafragma", "Derrame pleural", "Edema agudo", "Pneumoperitônio"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laparotomia", "Diferenciar hiperinsuflação (tem trama vascular) de pneumotórax e tratar doença de base", "Drenagem torácica de urgência"], "answer": 1}, "finding": "Aumento do volume pulmonar com diafragma rebaixado e coração 'em gota'.", "pitfall": "Confundir pulmão muito preto e hiperinsuflado com pneumotórax bilateral.", "explanation": "No pulmão hiperinsuflado, os vasos pulmonares continuam visíveis até a periferia das costelas.", "overlayLabel": "Cúpulas retificadas | Hiperinsuflação"}, {"id": 37, "region": "abdome", "title": "Abdome Normal (Visão Geral)", "tag": "Normal", "vignette": "Mulher, 29 anos, dor abdominal leve inespecífica, sem vômitos ou parada de gases.", "svgType": "abdome_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumoperitônio", "Distribuição fisiológica de gás, sombras dos psoas preservadas e sem alças dilatadas", "Obstrução de delgado", "Volvo de sigmoide"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Passar SNG imediata", "Laparotomia", "Tranquilizar e acompanhar clinicamente"], "answer": 2}, "finding": "Calibres respeitam a regra 3-6-9 (delgado <= 3 cm, cólon <= 6 cm, ceco <= 9 cm).", "pitfall": "Valorizar pequenos níveis fisiológicos na bolha gástrica como obstrução.", "explanation": "Ter um pouco de gás no estômago, cólon e reto é completamente normal.", "overlayLabel": "Regra 3-6-9 normal"}, {"id": 38, "region": "abdome", "title": "Abdome Normal com Piercing Umbilical", "tag": "Normal", "vignette": "Jovem, 23 anos, dor lombar leve, exame abdominal normal.", "svgType": "abdome_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Corpo estranho ingerido", "Volvo de ceco", "Exame abdominal normal com artefato radiopaco externo na cicatriz umbilical", "Cálculo renal gigante"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Reconhecer artefato externo e seguir avaliação clínica", "Endoscopia de urgência", "Cirurgia"], "answer": 0}, "finding": "Padrão gasoso normal sem dilatação patológica.", "pitfall": "Confundir piercing ou botões da calça com cálculo ou corpo estranho intra-abdominal.", "explanation": "Sempre pergunte e examine o paciente antes de interpretar objetos metálicos no Raio-X.", "overlayLabel": "Artefato externo | Abdome normal"}, {"id": 39, "region": "abdome", "title": "Abdome Normal vs. Cólon com Fezes", "tag": "Normal", "vignette": "Adulto, 40 anos, constipação leve há 2 dias, sem distensão ou vômitos.", "svgType": "abdome_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 0}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Obstrução mecânica em alça fechada", "Pneumoperitônio", "Volvo", "Presença de material fecal com aspecto 'em miolo de pão' no cólon sem dilatação > 6 cm"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Sonda nasogástrica", "Orientar hidratação, fibras e laxativo se necessário", "Jejum e cirurgia"], "answer": 1}, "finding": "Fezes moldadas no cólon sem níveis hidroaéreos patológicos.", "pitfall": "Confundir aspecto heterogêneo normal de fezes no cólon com massa ou abscesso.", "explanation": "Material fecal misturado com pequenas bolhas de gás tem aspecto típico salpicado e acompanha a moldura cólica.", "overlayLabel": "Fezes fisiológicas | Sem obstrução"}, {"id": 40, "region": "abdome", "title": "Abdome: Cálculos Renais Bilaterais (Sem Obstrução Intestinal)", "tag": "Diferencial", "vignette": "Homem, 44 anos, dor lombar em cólica irradiada para virilha, sem parada de gases.", "svgType": "abdome_normal", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Imagens radiopacas projetadas nas topografias renais sem dilatação intestinal", "Volvo de sigmoide", "Obstrução de cólon", "Pneumoperitônio"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laparotomia", "Retossigmoidoscopia", "Analgesia + hidratação e investigação urológica (TC sem contraste se indicado)"], "answer": 2}, "finding": "Alças intestinais de calibre normal; foco das calcificações está nos rins.", "pitfall": "Confundir flebólitos pélvicos (com centro radiolucente) com cálculos ureterais distais.", "explanation": "No abdome agudo, olhe além do gás: cheque rins, psoas, ossos e calcificações.", "overlayLabel": "Topografia renal | Sem obstrução"}, {"id": 41, "region": "abdome", "title": "Obstrução de Delgado (Níveis em Degraus de Escada)", "tag": "Obstrução", "vignette": "Mulher, 52 anos, laparotomia prévia, dor em cólica, vômitos biliosos e parada de gases.", "svgType": "abdome_delgado", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumoperitônio", "Alças centrais > 3 cm com válvulas coniventes e múltiplos níveis em degraus de escada", "Abdome normal", "Volvo de sigmoide"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Jejum, hidratação venosa, sonda nasogástrica e avaliação cirúrgica", "Laxante oral", "Alta imediata"], "answer": 0}, "finding": "Padrão clássico de obstrução mecânica de intestino delgado por bridas.", "pitfall": "Liberar paciente com vômitos e cicatriz abdominal prévia sem descomprimir com SNG.", "explanation": "Válvulas coniventes cruzam toda a largura da alça central e indicam intestino delgado.", "overlayLabel": "Alças centrais + Degraus de escada"}, {"id": 42, "region": "abdome", "title": "Obstrução de Delgado (Válvulas Coniventes)", "tag": "Obstrução", "vignette": "Homem, 60 anos, hérnia inguinal encarcerada, distensão central e vômitos.", "svgType": "abdome_delgado", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Íleo paralítico", "Normal", "Alças de delgado distendidas no centro do abdome com pregas completas empilhadas", "Obstrução de cólon"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta", "Hidratação, SNG e abordagem cirúrgica da hérnia encarcerada", "Redução forçada tardia com necrose"], "answer": 1}, "finding": "Obstrução mecânica de delgado secundária a hérnia da parede abdominal.", "pitfall": "Esquecer de examinar regiões inguinais e femorais em todo paciente com obstrução de delgado.", "explanation": "As duas maiores causas de obstrução de delgado são bridas (1ª) e hérnias (2ª).", "overlayLabel": "Bridas e Hérnias | Delgado > 3 cm"}, {"id": 43, "region": "abdome", "title": "Obstrução Intestinal Alta em Ortostase", "tag": "Obstrução", "vignette": "Mulher, 47 anos, dor epigástrica em cólica intensa e vômitos precoces em jato.", "svgType": "abdome_delgado", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Volvo de sigmoide", "Íleo paralítico", "Normal", "Poucas alças centrais dilatadas com níveis hidroaéreos nítidos e ausência de gás no cólon"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Dieta líquida", "Colonoscopia imediata", "Jejum, SNG, reposição hidroeletrolítica e investigação da causa obstrutiva"], "answer": 2}, "finding": "Quanto mais alta a obstrução no delgado, mais precoces são os vômitos e menor a distensão difusa.", "pitfall": "Achar que 'poucas alças dilatadas' descartam obstrução em paciente que vomita tudo.", "explanation": "Obstrução proximal (jejuno alto) pode ter abdome pouco distendido, mas níveis hidroaéreos claros.", "overlayLabel": "Obstrução proximal | Reto vazio"}, {"id": 44, "region": "abdome", "title": "Obstrução de Delgado por Íleo Biliar (Tríade de Rigler)", "tag": "Obstrução", "vignette": "Idosa, 76 anos, colecistopatia prévia, dor abdominal, vômitos e distensão de delgado.", "svgType": "abdome_delgado", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Distensão de delgado + aerobilia (ar nas vias biliares) + cálculo ectópico", "Volvo de ceco", "Normal", "Pneumotórax"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Hidratação, SNG e tratamento cirúrgico (enterolitotomia)", "Apenas analgésico", "Laxante"], "answer": 0}, "finding": "Tríade de Rigler: pneumobilia + obstrução de delgado + cálculo impactado (geralmente no íleo distal).", "pitfall": "Ignorar o gás ramificado sobre o fígado (aerobilia).", "explanation": "Apesar do nome 'íleo biliar', trata-se de obstrução mecânica verdadeira por cálculo.", "overlayLabel": "Tríade de Rigler | Aerobilia"}, {"id": 45, "region": "abdome", "title": "Obstrução de Cólon (Neoplasia Colorretal)", "tag": "Obstrução", "vignette": "Homem, 71 anos, perda de peso, constipação progressiva há meses e parada de gases há 4 dias.", "svgType": "abdome_colon", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Moldura cólica periférica dilatada (> 6 cm) com haustrações e reto sem gás", "Obstrução de delgado isolada", "Íleo paralítico"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Alta", "Jejum, hidratação, avaliação cirúrgica urgente e medida do diâmetro do ceco", "Laxante irritativo"], "answer": 1}, "finding": "Distensão periférica com pregas incompletas (haustrações) típicas do intestino grosso.", "pitfall": "Não checar o calibre do ceco: acima de 9 a 10 cm há risco iminente de perfuração.", "explanation": "Em idosos com quadro subagudo progressivo, neoplasia de cólon esquerdo/sigmoide é a principal causa.", "overlayLabel": "Moldura periférica > 6 cm"}, {"id": 46, "region": "abdome", "title": "Obstrução de Cólon em Alça Fechada (Risco Cecal)", "tag": "Obstrução", "vignette": "Mulher, 68 anos, dor intensa em fossa ilíaca direita e distensão cólica acentuada.", "svgType": "abdome_colon", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumonia basal", "Íleo paralítico", "Cólon muito distendido com ceco > 9 cm e sem gás no delgado ou no reto", "Abdome normal"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Aguardar 48h de observação", "Enema apenas", "Descompressão cirúrgica de urgência pelo risco de ruptura cecal"], "answer": 2}, "finding": "Válvula ileocecal competente impede refluxo para o delgado, criando alça fechada.", "pitfall": "Esperar peritonite instalada para operar um ceco acima de 10 cm.", "explanation": "Pela lei de Laplace, o ceco (maior raio) suporta maior tensão na parede e perfura primeiro.", "overlayLabel": "Ceco > 9 cm = Alerta de perfuração"}, {"id": 47, "region": "abdome", "title": "Obstrução Baixa vs. Reto Vazio", "tag": "Obstrução", "vignette": "Homem, 65 anos, distensão abdominal progressiva, náuseas tardias e ausência de flatos.", "svgType": "abdome_colon", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Íleo paralítico funcional", "Normal", "Pneumoperitônio", "Cólon ascendente, transverso e descendente dilatados com ausência de gás distal no reto"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Internação, jejum, hidratação e investigação cirúrgica/tomográfica", "Supositório e alta", "Dieta livre"], "answer": 0}, "finding": "Ponto de parada nítido no cólon distal esvazia o reto abaixo da obstrução.", "pitfall": "Confundir obstrução mecânica baixa com íleo paralítico.", "explanation": "Olhe sempre para a pelve: reto com gás sugere íleo; reto completamente vazio favorece obstrução mecânica.", "overlayLabel": "Cólon dilatado + Reto vazio"}, {"id": 48, "region": "abdome", "title": "Obstrução Mecânica de Delgado (Aderência)", "tag": "Obstrução", "vignette": "Homem, 39 anos, apendicectomia na infância, cólicas intensas e vômitos há 24h.", "svgType": "abdome_delgado", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Múltiplas alças centrais dilatadas em ortostase com níveis líquidos em alturas diferentes", "Volvo de sigmoide", "Normal", "Pneumoperitônio"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laxante", "Prova terapêutica conservadora inicial com SNG e hidratação (se sem sinais de estrangulamento)", "Alta imediata"], "answer": 1}, "finding": "Níveis hidroaéreos em alturas distintas na mesma alça indicam peristalse de luta (obstrução mecânica).", "pitfall": "Indicar cirurgia antes de descomprimir ou ignorar sinais de alarme (febre, leucocitose, dor contínua).", "explanation": "Dor contínua + febre + taquicardia em obstrução por brida = suspeitar de estrangulamento e operar.", "overlayLabel": "Níveis em alturas distintas"}, {"id": 49, "region": "abdome", "title": "Volvo de Sigmoide (Sinal do Grão de Café)", "tag": "Volvo", "vignette": "Idoso, 80 anos, acamado, distensão abdominal súbita assimétrica e timpanismo intenso.", "svgType": "abdome_volvo_sigmoide", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumoperitônio", "Alça cólica gigante em U invertido ('grão de café') saindo da pelve para o QSD", "Obstrução de delgado", "Normal"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laxante oral", "Observação sem intervenção", "Descompressão endoscópica (retossigmoidoscopia) + sonda retal se paciente estável"], "answer": 2}, "finding": "Torção do sigmoide sobre seu mesentério gerando alça fechada volumosa sem haustrações.", "pitfall": "Tentar esperar eliminação espontânea de gases em volvo já estabelecido.", "explanation": "A linha central densa entre as duas paredes encostadas desenha perfeitamente o grão de café.", "overlayLabel": "Grão de café apontando para QSD"}, {"id": 50, "region": "abdome", "title": "Volvo de Sigmoide (Sinais de Alarme)", "tag": "Volvo", "vignette": "Idoso, 77 anos, megacólon chagásico prévio, dor contínua forte, febre e defesa abdominal.", "svgType": "abdome_volvo_sigmoide", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Pneumonia", "Alça sigmoide hiperdistendida em U invertido com clínica de isquemia/peritonite", "Íleo paralítico simples"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Cirurgia de urgência imediata (contraindicada descompressão endoscópica se peritonite)", "Endoscopia eletiva", "Alta"], "answer": 0}, "finding": "Volvo de sigmoide complicado com suspeita de sofrimento vascular de alça.", "pitfall": "Fazer retossigmoidoscopia em paciente já com peritonite (risco de perfuração).", "explanation": "Sem peritonite = descompressão endoscópica; com peritonite/isquemia = cirurgia direta (Hartmann).", "overlayLabel": "Volvo + Peritonite = Cirurgia"}, {"id": 51, "region": "abdome", "title": "Volvo de Ceco", "tag": "Volvo", "vignette": "Mulher, 48 anos, dor em cólica intensa e massa timpânica palpável em epigástrio/QSE.", "svgType": "abdome_volvo_ceco", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Volvo de sigmoide", "Normal", "Atelectasia", "Ceco gigante em formato de 'rim' ou vírgula voltado da FID para o quadrante superior esquerdo"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laxante", "Tratamento cirúrgico (geralmente hemicolectomia direita / cecopexia)", "Apenas sonda retal"], "answer": 1}, "finding": "Ceco móvel torcido migrando para cima e para a esquerda, com delgado distal dilatado.", "pitfall": "Chamar toda alça gigante de volvo de sigmoide sem olhar para qual quadrante ela aponta.", "explanation": "Sigmoide nasce na pelve e aponta para a direita; ceco nasce à direita e aponta para a esquerda.", "overlayLabel": "Rim voltado para o QSE"}, {"id": 52, "region": "abdome", "title": "Volvo de Sigmoide em Paciente Jovem/Pediátrico", "tag": "Volvo", "vignette": "Paciente, 10 anos, dor abdominal aguda intensa, vômitos e distensão assimétrica.", "svgType": "abdome_volvo_sigmoide", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Alça sigmoide muito dilatada em U invertido ocupando quase todo o abdome", "Normal", "Pneumotórax", "Broncopneumonia"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Analgesia e alta", "Dieta", "Avaliação cirúrgica pediátrica urgente e descompressão adequada"], "answer": 2}, "finding": "Embora mais raro em jovens, o padrão radiológico do grão de café é idêntico.", "pitfall": "Descartar volvo apenas pela idade jovem do paciente.", "explanation": "Quando a imagem mostra U invertido clássico saindo da pelve, o diagnóstico é volvo de sigmoide.", "overlayLabel": "U invertido típico em jovem"}, {"id": 53, "region": "abdome", "title": "Íleo Paralítico (Pós-Operatório)", "tag": "Diferencial", "vignette": "Homem, 45 anos, 2º dia pós-op de laparotomia, abdome distendido e ruídos abolidos.", "svgType": "abdome_ileo", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Normal", "Distensão gasosa difusa de delgado e cólon juntos, COM gás no reto", "Obstrução mecânica completa", "Volvo de sigmoide"], "answer": 1}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Suporte clínico: corrigir eletrólitos, reduzir opioides, hidratação e SNG se vômitos", "Laparotomia exploradora imediata", "Colonoscopia"], "answer": 0}, "finding": "Paralisia funcional global do trato gastrointestinal sem ponto de obstrução mecânica.", "pitfall": "Operar paciente com íleo adinâmico achando que é obstrução por brida precoce.", "explanation": "No íleo paralítico, delgado + cólon + reto distendem juntos proporcionalmente.", "overlayLabel": "Delgado + Cólon + Reto dilatados"}, {"id": 54, "region": "abdome", "title": "Íleo Paralítico (Distúrbio Eletrolítico / Sepse)", "tag": "Diferencial", "vignette": "Mulher, 66 anos, internada com sepse urinária e K+ 2,5 mEq/L, abdome timpânico silencioso.", "svgType": "abdome_ileo", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Pneumoperitônio", "Normal", "Dilatação gasosa proporcional difusa sem ponto de corte abrupto", "Volvo de ceco"], "answer": 2}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Laxante oral forte", "Tratar sepse, repor potássio/magnésio e observar melhora do trânsito", "Cirurgia de urgência"], "answer": 1}, "finding": "Hipocalemia grave reduz a contratilidade da musculatura lisa intestinal.", "pitfall": "Esquecer de checar potássio e magnésio em todo paciente com abdome distendido e silencioso.", "explanation": "Corrigir a causa clínica (K+, sepse, drogas) resolve o íleo paralítico sem bisturi.", "overlayLabel": "Hipocalemia + Distensão difusa"}, {"id": 55, "region": "abdome", "title": "Pneumoperitônio (Crescente Subfrênico Direito)", "tag": "Emergência", "vignette": "Homem, 56 anos, usuário crônico de AINEs, dor epigástrica súbita em punhalada e abdome em tábua.", "svgType": "abdome_pneumoperitonio", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Bolha gástrica normal", "Derrame pleural", "Normal", "Lâmina de ar livre em crescente abaixo da cúpula diafragmática direita"], "answer": 3}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Endoscopia digestiva alta", "Alta com IBP", "Estabilização, ATB amplo espectro e cirurgia de urgência (úlcera perfurada)"], "answer": 2}, "finding": "Ar livre na cavidade peritoneal sobe para o ponto mais alto em ortostase (sob o diafragma).", "pitfall": "Fazer endoscopia em paciente com pneumoperitônio (risco de agravar perfuração).", "explanation": "O melhor exame inicial é o Raio-X de tórax em ortostase, que detecta até 1 a 2 mL de ar livre.", "overlayLabel": "Ar livre subdiafragmático D"}, {"id": 56, "region": "abdome", "title": "Pneumoperitônio (Ar Subdiafragmático Bilateral/Esquerdo)", "tag": "Emergência", "vignette": "Mulher, 62 anos, dor abdominal difusa súbita após úlcera péptica, sinais de peritonite.", "svgType": "abdome_pneumoperitonio", "q1": {"options": ["Normal", "Alterado"], "answer": 1}, "q2": {"prompt": "Qual o achado radiológico principal?", "options": ["Faixa fina de ar livre desenhando o contorno abaixo do diafragma (diferente da bolha gástrica)", "Bolha gástrica fisiológica", "Atelectasia", "Normal"], "answer": 0}, "q3": {"prompt": "Qual a conduta imediata mais adequada?", "options": ["Cirurgia de urgência imediata + antibioticoterapia EV", "Apenas antiespasmódico", "Alta"], "answer": 0}, "finding": "Ar livre entre o diafragma e as vísceras abdominais, sem parede gástrica espessa nem nível líquido comum.", "pitfall": "Confundir ar livre à esquerda com bolha gástrica normal ou sinal de Chilaiditi.", "explanation": "Na dúvida à esquerda, observe se há duas linhas (parede do estômago) ou apenas o diafragma fino separando pulmão e ar livre.", "overlayLabel": "Ar livre subfrênico"}];
+
+const WIKI_MAP = {"1": ["Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg", "Wikimedia Commons (CC BY-SA)"], "2": ["Normal_PA_chest_x-ray_(5414485536).jpg", "Wikimedia Commons (CC BY-SA)"], "3": ["Chest_x-ray_-_posteroanterior_view.jpg", "Wikimedia Commons (CC BY-SA 3.0)"], "4": ["Normal_chest_radiograph_which_is_under-inspired_and_is_rotated.jpg", "Wikimedia Commons / Cerevisae (CC BY-SA 4.0)"], "5": ["Apparent_enlargement_of_hilum_and_air_space_opacities_at_lung_bases_due_to_under_inspiration.jpg", "Wikimedia Commons (CC BY-SA 4.0)"], "6": ["Chest_X-ray_of_a_normal_lung_with_old_left_5th_and_6th_ribs_fractures.jpg", "Wikimedia Commons (CC BY-SA 4.0)"], "7": ["Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg", "Wikimedia Commons (CC BY-SA)"], "8": ["Normal_chest_radiograph_which_is_under-inspired_and_is_rotated.jpg", "Wikimedia Commons / Cerevisae (CC BY-SA 4.0)"], "9": ["Normal_posteroanterior_(PA)_chest_radiograph_(X-ray).jpg", "Wikimedia Commons (CC BY-SA)"], "10": ["Normal_PA_chest_x-ray_(5414485536).jpg", "Wikimedia Commons (CC BY-SA)"], "11": ["X-ray_of_lobar_pneumonia.jpg", "Wikimedia Commons / Doc James (CC0)"], "12": ["Pneumonia_x_ray.jpg", "Wikimedia Commons / CDC (Domínio Público)"], "13": ["Pneumonia_x-ray.jpg", "Wikimedia Commons / CDC (Domínio Público)"], "14": ["X-ray_of_bronchopneumonia.png", "Wikimedia Commons / Franquet & Chung (CC BY 4.0)"], "15": ["PCP_CAP_CXR.JPG", "Wikimedia Commons (Domínio Público)"], "16": ["X-ray_of_ground_glass_opacities_of_pneumocystis_pneumonia.jpg", "Wikimedia Commons (CC BY 4.0)"], "17": ["X-ray_of_bronchopneumonia.png", "Wikimedia Commons / Franquet & Chung (CC BY 4.0)"], "18": ["X-ray_of_lobar_pneumonia.jpg", "Wikimedia Commons / Doc James (CC0)"], "19": ["X-ray_of_bronchopneumonia.png", "Wikimedia Commons / Franquet & Chung (CC BY 4.0)"], "20": ["PCP_CAP_CXR.JPG", "Wikimedia Commons (Domínio Público)"], "21": ["Tuberculosis-x-ray-1.jpg", "Wikimedia Commons (TB pulmonar)"], "22": ["Tuberculosis-x-ray.jpg", "Wikimedia Commons (TB pulmonar)"], "23": ["Chest_X-ray_PA_erect_showing_left_upper_lobe_cavitation.png", "Wikimedia Commons (CC BY-SA 4.0)"], "24": ["Chest_radiograph_of_miliary_tuberculosis_1.jpg", "Wikimedia Commons / Herreros et al. (CC BY 4.0)"], "25": ["Miliary_tuberculosis_(7471756830).jpg", "Wikimedia Commons (CC BY-SA 2.0)"], "26": ["TB_CXR.jpg", "Wikimedia Commons / CDC (Domínio Público)"], "27": ["Left-sided_Pleural_Effusion.jpg", "Wikimedia Commons (CC BY-SA 2.5)"], "28": ["Left-sided_Pleural_Effusion.jpg", "Wikimedia Commons (CC BY-SA 2.5)"], "29": ["Pneumothorax_CXR.jpg", "Wikimedia Commons / Clinical Cases (CC BY-SA 2.5)"], "30": ["Pneumothorax_CXR.jpg", "Wikimedia Commons / Clinical Cases (CC BY-SA 2.5)"], "31": ["AP_portable_CXR_of_a_patient_in_acute_pulmonary_oedema.jpg", "Radiopaedia / Dr. Jeremy Jones (CC BY-SA 3.0)"], "32": ["Chest_radiograph_of_a_lung_with_Kerley_B_lines_-_annotated.jpg", "Wikimedia Commons / Mikael Häggström (CC0)"], "33": ["Chest_XR_of_HAPE.png", "Wikimedia Commons (CC BY-SA 4.0)"], "34": ["Neurogenic_Pulmonary_Edema.jpg", "Radiopaedia / Dr. Bruno Di Muzio (CC BY-SA 4.0)"], "35": ["Atelectasia1.jpg", "Wikimedia Commons (CC BY-SA 3.0)"], "36": ["Chest_X-ray_of_hyperinflated_lung_with_bronchiectasis_at_the_right_upper_lobe.jpg", "Wikimedia Commons (Domínio Público)"], "37": ["Medical_X-Ray_imaging_ALP02_nevit.jpg", "Wikimedia Commons / Nevit Dilmen (CC BY-SA 3.0)"], "38": ["Umbilical_bar_piercing.jpg", "Wikimedia Commons (CC BY-SA)"], "39": ["Medical_X-Ray_imaging_ALP02_nevit.jpg", "Wikimedia Commons / Nevit Dilmen (CC BY-SA 3.0)"], "40": ["Kidney_stones_abdominal_X-ray.jpg", "Wikimedia Commons / Bill Rhodes (CC BY 2.0)"], "41": ["Upright_X-ray_demonstrating_small_bowel_obstruction.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "42": ["1._Bowel-obstruction-x-ray.jpg", "Wikimedia Commons (CC BY-SA 4.0)"], "43": ["Upright_abdominal_X-ray_demonstrating_a_bowel_obstruction.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "44": ["Rigler's_Triad.jpg", "Wikimedia Commons / PubMed Central (CC BY)"], "45": ["LargeBowelObsUp2008.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "46": ["LargeBowelObsUp2008.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "47": ["LargeBowelObsUp2008.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "48": ["Upright_X-ray_demonstrating_small_bowel_obstruction.jpg", "Wikimedia Commons / Doc James (CC BY-SA 3.0)"], "49": ["Sigmoidvolvulus.jpg", "Wikimedia Commons / Mont4nha (CC0)"], "50": ["Sigmoidvolvulus.jpg", "Wikimedia Commons / Mont4nha (CC0)"], "51": ["CecalVolvulusXray.png", "Wikimedia Commons / Doc James (CC BY-SA 4.0)"], "52": ["Sigmoidvolvulus.jpg", "Wikimedia Commons / Mont4nha (CC0)"], "53": ["Rad_mech_ileus_0107_rgb_2_nevit.jpg", "Wikimedia Commons / Nevit Dilmen (CC BY-SA 3.0)"], "54": ["Rad_mech_ileus_0107_rgb_2_nevit.jpg", "Wikimedia Commons / Nevit Dilmen (CC BY-SA 3.0)"], "55": ["Pneumoperitoneum_chest_X-ray.jpg", "Wikimedia Commons / Bill Rhodes (CC BY 2.0)"], "56": ["Chest_X-ray_showing_presence_of_free_air_under_left_diaphragm.png", "Wikimedia Commons / Cerevisae (CC BY-SA 4.0)"]};
+let useRealImg = true;
+
+const CHECKLISTS = {
+  torax: {
+    title: "Checklist RIPE + Leitura Sistemática do Tórax",
+    items: [
+      "R (Rotação): processos espinhosos equidistantes das cabeças das clavículas",
+      "I (Inspiração): contar 9 a 10 arcos costais posteriores visíveis",
+      "P (Penetração): ver corpos vertebrais discretamente atrás do coração",
+      "Traqueia e mediastino: centrados ou desviados? (empurra vs. puxa)",
+      "Campos pulmonares e seios costofrênicos: livres e agudos?"
+    ]
+  },
+  abdome: {
+    title: "Checklist 3-6-9 + Rotina do Abdome",
+    items: [
+      "Regra 3-6-9: delgado <= 3 cm | cólon <= 6 cm | ceco <= 9 cm",
+      "Localização e pregas: centro + válvulas completas (delgado) vs. periferia + haustrações (cólon)",
+      "Níveis hidroaéreos (ortostase): múltiplos em escada sugerem obstrução",
+      "Gás no reto: presente (íleo paralítico/normal) vs. ausente (obstrução mecânica)",
+      "Cúpulas diafragmáticas: checar crescente de ar livre (pneumoperitônio)"
+    ]
+  }
+};
+
+function renderChestBase(extra, showOverlay) {
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" fill="#050b16"/>
+    <!-- Caixa torácica -->
+    <path d="M120,42 Q200,26 280,42 L318,225 Q260,242 200,224 Q140,242 82,225 Z" fill="#132238" stroke="#475569" stroke-width="2"/>
+    <!-- Arcos costais esquemáticos -->
+    <g stroke="#334155" stroke-width="1.5" fill="none" opacity="0.65">
+      <path d="M115,68 Q200,56 285,68"/><path d="M105,94 Q200,82 295,94"/>
+      <path d="M98,122 Q200,110 302,122"/><path d="M92,150 Q200,138 308,150"/>
+      <path d="M88,180 Q200,168 312,180"/><path d="M85,208 Q200,196 315,208"/>
+    </g>
+    <!-- Traqueia -->
+    <rect x="193" y="20" width="14" height="86" rx="5" fill="#09111f" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Coração -->
+    <path d="M192,118 Q232,122 246,168 Q254,206 218,216 Q178,214 176,174 Q176,136 192,118 Z" fill="#334155" opacity="0.88"/>
+    <!-- Cúpulas diafragmáticas (D levemente mais alta na esquerda da tela = D do paciente) -->
+    <path d="M82,225 Q138,200 192,224" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+    <path d="M206,226 Q262,210 318,225" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+    ${extra}
+  </svg>`;
+}
+
+function renderAbdomenBase(extra) {
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" fill="#050b16"/>
+    <!-- Silhueta abdominal e pelve -->
+    <rect x="92" y="24" width="216" height="252" rx="44" fill="#132238" stroke="#475569" stroke-width="2"/>
+    <!-- Cúpulas -->
+    <path d="M96,52 Q148,30 198,48" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <path d="M202,48 Q252,34 304,54" fill="none" stroke="#94a3b8" stroke-width="2"/>
+    <!-- Coluna e Psoas -->
+    <rect x="192" y="42" width="16" height="190" rx="4" fill="#1e293b" opacity="0.8"/>
+    <!-- Bolha gástrica -->
+    <ellipse cx="242" cy="72" rx="22" ry="12" fill="#09111f" stroke="#475569" stroke-width="1.2"/>
+    ${extra}
+  </svg>`;
+}
+
+function getSvg(type, showOverlay) {
+  const hi = showOverlay ? '' : 'opacity="0"';
+  switch (type) {
+    case "torax_normal":
+      return renderChestBase(`<g ${hi}><circle cx="100" cy="222" r="14" fill="none" stroke="#10b981" stroke-width="2.5"/><circle cx="300" cy="222" r="14" fill="none" stroke="#10b981" stroke-width="2.5"/></g>`);
+    case "torax_tecnica":
+      return renderChestBase(`<path d="M188,118 Q242,120 260,174 Q266,216 216,222 Q168,218 166,174 Z" fill="#475569" opacity="0.65"/><g ${hi}><line x1="88" y1="195" x2="312" y2="195" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/></g>`);
+    case "torax_pneumonia_lobar":
+      return renderChestBase(`<path d="M104,138 L182,138 L184,210 Q140,206 94,216 Z" fill="#cbd5e1" opacity="0.72"/><g stroke="#0f172a" stroke-width="2"><line x1="158" y1="152" x2="128" y2="178"/><line x1="145" y1="165" x2="120" y2="192"/></g><g ${hi}><rect x="94" y="135" width="92" height="82" rx="10" fill="none" stroke="#22d3ee" stroke-width="3"/></g>`);
+    case "torax_broncopneumonia":
+      return renderChestBase(`<g fill="#cbd5e1" opacity="0.62"><circle cx="132" cy="176" r="14"/><circle cx="152" cy="198" r="16"/><circle cx="268" cy="182" r="15"/><circle cx="246" cy="202" r="12"/></g><g ${hi}><circle cx="142" cy="188" r="32" fill="none" stroke="#22d3ee" stroke-width="2.5"/><circle cx="258" cy="192" r="28" fill="none" stroke="#22d3ee" stroke-width="2.5"/></g>`);
+    case "torax_intersticial":
+      return renderChestBase(`<g stroke="#94a3b8" stroke-width="1.3" opacity="0.7"><line x1="115" y1="110" x2="175" y2="190"/><line x1="145" y1="100" x2="115" y2="195"/><line x1="230" y1="110" x2="285" y2="195"/><line x1="275" y1="105" x2="225" y2="190"/></g><g ${hi}><rect x="102" y="96" width="196" height="114" rx="14" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 4"/></g>`);
+    case "torax_tb_apical":
+      return renderChestBase(`<ellipse cx="142" cy="74" rx="26" ry="18" fill="#cbd5e1" opacity="0.65"/><circle cx="142" cy="74" r="11" fill="#09111f" stroke="#e2e8f0" stroke-width="3"/><g ${hi}><circle cx="142" cy="74" r="26" fill="none" stroke="#f43f5e" stroke-width="3"/></g>`);
+    case "torax_tb_miliar":
+      return renderChestBase(`<g fill="#e2e8f0" opacity="0.85">${Array.from({length:40},(_,i)=>{const x=106+(i*37)%188;const y=64+((i*53)%135);return `<circle cx="${x}" cy="${y}" r="2.1"/>`;}).join('')}</g><g ${hi}><rect x="96" y="54" width="208" height="156" rx="14" fill="none" stroke="#f59e0b" stroke-width="2.5"/></g>`);
+    case "torax_derrame":
+      return renderChestBase(`<path d="M84,225 L84,158 Q130,196 186,214 L186,224 Q136,232 84,225 Z" fill="#e2e8f0" opacity="0.88"/><g ${hi}><path d="M84,158 Q130,196 186,214" fill="none" stroke="#22d3ee" stroke-width="3.5"/></g>`);
+    case "torax_pneumotorax":
+      return renderChestBase(`<path d="M254,60 Q282,130 270,210 L314,224 L290,46 Z" fill="#020617"/><path d="M254,60 Q282,130 270,210" fill="none" stroke="#f8fafc" stroke-width="2.5"/><g ${hi}><path d="M254,60 Q282,130 270,210" fill="none" stroke="#f43f5e" stroke-width="4"/></g>`);
+    case "torax_edema":
+      return renderChestBase(`<path d="M192,114 Q244,118 262,174 Q270,216 218,224 Q166,220 164,174 Z" fill="#475569" opacity="0.9"/><ellipse cx="166" cy="148" rx="34" ry="42" fill="#cbd5e1" opacity="0.62"/><ellipse cx="234" cy="148" rx="34" ry="42" fill="#cbd5e1" opacity="0.62"/><g ${hi}><ellipse cx="200" cy="154" rx="82" ry="52" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 4"/></g>`);
+    case "torax_atelectasia":
+      return renderChestBase(`<path d="M110,60 L185,60 L185,155 L98,155 Z" fill="#cbd5e1" opacity="0.82"/><path d="M193,20 L180,104" stroke="#f59e0b" stroke-width="4"/><path d="M82,198 Q138,174 192,198" fill="none" stroke="#94a3b8" stroke-width="2.5"/><g ${hi}><line x1="193" y1="26" x2="178" y2="96" stroke="#f43f5e" stroke-width="4"/></g>`);
+    case "abdome_normal":
+      return renderAbdomenBase(`<ellipse cx="200" cy="246" rx="18" ry="12" fill="#09111f" stroke="#475569" stroke-width="1.2"/><g ${hi}><rect x="132" y="96" width="136" height="120" rx="18" fill="none" stroke="#10b981" stroke-width="2.5"/></g>`);
+    case "abdome_delgado":
+      return renderAbdomenBase(`<g fill="#09111f" stroke="#cbd5e1" stroke-width="2">${[105,138,171].map((y,i)=>`<rect x="${132+i*8}" y="${y}" width="124" height="24" rx="10"/><line x1="${155+i*8}" y1="${y}" x2="${155+i*8}" y2="${y+24}" stroke="#94a3b8"/><line x1="${185+i*8}" y1="${y}" x2="${185+i*8}" y2="${y+24}" stroke="#94a3b8"/><line x1="${215+i*8}" y1="${y}" x2="${215+i*8}" y2="${y+24}" stroke="#94a3b8"/>`).join('')}</g><g ${hi}><rect x="124" y="98" width="152" height="106" rx="14" fill="none" stroke="#22d3ee" stroke-width="3"/></g>`);
+    case "abdome_colon":
+      return renderAbdomenBase(`<path d="M116,220 L116,86 Q200,66 284,86 L284,220" fill="none" stroke="#09111f" stroke-width="28" stroke-linecap="round"/><path d="M116,220 L116,86 Q200,66 284,86 L284,220" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="12 10"/><g ${hi}><path d="M116,220 L116,86 Q200,66 284,86 L284,220" fill="none" stroke="#22d3ee" stroke-width="3.5"/></g>`);
+    case "abdome_volvo_sigmoide":
+      return renderAbdomenBase(`<path d="M188,248 Q128,170 144,88 Q174,56 218,86 Q244,160 198,248 Z" fill="#09111f" stroke="#e2e8f0" stroke-width="3.5"/><line x1="194" y1="246" x2="178" y2="80" stroke="#e2e8f0" stroke-width="2.5"/><g ${hi}><path d="M188,248 Q128,170 144,88 Q174,56 218,86 Q244,160 198,248 Z" fill="none" stroke="#f43f5e" stroke-width="4"/></g>`);
+    case "abdome_volvo_ceco":
+      return renderAbdomenBase(`<path d="M126,214 Q146,118 242,88 Q276,94 268,128 Q210,162 162,226 Z" fill="#09111f" stroke="#e2e8f0" stroke-width="3.5"/><g ${hi}><path d="M126,214 Q146,118 242,88 Q276,94 268,128 Q210,162 162,226 Z" fill="none" stroke="#f59e0b" stroke-width="4"/></g>`);
+    case "abdome_ileo":
+      return renderAbdomenBase(`<g fill="#09111f" stroke="#94a3b8" stroke-width="2"><rect x="116" y="88" width="168" height="22" rx="10"/><rect x="130" y="122" width="140" height="22" rx="10"/><rect x="130" y="156" width="140" height="22" rx="10"/><ellipse cx="200" cy="242" rx="24" ry="14"/></g><g ${hi}><circle cx="200" cy="242" r="24" fill="none" stroke="#10b981" stroke-width="3"/></g>`);
+    case "abdome_pneumoperitonio":
+      return renderAbdomenBase(`<path d="M104,48 Q148,28 192,46 Q148,44 104,48 Z" fill="#020617" stroke="#f8fafc" stroke-width="2.5"/><g ${hi}><ellipse cx="148" cy="40" rx="44" ry="12" fill="none" stroke="#f43f5e" stroke-width="3.5"/></g>`);
+    default:
+      return renderChestBase('');
+  }
+}
+
+const STORAGE_KEY = "vsr1_raiox_progress_v1";
+let state = {
+  filter: "all",
+  currentId: 1,
+  showFinding: false,
+  showCompare: false,
+  zoom: false,
+  invert: false,
+  streak: 0,
+  totalAnswered: 0,
+  totalCorrect: 0,
+  points: 0,
+  progress: {} // id -> { q1, q2, q3, mastered }
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  if (saved && typeof saved === "object") state = { ...state, ...saved };
+} catch (_) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+function getFilteredCases() {
+  if (state.filter === "torax") return CASES.filter(c => c.region === "torax");
+  if (state.filter === "abdome") return CASES.filter(c => c.region === "abdome");
+  if (state.filter === "pending") return CASES.filter(c => !(state.progress[c.id] && state.progress[c.id].mastered));
+  return CASES;
+}
+
+function updateStats() {
+  const masteredCount = CASES.filter(c => state.progress[c.id] && state.progress[c.id].mastered).length;
+  document.getElementById("stPts").textContent = String(state.points || 0);
+  document.getElementById("stScore").textContent = `${masteredCount}/${CASES.length}`;
+  document.getElementById("stStreak").textContent = String(state.streak);
+  const pct = state.totalAnswered ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 0;
+  document.getElementById("stPct").textContent = `${pct}%`;
+}
+
+function renderStrip() {
+  const list = getFilteredCases();
+  const strip = document.getElementById("caseStrip");
+  if (!list.length) {
+    strip.innerHTML = `<span style="color:var(--muted);font-size:0.86rem">Todos os casos concluídos!</span>`;
+    return;
+  }
+  if (!list.some(c => c.id === state.currentId)) state.currentId = list[0].id;
+  strip.innerHTML = list.map(c => {
+    const p = state.progress[c.id];
+    const cls = [
+      "case-dot",
+      c.id === state.currentId ? "current" : "",
+      p && p.mastered ? "done-ok" : (p && (p.q1 !== undefined || p.q2 !== undefined || p.q3 !== undefined) ? "done-err" : "")
+    ].filter(Boolean).join(" ");
+    return `<button class="${cls}" data-id="${c.id}">${c.id}</button>`;
+  }).join("");
+  strip.querySelectorAll(".case-dot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.currentId = Number(btn.dataset.id);
+      state.showFinding = false;
+      renderAll();
+    });
+  });
+}
+
+function renderQuestion(containerId, qKey, options, correctIdx, currentCase) {
+  const el = document.getElementById(containerId);
+  const p = state.progress[currentCase.id] || {};
+  const chosen = p[qKey];
+  el.innerHTML = options.map((opt, idx) => {
+    let cls = "opt-btn";
+    if (chosen !== undefined) {
+      if (idx === correctIdx) cls += " correct";
+      else if (idx === chosen) cls += " wrong";
+    }
+    return `<button class="${cls}" data-idx="${idx}">${opt}</button>`;
+  }).join("");
+
+  el.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.idx);
+      const prev = state.progress[currentCase.id] || {};
+      if (prev[qKey] === undefined) {
+        state.totalAnswered += 1;
+        if (idx === correctIdx) {
+          state.totalCorrect += 1;
+          state.points = (state.points || 0) + 1;
+          state.streak += 1;
+        } else {
+          state.streak = 0;
+        }
+      }
+      prev[qKey] = idx;
+      prev.mastered =
+        prev.q1 === currentCase.q1.answer &&
+        prev.q2 === currentCase.q2.answer &&
+        prev.q3 === currentCase.q3.answer;
+      const allThreeDone = prev.q1 !== undefined && prev.q2 !== undefined && prev.q3 !== undefined;
+      if (allThreeDone && !prev.awarded) {
+        prev.awarded = true;
+        if (prev.mastered) {
+          state.points = (state.points || 0) + 1;
+          if (isEmbedded) {
+            try { window.parent.postMessage({ type: "vsr1-game-plantao", delta: 1, game: "raiox" }, "*"); } catch (_) {}
+          }
+        } else {
+          if (isEmbedded) {
+            try { window.parent.postMessage({ type: "vsr1-game-plantao", delta: -1, game: "raiox" }, "*"); } catch (_) {}
+          }
+        }
+      }
+      state.progress[currentCase.id] = prev;
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  updateStats();
+  renderStrip();
+  const list = getFilteredCases();
+  const c = CASES.find(x => x.id === state.currentId) || CASES[0];
+
+  const badge = document.getElementById("caseRegionBadge");
+  badge.textContent = c.region === "torax" ? "Tórax" : "Abdome";
+  badge.className = c.region === "torax" ? "badge" : "badge abd";
+  document.getElementById("caseTagBadge").textContent = c.tag;
+  document.getElementById("caseCounter").textContent = `Caso ${c.id} de ${CASES.length}`;
+  document.getElementById("caseTitle").textContent = c.title;
+  document.getElementById("caseVignette").textContent = c.vignette;
+
+  const wInfo = WIKI_MAP[c.id];
+  const stageEl = document.getElementById("svgStage");
+  const creditEl = document.getElementById("rxCredit");
+  document.getElementById("btnToggleMode").textContent = useRealImg ? "Ver esquema SVG" : "Ver Raio-X real";
+  if (useRealImg && wInfo) {
+    const imgUrl = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(wInfo[0])}?width=900`;
+    stageEl.innerHTML = `<img class="real-rx" src="${imgUrl}" alt="${c.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;width:100%;height:100%">${getSvg(c.svgType, state.showFinding)}</div>`;
+    creditEl.innerHTML = `Fonte: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(wInfo[0])}" target="_blank" rel="noopener" style="color:var(--cyan)">${wInfo[1]}</a>`;
+  } else {
+    stageEl.innerHTML = getSvg(c.svgType, state.showFinding);
+    creditEl.textContent = "Modo esquemático anatômico (offline)";
+  }
+  const banner = document.getElementById("overlayBanner");
+  banner.textContent = c.overlayLabel;
+  banner.className = state.showFinding ? "overlay-banner show" : "overlay-banner";
+  document.getElementById("btnToggleFinding").textContent = state.showFinding ? "Ocultar achado" : "Mostrar achado";
+
+  const vbox = document.getElementById("viewerBox");
+  vbox.className = ["viewer-box", state.zoom ? "zoomed" : "", state.invert ? "inverted" : ""].filter(Boolean).join(" ");
+
+  const cWrap = document.getElementById("compareWrap");
+  cWrap.className = state.showCompare ? "compare-wrap show" : "compare-wrap";
+  if (state.showCompare) {
+    document.getElementById("compareNormalSvg").innerHTML = getSvg(c.region === "torax" ? "torax_normal" : "abdome_normal", false);
+    document.getElementById("compareCurrentSvg").innerHTML = getSvg(c.svgType, state.showFinding);
+  }
+
+  const chk = CHECKLISTS[c.region];
+  document.getElementById("checklistTitle").textContent = chk.title;
+  document.getElementById("checklistBody").innerHTML = chk.items.map(item =>
+    `<label class="chk-item"><input type="checkbox"><span>${item}</span></label>`
+  ).join("");
+
+  document.getElementById("q2Prompt").textContent = `2. ${c.q2.prompt}`;
+  document.getElementById("q3Prompt").textContent = `3. ${c.q3.prompt}`;
+  renderQuestion("q1Opts", "q1", c.q1.options, c.q1.answer, c);
+  renderQuestion("q2Opts", "q2", c.q2.options, c.q2.answer, c);
+  renderQuestion("q3Opts", "q3", c.q3.options, c.q3.answer, c);
+
+  document.getElementById("exFinding").textContent = c.finding;
+  document.getElementById("exPitfall").textContent = c.pitfall;
+  document.getElementById("exComment").textContent = c.explanation;
+
+  const p = state.progress[c.id];
+  const allAnswered = p && p.q1 !== undefined && p.q2 !== undefined && p.q3 !== undefined;
+  document.getElementById("explainBox").className = allAnswered ? "explain-box show" : "explain-box";
+
+  const pos = list.findIndex(x => x.id === c.id);
+  document.getElementById("btnPrev").disabled = pos <= 0;
+  document.getElementById("btnNext").disabled = pos < 0 || pos >= list.length - 1;
+  postHeight();
+}
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.filter = btn.dataset.filter;
+    state.showFinding = false;
+    renderAll();
+  });
+});
+
+document.getElementById("btnToggleFinding").addEventListener("click", () => {
+  state.showFinding = !state.showFinding;
+  renderAll();
+});
+document.getElementById("btnCompare").addEventListener("click", () => {
+  state.showCompare = !state.showCompare;
+  renderAll();
+});
+document.getElementById("btnZoom").addEventListener("click", () => {
+  state.zoom = !state.zoom;
+  renderAll();
+});
+document.getElementById("btnInvert").addEventListener("click", () => {
+  state.invert = !state.invert;
+  renderAll();
+});
+document.getElementById("btnRevealExplain").addEventListener("click", () => {
+  const box = document.getElementById("explainBox");
+  box.classList.toggle("show");
+  if (box.classList.contains("show") && !state.showFinding) {
+    state.showFinding = true;
+    renderAll();
+    document.getElementById("explainBox").classList.add("show");
+  }
+});
+document.getElementById("btnPrev").addEventListener("click", () => {
+  const list = getFilteredCases();
+  const idx = list.findIndex(x => x.id === state.currentId);
+  if (idx > 0) { state.currentId = list[idx - 1].id; state.showFinding = false; renderAll(); }
+});
+document.getElementById("btnNext").addEventListener("click", () => {
+  const list = getFilteredCases();
+  const idx = list.findIndex(x => x.id === state.currentId);
+  if (idx >= 0 && idx < list.length - 1) { state.currentId = list[idx + 1].id; state.showFinding = false; renderAll(); }
+});
+document.getElementById("btnToggleMode").addEventListener("click", () => {
+  useRealImg = !useRealImg;
+  renderAll();
+});
+document.getElementById("btnReset").addEventListener("click", () => {
+  state.progress = {};
+  state.streak = 0;
+  state.totalAnswered = 0;
+  state.totalCorrect = 0;
+  state.points = 0;
+  saveState();
+  renderAll();
+});
+
+renderAll();
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(postHeight).observe(document.body);
+}
+window.addEventListener("resize", postHeight);
+</script>
+</body>
+</html>

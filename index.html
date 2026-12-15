@@ -8440,8 +8440,8 @@ function diagnosticoView() {
     recs.push({
       prio: 'Estude Jogando',
       color: 'var(--ok)',
-      title: 'Fixar Pediatria e SUS jogando (e ganhar plantões)',
-      desc: `Marcos SBP: ${marcosDone}/11 fases concluídas. Vacinas SUS: melhor pontuação ${vacBest} pts. Cada fase concluída rende +1 plantão no VSR1.`,
+      title: 'Fixar temas de residência jogando (e ganhar plantões)',
+      desc: `Marcos SBP: ${marcosDone}/11 fases · Vacinas SUS: ${vacBest} pts · Raio-X (56 casos) · Ausculta (19 áudios). Cada etapa ou rodada concluída rende +1 plantão no VSR1.`,
       href: '#estude-jogando',
       cta: 'Abrir Estude Jogando'
     });
@@ -9863,6 +9863,30 @@ function estudeJogandoView(sub) {
       </div>
     </section>`;
   }
+  if (sub === 'raiox') {
+    return `<section class="gp-wrap">
+      <div class="ej-stage-bar">
+        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
+        <span class="ej-stage-title">🩻 Treino de Raio-X · Tórax e Abdome (56 casos)</span>
+        <a href="jogo_raiox_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
+      </div>
+      <div class="ej-frame-wrap">
+        <iframe id="ejGameFrame" class="ej-frame" src="jogo_raiox_vsr1.html?embed=1" title="Treino de Raio-X VSR1" loading="eager" scrolling="no"></iframe>
+      </div>
+    </section>`;
+  }
+  if (sub === 'ausculta') {
+    return `<section class="gp-wrap">
+      <div class="ej-stage-bar">
+        <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
+        <span class="ej-stage-title">🎧 Desafio de Ausculta · Cardíaca e Pulmonar</span>
+        <a href="jogo_ausculta_vsr1.html" target="_blank" rel="noopener" class="gp-back-btn">↗ Tela cheia</a>
+      </div>
+      <div class="ej-frame-wrap">
+        <iframe id="ejGameFrame" class="ej-frame" src="jogo_ausculta_vsr1.html?embed=1" title="Desafio de Ausculta Cardíaca e Pulmonar" loading="eager" scrolling="no"></iframe>
+      </div>
+    </section>`;
+  }
   return `<section class="gp-wrap">
     <article class="gp-intro-card">
       <span class="gp-intro-badge">🎮 Aprendizado Ativo · Gamificação</span>
@@ -9896,18 +9920,41 @@ function estudeJogandoView(sub) {
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
       </a>
+      <a href="#estude-jogando-raiox" class="gp-hub-card">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">🩻</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Treino de Raio-X (Tórax e Abdome)</span>
+              <span class="gp-hub-count">Radiologia · 56 casos reais · RIPE + 3-6-9</span>
+            </div>
+            <p class="gp-hub-desc">Pratique leitura segura de radiografias reais no plantão: pneumonias, tuberculose, pneumotórax, obstrução intestinal, volvo e exames normais com checklist e Modo Plantão.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">Jogar agora ›</span>
+      </a>
+      <a href="#estude-jogando-ausculta" class="gp-hub-card">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">🎧</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Desafio de Ausculta Cardíaca e Pulmonar</span>
+              <span class="gp-hub-count">Semiologia · 19 áudios reais (Littmann)</span>
+            </div>
+            <p class="gp-hub-desc">Treine o ouvido clínico às cegas com B1, B3, B4, sopros mitrais e aórticos, DSA, DSV, sibilos, crepitações e estridor, além da biblioteca completa para revisão rápida.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">Jogar agora ›</span>
+      </a>
     </div>
   </section>`;
 }
 
 function guiaPraticoView() {
-  if (GP_STATE.mod === 'ausc') return auscView();
   if (GP_STATE.mod === 'eem') return eemView();
   if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod] || (GP_STATE.mod === 'atb' && !isAtbUnlocked())) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
-    const cardSounds = AUSC_SOUNDS.filter(s => s.cat === 'card').length;
-    const pulmSounds = AUSC_SOUNDS.filter(s => s.cat === 'pulm').length;
     const atbUnlocked = isAtbUnlocked();
     return `<section class="gp-wrap">
       <article class="gp-intro-card">
@@ -9927,18 +9974,6 @@ function guiaPraticoView() {
             </div>
           </div>
           <span class="gp-hub-cta">Abrir guia ›</span>
-        </button>
-        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="ausc">
-          <div class="gp-hub-l">
-            <div class="gp-hub-body">
-              <div class="gp-hub-top">
-                <span class="gp-hub-title">Ausculta Cardíaca e Pulmonar</span>
-                <span class="gp-hub-count">${cardSounds} cardíacos · +${pulmSounds} pulmonares</span>
-              </div>
-              <p class="gp-hub-desc">Áudios reais de ausculta (Littmann): B1, B3, B4, click mesossistólico, sopros mitrais e aórticos, DSA, DSV e ruídos pulmonares. Clique para ouvir na hora.</p>
-            </div>
-          </div>
-          <span class="gp-hub-cta">Ouvir sons ›</span>
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="atb">
           <div class="gp-hub-l">

@@ -587,7 +587,7 @@
       </div>
     </div>
     <div class="hud-bar">
-      <span class="hud-pill">XP: <b id="hudXp">0</b></span>
+      <span class="hud-pill">Pontos: <b id="hudXp">0</b></span>
       <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
       <span class="hud-pill">Etapas: <b id="hudDone">0/11</b></span>
     </div>
@@ -1146,7 +1146,7 @@
           <div class="fb-box ${correctCount === 4 ? 'ok' : 'warn'}" id="stageFeedback">
             <div class="fb-title">
               ${correctCount === 4
-                ? `Perfeito! Você dominou os 4 domínios de ${st.age} (+40 XP · +1 plantão no VSR1).`
+                ? `Perfeito! Você dominou os 4 domínios de ${st.age} (+2 pts · +1 plantão no VSR1).`
                 : `Resultado: ${correctCount} de 4 domínios corretos em ${st.age} (-1 plantão no VSR1)`}
             </div>
             ${correctCount < 4 ? `
@@ -1239,14 +1239,14 @@
         if (state.slots[d.key] && state.slots[d.key].dom === d.key) ok++;
       });
       if (ok === 4) {
-        state.xp += 40;
+        state.xp += 2;
         state.streak += 1;
         if (!state.doneIds.includes(st.id)) state.doneIds.push(st.id);
         if (isEmbedded) {
           try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'marcos' }, '*'); } catch {}
         }
       } else {
-        state.xp += ok * 5;
+        if (ok >= 2) state.xp += 1;
         state.streak = 0;
         if (isEmbedded) {
           try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'marcos' }, '*'); } catch {}
@@ -1316,7 +1316,7 @@
         </div>
         ${state.quizAnswered ? `
           <div class="fb-box ${state.quizPicked === q.ans ? 'ok' : 'warn'}" id="quizFeedback">
-            <div class="fb-title">${state.quizPicked === q.ans ? 'Resposta certa! (+15 XP)' : 'Atenção ao gabarito SBP'}</div>
+            <div class="fb-title">${state.quizPicked === q.ans ? 'Resposta certa! (+1 pt)' : 'Atenção ao gabarito SBP'}</div>
             <div style="font-size:13.2px;line-height:1.5;color:#dbeafe">${q.exp}</div>
             <div style="margin-top:12px">
               <button type="button" class="btn primary" id="btnNextQ">${state.quizIdx < QUIZ.length - 1 ? 'Próxima questão ›' : 'Ver resultado final ›'}</button>
@@ -1333,7 +1333,7 @@
       state.quizPicked = pick;
       if (pick === q.ans) {
         state.quizScore += 1;
-        state.xp += 15;
+        state.xp += 1;
         state.streak += 1;
       } else {
         state.streak = 0;

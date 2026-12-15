@@ -1843,9 +1843,9 @@
     if (isExact) {
       sfxWin();
       launchConfetti(45);
-      const speedBonus = (state.mode === 'plantao' && state.stageSec <= 12) ? 40 : 0;
-      const basePts = state.attemptsOnStage === 1 ? 100 : 50;
-      const gained = (basePts + speedBonus) * state.combo;
+      const speedBonus = (state.mode === 'plantao' && state.stageSec <= 12) ? 1 : 0;
+      const basePts = state.attemptsOnStage === 1 ? 2 : 1;
+      const gained = basePts + speedBonus;
       state.score += gained;
       state.combo++;
       if (state.combo > state.maxCombo) state.maxCombo = state.combo;

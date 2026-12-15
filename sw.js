@@ -1,9 +1,11 @@
-const CACHE_NAME = 'vsr1-offline-v17';
+const CACHE_NAME = 'vsr1-offline-v18';
 const CORE_ASSETS = [
   './',
   './index.html',
   './jogo_vacinas_sus_vsr1.html',
   './jogo_marcos_sbp_vsr1.html',
+  './jogo_raiox_vsr1.html',
+  './jogo_ausculta_vsr1.html',
   './manifest.json?v=3',
   './icon-192.png?v=2',
   './icon-512.png?v=2',

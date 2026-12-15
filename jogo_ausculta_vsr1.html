@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>VSR1 · Desafio de Ausculta Cardíaca e Pulmonar</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg2: #0c1527;
+    --card: #111c33;
+    --card2: #162442;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-hi: rgba(59, 155, 255, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(59,155,255,0.16), transparent 60%),
+      radial-gradient(750px 500px at 88% 0%, rgba(139,108,255,0.14), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.86);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  .hud-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hud-pill b { color: var(--cyan); }
+  .hud-pill.streak b { color: var(--amber); }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 18px 16px 42px; }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .mode-tab.on {
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .chip.on {
+    border-color: var(--blue);
+    background: rgba(59,155,255,0.18);
+    color: #fff;
+  }
+
+  .card {
+    background: linear-gradient(160deg, rgba(22,36,66,0.92), rgba(17,28,51,0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+
+  .round-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(59,155,255,0.16);
+    color: #93c5fd;
+  }
+  .cat-pill.pulm { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+
+  .player-box {
+    background: rgba(7,13,25,0.65);
+    border: 1px solid rgba(103,232,249,0.22);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .player-left { display: flex; align-items: center; gap: 14px; }
+  .play-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    border: 0;
+    background: linear-gradient(135deg, var(--blue), var(--violet));
+    color: #fff;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 20px rgba(59,155,255,0.32);
+    flex-shrink: 0;
+  }
+  .play-btn.playing {
+    background: linear-gradient(135deg, var(--emerald), #059669);
+    box-shadow: 0 8px 20px rgba(16,185,129,0.32);
+  }
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 22px;
+  }
+  .eq span {
+    width: 4px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--cyan);
+    opacity: 0.45;
+  }
+  .eq.on span {
+    opacity: 1;
+    animation: eqPulse 0.7s infinite ease-in-out alternate;
+  }
+  .eq.on span:nth-child(2) { animation-delay: 0.15s; }
+  .eq.on span:nth-child(3) { animation-delay: 0.3s; }
+  .eq.on span:nth-child(4) { animation-delay: 0.1s; }
+  .eq.on span:nth-child(5) { animation-delay: 0.25s; }
+  @keyframes eqPulse {
+    from { height: 5px; }
+    to { height: 22px; }
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn.on { border-color: var(--cyan); background: rgba(103,232,249,0.14); color: var(--cyan); }
+  .btn.primary {
+    border: 0;
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+  }
+
+  .hint-box {
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.34);
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+
+  .opts { display: grid; gap: 9px; }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13.8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.14s ease;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(59,155,255,0.12); }
+  .opt-btn.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); color: #ecfdf5; }
+  .opt-btn.bad { border-color: var(--rose); background: rgba(244,63,94,0.18); color: #fff1f2; }
+  .opt-letter {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .fb-box {
+    margin-top: 15px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: rgba(12,21,39,0.92);
+  }
+  .fb-box.ok { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.1); }
+  .fb-box.warn { border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.1); }
+  .fb-title { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+  .fb-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .fb-mini {
+    background: rgba(7,13,25,0.5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #dbeafe;
+  }
+
+  /* Library */
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 9px 13px;
+    font: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--blue); }
+
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .lib-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lib-card.playing { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(16,185,129,0.2); }
+  .lib-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .lib-name { font-size: 14.5px; font-weight: 800; margin: 4px 0 0; }
+  .lib-note { font-size: 12.8px; color: #cbd5e1; line-height: 1.45; margin: 0; }
+  .lib-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .hidden { display: none !important; }
+  button { touch-action: manipulation; }
+
+  .is-embedded body { min-height: auto; }
+  .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
+  .is-embedded .brand { display: none; }
+  .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
+
+  @media (max-width: 680px) {
+    .mode-tabs { grid-template-columns: 1fr; }
+    .topbar { position: static; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">🎧</div>
+      <div>
+        <div class="brand-title">Desafio de Ausculta · Littmann</div>
+        <div class="brand-sub">Vem ser R1 · Cardíaca e Pulmonar (19 áudios reais)</div>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <span class="hud-pill">Pontos: <b id="hudPts">0</b></span>
+      <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
+      <span class="hud-pill">Dominados: <b id="hudMastered">0/19</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab on" data-mode="quiz">Desafio às Cegas (Rodada de 5)</button>
+    <button type="button" class="mode-tab" data-mode="library">Biblioteca &amp; Estudo Livre (19)</button>
+  </div>
+
+  <section id="view-quiz"></section>
+  <section id="view-library" class="hidden"></section>
+</main>
+
+<script>
+(() => {
+  const isEmbedded = (window.self !== window.top) || new URLSearchParams(window.location.search).get('embed') === '1';
+  if (isEmbedded) document.documentElement.classList.add('is-embedded');
+
+  function postHeight() {
+    if (!isEmbedded) return;
+    const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    try { window.parent.postMessage({ type: 'vsr1-game-height', height: h }, '*'); } catch (_) {}
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    if (isEmbedded) {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      try { window.parent.postMessage({ type: 'vsr1-game-scroll-to', y }, '*'); } catch (_) {}
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  const SOUNDS = [
+    {
+      id: 's1-fisiologica', cat: 'card', name: 'S1 Fisiológica', file: 'S1 Fisiológica.mp3',
+      foco: 'Todos os focos (mais audível em foco mitral e tricúspide)',
+      manobra: 'Coincide com o pulso carotídeo. Som mais grave e mais longo ("TUM").',
+      vinheta: 'Jovem assintomático em exame admissional. Ritmo regular em 2 tempos, sem sopros.',
+      note: 'Fechamento das valvas mitral e tricúspide no início da sístole ventricular.'
+    },
+    {
+      id: 's3-fisiologica', cat: 'card', name: 'S3 Fisiológica', file: 'S3 Fisiológica.mp3',
+      foco: 'Foco mitral com a campânula em decúbito lateral esquerdo',
+      manobra: 'Som protodiastólico de baixa frequência ("TUM-tá-tá"), logo após B2.',
+      vinheta: 'Atleta de 22 anos ou gestante no 3º trimestre, sem dispneia. Cadência em 3 tempos.',
+      note: 'Enchimento ventricular rápido na protodiástole. Normal em jovens/gestantes; patológica na IC ("galope").'
+    },
+    {
+      id: 's4', cat: 'card', name: 'S4 (Quarta Bulha)', file: 'S4.mp3',
+      foco: 'Foco mitral com a campânula (decúbito lateral esquerdo)',
+      manobra: 'Som telediastólico (pré-sistólico) imediatamente antes de B1 ("tá-TUM-tá").',
+      vinheta: 'Idoso hipertenso de longa data com HVE no ECG. Ritmo sinusal com galope pré-sistólico.',
+      note: 'Contração atrial vigorosa contra ventrículo pouco complacente (HAS, estenose aórtica, IAM).'
+    },
+    {
+      id: 'click-mesossistolico', cat: 'card', name: 'Click Mesossistólico', file: 'Click Mesossistólico.mp3',
+      foco: 'Foco mitral ou borda esternal esquerda baixa',
+      manobra: 'Em pé (reduz retorno venoso) o click aproxima-se de B1; de cócoras afasta-se.',
+      vinheta: 'Mulher jovem com palpitações esporádicas e tórax longilíneo. Estalido agudo no meio da sístole.',
+      note: 'Clássico do prolapso da valva mitral (frequentemente seguido de sopro telessistólico).'
+    },
+    {
+      id: 'estenose-mitral', cat: 'card', name: 'Estenose Mitral', file: 'Estenose Mitral.mp3',
+      foco: 'Foco mitral com campânula, em decúbito lateral esquerdo (manobra de Pachon)',
+      manobra: 'Hiperfonese de B1 + estalido de abertura + ruflar diastólico com reforço pré-sistólico.',
+      vinheta: 'Paciente com antecedente de febre reumática, dispneia aos esforços e hemoptise eventual.',
+      note: 'Estalido de abertura seguido de ruflar diastólico grave em foco mitral.'
+    },
+    {
+      id: 'regurgitacao-mitral', cat: 'card', name: 'Regurgitação Mitral', file: 'Regurgitação Mitral.mp3',
+      foco: 'Foco mitral com irradiação para a axila esquerda e dorso',
+      manobra: 'Handgrip (aumenta pós-carga) intensifica o sopro; Valsalva reduz.',
+      vinheta: 'Paciente com SOPRO em platô que ocupa toda a sístole e abafa B1, irradiado para axila.',
+      note: 'Sopro holossistólico em foco mitral irradiado para a axila (insuficiência mitral).'
+    },
+    {
+      id: 'regurgitacao-aortica', cat: 'card', name: 'Regurgitação Aórtica', file: 'Regurgitação Aórtica.mp3',
+      foco: 'Foco aórtico acessório (Erb) com paciente sentado, inclinado para frente em expiração',
+      manobra: 'Sopro diastólico agudo, aspirativo, em decrescendo; associado a pulso em martelo d\'água.',
+      vinheta: 'Paciente com PA 160x40 mmHg (pressão de pulso alargada) e sopro suave logo após B2.',
+      note: 'Sopro diastólico aspirativo em decrescendo no foco aórtico acessório (insuficiência aórtica).'
+    },
+    {
+      id: 'dsa', cat: 'card', name: 'Defeito Septal Auricular', file: 'Defeito Septal Auricular.mp3',
+      foco: 'Foco pulmonar (2º EIC esquerdo)',
+      manobra: 'Desdobramento amplo e FIXO de B2 (não varia entre inspiração e expiração).',
+      vinheta: 'Adulto jovem assintomático com BRD no ECG e sobrecarga de câmaras direitas.',
+      note: 'Desdobramento amplo e fixo de B2 + sopro sistólico ejetivo pulmonar por hiperfluxo (CIA).'
+    },
+    {
+      id: 'dsv', cat: 'card', name: 'Defeito Septal Ventricular', file: 'Defeito Septal Ventricular.mp3',
+      foco: 'Borda esternal esquerda baixa (4º ao 5º EIC)',
+      manobra: 'Sopro holossistólico rude ("em jato de vapor") frequentemente com frêmito palpável.',
+      vinheta: 'Lactente com sopro intenso na borda esternal esquerda baixa desde os primeiros meses de vida.',
+      note: 'Sopro holossistólico rude em borda esternal esquerda baixa (CIV).'
+    },
+    {
+      id: 'ruido-vesicular', cat: 'pulm', name: 'Ruído Normal Vesicular', file: 'Ruído Normal Vesicular.mp3',
+      foco: 'Campos pulmonares periféricos (bases e terços médios)',
+      manobra: 'Componente inspiratório mais longo e audível que o expiratório, sem ruídos adventícios.',
+      vinheta: 'Paciente hígido sem queixas respiratórias. Murmúrio suave e bem distribuído bilateralmente.',
+      note: 'Murmúrio vesicular fisiológico audível em todo o parênquima pulmonar.'
+    },
+    {
+      id: 'ruido-traqueia', cat: 'pulm', name: 'Ruído Normal da Traquéia', file: 'Ruído Normal da Traquéia.mp3',
+      foco: 'Região cervical anterior, diretamente sobre a traqueia',
+      manobra: 'Som tubular intenso e agudo com pausa nítida entre inspiração e expiração.',
+      vinheta: 'Ausculta realizada na fúrcula esternal/pescoço para calibração antes do exame torácico.',
+      note: 'Som traqueal fisiológico de alta frequência, com inspiração e expiração de duração semelhante.'
+    },
+    {
+      id: 'ruido-bronquial', cat: 'pulm', name: 'Ruído Bronquial', file: 'Ruído Bronquial.mp3',
+      foco: 'Periferia pulmonar (onde normalmente só haveria murmúrio vesicular)',
+      manobra: 'Quando ouvido na periferia, sugere parênquima consolidado transmitindo o som dos brônquios.',
+      vinheta: 'Paciente febril com tosse produtiva e macicez à percussão em base direita.',
+      note: 'Som soproso e tubular na periferia pulmonar, clássico de consolidação (pneumonia lobar).'
+    },
+    {
+      id: 'crepitacoes-finas', cat: 'pulm', name: 'Crepitações Finas', file: 'Crepitacoes Finas.mp3',
+      foco: 'Bases pulmonares bilaterais (ou região acometida)',
+      manobra: 'Som agudo, curto, tipo "velcro" ou atrito de fios de cabelo, no final da inspiração.',
+      vinheta: 'Paciente com dispneia progressiva, ortopneia e B3 ou fibrose pulmonar.',
+      note: 'Estertores finos teleinspiratórios por abertura de alvéolos colabados (edema pulmonar, fibrose, pneumonia).'
+    },
+    {
+      id: 'crepitacoes-fortes', cat: 'pulm', name: 'Crepitações Fortes', file: 'Crepitacoes Fortes.mp3',
+      foco: 'Campos médios e bases pulmonares',
+      manobra: 'Mais graves, precoces na inspiração e podem variar ou diminuir após a tosse.',
+      vinheta: 'Paciente com tosse crônica muito produtiva e história de bronquiectasias ou DPOC.',
+      note: 'Estertores grossos (bolhosos) por secreção espessa em vias aéreas de maior calibre.'
+    },
+    {
+      id: 'crepitacoes-bronquiais', cat: 'pulm', name: 'Crepitações finas com sons bronquiais', file: 'Crepitacoes finas com sons bronquiais.mp3',
+      foco: 'Área localizada de consolidação pulmonar',
+      manobra: 'Combina sopro tubário (consolidação) com estertores finos alveolares ao redor.',
+      vinheta: 'Febre alta há 3 dias, dor pleurítica e tosse com escarro ferruginoso.',
+      note: 'Associação típica de pneumonia bacteriana com consolidação alveolar.'
+    },
+    {
+      id: 'sibilos', cat: 'pulm', name: 'Sibilos', file: 'Sibilos.mp3',
+      foco: 'Difusos em ambos os hemitórax (ou localizado se obstrução focal)',
+      manobra: 'Som musical contínuo, agudo ("chiado"), predominante na expiração.',
+      vinheta: 'Jovem com crise de falta de ar, tosse seca noturna e tempo expiratório prolongado.',
+      note: 'Broncoespasmo / estreitamento de pequenas vias aéreas (asma, DPOC exacerbado, bronquiolite).'
+    },
+    {
+      id: 'roncos', cat: 'pulm', name: 'Roncos', file: 'Roncos.mp3',
+      foco: 'Regiões centrais e terços médios pulmonares',
+      manobra: 'Som contínuo grave ("ronco" / vibração), costuma modificar ou sumir após tossir.',
+      vinheta: 'Paciente tabagista com secreção mucopurulenta em brônquios principais.',
+      note: 'Secreção espessa vibrando em grandes vias aéreas (bronquite aguda/crônica).'
+    },
+    {
+      id: 'estridor-inspiratorio', cat: 'pulm', name: 'Estridor inspiratório', file: 'Estridor inspiratório.mp3',
+      foco: 'Região cervical / laringe (audível até sem estetoscópio)',
+      manobra: 'Som contínuo de alta frequência na INSPIRAÇÃO. Sinal de alerta de via aérea!',
+      vinheta: 'Criança com tosse ladrante ("de cachorro"), rouquidão e tiragem supraesternal.',
+      note: 'Obstrução de via aérea superior (laringotraqueíte/crupe, corpo estranho, edema de glote).'
+    },
+    {
+      id: 'atrito-pleural', cat: 'pulm', name: 'Atrito Pleural', file: 'Atrito Pleural.mp3',
+      foco: 'Região anterolateral inferior do tórax (onde o paciente refere dor)',
+      manobra: 'Som áspero ("ranger de couro"), bifásico (inspiração + expiração), não muda com tosse.',
+      vinheta: 'Paciente com dor torácica ventilatório-dependente intensa após quadro viral ou TEP.',
+      note: 'Atrito entre folhetos pleurais inflamados (pleurite, infarto pulmonar).'
+    }
+  ];
+
+  // Fix exact filename spellings from index_updated.html
+  SOUNDS.find(s => s.id === 'crepitacoes-finas').file = 'Crepitações Finas.mp3';
+  SOUNDS.find(s => s.id === 'crepitacoes-fortes').file = 'Crepitações Fortes.mp3';
+  SOUNDS.find(s => s.id === 'crepitacoes-bronquiais').file = 'Crepitações finas com sons bronquiais.mp3';
+
+  const STORAGE_KEY = 'vsr1_ausculta_game_v1';
+  let state = {
+    mode: 'quiz',
+    catFilter: 'all',
+    pts: 0,
+    streak: 0,
+    masteredIds: [],
+    roundQueue: [],
+    roundIdx: 0,
+    roundHits: 0,
+    roundFinished: false,
+    usedHint: false,
+    answered: false,
+    pickedId: null,
+    currentOpts: [],
+    libSearch: '',
+    libCat: 'all'
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (typeof saved.pts === 'number') state.pts = saved.pts;
+    if (typeof saved.streak === 'number') state.streak = saved.streak;
+    if (Array.isArray(saved.masteredIds)) state.masteredIds = saved.masteredIds;
+  } catch (_) {}
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        pts: state.pts,
+        streak: state.streak,
+        masteredIds: state.masteredIds
+      }));
+    } catch (_) {}
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Robust audio engine with NFC/NFD and GIT/ fallback
+  let audioEl = null;
+  let playingId = null;
+  let audioLoop = true;
+  let audioStatus = '';
+
+  function stopAudio() {
+    if (audioEl) {
+      try { audioEl.pause(); audioEl.src = ''; } catch (_) {}
+      audioEl = null;
+    }
+    playingId = null;
+    audioStatus = '';
+  }
+
+  function buildAudioCandidates(file) {
+    const folders = ['Sons DO Littman', 'GIT/Sons DO Littman'];
+    const forms = [file.normalize('NFC'), file.normalize('NFD')];
+    const urls = [];
+    folders.forEach(folder => {
+      const encFolder = folder.split('/').map(encodeURIComponent).join('/');
+      forms.forEach(f => {
+        const u = encFolder + '/' + encodeURIComponent(f);
+        if (!urls.includes(u)) urls.push(u);
+      });
+    });
+    return urls;
+  }
+
+  function toggleAudio(soundId, onStateChange) {
+    if (playingId === soundId && audioEl) {
+      stopAudio();
+      if (onStateChange) onStateChange();
+      return;
+    }
+    stopAudio();
+    const s = SOUNDS.find(x => x.id === soundId);
+    if (!s) return;
+    const candidates = buildAudioCandidates(s.file);
+    let idx = 0;
+
+    function tryNext() {
+      if (idx >= candidates.length) {
+        playingId = null;
+        audioStatus = 'Áudio indisponível offline neste caminho.';
+        if (onStateChange) onStateChange();
+        return;
+      }
+      const url = candidates[idx++];
+      const a = new Audio(url);
+      a.loop = audioLoop;
+      audioEl = a;
+      playingId = soundId;
+      audioStatus = 'Carregando áudio...';
+      if (onStateChange) onStateChange();
+
+      let failed = false;
+      const failOnce = () => {
+        if (failed || audioEl !== a) return;
+        failed = true;
+        tryNext();
+      };
+      a.addEventListener('canplay', () => {
+        if (audioEl === a) {
+          audioStatus = 'Reproduzindo áudio real (Littmann)';
+          if (onStateChange) onStateChange();
+        }
+      });
+      a.addEventListener('ended', () => {
+        if (audioEl === a && !a.loop) {
+          playingId = null;
+          audioStatus = '';
+          if (onStateChange) onStateChange();
+        }
+      });
+      a.addEventListener('error', failOnce);
+      const p = a.play();
+      if (p && p.catch) p.catch(failOnce);
+    }
+
+    tryNext();
+  }
+
+  function startNewRound() {
+    stopAudio();
+    const pool = state.catFilter === 'all' ? SOUNDS : SOUNDS.filter(s => s.cat === state.catFilter);
+    const chosen = shuffle(pool).slice(0, Math.min(5, pool.length));
+    state.roundQueue = chosen.map(s => s.id);
+    state.roundIdx = 0;
+    state.roundHits = 0;
+    state.roundFinished = false;
+    prepareQuestion();
+  }
+
+  function prepareQuestion() {
+    stopAudio();
+    const targetId = state.roundQueue[state.roundIdx];
+    const target = SOUNDS.find(s => s.id === targetId);
+    const sameCat = SOUNDS.filter(s => s.id !== targetId && s.cat === target.cat);
+    const distractors = shuffle(sameCat).slice(0, 3);
+    state.currentOpts = shuffle([target, ...distractors]).map(s => s.id);
+    state.answered = false;
+    state.pickedId = null;
+    state.usedHint = false;
+  }
+
+  function updateHud() {
+    document.getElementById('hudPts').textContent = String(state.pts);
+    document.getElementById('hudStreak').textContent = String(state.streak);
+    document.getElementById('hudMastered').textContent = `${state.masteredIds.length}/${SOUNDS.length}`;
+  }
+
+  function renderQuiz() {
+    const el = document.getElementById('view-quiz');
+    const counts = {
+      all: SOUNDS.length,
+      card: SOUNDS.filter(s => s.cat === 'card').length,
+      pulm: SOUNDS.filter(s => s.cat === 'pulm').length
+    };
+
+    if (state.roundFinished) {
+      const total = state.roundQueue.length;
+      const plantaoMsg = state.roundHits >= 4
+        ? 'Excelente ouvido clínico! (+1 plantão no VSR1)'
+        : state.roundHits <= 2
+          ? 'Vale revisar os áudios na Biblioteca (-1 plantão no VSR1)'
+          : 'Bom treino! (Rodada neutra no VSR1)';
+      el.innerHTML = `
+        <div class="filter-row">
+          <div class="chips">
+            <button type="button" class="chip ${state.catFilter === 'all' ? 'on' : ''}" data-cf="all">Todos (${counts.all})</button>
+            <button type="button" class="chip ${state.catFilter === 'card' ? 'on' : ''}" data-cf="card">Cardíaca (${counts.card})</button>
+            <button type="button" class="chip ${state.catFilter === 'pulm' ? 'on' : ''}" data-cf="pulm">Pulmonar (${counts.pulm})</button>
+          </div>
+        </div>
+        <article class="card" style="text-align:center">
+          <h2 style="margin:0 0 8px">Rodada de Ausculta Concluída!</h2>
+          <p style="color:var(--muted);margin:0 0 10px">Você acertou <strong style="color:var(--cyan)">${state.roundHits} de ${total}</strong> sons às cegas.</p>
+          <p style="font-weight:800;color:${state.roundHits >= 4 ? '#6ee7b7' : state.roundHits <= 2 ? '#fda4af' : '#fde68a'};margin:0 0 18px">${plantaoMsg}</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="btn primary" id="btnNewRound">Nova rodada de 5 sons</button>
+            <button type="button" class="btn" id="btnGoLib">Revisar na Biblioteca</button>
+          </div>
+        </article>
+      `;
+      el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => {
+        state.catFilter = b.dataset.cf;
+        startNewRound();
+        renderQuiz();
+      });
+      document.getElementById('btnNewRound').onclick = () => { startNewRound(); renderQuiz(); };
+      document.getElementById('btnGoLib').onclick = () => switchMode('library');
+      postHeight();
+      return;
+    }
+
+    const target = SOUNDS.find(s => s.id === state.roundQueue[state.roundIdx]);
+    const isPlaying = playingId === target.id;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    el.innerHTML = `
+      <div class="filter-row">
+        <div class="chips">
+          <button type="button" class="chip ${state.catFilter === 'all' ? 'on' : ''}" data-cf="all">Todos (${counts.all})</button>
+          <button type="button" class="chip ${state.catFilter === 'card' ? 'on' : ''}" data-cf="card">Cardíaca (${counts.card})</button>
+          <button type="button" class="chip ${state.catFilter === 'pulm' ? 'on' : ''}" data-cf="pulm">Pulmonar (${counts.pulm})</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted);font-weight:700">>= 4/5 acertos = +1 plantão VSR1</span>
+      </div>
+
+      <article class="card">
+        <div class="round-head">
+          <span class="cat-pill ${target.cat === 'pulm' ? 'pulm' : ''}">${target.cat === 'card' ? 'Ausculta Cardíaca' : 'Ausculta Pulmonar'}</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--muted)">Som ${state.roundIdx + 1} de ${state.roundQueue.length} · Acertos na rodada: ${state.roundHits}</span>
+        </div>
+
+        <div class="player-box">
+          <div class="player-left">
+            <button type="button" class="play-btn ${isPlaying ? 'playing' : ''}" id="btnPlayQuiz" aria-label="${isPlaying ? 'Pausar áudio' : 'Ouvir áudio'}">
+              ${isPlaying ? '❚❚' : '▶'}
+            </button>
+            <div>
+              <div style="font-size:14.5px;font-weight:800">${isPlaying ? 'Ouvindo foco clínico...' : 'Toque para ouvir o áudio'}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">${audioStatus || 'Use fones de ouvido para melhor percepção de B3, B4 e ruídos graves.'}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="eq ${isPlaying ? 'on' : ''}" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <button type="button" class="btn ${audioLoop ? 'on' : ''}" id="btnLoop">${audioLoop ? 'Loop: ON' : 'Loop: OFF'}</button>
+            <button type="button" class="btn" id="btnHint" ${state.usedHint || state.answered ? 'disabled' : ''}>Dica clínica</button>
+          </div>
+        </div>
+
+        ${state.usedHint ? `<div class="hint-box"><strong>Contexto clínico:</strong> ${target.vinheta}</div>` : ''}
+
+        <div style="font-size:14px;font-weight:800;margin-bottom:10px;color:var(--cyan)">Qual é o achado auscultatório?</div>
+        <div class="opts">
+          ${state.currentOpts.map((optId, idx) => {
+            const optSound = SOUNDS.find(x => x.id === optId);
+            let cls = '';
+            if (state.answered) {
+              if (optId === target.id) cls = 'ok';
+              else if (optId === state.pickedId) cls = 'bad';
+            }
+            return `
+              <button type="button" class="opt-btn ${cls}" data-opt="${optId}" ${state.answered ? 'disabled' : ''}>
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${optSound.name}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.answered ? `
+          <div class="fb-box ${state.pickedId === target.id ? 'ok' : 'warn'}" id="quizFb">
+            <div class="fb-title">
+              ${state.pickedId === target.id
+                ? `Acertou! ${target.name} (+${state.usedHint ? 1 : 2} ${state.usedHint ? 'pt' : 'pts'})`
+                : `Gabarito: ${target.name}`}
+            </div>
+            <div style="font-size:13.2px;line-height:1.5;color:#dbeafe">${target.note}</div>
+            <div class="fb-meta">
+              <div class="fb-mini"><strong>Foco / Localização:</strong><br>${target.foco}</div>
+              <div class="fb-mini"><strong>Manobra / Dica acústica:</strong><br>${target.manobra}</div>
+            </div>
+            <div style="margin-top:12px">
+              <button type="button" class="btn primary" id="btnNextSound">${state.roundIdx < state.roundQueue.length - 1 ? 'Próximo som ›' : 'Ver resultado da rodada ›'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+
+    el.querySelectorAll('[data-cf]').forEach(b => b.onclick = () => {
+      state.catFilter = b.dataset.cf;
+      startNewRound();
+      renderQuiz();
+    });
+
+    document.getElementById('btnPlayQuiz').onclick = () => toggleAudio(target.id, renderQuiz);
+    document.getElementById('btnLoop').onclick = () => {
+      audioLoop = !audioLoop;
+      if (audioEl) audioEl.loop = audioLoop;
+      renderQuiz();
+    };
+    document.getElementById('btnHint').onclick = () => {
+      state.usedHint = true;
+      renderQuiz();
+    };
+
+    el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+      if (state.answered) return;
+      const pick = b.dataset.opt;
+      state.answered = true;
+      state.pickedId = pick;
+      if (pick === target.id) {
+        state.roundHits += 1;
+        state.pts += state.usedHint ? 1 : 2;
+        state.streak += 1;
+        if (!state.masteredIds.includes(target.id)) state.masteredIds.push(target.id);
+      } else {
+        state.streak = 0;
+      }
+      saveState();
+      updateHud();
+      renderQuiz();
+      setTimeout(() => scrollToEl(document.getElementById('quizFb')), 60);
+    });
+
+    const nextBtn = document.getElementById('btnNextSound');
+    if (nextBtn) nextBtn.onclick = () => {
+      if (state.roundIdx < state.roundQueue.length - 1) {
+        state.roundIdx += 1;
+        prepareQuestion();
+      } else {
+        stopAudio();
+        state.roundFinished = true;
+        if (isEmbedded) {
+          if (state.roundHits >= 4) {
+            try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'ausculta' }, '*'); } catch (_) {}
+          } else if (state.roundHits <= 2) {
+            try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'ausculta' }, '*'); } catch (_) {}
+          }
+        }
+      }
+      renderQuiz();
+    };
+
+    postHeight();
+  }
+
+  function renderLibrary() {
+    const el = document.getElementById('view-library');
+    const q = (state.libSearch || '').trim().toLowerCase();
+    const list = SOUNDS.filter(s => {
+      if (state.libCat !== 'all' && s.cat !== state.libCat) return false;
+      if (!q) return true;
+      return (s.name + ' ' + s.note + ' ' + s.foco + ' ' + s.manobra).toLowerCase().includes(q);
+    });
+
+    el.innerHTML = `
+      <div class="filter-row">
+        <div class="chips">
+          <button type="button" class="chip ${state.libCat === 'all' ? 'on' : ''}" data-lc="all">Todos (19)</button>
+          <button type="button" class="chip ${state.libCat === 'card' ? 'on' : ''}" data-lc="card">Cardíaca (9)</button>
+          <button type="button" class="chip ${state.libCat === 'pulm' ? 'on' : ''}" data-lc="pulm">Pulmonar (10)</button>
+        </div>
+        <input type="search" class="search-input" id="libSearchInput" placeholder="Buscar sopro, bulha, sibilo, foco..." value="${state.libSearch.replace(/"/g, '&quot;')}" />
+      </div>
+
+      <div class="lib-grid">
+        ${list.map(s => {
+          const isP = playingId === s.id;
+          return `
+            <article class="lib-card ${isP ? 'playing' : ''}">
+              <div>
+                <div class="lib-top">
+                  <div>
+                    <span class="cat-pill ${s.cat === 'pulm' ? 'pulm' : ''}">${s.cat === 'card' ? 'Cardíaca' : 'Pulmonar'}</span>
+                    <h3 class="lib-name">${s.name}</h3>
+                  </div>
+                  <button type="button" class="btn ${isP ? 'on' : ''}" data-play="${s.id}">${isP ? '❚❚ Parar' : '▶ Ouvir'}</button>
+                </div>
+                <p class="lib-note" style="margin-top:8px">${s.note}</p>
+              </div>
+              <div class="lib-sub">
+                <div><strong>Foco:</strong> ${s.foco}</div>
+                <div style="margin-top:3px"><strong>Manobra:</strong> ${s.manobra}</div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    el.querySelectorAll('[data-lc]').forEach(b => b.onclick = () => {
+      state.libCat = b.dataset.lc;
+      renderLibrary();
+    });
+    const inp = document.getElementById('libSearchInput');
+    if (inp) {
+      inp.oninput = (e) => {
+        state.libSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderLibrary();
+        const ni = document.getElementById('libSearchInput');
+        if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+      };
+    }
+    el.querySelectorAll('[data-play]').forEach(b => b.onclick = () => toggleAudio(b.dataset.play, renderLibrary));
+    postHeight();
+  }
+
+  function switchMode(mode) {
+    stopAudio();
+    state.mode = mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
+    document.getElementById('view-quiz').classList.toggle('hidden', mode !== 'quiz');
+    document.getElementById('view-library').classList.toggle('hidden', mode !== 'library');
+    if (mode === 'quiz') renderQuiz();
+    else renderLibrary();
+  }
+
+  document.querySelectorAll('.mode-tab').forEach(t => t.onclick = () => switchMode(t.dataset.mode));
+
+  updateHud();
+  startNewRound();
+  renderQuiz();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.body);
+  }
+  window.addEventListener('resize', postHeight);
+})();
+</script>
+</body>
+</html>
