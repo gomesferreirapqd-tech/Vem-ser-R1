@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>VSR1 · Treino de ECG Básico</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg2: #0c1527;
+    --card: #111c33;
+    --card2: #162442;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-hi: rgba(59, 155, 255, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(59,155,255,0.16), transparent 60%),
+      radial-gradient(750px 500px at 88% 0%, rgba(244,63,94,0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.86);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f43f5e, #3b9bff);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(244,63,94,0.28);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  .hud-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .hud-pill b { color: var(--cyan); }
+  .hud-pill.streak b { color: var(--amber); }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px 42px; }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .mode-tab.on {
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+
+  .card {
+    background: linear-gradient(160deg, rgba(22,36,66,0.92), rgba(17,28,51,0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+
+  .case-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(59,155,255,0.16);
+    color: #93c5fd;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-pill.urg { background: rgba(244,63,94,0.16); color: #fda4af; }
+  .badge-pill.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+
+  .vignette {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    margin: 0 0 14px;
+  }
+
+  /* ECG Viewer */
+  .ecg-shell {
+    border-radius: 16px;
+    border: 1.5px solid rgba(148,163,184,0.24);
+    overflow: hidden;
+    background: #fff5f5;
+    margin-bottom: 12px;
+  }
+  .ecg-shell.monitor {
+    background: #04110b;
+    border-color: rgba(16,185,129,0.4);
+  }
+  .ecg-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    background: rgba(7, 13, 25, 0.9);
+    border-bottom: 1px solid var(--border);
+  }
+  .ecg-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ecg-meta strong { color: var(--cyan); }
+  .ecg-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .ecg-canvas-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  canvas.ecg-canvas {
+    display: block;
+    width: 100%;
+    height: 210px;
+    min-width: 600px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.on { border-color: var(--cyan); background: rgba(59,155,255,0.18); color: var(--cyan); }
+  .btn.primary {
+    border: 0;
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+
+  /* Options */
+  .opts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 48px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(59,155,255,0.12); }
+  .opt-btn.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); color: #ecfdf5; }
+  .opt-btn.bad { border-color: var(--rose); background: rgba(244,63,94,0.18); color: #fff1f2; }
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* Feedback */
+  .fb-box {
+    margin-top: 14px;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: rgba(12,21,39,0.94);
+  }
+  .fb-box.ok { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
+  .fb-box.warn { border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.09); }
+  .fb-title { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+  .fb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .fb-cell {
+    background: rgba(7,13,25,0.55);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12.2px;
+    line-height: 1.4;
+  }
+  .fb-cell strong { display: block; color: var(--cyan); font-size: 11px; text-transform: uppercase; margin-bottom: 2px; }
+  .fb-pearl {
+    font-size: 13.2px;
+    line-height: 1.52;
+    color: #dbeafe;
+    margin: 0;
+  }
+
+  /* Checklist 5 passos + Calc FC */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(59,155,255,0.2);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .step-card h4 { margin: 0 0 6px; font-size: 14px; }
+  .step-card p { margin: 0; font-size: 12.6px; line-height: 1.48; color: var(--muted); }
+
+  .fc-calc {
+    background: rgba(7,13,25,0.55);
+    border: 1px solid rgba(103,232,249,0.28);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .fc-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .fc-pill {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .fc-pill.on { border-color: var(--cyan); background: rgba(59,155,255,0.2); color: var(--cyan); }
+
+  /* Library */
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .lib-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+  .lib-card:hover, .lib-card.on { border-color: var(--cyan); background: rgba(22,36,66,0.95); }
+  .lib-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .lib-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .hidden { display: none !important; }
+  button { touch-action: manipulation; }
+
+  .is-embedded body { min-height: auto; }
+  .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
+  .is-embedded .brand { display: none; }
+  .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
+  .is-embedded .btn-back-vsr1 { display: none !important; }
+  .btn-back-vsr1 { background: rgba(59,155,255,0.16); border-color: rgba(103,232,249,0.45); color: var(--cyan); padding: 6px 11px; font-size: 12px; }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 12px 10px 32px; }
+    .topbar { position: static; }
+    .topbar-inner { padding: 10px 12px; gap: 8px; }
+    .hud-bar { width: 100%; justify-content: center; }
+    .opts-grid { grid-template-columns: 1fr; }
+    .card { padding: 14px; border-radius: 18px; }
+    canvas.ecg-canvas { height: 180px; }
+    .btn, .opt-btn, .mode-tab, .fc-pill { min-height: 42px; }
+  }
+  @media (max-width: 520px) {
+    .mode-tabs { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">ECG</div>
+      <div>
+        <div class="brand-title">Treino de ECG Básico · VSR1</div>
+        <div class="brand-sub">Ritmos, Bloqueios e Isquemia no Plantão</div>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <span class="hud-pill">Pontos: <b id="hudPts">0</b></span>
+      <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
+      <span class="hud-pill">Dominados: <b id="hudMastered">0/16</b></span>
+      <button type="button" class="btn btn-back-vsr1" id="btnBackVsr1" title="Voltar à tela normal no VSR1">↙ Tela normal</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab on" data-mode="quiz">Plantão ECG (Casos)</button>
+    <button type="button" class="mode-tab" data-mode="steps">5 Passos + Calc FC</button>
+    <button type="button" class="mode-tab" data-mode="library">Biblioteca (16 Ritmos)</button>
+  </div>
+
+  <section id="view-quiz"></section>
+  <section id="view-steps" class="hidden"></section>
+  <section id="view-library" class="hidden"></section>
+</main>
+
+<script>
+(() => {
+  const isEmbedded = (window.self !== window.top) || new URLSearchParams(window.location.search).get('embed') === '1';
+  if (isEmbedded) document.documentElement.classList.add('is-embedded');
+
+  function postHeight() {
+    if (!isEmbedded) return;
+    const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    window.parent.postMessage({ type: 'vsr1-game-height', height: h }, '*');
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    if (isEmbedded) {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      window.parent.postMessage({ type: 'vsr1-game-scroll-to', y }, '*');
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // ===== 16 PADRÕES BÁSICOS DE ECG =====
+  const PATTERNS = [
+    {
+      id: 'sinus_normal',
+      name: 'Ritmo Sinusal Normal',
+      cat: 'Normal',
+      hr: '75 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente, positiva em DII, 1 P para cada QRS',
+      pr: '160 ms (4 quadradinhos)',
+      qrs: '80 ms (estreito < 120 ms)',
+      stt: 'Isoelétrico, onda T assimétrica positiva',
+      summary: 'Critérios: onda P sinusal precedendo cada QRS, intervalo PR constante (120 a 200 ms), R-R regular e FC entre 50 e 100 bpm.'
+    },
+    {
+      id: 'sinus_brady',
+      name: 'Bradicardia Sinusal',
+      cat: 'Ritmos Sinusais',
+      hr: '43 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente, morfologia sinusal normal',
+      pr: '160 ms (normal)',
+      qrs: '80 ms (estreito)',
+      stt: 'Normal',
+      summary: 'Mesmas características do ritmo sinusal, porém com FC < 50 bpm (R-R > 6 quadradões). Comum em atletas, sono, betabloqueadores ou hipotireoidismo.'
+    },
+    {
+      id: 'sinus_tachy',
+      name: 'Taquicardia Sinusal',
+      cat: 'Ritmos Sinusais',
+      hr: '130 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente antes de todo QRS (pode encostar na T anterior)',
+      pr: '140 ms (normal)',
+      qrs: '80 ms (estreito)',
+      stt: 'Normal',
+      summary: 'Ritmo sinusal com FC > 100 bpm (R-R < 3 quadradões). Quase sempre secundária a febre, dor, hipovolemia, anemia, ansiedade ou TEP: trate a causa base!'
+    },
+    {
+      id: 'afib',
+      name: 'Fibrilação Atrial (FA)',
+      cat: 'Taquiarritmias',
+      hr: '95 a 135 bpm (variável)',
+      rhythm: 'Totalmente irregular (irregularmente irregular)',
+      pWave: 'Ausente (substituída por ondas f tremuladas)',
+      pr: 'Não mensurável',
+      qrs: 'Estreito (< 120 ms)',
+      stt: 'Normal',
+      summary: 'Regra de ouro: R-R totalmente irregular + ausência de onda P = Fibrilação Atrial até prova em contrário. Avaliar estabilidade e escore CHA2DS2-VASc.'
+    },
+    {
+      id: 'aflutter',
+      name: 'Flutter Atrial',
+      cat: 'Taquiarritmias',
+      hr: '75 bpm (condução 4:1)',
+      rhythm: 'Geralmente regular',
+      pWave: 'Ausente; ondas F em "dente de serra" (~300 bpm)',
+      pr: 'Não aplicável',
+      qrs: 'Estreito',
+      stt: 'Mascarado pelas ondas F',
+      summary: 'Linha de base em "dente de serra" (ondas F negativas em DII/DIII/aVF a ~300 bpm), frequentemente com bloqueio AV fixo 2:1 (FC ~150 bpm) ou 4:1 (FC ~75 bpm).'
+    },
+    {
+      id: 'svt',
+      name: 'Taquicardia Supraventricular (TSV)',
+      cat: 'Taquiarritmias',
+      hr: '185 bpm',
+      rhythm: 'Regular',
+      pWave: 'Ausente ou oculta no QRS/ST',
+      pr: 'Indeterminado',
+      qrs: 'Estreito (< 120 ms)',
+      stt: 'Sem supra franco',
+      summary: 'Taquicardia regular de QRS estreito muito rápida (150 a 220 bpm), início e término súbitos. Se estável: manobra vagal e adenosina 6 mg em bolus rápido!'
+    },
+    {
+      id: 'vtach',
+      name: 'Taquicardia Ventricular Monomórfica',
+      cat: 'Emergências',
+      hr: '170 bpm',
+      rhythm: 'Regular',
+      pWave: 'Dissociada ou não visível',
+      pr: 'Não aplicável',
+      qrs: 'Largo (>= 120 ms) e uniforme',
+      stt: 'Onda T discordante do QRS',
+      summary: 'Taquicardia de QRS largo e regular! Em paciente com cardiopatia estrutural ou sem pulso, trate como TV. Com pulso e instável: cardioversão sincronizada. Sem pulso: PCR chocável!'
+    },
+    {
+      id: 'vfib',
+      name: 'Fibrilação Ventricular (FV)',
+      cat: 'Emergências',
+      hr: 'Incontável / Caótica',
+      rhythm: 'Totalmente caótico',
+      pWave: 'Ausente',
+      pr: 'Ausente',
+      qrs: 'Ausente (ondulações desorganizadas)',
+      stt: 'Ausente',
+      summary: 'Ritmo de PCR chocável! Ondulações irregulares sem QRS identificável. Conduta imediata: RCP de alta qualidade + desfibrilação não sincronizada.'
+    },
+    {
+      id: 'avb1',
+      name: 'BAV de 1º Grau',
+      cat: 'Bloqueios AV',
+      hr: '68 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente antes de todo QRS',
+      pr: 'Prolongado (> 200 ms / > 1 quadradão) e FIXO',
+      qrs: 'Estreito',
+      stt: 'Normal',
+      summary: 'Todas as ondas P conduzem um QRS, mas com atraso constante (PR > 200 ms). Geralmente benigno e assintomático; revisar betabloqueador, digoxina ou diltiazem.'
+    },
+    {
+      id: 'avb2_m1',
+      name: 'BAV de 2º Grau Mobitz I (Wenckebach)',
+      cat: 'Bloqueios AV',
+      hr: '55 bpm (irregular)',
+      rhythm: 'Irregular (agrupado)',
+      pWave: 'Algumas P bloqueadas',
+      pr: 'Alarga progressivamente até uma P bloquear',
+      qrs: 'Estreito',
+      stt: 'Normal',
+      summary: '"Vai avisando que vai falhar": o intervalo PR aumenta a cada batimento até que uma onda P não gera QRS; depois o ciclo recomeça com PR menor.'
+    },
+    {
+      id: 'avb2_m2',
+      name: 'BAV de 2º Grau Mobitz II',
+      cat: 'Bloqueios AV',
+      hr: '50 bpm (irregular)',
+      rhythm: 'Irregular nos bloqueios',
+      pWave: 'Algumas P não conduzem',
+      pr: 'CONSTANTE nos batimentos conduzidos',
+      qrs: 'Frequentemente alargado',
+      stt: 'Normal',
+      summary: '"Falha sem avisar": o PR é sempre igual, mas de repente uma onda P é bloqueada. Alto risco de evoluir para BAV Total; indica marca-passo!'
+    },
+    {
+      id: 'avb3',
+      name: 'BAV Total (3º Grau)',
+      cat: 'Bloqueios AV',
+      hr: 'Atrial ~85 · Ventricular ~36 bpm',
+      rhythm: 'P regular e QRS regular, mas independentes',
+      pWave: 'Dissociada do QRS',
+      pr: 'Totalmente variável (dissociação AV)',
+      qrs: 'Largo (escape ventricular) ou estreito',
+      stt: 'Alteração secundária',
+      summary: 'Nenhum estímulo atrial passa para os ventrículos! Ondas P marcham no próprio ritmo e o escape ventricular marcha lento e regular por conta própria. Indicação de marca-passo.'
+    },
+    {
+      id: 'stemi',
+      name: 'Supradesnivelamento de ST (IAMCSST)',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '82 bpm',
+      rhythm: 'Sinusal regular',
+      pWave: 'Presente',
+      pr: '160 ms',
+      qrs: 'Normal',
+      stt: 'Supra de ST convexo (>= 1 mm no ponto J)',
+      summary: 'Emergência coronariana! Elevação do ponto J e segmento ST em >= 2 derivações contíguas. Conduta: terapia de reperfusão imediata (angioplastia primária ou trombólise).'
+    },
+    {
+      id: 'nstemi',
+      name: 'Infradesnivelamento de ST',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '90 bpm',
+      rhythm: 'Sinusal regular',
+      pWave: 'Presente',
+      pr: '160 ms',
+      qrs: 'Normal',
+      stt: 'Infra de ST horizontal/descendente >= 0,5 a 1 mm',
+      summary: 'Sugere isquemia subendocárdica (SCASSST / angina instável / IAMSSST). Avaliar dor torácica, troponina seriada e estratificação de risco.'
+    },
+    {
+      id: 'hyperk',
+      name: 'Hipercalemia (Onda T em Tenda)',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '65 bpm',
+      rhythm: 'Regular',
+      pWave: 'Achatada ou presente',
+      pr: 'Alargado (~210 ms)',
+      qrs: 'Levemente alargado',
+      stt: 'Onda T alta, simétrica e pontiaguda ("em tenda")',
+      summary: 'Alteração precoce da hipercalemia no ECG: onda T alta e apiculada de base estreita. Com K+ muito alto, achata P e alarga QRS. Se alteração no ECG: gluconato de cálcio EV imediato!'
+    },
+    {
+      id: 'pvc',
+      name: 'Extrassístole Ventricular (ESV)',
+      cat: 'Ectopias',
+      hr: '75 bpm (com batimento precoce)',
+      rhythm: 'Regular interrompido por ectopia precoce',
+      pWave: 'Ausente antes da extrassístole',
+      pr: 'Não há na ectopia',
+      qrs: 'Largo e bizarro apenas no batimento precoce',
+      stt: 'Onda T oposta ao QRS ectópico',
+      summary: 'Batimento ventricular prematuro: aparece antes da hora, com QRS largo sem onda P precedente, seguido de pausa compensatória completa.'
+    }
+  ];
+  const PAT_MAP = Object.fromEntries(PATTERNS.map(p => [p.id, p]));
+
+  // ===== 20 CASOS CLÍNICOS PARA O PLANTÃO ECG =====
+  const CASES = [
+    {
+      pat: 'sinus_normal',
+      tag: 'Ambulatório · Pré-operatório',
+      vignette: 'Paciente de 28 anos, assintomático, traz ECG de rotina para avaliação pré-operatória. Observe a regularidade, onda P e FC (~75 bpm). Qual o laudo?',
+      opts: ['Ritmo Sinusal Normal', 'Bradicardia Sinusal', 'BAV de 1º Grau', 'Fibrilação Atrial'],
+      ans: 0
+    },
+    {
+      pat: 'afib',
+      tag: 'Pronto-Socorro · Idoso',
+      vignette: 'Mulher de 74 anos, hipertensa, chega com palpitações há 2 dias. No traçado, os intervalos R-R variam a cada batimento e não há onda P definida. Qual o ritmo?',
+      opts: ['Flutter Atrial 4:1', 'Taquicardia Sinusal', 'Fibrilação Atrial (FA)', 'BAV de 2º Grau Mobitz I'],
+      ans: 2
+    },
+    {
+      pat: 'stemi',
+      tag: 'Sala Vermelha · Dor Torácica',
+      vignette: 'Homem de 58 anos, tabagista, dor precordial em aperto há 40 min com sudorese fria. Observe o ponto J logo após o QRS. Qual o achado principal?',
+      opts: ['Infradesnivelamento de ST', 'Supradesnivelamento de ST (IAMCSST)', 'Onda T em tenda por hipercalemia', 'BAV Total'],
+      ans: 1
+    },
+    {
+      pat: 'svt',
+      tag: 'Pronto-Socorro · Taquicardia',
+      vignette: 'Jovem de 24 anos chega com sensação de coração disparado de início súbito há 30 minutos. PA 115x75 mmHg. ECG mostra QRS estreito, regular, ~185 bpm, sem P visível.',
+      opts: ['Taquicardia Ventricular Monomórfica', 'Fibrilação Atrial', 'Taquicardia Supraventricular (TSV)', 'Flutter Atrial 4:1'],
+      ans: 2
+    },
+    {
+      pat: 'vtach',
+      tag: 'Emergência · Cardiopata',
+      vignette: 'Homem de 66 anos com história de IAM prévio evolui com tontura intensa e PA 80x50 mmHg. O monitor mostra taquicardia regular de QRS bem alargado (~170 bpm). Qual o diagnóstico?',
+      opts: ['Taquicardia Supraventricular', 'Taquicardia Ventricular Monomórfica', 'Taquicardia Sinusal', 'Fibrilação Ventricular'],
+      ans: 1
+    },
+    {
+      pat: 'vfib',
+      tag: 'Sala Vermelha · PCR',
+      vignette: 'Paciente perde a consciência subitamente e está sem pulso central palpável. O monitor exibe ondas totalmente caóticas sem QRS identificável. Qual o ritmo?',
+      opts: ['Fibrilação Atrial', 'Taquicardia Ventricular', 'Fibrilação Ventricular (FV)', 'BAV de 2º Grau Mobitz II'],
+      ans: 2
+    },
+    {
+      pat: 'avb1',
+      tag: 'Enfermaria · Revisão de ECG',
+      vignette: 'Paciente de 62 anos usando atenolol, assintomático. Toda onda P é seguida por um QRS estreito, mas o intervalo PR mede ~280 ms (mais de 1 quadradão) em todos os batimentos.',
+      opts: ['BAV de 1º Grau', 'BAV de 2º Grau Mobitz I', 'BAV Total (3º Grau)', 'Ritmo Sinusal Normal'],
+      ans: 0
+    },
+    {
+      pat: 'avb2_m1',
+      tag: 'Pronto Atendimento · Bradiarritmia',
+      vignette: 'Paciente de 55 anos com tontura leve. No ECG, o intervalo PR começa curto, vai alargando progressivamente até que uma onda P bloqueia e não gera QRS.',
+      opts: ['BAV de 1º Grau', 'BAV de 2º Grau Mobitz I (Wenckebach)', 'BAV de 2º Grau Mobitz II', 'Extrassístole Ventricular'],
+      ans: 1
+    },
+    {
+      pat: 'avb2_m2',
+      tag: 'Emergência · Pré-síncope',
+      vignette: 'Idoso de 78 anos com pré-síncope. O intervalo PR é sempre idêntico nos batimentos conduzidos, mas subitamente uma onda P deixa de conduzir sem aviso prévio.',
+      opts: ['BAV de 2º Grau Mobitz I', 'BAV de 2º Grau Mobitz II', 'Bradicardia Sinusal', 'Fibrilação Atrial'],
+      ans: 1
+    },
+    {
+      pat: 'avb3',
+      tag: 'Sala Vermelha · Síncope',
+      vignette: 'Paciente de 80 anos trazido após síncope, FC 36 bpm. No traçado, as ondas P mantêm seu ritmo regular, mas totalmente independente dos complexos QRS lentos e largos.',
+      opts: ['Bradicardia Sinusal', 'BAV de 1º Grau', 'BAV Total (3º Grau)', 'Flutter Atrial'],
+      ans: 2
+    },
+    {
+      pat: 'aflutter',
+      tag: 'Pronto-Socorro · Palpitações',
+      vignette: 'Homem de 69 anos com DPOC refere palpitações. A linha de base apresenta serrilhado contínuo regular ("dente de serra") a ~300 bpm entre os complexos QRS.',
+      opts: ['Fibrilação Atrial', 'Flutter Atrial', 'Taquicardia Sinusal', 'Infra de ST'],
+      ans: 1
+    },
+    {
+      pat: 'hyperk',
+      tag: 'Pronto-Socorro · Nefropata',
+      vignette: 'Paciente com doença renal crônica faltou à diálise e chega com fraqueza muscular. ECG mostra ondas T muito altas, simétricas e pontiagudas ("em tenda"). Qual a principal hipótese?',
+      opts: ['Hipercalemia', 'IAM com Supra de ST', 'Taquicardia Ventricular', 'Fibrilação Atrial'],
+      ans: 0
+    },
+    {
+      pat: 'sinus_brady',
+      tag: 'Enfermaria · Pós-operatório',
+      vignette: 'Atleta de 26 anos em repouso apresenta FC de 43 bpm no monitor, assintomático, PA 120x70 mmHg. P sinusal antes de todo QRS e PR normal.',
+      opts: ['BAV Total', 'Bradicardia Sinusal', 'BAV de 2º Grau Mobitz II', 'Ritmo Sinusal Normal'],
+      ans: 1
+    },
+    {
+      pat: 'sinus_tachy',
+      tag: 'Pronto-Socorro · Febre',
+      vignette: 'Mulher de 32 anos com pielonefrite aguda e febre de 39,2 °C. ECG mostra FC 130 bpm, ritmo regular, QRS estreito e onda P visível antes de cada QRS.',
+      opts: ['Taquicardia Supraventricular', 'Flutter Atrial', 'Taquicardia Sinusal', 'Taquicardia Ventricular'],
+      ans: 2
+    },
+    {
+      pat: 'nstemi',
+      tag: 'Unidade Coronariana · Dor Torácica',
+      vignette: 'Paciente de 64 anos com dor anginosa aos mínimos esforços. O ECG mostra depressão horizontal do segmento ST logo após o QRS. Qual o achado?',
+      opts: ['Supradesnivelamento de ST', 'Infradesnivelamento de ST', 'Onda T em tenda', 'BAV de 1º Grau'],
+      ans: 1
+    },
+    {
+      pat: 'pvc',
+      tag: 'Enfermaria · Monitorização',
+      vignette: 'Paciente em pós-operatório apresenta ritmo sinusal regular interrompido por um batimento precoce de QRS largo sem onda P antes, seguido de pausa compensatória.',
+      opts: ['Fibrilação Atrial', 'Extrassístole Ventricular (ESV)', 'Taquicardia Ventricular', 'BAV de 2º Grau Mobitz I'],
+      ans: 1
+    }
+  ];
+
+  // ===== DESENHO MATEMÁTICO DO ECG EM CANVAS =====
+  function gauss(x, mu, sigma, amp) {
+    const z = (x - mu) / sigma;
+    return amp * Math.exp(-0.5 * z * z);
+  }
+
+  function beatShape(t, opts = {}) {
+    // t em segundos dentro de 1 ciclo cardíaco (0 = início da P)
+    const pr = opts.pr || 0.16;
+    const wideQrs = !!opts.wideQrs;
+    const qrsCenter = pr + 0.04;
+    let v = 0;
+
+    // Onda P
+    if (!opts.noP) {
+      v += gauss(t, 0.045, 0.018, opts.pAmp !== undefined ? opts.pAmp : 0.14);
+    }
+
+    if (!opts.noQrs) {
+      if (wideQrs) {
+        // QRS largo e bizarro
+        v += gauss(t, qrsCenter - 0.025, 0.016, -0.25);
+        v += gauss(t, qrsCenter + 0.015, 0.028, 1.05);
+        v += gauss(t, qrsCenter + 0.055, 0.022, -0.45);
+      } else {
+        // QRS estreito normal
+        v += gauss(t, qrsCenter - 0.016, 0.006, -0.14);
+        v += gauss(t, qrsCenter, 0.009, 1.15);
+        v += gauss(t, qrsCenter + 0.018, 0.007, -0.26);
+      }
+
+      // Segmento ST (supra ou infra)
+      const stCenter = qrsCenter + (wideQrs ? 0.12 : 0.075);
+      if (opts.stShift) {
+        v += gauss(t, stCenter, 0.045, opts.stShift);
+      }
+
+      // Onda T
+      const tCenter = qrsCenter + (wideQrs ? 0.21 : 0.165);
+      const tSigma = opts.tSigma || 0.036;
+      const tAmp = opts.tAmp !== undefined ? opts.tAmp : (wideQrs ? -0.35 : 0.28);
+      v += gauss(t, tCenter, tSigma, tAmp);
+    }
+    return v;
+  }
+
+  function sampleEcg(patId, tSec) {
+    // Retorna mV em tSec (0 a 4.0s)
+    if (patId === 'sinus_normal') {
+      return beatShape(tSec % 0.80);
+    }
+    if (patId === 'sinus_brady') {
+      return beatShape(tSec % 1.40);
+    }
+    if (patId === 'sinus_tachy') {
+      return beatShape(tSec % 0.46);
+    }
+    if (patId === 'afib') {
+      const rr = [0.46, 0.78, 0.52, 0.92, 0.58, 0.68, 0.48];
+      let acc = 0, idx = 0;
+      while (acc + rr[idx % rr.length] <= tSec) {
+        acc += rr[idx % rr.length];
+        idx++;
+      }
+      const local = tSec - acc;
+      const fibr = 0.045 * Math.sin(tSec * 47) + 0.03 * Math.sin(tSec * 73 + 1.2);
+      return fibr + beatShape(local, { noP: true, pr: 0.05 });
+    }
+    if (patId === 'aflutter') {
+      // Ondas F em dente de serra (~300 bpm -> 0.20s) + QRS 4:1 (0.80s)
+      const fPhase = (tSec % 0.20) / 0.20;
+      const saw = -0.18 * (1 - fPhase) + 0.06;
+      const qLocal = tSec % 0.80;
+      return saw + beatShape(qLocal, { noP: true, pr: 0.08, tAmp: 0.14 });
+    }
+    if (patId === 'svt') {
+      return beatShape(tSec % 0.325, { noP: true, pr: 0.04, tAmp: 0.22 });
+    }
+    if (patId === 'vtach') {
+      return beatShape(tSec % 0.355, { noP: true, pr: 0.04, wideQrs: true, tAmp: -0.38 });
+    }
+    if (patId === 'vfib') {
+      return 0.35 * Math.sin(tSec * 24) + 0.24 * Math.sin(tSec * 37 + 0.8) + 0.16 * Math.cos(tSec * 53);
+    }
+    if (patId === 'avb1') {
+      return beatShape(tSec % 0.88, { pr: 0.28 });
+    }
+    if (patId === 'avb2_m1') {
+      // Ciclo de 4 ondas P (0.80s cada): PR 0.14, 0.22, 0.30, bloqueada
+      const beatIdx = Math.floor(tSec / 0.80);
+      const local = tSec % 0.80;
+      const step = beatIdx % 4;
+      if (step === 3) return beatShape(local, { noQrs: true });
+      const prs = [0.14, 0.22, 0.30];
+      return beatShape(local, { pr: prs[step] });
+    }
+    if (patId === 'avb2_m2') {
+      const beatIdx = Math.floor(tSec / 0.80);
+      const local = tSec % 0.80;
+      if (beatIdx % 4 === 2) return beatShape(local, { noQrs: true });
+      return beatShape(local, { pr: 0.16 });
+    }
+    if (patId === 'avb3') {
+      // P a cada 0.70s (~85 bpm), QRS escape largo a cada 1.66s (~36 bpm)
+      const pVal = beatShape(tSec % 0.70, { noQrs: true });
+      const qVal = beatShape(tSec % 1.66, { noP: true, pr: 0.08, wideQrs: true, tAmp: -0.28 });
+      return pVal + qVal;
+    }
+    if (patId === 'stemi') {
+      return beatShape(tSec % 0.74, { stShift: 0.34, tAmp: 0.38 });
+    }
+    if (patId === 'nstemi') {
+      return beatShape(tSec % 0.68, { stShift: -0.24, tAmp: -0.14 });
+    }
+    if (patId === 'hyperk') {
+      return beatShape(tSec % 0.90, { pAmp: 0.05, pr: 0.21, wideQrs: false, tSigma: 0.021, tAmp: 0.78 });
+    }
+    if (patId === 'pvc') {
+      // Batimentos normais em 0.0, 0.80, precoce em 1.32 (largo), pausa até 2.40, normal 3.20
+      const beats = [
+        { t0: 0.05, wide: false },
+        { t0: 0.85, wide: false },
+        { t0: 1.38, wide: true },
+        { t0: 2.45, wide: false },
+        { t0: 3.25, wide: false }
+      ];
+      let v = 0;
+      for (const b of beats) {
+        const dt = tSec - b.t0;
+        if (dt >= 0 && dt < 0.65) {
+          v += beatShape(dt, b.wide ? { noP: true, pr: 0.04, wideQrs: true, tAmp: -0.4 } : {});
+        }
+      }
+      return v;
+    }
+    return 0;
+  }
+
+  function drawEcgStrip(canvas, patId, { monitor = false, showCalipers = false } = {}) {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(600, canvas.clientWidth || 720);
+    const h = canvas.clientHeight || 210;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    // Fundo
+    ctx.fillStyle = monitor ? '#04110b' : '#fff5f5';
+    ctx.fillRect(0, 0, w, h);
+
+    // 4.0 segundos visíveis -> 20 quadradões de 0.20s -> 100 quadradinhos de 0.04s
+    const totalSec = 4.0;
+    const smallPx = w / 100; // 1 mm = 0.04s
+    const bigPx = smallPx * 5; // 5 mm = 0.20s
+
+    // Grade fina (1 mm)
+    ctx.strokeStyle = monitor ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.16)';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += smallPx) {
+      ctx.moveTo(x, 0); ctx.lineTo(x, h);
+    }
+    for (let y = 0; y <= h; y += smallPx) {
+      ctx.moveTo(0, y); ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+
+    // Grade grossa (5 mm = 200 ms)
+    ctx.strokeStyle = monitor ? 'rgba(16,185,129,0.28)' : 'rgba(220,38,38,0.34)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += bigPx) {
+      ctx.moveTo(x, 0); ctx.lineTo(x, h);
+    }
+    for (let y = 0; y <= h; y += bigPx) {
+      ctx.moveTo(0, y); ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+
+    // Linha de calibração 1 mV (10 mm = 2 quadradões) no início
+    const baseY = h * 0.60;
+    const mvPx = bigPx * 2; // 1 mV = 10 mm
+    ctx.strokeStyle = monitor ? '#34d399' : '#111827';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(6, baseY);
+    ctx.lineTo(12, baseY);
+    ctx.lineTo(12, baseY - mvPx);
+    ctx.lineTo(22, baseY - mvPx);
+    ctx.lineTo(22, baseY);
+    ctx.lineTo(28, baseY);
+    ctx.stroke();
+
+    // Traçado ECG
+    ctx.strokeStyle = monitor ? '#34d399' : '#0f172a';
+    ctx.lineWidth = 2.1;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const startX = 32;
+    const plotW = w - startX;
+    for (let px = 0; px <= plotW; px += 1) {
+      const t = (px / plotW) * totalSec;
+      const mv = sampleEcg(patId, t);
+      const y = baseY - mv * mvPx;
+      if (px === 0) ctx.moveTo(startX + px, y);
+      else ctx.lineTo(startX + px, y);
+    }
+    ctx.stroke();
+
+    // Guia visual de quadradões se showCalipers estiver ativo
+    if (showCalipers) {
+      ctx.fillStyle = monitor ? 'rgba(103,232,249,0.88)' : 'rgba(15,23,42,0.82)';
+      ctx.font = '700 10.5px sans-serif';
+      for (let i = 1; i <= 18; i++) {
+        const x = startX + i * bigPx;
+        if (x < w - 18) ctx.fillText(`${i}`, x - 3, 13);
+      }
+      ctx.fillText('25 mm/s · 10 mm/mV (1 quadradão = 200 ms)', 36, h - 8);
+    }
+  }
+
+  // ===== STATE =====
+  const STORAGE_KEY = 'vsr1_ecg_basico_v1';
+  let state = {
+    mode: 'quiz',
+    pts: 0,
+    streak: 0,
+    mastered: [],
+    caseIdx: 0,
+    answered: false,
+    picked: -1,
+    monitor: false,
+    calipers: true,
+    calcBoxes: 4,
+    libId: 'sinus_normal'
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (typeof saved.pts === 'number') state.pts = saved.pts;
+    if (typeof saved.streak === 'number') state.streak = saved.streak;
+    if (Array.isArray(saved.mastered)) state.mastered = saved.mastered;
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        pts: state.pts,
+        streak: state.streak,
+        mastered: state.mastered
+      }));
+    } catch (e) {}
+  }
+
+  function updateHud() {
+    document.getElementById('hudPts').textContent = state.pts;
+    document.getElementById('hudStreak').textContent = state.streak;
+    document.getElementById('hudMastered').textContent = `${state.mastered.length}/${PATTERNS.length}`;
+  }
+
+  function renderQuiz() {
+    const el = document.getElementById('view-quiz');
+    const finished = state.caseIdx >= CASES.length;
+    if (finished) {
+      el.innerHTML = `
+        <article class="card" style="text-align:center">
+          <h2 style="margin:0 0 8px">Plantão de ECG Concluído!</h2>
+          <p style="color:var(--muted);margin:0 0 18px">Você revisou os ${CASES.length} casos básicos essenciais de ECG. Ritmos dominados: <strong style="color:var(--cyan)">${state.mastered.length}/${PATTERNS.length}</strong>.</p>
+          <button type="button" class="btn primary" id="btnRestartQuiz">Reiniciar sequência de casos</button>
+        </article>
+      `;
+      document.getElementById('btnRestartQuiz').onclick = () => {
+        state.caseIdx = 0;
+        state.answered = false;
+        state.picked = -1;
+        renderQuiz();
+      };
+      postHeight();
+      return;
+    }
+
+    const c = CASES[state.caseIdx];
+    const p = PAT_MAP[c.pat];
+    const letters = ['A', 'B', 'C', 'D'];
+    const isOk = state.answered && state.picked === c.ans;
+
+    el.innerHTML = `
+      <article class="card">
+        <div class="case-head">
+          <span class="badge-pill ${c.tag.includes('Vermelha') || c.tag.includes('Emergência') ? 'urg' : ''}">${c.tag}</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--muted)">Caso ${state.caseIdx + 1} de ${CASES.length}</span>
+        </div>
+        <p class="vignette">${c.vignette}</p>
+
+        <div class="ecg-shell ${state.monitor ? 'monitor' : ''}">
+          <div class="ecg-toolbar">
+            <div class="ecg-meta">
+              <span>Derivação <strong>DII longo</strong></span>
+              <span>· 25 mm/s · 10 mm/mV</span>
+            </div>
+            <div class="ecg-tools">
+              <button type="button" class="btn ${state.calipers ? 'on' : ''}" id="btnCalipers">📏 Grade numerada</button>
+              <button type="button" class="btn ${state.monitor ? 'on' : ''}" id="btnMonitor">${state.monitor ? '📄 Papel ECG' : '🖥️ Modo Monitor'}</button>
+            </div>
+          </div>
+          <div class="ecg-canvas-wrap">
+            <canvas id="quizEcgCanvas" class="ecg-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="opts-grid">
+          ${c.opts.map((opt, idx) => {
+            let cls = '';
+            if (state.answered) {
+              if (idx === c.ans) cls = 'ok';
+              else if (idx === state.picked) cls = 'bad';
+            }
+            return `
+              <button type="button" class="opt-btn ${cls}" data-opt="${idx}" ${state.answered ? 'disabled' : ''}>
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.answered ? `
+          <div class="fb-box ${isOk ? 'ok' : 'warn'}" id="quizFb">
+            <div class="fb-title">
+              ${isOk
+                ? `✅ Laudo correto: ${p.name}! (+2 pts · +1 plantão no VSR1)`
+                : `⚠️ Gabarito: ${p.name} (-1 plantão no VSR1)`}
+            </div>
+            <div class="fb-grid">
+              <div class="fb-cell"><strong>1. Ritmo</strong>${p.rhythm}</div>
+              <div class="fb-cell"><strong>2. Frequência</strong>${p.hr}</div>
+              <div class="fb-cell"><strong>3. Onda P &amp; PR</strong>${p.pWave} · PR: ${p.pr}</div>
+              <div class="fb-cell"><strong>4. QRS &amp; ST/T</strong>QRS: ${p.qrs} · ST/T: ${p.stt}</div>
+            </div>
+            <p class="fb-pearl"><strong>💡 Comentário do plantão:</strong> ${p.summary}</p>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn primary" id="btnNextCase">${state.caseIdx < CASES.length - 1 ? 'Próximo ECG ›' : 'Ver resumo final ›'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+
+    const canvas = document.getElementById('quizEcgCanvas');
+    requestAnimationFrame(() => drawEcgStrip(canvas, c.pat, { monitor: state.monitor, showCalipers: state.calipers }));
+
+    document.getElementById('btnCalipers').onclick = () => { state.calipers = !state.calipers; renderQuiz(); };
+    document.getElementById('btnMonitor').onclick = () => { state.monitor = !state.monitor; renderQuiz(); };
+
+    el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+      if (state.answered) return;
+      const pick = Number(b.dataset.opt);
+      state.answered = true;
+      state.picked = pick;
+      if (pick === c.ans) {
+        const firstTime = !state.mastered.includes(c.pat);
+        state.pts += firstTime ? 2 : 1;
+        state.streak += 1;
+        if (firstTime) state.mastered.push(c.pat);
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'ecg' }, '*'); } catch {}
+        }
+      } else {
+        state.streak = 0;
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'ecg' }, '*'); } catch {}
+        }
+      }
+      save();
+      updateHud();
+      renderQuiz();
+      setTimeout(() => scrollToEl(document.getElementById('quizFb')), 60);
+    });
+
+    const nextBtn = document.getElementById('btnNextCase');
+    if (nextBtn) nextBtn.onclick = () => {
+      state.caseIdx += 1;
+      state.answered = false;
+      state.picked = -1;
+      renderQuiz();
+    };
+    postHeight();
+  }
+
+  function renderSteps() {
+    const el = document.getElementById('view-steps');
+    const fc = Math.round(300 / state.calcBoxes);
+    const fcClass = fc < 50 ? 'Bradicardia (< 50 bpm)' : fc > 100 ? 'Taquicardia (> 100 bpm)' : 'Frequência Normal (50 a 100 bpm)';
+
+    el.innerHTML = `
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h4>Ritmo (Regular vs Irregular)</h4>
+          <p>Compare a distância entre os picos R (intervalo R-R). Se variar a cada batimento e não houver onda P, pense logo em Fibrilação Atrial.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h4>Frequência Cardíaca (Regra do 300)</h4>
+          <p>Em ritmo regular, conte quantos quadradões (5 mm) existem entre dois R consecutivos e divida: <strong>300 / nº de quadradões</strong>. Normal: 50 a 100 bpm.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h4>Onda P e Intervalo PR</h4>
+          <p>Toda P gera um QRS? PR normal mede <strong>3 a 5 quadradinhos (120 a 200 ms)</strong>. Se PR > 200 ms: pense em BAV (1º, 2º ou 3º grau).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">4</div>
+          <h4>Complexo QRS</h4>
+          <p>Normal é estreito (<strong>&lt; 3 quadradinhos / &lt; 120 ms</strong>). Taquicardia com QRS largo é Taquicardia Ventricular até prova em contrário.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">5</div>
+          <h4>Segmento ST e Onda T</h4>
+          <p>Compare o ponto J com a linha de base: supra de ST sugere IAMCSST; infra sugere isquemia subendocárdica; T apiculada em tenda sugere hipercalemia.</p>
+        </article>
+      </div>
+
+      <article class="fc-calc">
+        <div style="font-size:14.5px;font-weight:900;margin-bottom:4px">🧮 Treino Rápido: Regra dos Quadradões (300 / R-R)</div>
+        <div style="font-size:12.5px;color:var(--muted)">Toque no número de quadradões entre dois picos R consecutivos:</div>
+        <div class="fc-pills">
+          ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `
+            <button type="button" class="fc-pill ${state.calcBoxes === n ? 'on' : ''}" data-box="${n}">${n} ${n === 1 ? 'quadradão' : 'quadradões'}</button>
+          `).join('')}
+        </div>
+        <div style="font-size:15px;font-weight:800;color:var(--cyan)">
+          300 ÷ ${state.calcBoxes} = ${fc} bpm · <span style="color:var(--text)">${fcClass}</span>
+        </div>
+      </article>
+    `;
+
+    el.querySelectorAll('[data-box]').forEach(b => b.onclick = () => {
+      state.calcBoxes = Number(b.dataset.box);
+      renderSteps();
+    });
+    postHeight();
+  }
+
+  function renderLibrary() {
+    const el = document.getElementById('view-library');
+    const p = PAT_MAP[state.libId] || PATTERNS[0];
+
+    el.innerHTML = `
+      <article class="card">
+        <div class="case-head">
+          <span class="badge-pill">${p.cat}</span>
+          <strong style="font-size:16px">${p.name}</strong>
+        </div>
+        <div class="ecg-shell ${state.monitor ? 'monitor' : ''}">
+          <div class="ecg-toolbar">
+            <div class="ecg-meta"><span>FC: <strong>${p.hr}</strong></span> · <span>Ritmo: ${p.rhythm}</span></div>
+            <div class="ecg-tools">
+              <button type="button" class="btn ${state.monitor ? 'on' : ''}" id="btnLibMonitor">${state.monitor ? '📄 Papel ECG' : '🖥️ Modo Monitor'}</button>
+            </div>
+          </div>
+          <div class="ecg-canvas-wrap">
+            <canvas id="libEcgCanvas" class="ecg-canvas"></canvas>
+          </div>
+        </div>
+        <div class="fb-grid">
+          <div class="fb-cell"><strong>Onda P</strong>${p.pWave}</div>
+          <div class="fb-cell"><strong>Intervalo PR</strong>${p.pr}</div>
+          <div class="fb-cell"><strong>QRS</strong>${p.qrs}</div>
+          <div class="fb-cell"><strong>ST / Onda T</strong>${p.stt}</div>
+        </div>
+        <p class="fb-pearl">${p.summary}</p>
+      </article>
+
+      <div class="lib-grid">
+        ${PATTERNS.map(item => `
+          <button type="button" class="lib-card ${item.id === p.id ? 'on' : ''}" data-lib="${item.id}">
+            <div class="lib-title">${item.name}</div>
+            <div class="lib-sub">${item.cat} · ${item.hr}</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    const canvas = document.getElementById('libEcgCanvas');
+    requestAnimationFrame(() => drawEcgStrip(canvas, p.id, { monitor: state.monitor, showCalipers: true }));
+    document.getElementById('btnLibMonitor').onclick = () => { state.monitor = !state.monitor; renderLibrary(); };
+    el.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => {
+      state.libId = b.dataset.lib;
+      renderLibrary();
+      scrollToEl(el);
+    });
+    postHeight();
+  }
+
+  function switchMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
+    document.getElementById('view-quiz').classList.toggle('hidden', mode !== 'quiz');
+    document.getElementById('view-steps').classList.toggle('hidden', mode !== 'steps');
+    document.getElementById('view-library').classList.toggle('hidden', mode !== 'library');
+    if (mode === 'quiz') renderQuiz();
+    else if (mode === 'steps') renderSteps();
+    else renderLibrary();
+  }
+
+  document.querySelectorAll('.mode-tab').forEach(t => t.onclick = () => switchMode(t.dataset.mode));
+
+  const backVsr1 = document.getElementById('btnBackVsr1');
+  if (backVsr1) {
+    backVsr1.onclick = () => {
+      if (window.opener && !window.opener.closed) { window.close(); }
+      setTimeout(() => { window.location.href = 'index.html#estude-jogando-ecg'; }, 120);
+    };
+  }
+
+  updateHud();
+  renderQuiz();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.body);
+  }
+  window.addEventListener('resize', () => {
+    if (state.mode === 'quiz') {
+      const c = document.getElementById('quizEcgCanvas');
+      if (c && CASES[state.caseIdx]) drawEcgStrip(c, CASES[state.caseIdx].pat, { monitor: state.monitor, showCalipers: state.calipers });
+    } else if (state.mode === 'library') {
+      const c = document.getElementById('libEcgCanvas');
+      if (c) drawEcgStrip(c, state.libId, { monitor: state.monitor, showCalipers: true });
+    }
+    postHeight();
+  });
+})();
+</script>
+</body>
+</html>
