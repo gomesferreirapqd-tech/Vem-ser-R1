@@ -2014,13 +2014,68 @@ window.addEventListener('hashchange', function() {
       box-shadow: 0 4px 14px rgba(59, 155, 255, 0.3);
     }
     @media (max-width: 720px) {
-      nav.bot { justify-content: space-between; }
+      .hd { padding: 8px 14px; min-height: 62px; gap: 8px; }
+      .brand { gap: 9px; min-width: 0; }
+      .brand-logo { width: 42px; height: 42px; border-radius: 11px; }
+      .brand b { font-size: 1.08rem; }
+      .brand span { font-size: 0.66rem; }
+      nav.bot { justify-content: space-between; gap: 4px; padding: 8px 8px calc(9px + env(safe-area-inset-bottom, 0px)); }
       nav.bot a, nav.bot .nav-btn {
         flex: 1 1 0;
-        padding: 10px 8px;
+        min-width: 0;
+        min-height: 42px;
+        padding: 9px 6px;
         border-radius: 12px;
-        font-size: 0.84rem;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        justify-content: center;
       }
+      .modal-card { max-height: 88dvh; overflow-y: auto; padding: 20px 16px; }
+    }
+    @media (max-width: 390px) {
+      .brand span { display: none; }
+    }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 4px;
+    }
+    .qa-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      min-width: 0;
+    }
+    .qa-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(59, 155, 255, 0.45);
+      box-shadow: var(--shadow-md);
+    }
+    .qa-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: var(--blue-soft);
+      flex-shrink: 0;
+    }
+    .qa-txt { min-width: 0; }
+    .qa-txt b { display: block; font-size: 0.86rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qa-txt small { display: block; font-size: 0.72rem; color: var(--mut); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 780px) {
+      .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .qa-card { padding: 11px; }
     }
     .side-backdrop {
       position: fixed;
@@ -5941,6 +5996,13 @@ const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_d
 
 const SYS_NOTIFS = [
   {
+    id: 'sys_estude_jogando_2026',
+    kind: 'Novidade',
+    date: 'Novo',
+    title: '5 jogos clínicos no Estude Jogando',
+    body: 'Treine Vacinas SUS, Marcos SBP, Raio-X (56 casos reais), Ausculta Cardíaca e Pulmonar (19 áudios) e ECG Básico (100 casos) com pontuação integrada ao VSR1.'
+  },
+  {
     id: 'sys_plantao_2026',
     kind: 'Novidade',
     date: 'Novo',
@@ -7127,6 +7189,25 @@ function dash() {
     <a class="card kpi d" href="#revisar">
       <div class="kpi-top"><span class="kpi-ico">${ICO.repeat}</span><span class="kpi-tag">Ver lista ›</span></div>
       <div><b>${R}</b><small>para revisar</small></div>
+    </a>
+  </section>
+
+  <section class="qa-grid" aria-label="Acesso rápido">
+    <a class="qa-card" href="#questoes">
+      <span class="qa-ico" aria-hidden="true">📝</span>
+      <span class="qa-txt"><b>Banco de Questões</b><small>Provas e caderno de erros</small></span>
+    </a>
+    <a class="qa-card" href="#estude-jogando">
+      <span class="qa-ico" aria-hidden="true">🎮</span>
+      <span class="qa-txt"><b>Estude Jogando</b><small>5 jogos clínicos · +1 pt</small></span>
+    </a>
+    <a class="qa-card" href="#guia-pratico">
+      <span class="qa-ico" aria-hidden="true">🩺</span>
+      <span class="qa-txt"><b>Guia Prático</b><small>EEM, psicofármacos e mais</small></span>
+    </a>
+    <a class="qa-card" href="#resumos">
+      <span class="qa-ico" aria-hidden="true">📚</span>
+      <span class="qa-txt"><b>Resumos</b><small>Revisão direta pré-prova</small></span>
     </a>
   </section>
 
@@ -8613,12 +8694,14 @@ function diagnosticoView() {
     });
   }
 
-  if (marcosDone < 11 || vacBest === 0) {
+  let ecgDone = 0;
+  try { ecgDone = (JSON.parse(localStorage.getItem('vsr1_ecg_basico_v1') || '{}').done || []).length; } catch (e) {}
+  if (marcosDone < 11 || vacBest === 0 || ecgDone < 100) {
     recs.push({
       prio: 'Estude Jogando',
       color: 'var(--ok)',
       title: 'Fixar temas de residência jogando (e ganhar plantões)',
-      desc: `Marcos SBP: ${marcosDone}/11 fases · Vacinas SUS: ${vacBest} pts · Raio-X (56 casos) · Ausculta (19 áudios). Cada etapa ou rodada concluída rende +1 plantão no VSR1.`,
+      desc: `Marcos SBP: ${marcosDone}/11 fases · Vacinas SUS: ${vacBest} pts · Raio-X (56 casos) · Ausculta (19 áudios) · ECG Básico (${ecgDone}/100 casos). Cada etapa ou rodada concluída rende +1 plantão no VSR1.`,
       href: '#estude-jogando',
       cta: 'Abrir Estude Jogando'
     });
@@ -10154,6 +10237,7 @@ function guiaPraticoView() {
         <span class="gp-intro-badge">Consulta rápida · Prática Clínica</span>
         <h1>Guia prático</h1>
         <p>Feito para consulta direta nos estudos e no plantão, reunindo referências práticas e objetivas para o dia a dia médico.</p>
+        <div style="margin-top:12px"><button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Guia prático (Hub)">⚑ Sugerir melhoria ou relatar problema</button></div>
       </article>
       <div class="gp-hub-stack">
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="eem">
@@ -11549,13 +11633,14 @@ function render() {
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const plLiveDot = (PLANTAO.running && !PLANTAO.paused) ? '<span class="pl-nav-dot" id="plNavDot"></span>' : '';
   const L = [
-    ['painel', 'Painel geral'],
-    ['semana-' + (CUR + 1), 'Planejar semana'],
-    ['plantao', plLiveDot + 'Assumir o Plantão']
+    ['painel', 'Painel geral', 'Painel'],
+    ['semana-' + (CUR + 1), 'Planejar semana', 'Semana'],
+    ['plantao', plLiveDot + 'Assumir o Plantão', plLiveDot + 'Plantão']
   ];
-  const nav = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
-  $('#nt').innerHTML = nav;
-  $('#nb').innerHTML = nav;
+  const navTop = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[1]}</a>`).join('');
+  const navBot = menuBtn + L.map(x => `<a href="#${x[0]}" class="${x[0].slice(0, 4) == k.slice(0, 4) ? 'on' : ''}">${x[2]}</a>`).join('');
+  $('#nt').innerHTML = navTop;
+  $('#nb').innerHTML = navBot;
   const activeBot = $('#nb .on');
   if (activeBot) activeBot.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
   const modalHtml = STUDY_MODAL ? `<div class="modal-backdrop" data-a="close-study" role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
