@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>VSR1 · Treino de ECG Básico</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --bg2: #0c1527;
+    --card: #111c33;
+    --card2: #162442;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-hi: rgba(59, 155, 255, 0.55);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b9bff;
+    --cyan: #67e8f9;
+    --violet: #8b6cff;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(59,155,255,0.16), transparent 60%),
+      radial-gradient(750px 500px at 88% 0%, rgba(244,63,94,0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(7, 13, 25, 0.86);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f43f5e, #3b9bff);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(244,63,94,0.28);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  .hud-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .hud-pill b { color: var(--cyan); }
+  .hud-pill.streak b { color: var(--amber); }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px 42px; }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 16px;
+  }
+  .mode-tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .mode-tab:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .mode-tab.on {
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+  }
+
+  .card {
+    background: linear-gradient(160deg, rgba(22,36,66,0.92), rgba(17,28,51,0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+
+  .case-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(59,155,255,0.16);
+    color: #93c5fd;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .badge-pill.urg { background: rgba(244,63,94,0.16); color: #fda4af; }
+  .badge-pill.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+
+  .vignette {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #e2e8f0;
+    margin: 0 0 14px;
+  }
+
+  /* ECG Viewer */
+  .ecg-shell {
+    border-radius: 16px;
+    border: 1.5px solid rgba(148,163,184,0.24);
+    overflow: hidden;
+    background: #fff5f5;
+    margin-bottom: 12px;
+  }
+  .ecg-shell.monitor {
+    background: #04110b;
+    border-color: rgba(16,185,129,0.4);
+  }
+  .ecg-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    background: rgba(7, 13, 25, 0.9);
+    border-bottom: 1px solid var(--border);
+  }
+  .ecg-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ecg-meta strong { color: var(--cyan); }
+  .ecg-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .ecg-canvas-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  canvas.ecg-canvas {
+    display: block;
+    width: 100%;
+    height: 210px;
+    min-width: 600px;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 8px 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--border-hi); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.on { border-color: var(--cyan); background: rgba(59,155,255,0.18); color: var(--cyan); }
+  .btn.primary {
+    border: 0;
+    background: linear-gradient(120deg, var(--blue), var(--violet));
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(59,155,255,0.28);
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+
+  /* Options */
+  .opts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 48px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: rgba(59,155,255,0.12); }
+  .opt-btn.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); color: #ecfdf5; }
+  .opt-btn.bad { border-color: var(--rose); background: rgba(244,63,94,0.18); color: #fff1f2; }
+  .opt-letter {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* Feedback */
+  .fb-box {
+    margin-top: 14px;
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: rgba(12,21,39,0.94);
+  }
+  .fb-box.ok { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
+  .fb-box.warn { border-color: rgba(244,63,94,0.45); background: rgba(244,63,94,0.09); }
+  .fb-title { font-size: 15px; font-weight: 900; margin-bottom: 8px; }
+  .fb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .fb-cell {
+    background: rgba(7,13,25,0.55);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 11px;
+    font-size: 12.2px;
+    line-height: 1.4;
+  }
+  .fb-cell strong { display: block; color: var(--cyan); font-size: 11px; text-transform: uppercase; margin-bottom: 2px; }
+  .fb-pearl {
+    font-size: 13.2px;
+    line-height: 1.52;
+    color: #dbeafe;
+    margin: 0;
+  }
+
+  /* Checklist 5 passos + Calc FC */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: rgba(59,155,255,0.2);
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .step-card h4 { margin: 0 0 6px; font-size: 14px; }
+  .step-card p { margin: 0; font-size: 12.6px; line-height: 1.48; color: var(--muted); }
+
+  .fc-calc {
+    background: rgba(7,13,25,0.55);
+    border: 1px solid rgba(103,232,249,0.28);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .fc-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+  .fc-pill {
+    border: 1px solid var(--border);
+    background: var(--card2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .fc-pill.on { border-color: var(--cyan); background: rgba(59,155,255,0.2); color: var(--cyan); }
+
+  /* Library */
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 12px;
+  }
+  .lib-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+  }
+  .lib-card:hover, .lib-card.on { border-color: var(--cyan); background: rgba(22,36,66,0.95); }
+  .lib-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .lib-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .quiz-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .qf-pill {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 10px; padding: 6px 11px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .qf-pill.on { border-color: var(--cyan); background: rgba(59,155,255,0.18); color: var(--cyan); }
+
+  .hidden { display: none !important; }
+  button { touch-action: manipulation; }
+
+  .is-embedded body { min-height: auto; }
+  .is-embedded .topbar { position: static; background: rgba(7,13,25,0.92); }
+  .is-embedded .brand { display: none; }
+  .is-embedded .topbar-inner { justify-content: center; padding: 10px 12px; }
+  .is-embedded .btn-back-vsr1 { display: none !important; }
+  .btn-back-vsr1 { background: rgba(59,155,255,0.16); border-color: rgba(103,232,249,0.45); color: var(--cyan); padding: 6px 11px; font-size: 12px; }
+
+  .ecg-swipe-hint { display: none; font-size: 11px; color: var(--cyan); font-weight: 700; }
+  .ecg-canvas-wrap { touch-action: pan-x pan-y; }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 10px 10px 28px; }
+    .topbar { position: static; }
+    .topbar-inner { padding: 8px 10px; gap: 6px; }
+    .hud-bar { width: 100%; justify-content: center; gap: 6px; }
+    .hud-pill { padding: 5px 9px; font-size: 11.5px; }
+    .mode-tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 10px;
+      border-radius: 13px;
+    }
+    .mode-tab {
+      padding: 8px 5px;
+      font-size: 11.5px;
+      line-height: 1.2;
+      text-align: center;
+      border-radius: 10px;
+      min-height: 40px;
+    }
+    .quiz-filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .quiz-filters::-webkit-scrollbar { display: none; }
+    .qf-pill { flex: 0 0 auto; white-space: nowrap; font-size: 11.5px; padding: 7px 10px; min-height: 36px; }
+    .card { padding: 13px; border-radius: 16px; margin-bottom: 12px; }
+    .vignette { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+    .ecg-toolbar { padding: 7px 10px; gap: 6px; }
+    .ecg-tools { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ecg-tools .btn { width: 100%; padding: 7px 8px; font-size: 11.5px; min-height: 38px; }
+    .ecg-swipe-hint { display: inline-block; }
+    canvas.ecg-canvas { height: 175px; min-width: 560px; }
+    .opts-grid { grid-template-columns: 1fr; gap: 8px; }
+    .opt-btn { padding: 11px 12px; font-size: 13px; min-height: 46px; }
+    .fb-box { padding: 13px; border-radius: 14px; }
+    .fc-pills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .fc-pill { padding: 8px 4px; font-size: 11.5px; text-align: center; min-height: 40px; }
+    .btn.primary { width: 100%; min-height: 44px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">ECG</div>
+      <div>
+        <div class="brand-title">Treino de ECG Básico · VSR1</div>
+        <div class="brand-sub">Ritmos, Bloqueios e Isquemia no Plantão</div>
+      </div>
+    </div>
+    <div class="hud-bar">
+      <span class="hud-pill">Pontos: <b id="hudPts">0</b></span>
+      <span class="hud-pill streak">Sequência: <b id="hudStreak">0</b></span>
+      <span class="hud-pill">Dominados: <b id="hudMastered">0/16</b></span>
+      <button type="button" class="btn btn-back-vsr1" id="btnBackVsr1" title="Voltar à tela normal no VSR1">↙ Tela normal</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab on" data-mode="quiz">Plantão (100)</button>
+    <button type="button" class="mode-tab" data-mode="steps">5 Passos + FC</button>
+    <button type="button" class="mode-tab" data-mode="library">Biblioteca (16)</button>
+  </div>
+
+  <section id="view-quiz"></section>
+  <section id="view-steps" class="hidden"></section>
+  <section id="view-library" class="hidden"></section>
+</main>
+
+<script>
+(() => {
+  const isEmbedded = (window.self !== window.top) || new URLSearchParams(window.location.search).get('embed') === '1';
+  if (isEmbedded) document.documentElement.classList.add('is-embedded');
+
+  function postHeight() {
+    if (!isEmbedded) return;
+    const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+    window.parent.postMessage({ type: 'vsr1-game-height', height: h }, '*');
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    if (isEmbedded) {
+      const y = el.getBoundingClientRect().top + window.scrollY;
+      window.parent.postMessage({ type: 'vsr1-game-scroll-to', y }, '*');
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // ===== 16 PADRÕES BÁSICOS DE ECG =====
+  const PATTERNS = [
+    {
+      id: 'sinus_normal',
+      name: 'Ritmo Sinusal Normal',
+      cat: 'Normal',
+      hr: '75 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente, positiva em DII, 1 P para cada QRS',
+      pr: '160 ms (4 quadradinhos)',
+      qrs: '80 ms (estreito < 120 ms)',
+      stt: 'Isoelétrico, onda T assimétrica positiva',
+      summary: 'Critérios: onda P sinusal precedendo cada QRS, intervalo PR constante (120 a 200 ms), R-R regular e FC entre 50 e 100 bpm.'
+    },
+    {
+      id: 'sinus_brady',
+      name: 'Bradicardia Sinusal',
+      cat: 'Ritmos Sinusais',
+      hr: '43 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente, morfologia sinusal normal',
+      pr: '160 ms (normal)',
+      qrs: '80 ms (estreito)',
+      stt: 'Normal',
+      summary: 'Mesmas características do ritmo sinusal, porém com FC < 50 bpm (R-R > 6 quadradões). Comum em atletas, sono, betabloqueadores ou hipotireoidismo.'
+    },
+    {
+      id: 'sinus_tachy',
+      name: 'Taquicardia Sinusal',
+      cat: 'Ritmos Sinusais',
+      hr: '130 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente antes de todo QRS (pode encostar na T anterior)',
+      pr: '140 ms (normal)',
+      qrs: '80 ms (estreito)',
+      stt: 'Normal',
+      summary: 'Ritmo sinusal com FC > 100 bpm (R-R < 3 quadradões). Quase sempre secundária a febre, dor, hipovolemia, anemia, ansiedade ou TEP: trate a causa base!'
+    },
+    {
+      id: 'afib',
+      name: 'Fibrilação Atrial (FA)',
+      cat: 'Taquiarritmias',
+      hr: '95 a 135 bpm (variável)',
+      rhythm: 'Totalmente irregular (irregularmente irregular)',
+      pWave: 'Ausente (substituída por ondas f tremuladas)',
+      pr: 'Não mensurável',
+      qrs: 'Estreito (< 120 ms)',
+      stt: 'Normal',
+      summary: 'Regra de ouro: R-R totalmente irregular + ausência de onda P = Fibrilação Atrial até prova em contrário. Avaliar estabilidade e escore CHA2DS2-VASc.'
+    },
+    {
+      id: 'aflutter',
+      name: 'Flutter Atrial',
+      cat: 'Taquiarritmias',
+      hr: '75 bpm (condução 4:1)',
+      rhythm: 'Geralmente regular',
+      pWave: 'Ausente; ondas F em "dente de serra" (~300 bpm)',
+      pr: 'Não aplicável',
+      qrs: 'Estreito',
+      stt: 'Mascarado pelas ondas F',
+      summary: 'Linha de base em "dente de serra" (ondas F negativas em DII/DIII/aVF a ~300 bpm), frequentemente com bloqueio AV fixo 2:1 (FC ~150 bpm) ou 4:1 (FC ~75 bpm).'
+    },
+    {
+      id: 'svt',
+      name: 'Taquicardia Supraventricular (TSV)',
+      cat: 'Taquiarritmias',
+      hr: '185 bpm',
+      rhythm: 'Regular',
+      pWave: 'Ausente ou oculta no QRS/ST',
+      pr: 'Indeterminado',
+      qrs: 'Estreito (< 120 ms)',
+      stt: 'Sem supra franco',
+      summary: 'Taquicardia regular de QRS estreito muito rápida (150 a 220 bpm), início e término súbitos. Se estável: manobra vagal e adenosina 6 mg em bolus rápido!'
+    },
+    {
+      id: 'vtach',
+      name: 'Taquicardia Ventricular Monomórfica',
+      cat: 'Emergências',
+      hr: '170 bpm',
+      rhythm: 'Regular',
+      pWave: 'Dissociada ou não visível',
+      pr: 'Não aplicável',
+      qrs: 'Largo (>= 120 ms) e uniforme',
+      stt: 'Onda T discordante do QRS',
+      summary: 'Taquicardia de QRS largo e regular! Em paciente com cardiopatia estrutural ou sem pulso, trate como TV. Com pulso e instável: cardioversão sincronizada. Sem pulso: PCR chocável!'
+    },
+    {
+      id: 'vfib',
+      name: 'Fibrilação Ventricular (FV)',
+      cat: 'Emergências',
+      hr: 'Incontável / Caótica',
+      rhythm: 'Totalmente caótico',
+      pWave: 'Ausente',
+      pr: 'Ausente',
+      qrs: 'Ausente (ondulações desorganizadas)',
+      stt: 'Ausente',
+      summary: 'Ritmo de PCR chocável! Ondulações irregulares sem QRS identificável. Conduta imediata: RCP de alta qualidade + desfibrilação não sincronizada.'
+    },
+    {
+      id: 'avb1',
+      name: 'BAV de 1º Grau',
+      cat: 'Bloqueios AV',
+      hr: '68 bpm',
+      rhythm: 'Regular',
+      pWave: 'Presente antes de todo QRS',
+      pr: 'Prolongado (> 200 ms / > 1 quadradão) e FIXO',
+      qrs: 'Estreito',
+      stt: 'Normal',
+      summary: 'Todas as ondas P conduzem um QRS, mas com atraso constante (PR > 200 ms). Geralmente benigno e assintomático; revisar betabloqueador, digoxina ou diltiazem.'
+    },
+    {
+      id: 'avb2_m1',
+      name: 'BAV de 2º Grau Mobitz I (Wenckebach)',
+      cat: 'Bloqueios AV',
+      hr: '55 bpm (irregular)',
+      rhythm: 'Irregular (agrupado)',
+      pWave: 'Algumas P bloqueadas',
+      pr: 'Alarga progressivamente até uma P bloquear',
+      qrs: 'Estreito',
+      stt: 'Normal',
+      summary: '"Vai avisando que vai falhar": o intervalo PR aumenta a cada batimento até que uma onda P não gera QRS; depois o ciclo recomeça com PR menor.'
+    },
+    {
+      id: 'avb2_m2',
+      name: 'BAV de 2º Grau Mobitz II',
+      cat: 'Bloqueios AV',
+      hr: '50 bpm (irregular)',
+      rhythm: 'Irregular nos bloqueios',
+      pWave: 'Algumas P não conduzem',
+      pr: 'CONSTANTE nos batimentos conduzidos',
+      qrs: 'Frequentemente alargado',
+      stt: 'Normal',
+      summary: '"Falha sem avisar": o PR é sempre igual, mas de repente uma onda P é bloqueada. Alto risco de evoluir para BAV Total; indica marca-passo!'
+    },
+    {
+      id: 'avb3',
+      name: 'BAV Total (3º Grau)',
+      cat: 'Bloqueios AV',
+      hr: 'Atrial ~85 · Ventricular ~36 bpm',
+      rhythm: 'P regular e QRS regular, mas independentes',
+      pWave: 'Dissociada do QRS',
+      pr: 'Totalmente variável (dissociação AV)',
+      qrs: 'Largo (escape ventricular) ou estreito',
+      stt: 'Alteração secundária',
+      summary: 'Nenhum estímulo atrial passa para os ventrículos! Ondas P marcham no próprio ritmo e o escape ventricular marcha lento e regular por conta própria. Indicação de marca-passo.'
+    },
+    {
+      id: 'stemi',
+      name: 'Supradesnivelamento de ST (IAMCSST)',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '82 bpm',
+      rhythm: 'Sinusal regular',
+      pWave: 'Presente',
+      pr: '160 ms',
+      qrs: 'Normal',
+      stt: 'Supra de ST convexo (>= 1 mm no ponto J)',
+      summary: 'Emergência coronariana! Elevação do ponto J e segmento ST em >= 2 derivações contíguas. Conduta: terapia de reperfusão imediata (angioplastia primária ou trombólise).'
+    },
+    {
+      id: 'nstemi',
+      name: 'Infradesnivelamento de ST',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '90 bpm',
+      rhythm: 'Sinusal regular',
+      pWave: 'Presente',
+      pr: '160 ms',
+      qrs: 'Normal',
+      stt: 'Infra de ST horizontal/descendente >= 0,5 a 1 mm',
+      summary: 'Sugere isquemia subendocárdica (SCASSST / angina instável / IAMSSST). Avaliar dor torácica, troponina seriada e estratificação de risco.'
+    },
+    {
+      id: 'hyperk',
+      name: 'Hipercalemia (Onda T em Tenda)',
+      cat: 'Isquemia / Eletrólitos',
+      hr: '65 bpm',
+      rhythm: 'Regular',
+      pWave: 'Achatada ou presente',
+      pr: 'Alargado (~210 ms)',
+      qrs: 'Levemente alargado',
+      stt: 'Onda T alta, simétrica e pontiaguda ("em tenda")',
+      summary: 'Alteração precoce da hipercalemia no ECG: onda T alta e apiculada de base estreita. Com K+ muito alto, achata P e alarga QRS. Se alteração no ECG: gluconato de cálcio EV imediato!'
+    },
+    {
+      id: 'pvc',
+      name: 'Extrassístole Ventricular (ESV)',
+      cat: 'Ectopias',
+      hr: '75 bpm (com batimento precoce)',
+      rhythm: 'Regular interrompido por ectopia precoce',
+      pWave: 'Ausente antes da extrassístole',
+      pr: 'Não há na ectopia',
+      qrs: 'Largo e bizarro apenas no batimento precoce',
+      stt: 'Onda T oposta ao QRS ectópico',
+      summary: 'Batimento ventricular prematuro: aparece antes da hora, com QRS largo sem onda P precedente, seguido de pausa compensatória completa.'
+    }
+  ];
+  const PAT_MAP = Object.fromEntries(PATTERNS.map(p => [p.id, p]));
+
+  // ===== 100 CASOS CLÍNICOS PARA O PLANTÃO ECG =====
+  const CASES = [
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "UBS · Controle clínico",
+    "vignette": "Paciente de 58 anos sem sintomas; ECG mostra relação 1:1 entre P e QRS, com intervalo PR maior que 200 ms.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 1º Grau",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 2,
+    "v": 4
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto-Socorro · Ansiedade leve",
+    "vignette": "Jovem de 22 anos procurou o PS após susto no trânsito; no momento calmo, sem dor. Observe P, PR e regularidade.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Fibrilação Atrial",
+      "Bradicardia Sinusal",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 2
+  },
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "Ambulatório · Idoso hígido",
+    "vignette": "Homem de 74 anos em rotina pré-operatória; PR prolongado (> 5 quadradinhos) e constante em todos os ciclos.",
+    "opts": [
+      "BAV de 1º Grau",
+      "Ritmo Sinusal Normal",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 0,
+    "v": 1
+  },
+  {
+    "pat": "vfib",
+    "cat": "Emergências / Isquemia",
+    "tag": "SAMU · Via pública",
+    "vignette": "Paciente de 63 anos caiu na rua sem respirar; pás do DEA/monitor mostram ondulações irregulares sem complexos QRS.",
+    "opts": [
+      "Extrassístole Ventricular (ESV)",
+      "BAV Total (3º Grau)",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 2,
+    "v": 3
+  },
+  {
+    "pat": "hyperk",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Nefropata",
+    "vignette": "Paciente com DRC dialítica faltou à sessão e chega com fraqueza; ondas T altas, simétricas e pontiagudas (\"em tenda\").",
+    "opts": [
+      "Infradesnivelamento de ST",
+      "Ritmo Sinusal Normal",
+      "BAV de 1º Grau",
+      "Hipercalemia (Onda T em Tenda)"
+    ],
+    "ans": 3,
+    "v": 0
+  },
+  {
+    "pat": "pvc",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto Atendimento · Hipocalemia leve",
+    "vignette": "Mulher de 51 anos em uso de diurético tiazídico apresenta ectopia ventricular precoce isolada seguida de pausa.",
+    "opts": [
+      "Extrassístole Ventricular (ESV)",
+      "Fibrilação Atrial (FA)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 0,
+    "v": 4
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Unidade Coronariana · Recorrência",
+    "vignette": "Paciente de 69 anos retorna com dor recorrente após suspender antiagregante; novo supra de ST evidente.",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Hipercalemia (Onda T em Tenda)",
+      "BAV de 1º Grau",
+      "Supradesnivelamento de ST (IAMCSST)"
+    ],
+    "ans": 3,
+    "v": 5
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "Sala Vermelha · Com pulso",
+    "vignette": "Paciente de 70 anos consciente, porém hipotenso e dispneico; ritmo ventricular rápido, regular e uniforme.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "Fibrilação Ventricular (FV)",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 3,
+    "v": 4
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Sala Vermelha · Equivalente anginoso",
+    "vignette": "Idoso de 75 anos com dispneia súbita e sudorese; traçado mostra elevação marcante do ponto J.",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Ritmo Sinusal Normal",
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Hipercalemia (Onda T em Tenda)"
+    ],
+    "ans": 2,
+    "v": 6
+  },
+  {
+    "pat": "avb2_m2",
+    "cat": "Bloqueios AV",
+    "tag": "Enfermaria · Monitorização",
+    "vignette": "Homem de 72 anos com síncope recente exibe ondas P regulares em que algumas subitamente não geram QRS.",
+    "opts": [
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)"
+    ],
+    "ans": 0,
+    "v": 4
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "Enfermaria · Repouso noturno",
+    "vignette": "Atleta de 25 anos em repouso apresenta FC em torno de 42 a 46 bpm no monitor, assintomático, PA 118x74 mmHg.",
+    "opts": [
+      "Bradicardia Sinusal",
+      "Fibrilação Atrial",
+      "Ritmo Sinusal Normal",
+      "BAV de 2º Grau Mobitz I"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "Sala Vermelha · Cardiopata",
+    "vignette": "Homem de 66 anos com IAM prévio evolui com tontura e PA 82x50 mmHg. Monitor mostra taquicardia regular de QRS bem largo (~170 bpm).",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Sinusal",
+      "BAV Total (3º Grau)"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "hyperk",
+    "cat": "Emergências / Isquemia",
+    "tag": "UTI · Lise tumoral",
+    "vignette": "Homem de 47 anos em quimioterapia para linfoma evolui com K+ 6,8 mEq/L; traçado mostra onda T apiculada de base estreita.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Infradesnivelamento de ST",
+      "Hipercalemia (Onda T em Tenda)",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 2,
+    "v": 1
+  },
+  {
+    "pat": "pvc",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Pós-IAM",
+    "vignette": "Homem de 60 anos estável apresenta batimento prematuro de QRS largo e T discordante no traçado de DII.",
+    "opts": [
+      "Extrassístole Ventricular (ESV)",
+      "Taquicardia Ventricular Monomórfica",
+      "Fibrilação Atrial (FA)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)"
+    ],
+    "ans": 0,
+    "v": 2
+  },
+  {
+    "pat": "avb2_m2",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto-Socorro · Tontura súbita",
+    "vignette": "Mulher de 74 anos refere episódios de escurecimento visual; traçado mostra falha inesperada da condução AV.",
+    "opts": [
+      "Extrassístole Ventricular (ESV)",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau"
+    ],
+    "ans": 2,
+    "v": 2
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "Sala Vermelha · Indicação de MP",
+    "vignette": "Paciente de 79 anos com FC 34 bpm, ritmo ventricular regular lento e atividade atrial independente mais rápida.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 5
+  },
+  {
+    "pat": "vfib",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Choque elétrico",
+    "vignette": "Jovem vítima de descarga elétrica chega em parada cardiorrespiratória; traçado desorganizado de amplitude variável.",
+    "opts": [
+      "Fibrilação Ventricular (FV)",
+      "Extrassístole Ventricular (ESV)",
+      "Taquicardia Supraventricular (TSV)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 0,
+    "v": 1
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "SAMU · Pré-hospitalar",
+    "vignette": "Paciente de 61 anos atendido em domicílio com dor torácica típica; traçado indica necessidade de reperfusão imediata.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Infradesnivelamento de ST",
+      "BAV de 1º Grau",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 0,
+    "v": 3
+  },
+  {
+    "pat": "hyperk",
+    "cat": "Emergências / Isquemia",
+    "tag": "Emergência · Uso de espironolactona",
+    "vignette": "Idoso de 74 anos usando IECA + espironolactona com lesão renal aguda; onda P achatada e T em tenda.",
+    "opts": [
+      "Infradesnivelamento de ST",
+      "Hipercalemia (Onda T em Tenda)",
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto-Socorro · Crise de ansiedade",
+    "vignette": "Jovem de 21 anos com falta de ar subjetiva e parestesia em mãos; ritmo regular ~125 bpm com ondas P claras.",
+    "opts": [
+      "Taquicardia Supraventricular (TSV)",
+      "Taquicardia Sinusal",
+      "Ritmo Sinusal Normal",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 1,
+    "v": 4
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "UTI · Pós-operatório",
+    "vignette": "Paciente de 44 anos após cirurgia urológica sob raquianestesia, mantendo boa perfusão e onda P sinusal regular.",
+    "opts": [
+      "Fibrilação Atrial",
+      "Bradicardia Sinusal",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I"
+    ],
+    "ans": 1,
+    "v": 4
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "UTI · Pós-troca valvar",
+    "vignette": "Paciente no pós-operatório de valva aórtica evolui com escape ventricular lento e ondas P independentes.",
+    "opts": [
+      "Flutter Atrial",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "Enfermaria · Uso de amiodarona",
+    "vignette": "Paciente de 65 anos em manutenção com amiodarona apresenta intervalo PR fixo de ~260 ms sem pausas.",
+    "opts": [
+      "Bradicardia Sinusal",
+      "BAV de 1º Grau",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 1,
+    "v": 5
+  },
+  {
+    "pat": "pvc",
+    "cat": "Taquiarritmias",
+    "tag": "Ambulatório · \"Falha no peito\"",
+    "vignette": "Mulher de 46 anos refere sensação de \"tranco ou falha\" no peito; ECG mostra ectopia ventricular isolada.",
+    "opts": [
+      "BAV de 2º Grau Mobitz II",
+      "Taquicardia Ventricular Monomórfica",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Extrassístole Ventricular (ESV)"
+    ],
+    "ans": 3,
+    "v": 1
+  },
+  {
+    "pat": "hyperk",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Rabdomiólise",
+    "vignette": "Paciente vítima de esmagamento muscular apresenta potássio sérico elevado e onda T pontiaguda proeminente.",
+    "opts": [
+      "Hipercalemia (Onda T em Tenda)",
+      "Ritmo Sinusal Normal",
+      "Infradesnivelamento de ST",
+      "BAV de 1º Grau"
+    ],
+    "ans": 0,
+    "v": 3
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Enfermaria · Sepse",
+    "vignette": "Idoso de 79 anos internado por pneumonia evolui com descompensação do ritmo: QRS estreito, R-R caótico e linha de base tremulada.",
+    "opts": [
+      "BAV de 2º Grau Mobitz I",
+      "Taquicardia Supraventricular (TSV)",
+      "Flutter Atrial",
+      "Fibrilação Atrial (FA)"
+    ],
+    "ans": 3,
+    "v": 4
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto Atendimento · Miocardiopatia",
+    "vignette": "Mulher de 62 anos com insuficiência cardíaca; ECG exibe padrão serrilhado regular entre os complexos QRS estreitos.",
+    "opts": [
+      "Flutter Atrial",
+      "Taquicardia Sinusal",
+      "BAV de 1º Grau",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 0,
+    "v": 2
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto-Socorro · Intoxicação exógena",
+    "vignette": "Paciente jovem após ingestão excessiva de propranolol; PA 105x68 mmHg, lúcido, ritmo lento e regular.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Bradicardia Sinusal",
+      "Fibrilação Atrial",
+      "BAV Total (3º Grau)"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto-Socorro · Chagas crônica",
+    "vignette": "Homem de 65 anos com cardiopatia chagásica chega com fadiga extrema e PA 85x50 mmHg; dissociação AV completa.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "Bradicardia Sinusal",
+      "Flutter Atrial"
+    ],
+    "ans": 0,
+    "v": 1
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Sala de Emergência · Desidratação",
+    "vignette": "Homem de 45 anos com diarreia intensa há 3 dias, mucosas secas e PA 98x64 mmHg. Ritmo acelerado com P antes de cada QRS.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Flutter Atrial",
+      "Fibrilação Atrial",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 0,
+    "v": 1
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "Sala Vermelha · Síncope",
+    "vignette": "Paciente de 80 anos após síncope, FC 36 bpm. Ondas P marcham no próprio ritmo, totalmente dissociadas do QRS lento.",
+    "opts": [
+      "Flutter Atrial",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 1,
+    "v": 0
+  },
+  {
+    "pat": "nstemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Unidade Coronariana · Angina instável",
+    "vignette": "Paciente de 64 anos com dor anginosa aos mínimos esforços. ECG mostra depressão horizontal do segmento ST.",
+    "opts": [
+      "Infradesnivelamento de ST",
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Taquicardia Sinusal",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "Cardiologia · Atleta em repouso",
+    "vignette": "Corredor de 28 anos durante Holter noturno mostra PR que cresce progressivamente até falhar uma condução.",
+    "opts": [
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Fibrilação Atrial (FA)",
+      "BAV de 1º Grau"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Enfermaria · Dor pós-operatória",
+    "vignette": "Paciente no 1º PO de colecistectomia referindo dor abdominal forte; após analgesia, tendência à queda da FC.",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Taquicardia Sinusal",
+      "Fibrilação Atrial",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "UTI · IAM inferior",
+    "vignette": "Homem de 61 anos com IAM de parede inferior evolui com alargamento progressivo do PR seguido de pausa.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Ortopedia · Pré-anestésico",
+    "vignette": "Paciente de 38 anos internado para artroscopia de joelho; exame cardiovascular normal.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Taquicardia Sinusal",
+      "Flutter Atrial",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 9
+  },
+  {
+    "pat": "pvc",
+    "cat": "Taquiarritmias",
+    "tag": "Cardiologia · Uso de estimulantes",
+    "vignette": "Paciente de 34 anos após excesso de café relata palpitações pontuais; ritmo basal sinusal com batimento precoce largo.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Ventricular Monomórfica",
+      "Extrassístole Ventricular (ESV)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)"
+    ],
+    "ans": 2,
+    "v": 3
+  },
+  {
+    "pat": "vfib",
+    "cat": "Emergências / Isquemia",
+    "tag": "UTI Coronariana · Infarto agudo",
+    "vignette": "Homem de 59 anos com dor torácica súbita evolui para irresponsividade; ritmo ventricular totalmente caótico.",
+    "opts": [
+      "Taquicardia Supraventricular (TSV)",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Ventricular Monomórfica",
+      "Extrassístole Ventricular (ESV)"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Enfermaria · Pós-cafeína",
+    "vignette": "Estudante de 23 anos após uso de energético desenvolve taquicardia regular de QRS estreito acima de 175 bpm.",
+    "opts": [
+      "Flutter Atrial",
+      "Taquicardia Ventricular Monomórfica",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 3,
+    "v": 4
+  },
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "Cardiologia · Uso de diltiazem",
+    "vignette": "Mulher de 67 anos em tratamento de HAS; nenhuma onda P é bloqueada, porém a condução AV está alentecida.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 2,
+    "v": 2
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Pós-libação alcoólica",
+    "vignette": "Homem de 38 anos chega após fim de semana com ingesta alcoólica elevada (\"holiday heart\") e coração acelerado irregular.",
+    "opts": [
+      "BAV de 2º Grau Mobitz I",
+      "Extrassístole Ventricular (ESV)",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 2,
+    "v": 3
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Enfermaria · Alta hospitalar",
+    "vignette": "Paciente de 48 anos em pré-alta após tratamento de pneumonia comunitária, já afebril e eupneico.",
+    "opts": [
+      "BAV de 1º Grau",
+      "Bradicardia Sinusal",
+      "Ritmo Sinusal Normal",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 2,
+    "v": 4
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Pré-natal · Gestante",
+    "vignette": "Gestante de 26 anos, 24 semanas, sem comorbidades, traz ECG solicitado por palpitação isolada no dia anterior.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Fibrilação Atrial",
+      "Bradicardia Sinusal",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 3,
+    "v": 7
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Síncope",
+    "vignette": "Paciente de 72 anos com antecedente de DAC trazido pelo SAMU com taquicardia regular de complexo largo.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Fibrilação Atrial (FA)",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 3,
+    "v": 6
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "Geriatria · Avaliação ambulatorial",
+    "vignette": "Mulher de 71 anos com bradicardia leve; observe como o PR \"avisa\" antes de bloquear o QRS.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Fibrilação Atrial (FA)"
+    ],
+    "ans": 2,
+    "v": 5
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Ambulatório · Medicina do Trabalho",
+    "vignette": "Motorista de 41 anos em exame periódico anual. Ausculta cardíaca rítmica em 2 tempos sem sopros.",
+    "opts": [
+      "Flutter Atrial",
+      "Bradicardia Sinusal",
+      "Fibrilação Atrial",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 3,
+    "v": 3
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "Ambulatório · Hipotireoidismo",
+    "vignette": "Mulher de 52 anos com cansaço progressivo e TSH elevado; ECG mostra P antes de todo QRS e intervalo R-R alargado.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I",
+      "Fibrilação Atrial",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 3,
+    "v": 1
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Emergência · Suspeita de TEP",
+    "vignette": "Mulher de 57 anos no pós-operatório ortopédico com dispneia súbita e taquicardia regular de origem sinusal.",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Ritmo Sinusal Normal",
+      "Flutter Atrial",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 3,
+    "v": 5
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Cardiologia · Insuficiência cardíaca",
+    "vignette": "Homem de 67 anos com ICFEr refere piora da dispneia; ausculta arrítmica confirmada pelo traçado sem ondas P.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "BAV de 2º Grau Mobitz I",
+      "Taquicardia Supraventricular (TSV)",
+      "Flutter Atrial"
+    ],
+    "ans": 0,
+    "v": 6
+  },
+  {
+    "pat": "vfib",
+    "cat": "Emergências / Isquemia",
+    "tag": "Sala Vermelha · PCR",
+    "vignette": "Paciente perde a consciência subitamente e está sem pulso central palpável. Monitor exibe ondas caóticas sem QRS.",
+    "opts": [
+      "Taquicardia Ventricular Monomórfica",
+      "Taquicardia Supraventricular (TSV)",
+      "Fibrilação Ventricular (FV)",
+      "BAV Total (3º Grau)"
+    ],
+    "ans": 2,
+    "v": 0
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Pós-operatório · Cirurgia torácica",
+    "vignette": "Paciente de 66 anos no 2º PO de lobectomia pulmonar desenvolve taquiarritmia irregular de QRS estreito.",
+    "opts": [
+      "Taquicardia Supraventricular (TSV)",
+      "Extrassístole Ventricular (ESV)",
+      "Taquicardia Sinusal",
+      "Fibrilação Atrial (FA)"
+    ],
+    "ans": 3,
+    "v": 8
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Emergência · Dor irradiada",
+    "vignette": "Homem de 52 anos com dor retroesternal irradiando para MSE há 50 minutos; elevação franca do segmento ST.",
+    "opts": [
+      "Hipercalemia (Onda T em Tenda)",
+      "Ritmo Sinusal Normal",
+      "Taquicardia Ventricular Monomórfica",
+      "Supradesnivelamento de ST (IAMCSST)"
+    ],
+    "ans": 3,
+    "v": 2
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Sala Vermelha · Dor torácica",
+    "vignette": "Homem de 58 anos, tabagista, dor precordial em aperto há 40 min com sudorese fria. Ponto J e ST claramente elevados.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "BAV de 1º Grau",
+      "Ritmo Sinusal Normal",
+      "Infradesnivelamento de ST"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Ambulatório · Pré-operatório",
+    "vignette": "Homem de 29 anos, hígido, assintomático, realiza ECG para cirurgia eletiva de hérnia inguinal. PA 120x80 mmHg.",
+    "opts": [
+      "Fibrilação Atrial",
+      "BAV de 1º Grau",
+      "Ritmo Sinusal Normal",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 2,
+    "v": 0
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "Enfermaria · Intoxicação digitálica",
+    "vignette": "Idosa de 77 anos em uso de digoxina apresenta fenômeno de Wenckebach no traçado de DII longo.",
+    "opts": [
+      "BAV de 1º Grau",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · DPOC",
+    "vignette": "Homem de 69 anos com DPOC exacerbado refere palpitações. Linha de base com serrilhado regular em \"dente de serra\".",
+    "opts": [
+      "Taquicardia Sinusal",
+      "BAV de 1º Grau",
+      "Flutter Atrial",
+      "Infra de ST"
+    ],
+    "ans": 2,
+    "v": 0
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "UTI · Pós-revascularização",
+    "vignette": "Homem de 64 anos evolui com taquicardia regular de QRS > 160 ms e T discordante; necessita cardioversão se instável.",
+    "opts": [
+      "Taquicardia Supraventricular (TSV)",
+      "Taquicardia Ventricular Monomórfica",
+      "Taquicardia Sinusal",
+      "BAV Total (3º Grau)"
+    ],
+    "ans": 1,
+    "v": 5
+  },
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "Enfermaria · Betabloqueador",
+    "vignette": "Paciente de 62 anos usando atenolol, assintomático. Toda P gera QRS, mas intervalo PR mede ~280 ms fixo.",
+    "opts": [
+      "BAV de 1º Grau",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "nstemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · SCASSST",
+    "vignette": "Mulher de 71 anos, hipertensa e diabética, com dor precordial intermitente; infra de ST visível após o QRS.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Infradesnivelamento de ST",
+      "Flutter Atrial",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Geriatria · Rotina",
+    "vignette": "Idoso de 68 anos ativo, sem cardiopatia conhecida, realiza ECG anual na unidade básica de saúde.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Flutter Atrial",
+      "BAV de 1º Grau",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 8
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "UTI Coronariana · Pós-IAM",
+    "vignette": "Paciente no 2º dia pós-IAM anterior apresenta salva sustentada de complexos QRS largos, uniformes e rápidos.",
+    "opts": [
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Sinusal",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 3,
+    "v": 1
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto-Socorro · Anemia aguda",
+    "vignette": "Paciente de 39 anos com sangramento digestivo alto recente, Hb 7,2 g/dL, taquicárdico e hipocorado.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Taquicardia Ventricular Monomórfica",
+      "Taquicardia Sinusal",
+      "Flutter Atrial"
+    ],
+    "ans": 2,
+    "v": 2
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto-Socorro · Pós-medicação",
+    "vignette": "Paciente usando verapamil apresenta batimentos agrupados com PR crescente antes da onda P bloqueada.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau",
+      "BAV de 2º Grau Mobitz I (Wenckebach)"
+    ],
+    "ans": 3,
+    "v": 4
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto Atendimento · Pós-exercício",
+    "vignette": "Mulher de 27 anos descansando há 20 minutos após corrida leve; traçado mostra ritmo regular e onda P positiva.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Fibrilação Atrial",
+      "BAV de 1º Grau",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 6
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "Clínica Médica · Hipertenso controlado",
+    "vignette": "Homem de 54 anos em uso regular de losartana 50 mg/dia, assintomático em consulta de retorno.",
+    "opts": [
+      "BAV de 1º Grau",
+      "Flutter Atrial",
+      "Ritmo Sinusal Normal",
+      "Fibrilação Atrial"
+    ],
+    "ans": 2,
+    "v": 5
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Diabético",
+    "vignette": "Mulher de 67 anos, diabética, com epigastralgia intensa e náuseas há 1 hora; ECG mostra supra de ST convexo.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Hipercalemia (Onda T em Tenda)",
+      "BAV de 1º Grau"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "sinus_tachy",
+    "cat": "Normais e Sinusais",
+    "tag": "Pronto-Socorro · Febre",
+    "vignette": "Mulher de 31 anos com pielonefrite aguda e temperatura axilar de 39,1 °C. ECG regular, QRS estreito e onda P visível.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Ritmo Sinusal Normal",
+      "Fibrilação Atrial",
+      "Flutter Atrial"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "sinus_normal",
+    "cat": "Normais e Sinusais",
+    "tag": "UBS · Check-up",
+    "vignette": "Mulher de 35 anos em avaliação clínica de rotina antes de iniciar academia. Nega palpitações ou dor torácica.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "BAV de 1º Grau",
+      "Fibrilação Atrial",
+      "Ritmo Sinusal Normal"
+    ],
+    "ans": 3,
+    "v": 1
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto Atendimento · Mulher jovem",
+    "vignette": "Mulher de 29 anos com crises recorrentes de taquicardia que melhoram com manobra de Valsalva; ECG rápido e regular sem P visível.",
+    "opts": [
+      "Flutter Atrial",
+      "Taquicardia Supraventricular (TSV)",
+      "Fibrilação Atrial (FA)",
+      "Fibrilação Ventricular (FV)"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Idoso",
+    "vignette": "Mulher de 76 anos, hipertensa, chega com palpitações há 2 dias. Intervalos R-R totalmente irregulares e ausência de onda P.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Extrassístole Ventricular (ESV)",
+      "Taquicardia Supraventricular (TSV)",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "Emergência · Miocardiopatia dilatada",
+    "vignette": "Mulher de 61 anos com FEVE 28% refere pré-síncope; ECG mostra taquicardia monomórfica de QRS largo.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Taquicardia Ventricular Monomórfica",
+      "Taquicardia Supraventricular (TSV)",
+      "BAV Total (3º Grau)"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "hyperk",
+    "cat": "Emergências / Isquemia",
+    "tag": "Enfermaria · Insuficiência renal aguda",
+    "vignette": "Homem de 69 anos oligúrico após contraste iodado apresenta K+ 6,4 mEq/L e ondas T altas em tenda.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "BAV de 1º Grau",
+      "Hipercalemia (Onda T em Tenda)",
+      "Infradesnivelamento de ST"
+    ],
+    "ans": 2,
+    "v": 4
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Início súbito",
+    "vignette": "Jovem de 24 anos refere que o coração \"disparou do nada\" há 30 min. PA 112x74 mmHg, QRS estreito regular ~185 bpm.",
+    "opts": [
+      "Flutter Atrial",
+      "Taquicardia Sinusal",
+      "Taquicardia Supraventricular (TSV)",
+      "Fibrilação Ventricular (FV)"
+    ],
+    "ans": 2,
+    "v": 0
+  },
+  {
+    "pat": "stemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Jovem tabagista",
+    "vignette": "Homem de 44 anos, dislipidêmico, com dor torácica opressiva aguda e supradesnivelamento de ST.",
+    "opts": [
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Ritmo Sinusal Normal",
+      "Infradesnivelamento de ST",
+      "BAV de 1º Grau"
+    ],
+    "ans": 0,
+    "v": 4
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "Cardiologia · Betabloqueador",
+    "vignette": "Homem de 63 anos usando carvedilol em dose alta refere leve lentidão ao levantar, sem síncope.",
+    "opts": [
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II",
+      "BAV Total (3º Grau)",
+      "Fibrilação Atrial"
+    ],
+    "ans": 0,
+    "v": 2
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "UTI · Paciente crítico",
+    "vignette": "Idoso de 75 anos com pneumonia grave mantém ritmo ventricular regular a 75 bpm sobre linha de base serrilhada.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "BAV de 1º Grau",
+      "Fibrilação Atrial (FA)",
+      "Flutter Atrial"
+    ],
+    "ans": 3,
+    "v": 5
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto Atendimento · Mal-estar",
+    "vignette": "Homem de 76 anos com tontura intensa; note que as ondas P caem em posições aleatórias em relação ao QRS.",
+    "opts": [
+      "BAV de 1º Grau",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II",
+      "Flutter Atrial"
+    ],
+    "ans": 1,
+    "v": 4
+  },
+  {
+    "pat": "avb2_m2",
+    "cat": "Bloqueios AV",
+    "tag": "Emergência · Pré-síncope",
+    "vignette": "Idoso de 78 anos com pré-síncope. O intervalo PR é constante nos batimentos conduzidos, mas uma P bloqueia de repente.",
+    "opts": [
+      "Bradicardia Sinusal",
+      "BAV Total (3º Grau)",
+      "BAV de 1º Grau",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 3,
+    "v": 0
+  },
+  {
+    "pat": "avb3",
+    "cat": "Bloqueios AV",
+    "tag": "Emergência · Idoso bradicárdico",
+    "vignette": "Mulher de 83 anos trazida por sonolência e queda; nenhuma onda P consegue conduzir para os ventrículos.",
+    "opts": [
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Flutter Atrial",
+      "BAV de 1º Grau"
+    ],
+    "ans": 0,
+    "v": 3
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Embolia pulmonar",
+    "vignette": "Paciente de 59 anos com hipóxia leve e palpitações; monitor evidencia atividade atrial organizada a ~300 bpm.",
+    "opts": [
+      "Flutter Atrial",
+      "Fibrilação Atrial (FA)",
+      "Infra de ST",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 0,
+    "v": 4
+  },
+  {
+    "pat": "avb2_m1",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto Atendimento · Tontura leve",
+    "vignette": "Paciente de 55 anos com tontura discreta. O intervalo PR vai aumentando a cada batimento até uma P bloquear.",
+    "opts": [
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 1º Grau"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Neurologia · Investigação de AVC",
+    "vignette": "Paciente de 71 anos internado por AVC isquêmico cardioembólico; monitor revela ausência de P e R-R variável.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Sinusal",
+      "Extrassístole Ventricular (ESV)",
+      "BAV de 2º Grau Mobitz I"
+    ],
+    "ans": 0,
+    "v": 5
+  },
+  {
+    "pat": "nstemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Enfermaria · Dor em repouso",
+    "vignette": "Homem de 68 anos internado por anemia refere dor torácica; traçado evidencia infradesnivelamento de ST.",
+    "opts": [
+      "Taquicardia Sinusal",
+      "Infradesnivelamento de ST",
+      "Ritmo Sinusal Normal",
+      "Hipercalemia (Onda T em Tenda)"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Ambulatório · Valvopatia",
+    "vignette": "Homem de 64 anos com estenose mitral reumática traz ECG de rotina mostrando ritmo irregularmente irregular.",
+    "opts": [
+      "BAV de 2º Grau Mobitz I",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Supraventricular (TSV)",
+      "Flutter Atrial"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "avb2_m2",
+    "cat": "Bloqueios AV",
+    "tag": "UTI · IAM anterior",
+    "vignette": "Homem de 68 anos com IAM anterior extenso evolui com bloqueio súbito de onda P sem alargamento prévio do PR.",
+    "opts": [
+      "Bradicardia Sinusal",
+      "BAV de 2º Grau Mobitz II",
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 1º Grau"
+    ],
+    "ans": 1,
+    "v": 1
+  },
+  {
+    "pat": "nstemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Ergometria · Teste positivo",
+    "vignette": "Paciente de 56 anos durante esforço apresentou dor leve e depressão do segmento ST > 1 mm.",
+    "opts": [
+      "Ritmo Sinusal Normal",
+      "Flutter Atrial",
+      "Taquicardia Sinusal",
+      "Infradesnivelamento de ST"
+    ],
+    "ans": 3,
+    "v": 3
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Pré-excitação prévia",
+    "vignette": "Paciente de 21 anos sem comorbidades chega com FC 190 bpm regular e QRS estreito após esforço físico.",
+    "opts": [
+      "Taquicardia Supraventricular (TSV)",
+      "Flutter Atrial",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Ventricular Monomórfica"
+    ],
+    "ans": 0,
+    "v": 3
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Sala Vermelha · Tireotoxicose",
+    "vignette": "Mulher de 49 anos com hipertireoidismo descompensado, tremores e pulso radial irregular a ~120 bpm.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Flutter Atrial",
+      "Taquicardia Sinusal",
+      "Extrassístole Ventricular (ESV)"
+    ],
+    "ans": 0,
+    "v": 2
+  },
+  {
+    "pat": "sinus_brady",
+    "cat": "Normais e Sinusais",
+    "tag": "Ambulatório · Ciclista",
+    "vignette": "Corredor de maratona de 31 anos em avaliação esportiva; FC basal baixa com condução AV 1:1 e PR normal.",
+    "opts": [
+      "Fibrilação Atrial",
+      "Ritmo Sinusal Normal",
+      "BAV Total (3º Grau)",
+      "Bradicardia Sinusal"
+    ],
+    "ans": 3,
+    "v": 5
+  },
+  {
+    "pat": "afib",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto Atendimento · Crise hipertensiva",
+    "vignette": "Mulher de 70 anos com PA 190x110 mmHg e desconforto precordial leve; traçado mostra irregularidade completa dos complexos QRS.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "BAV de 2º Grau Mobitz I",
+      "Taquicardia Supraventricular (TSV)",
+      "Extrassístole Ventricular (ESV)"
+    ],
+    "ans": 0,
+    "v": 7
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "Enfermaria · Pós-cirurgia cardíaca",
+    "vignette": "Paciente no 4º PO de troca valvar apresenta ondas F negativas contínuas (~300 bpm) com condução 4:1.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Infra de ST",
+      "BAV de 1º Grau",
+      "Flutter Atrial"
+    ],
+    "ans": 3,
+    "v": 1
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Sala de Emergência · Estável",
+    "vignette": "Homem de 34 anos com palpitações intensas e tontura leve, PA 108x70 mmHg. Ritmo regular, QRS fino, FC ~180 bpm.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Ventricular Monomórfica",
+      "Flutter Atrial",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 3,
+    "v": 2
+  },
+  {
+    "pat": "aflutter",
+    "cat": "Taquiarritmias",
+    "tag": "Cardiologia · Ambulatório",
+    "vignette": "Homem de 73 anos em controle de arritmia; traçado mostra 4 ondas atriais em dente de serra para cada QRS.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Flutter Atrial",
+      "Infra de ST",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "avb1",
+    "cat": "Bloqueios AV",
+    "tag": "Pronto-Socorro · Cardite leve",
+    "vignette": "Jovem de 24 anos em investigação de febre reumática apresenta alargamento isolado e fixo do intervalo PR.",
+    "opts": [
+      "BAV de 2º Grau Mobitz I (Wenckebach)",
+      "BAV de 1º Grau",
+      "BAV Total (3º Grau)",
+      "BAV de 2º Grau Mobitz II"
+    ],
+    "ans": 1,
+    "v": 3
+  },
+  {
+    "pat": "nstemi",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto Atendimento · Cardiopata",
+    "vignette": "Mulher de 63 anos com doença arterial coronariana conhecida e piora da angina; segmento ST rebaixado.",
+    "opts": [
+      "Flutter Atrial",
+      "Supradesnivelamento de ST (IAMCSST)",
+      "Hipercalemia (Onda T em Tenda)",
+      "Infradesnivelamento de ST"
+    ],
+    "ans": 3,
+    "v": 4
+  },
+  {
+    "pat": "vtach",
+    "cat": "Emergências / Isquemia",
+    "tag": "Pronto-Socorro · Chagas",
+    "vignette": "Homem de 58 anos com cardiopatia chagásica chega com sudorese fria e hipotensão; traçado rápido e regular com QRS alargado.",
+    "opts": [
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Ventricular Monomórfica",
+      "Fibrilação Ventricular (FV)",
+      "Taquicardia Sinusal"
+    ],
+    "ans": 1,
+    "v": 2
+  },
+  {
+    "pat": "svt",
+    "cat": "Taquiarritmias",
+    "tag": "Pronto-Socorro · Reentrada nodal",
+    "vignette": "Mulher de 42 anos relata \"batedeira no pescoço\" de início abrupto; traçado regular de alta frequência sem onda P aparente.",
+    "opts": [
+      "Flutter Atrial",
+      "Taquicardia Sinusal",
+      "Taquicardia Supraventricular (TSV)",
+      "Fibrilação Atrial (FA)"
+    ],
+    "ans": 2,
+    "v": 5
+  },
+  {
+    "pat": "avb2_m2",
+    "cat": "Bloqueios AV",
+    "tag": "Cardiologia · Doença do sistema His-Purkinje",
+    "vignette": "Paciente de 81 anos aguardando avaliação de marca-passo apresenta PR fixo interrompido por P não conduzida.",
+    "opts": [
+      "BAV de 2º Grau Mobitz II",
+      "Bradicardia Sinusal",
+      "Extrassístole Ventricular (ESV)",
+      "BAV de 1º Grau"
+    ],
+    "ans": 0,
+    "v": 3
+  },
+  {
+    "pat": "pvc",
+    "cat": "Taquiarritmias",
+    "tag": "Enfermaria · Pós-operatório",
+    "vignette": "Paciente em monitorização apresenta ritmo sinusal interrompido por batimento precoce de QRS largo sem P antes + pausa.",
+    "opts": [
+      "Extrassístole Ventricular (ESV)",
+      "BAV de 2º Grau Mobitz II",
+      "Fibrilação Atrial (FA)",
+      "BAV de 2º Grau Mobitz I (Wenckebach)"
+    ],
+    "ans": 0,
+    "v": 0
+  },
+  {
+    "pat": "vfib",
+    "cat": "Emergências / Isquemia",
+    "tag": "Centro Cirúrgico · Complicação",
+    "vignette": "Durante indução em paciente cardiopata grave, pressão cai a zero e traçado torna-se completamente caótico.",
+    "opts": [
+      "Fibrilação Ventricular (FV)",
+      "BAV Total (3º Grau)",
+      "Fibrilação Atrial (FA)",
+      "Taquicardia Supraventricular (TSV)"
+    ],
+    "ans": 0,
+    "v": 4
+  }
+];
+
+  // ===== DESENHO MATEMÁTICO DO ECG EM CANVAS =====
+  function gauss(x, mu, sigma, amp) {
+    const z = (x - mu) / sigma;
+    return amp * Math.exp(-0.5 * z * z);
+  }
+
+  function beatShape(t, opts = {}) {
+    // t em segundos dentro de 1 ciclo cardíaco (0 = início da P)
+    const pr = opts.pr || 0.16;
+    const wideQrs = !!opts.wideQrs;
+    const qrsCenter = pr + 0.04;
+    let v = 0;
+
+    // Onda P
+    if (!opts.noP) {
+      v += gauss(t, 0.045, 0.018, opts.pAmp !== undefined ? opts.pAmp : 0.14);
+    }
+
+    if (!opts.noQrs) {
+      if (wideQrs) {
+        // QRS largo e bizarro
+        v += gauss(t, qrsCenter - 0.025, 0.016, -0.25);
+        v += gauss(t, qrsCenter + 0.015, 0.028, 1.05);
+        v += gauss(t, qrsCenter + 0.055, 0.022, -0.45);
+      } else {
+        // QRS estreito normal
+        v += gauss(t, qrsCenter - 0.016, 0.006, -0.14);
+        v += gauss(t, qrsCenter, 0.009, 1.15);
+        v += gauss(t, qrsCenter + 0.018, 0.007, -0.26);
+      }
+
+      // Segmento ST (supra ou infra)
+      const stCenter = qrsCenter + (wideQrs ? 0.12 : 0.075);
+      if (opts.stShift) {
+        v += gauss(t, stCenter, 0.045, opts.stShift);
+      }
+
+      // Onda T
+      const tCenter = qrsCenter + (wideQrs ? 0.21 : 0.165);
+      const tSigma = opts.tSigma || 0.036;
+      const tAmp = opts.tAmp !== undefined ? opts.tAmp : (wideQrs ? -0.35 : 0.28);
+      v += gauss(t, tCenter, tSigma, tAmp);
+    }
+    return v;
+  }
+
+  // PRNG determinístico por caso (cada um dos 100 casos tem traçado único e realista)
+  function makeRng(seed) {
+    let a = (Math.floor(seed) + 1) * 2654435761 >>> 0;
+    return function() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rngRange(rng, min, max) { return min + rng() * (max - min); }
+  function rngPick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+
+  function buildEcgProfile(patId, variant = 0) {
+    // variant === -1 ou 0 na biblioteca usa um traçado canônico didático
+    const rng = makeRng((variant + 1) * 97 + patId.split('').reduce((s, ch) => s + ch.charCodeAt(0) * 13, 0));
+    const isCanon = (variant === 0);
+    const p = {
+      patId,
+      variant,
+      lead: rngPick(rng, ['DII', 'DII', 'V5', 'V4', 'aVF', 'V2']),
+      phase: isCanon ? 0.04 : rngRange(rng, 0, 0.72),
+      gain: isCanon ? 1.0 : rngRange(rng, 0.80, 1.28),
+      qAmp: isCanon ? -0.14 : rngRange(rng, -0.24, -0.05),
+      sAmp: isCanon ? -0.26 : rngRange(rng, -0.46, -0.10),
+      pAmp: isCanon ? 0.14 : rngRange(rng, 0.10, 0.21),
+      tAmp: isCanon ? 0.28 : rngRange(rng, 0.19, 0.38),
+      tSigma: isCanon ? 0.036 : rngRange(rng, 0.028, 0.046),
+      pr: isCanon ? 0.16 : rngRange(rng, 0.13, 0.19),
+      driftAmp: isCanon ? 0.0 : rngRange(rng, 0.015, 0.055),
+      driftFreq: rngRange(rng, 0.25, 0.75),
+      driftPhase: rngRange(rng, 0, Math.PI * 2),
+      noiseAmp: isCanon ? 0.0 : rngRange(rng, 0.008, 0.024),
+      noisePhase: rngRange(rng, 0, 50)
+    };
+
+    if (patId === 'sinus_normal') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V5', 'V4', 'V3', 'DI']);
+      p.rr = isCanon ? 0.80 : rngRange(rng, 0.625, 0.99);
+      p.respMod = isCanon ? 0 : rngRange(rng, 0.015, 0.045);
+    } else if (patId === 'sinus_brady') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V5', 'aVF']);
+      p.rr = isCanon ? 1.40 : rngRange(rng, 1.07, 1.66);
+      p.pr = isCanon ? 0.17 : rngRange(rng, 0.15, 0.20);
+    } else if (patId === 'sinus_tachy') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V4', 'V5']);
+      p.rr = isCanon ? 0.46 : rngRange(rng, 0.405, 0.56);
+      p.pAmp = isCanon ? 0.15 : rngRange(rng, 0.11, 0.20);
+    } else if (patId === 'afib') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V1', 'V5']);
+      const mode = isCanon ? 'mod' : rngPick(rng, ['slow', 'mod', 'fast', 'fast']);
+      const minRr = mode === 'slow' ? 0.68 : mode === 'fast' ? 0.36 : 0.44;
+      const maxRr = mode === 'slow' ? 1.25 : mode === 'fast' ? 0.78 : 0.98;
+      p.rrList = isCanon
+        ? [0.46, 0.78, 0.52, 0.92, 0.58, 0.68, 0.48, 0.84]
+        : Array.from({ length: 14 }, () => rngRange(rng, minRr, maxRr));
+      p.fibAmp = isCanon ? 0.045 : rngRange(rng, 0.025, 0.075);
+      p.fibF1 = rngRange(rng, 38, 62);
+      p.fibF2 = rngRange(rng, 65, 98);
+      p.fibPhase = rngRange(rng, 0, Math.PI * 2);
+    } else if (patId === 'aflutter') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DIII', 'aVF', 'V1']);
+      p.fPeriod = isCanon ? 0.20 : rngRange(rng, 0.185, 0.235);
+      p.ratio = isCanon ? 4 : rngPick(rng, [2, 3, 3, 4, 4]);
+      p.sawAmp = isCanon ? 0.18 : rngRange(rng, 0.13, 0.24);
+      p.tAmp = isCanon ? 0.14 : rngRange(rng, 0.08, 0.19);
+    } else if (patId === 'svt') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'V4', 'V5', 'V3']);
+      p.rr = isCanon ? 0.325 : rngRange(rng, 0.275, 0.385);
+      p.stShift = isCanon ? 0 : rngRange(rng, -0.09, 0.0);
+    } else if (patId === 'vtach') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'V1', 'V2', 'V4', 'V5']);
+      p.rr = isCanon ? 0.355 : rngRange(rng, 0.29, 0.415);
+      p.vtSign = isCanon ? 1 : rngPick(rng, [1, 1, -1]);
+      p.vtWidth = isCanon ? 1.0 : rngRange(rng, 0.88, 1.24);
+    } else if (patId === 'vfib') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'V2', 'V4', 'Derivação Pá']);
+      const coarse = isCanon ? true : rng() > 0.35;
+      const sc = coarse ? rngRange(rng, 0.78, 1.25) : rngRange(rng, 0.32, 0.56);
+      p.vfA1 = (isCanon ? 0.35 : 0.34 * sc);
+      p.vfA2 = (isCanon ? 0.24 : 0.22 * sc);
+      p.vfA3 = (isCanon ? 0.16 : 0.15 * sc);
+      p.vfF1 = isCanon ? 24 : rngRange(rng, 18, 34);
+      p.vfF2 = isCanon ? 37 : rngRange(rng, 31, 49);
+      p.vfF3 = isCanon ? 53 : rngRange(rng, 45, 72);
+      p.vfP1 = isCanon ? 0 : rngRange(rng, 0, Math.PI * 2);
+      p.vfP2 = isCanon ? 0.8 : rngRange(rng, 0, Math.PI * 2);
+    } else if (patId === 'avb1') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V5', 'aVF']);
+      p.rr = isCanon ? 0.88 : rngRange(rng, 0.68, 1.06);
+      p.pr = isCanon ? 0.28 : rngRange(rng, 0.23, 0.36);
+    } else if (patId === 'avb2_m1') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'aVF', 'V5']);
+      p.pPeriod = isCanon ? 0.80 : rngRange(rng, 0.72, 0.94);
+      p.groupLen = isCanon ? 4 : rngPick(rng, [3, 4, 4, 5]);
+      p.prBase = isCanon ? 0.14 : rngRange(rng, 0.13, 0.17);
+      p.prStep = isCanon ? 0.08 : rngRange(rng, 0.06, 0.095);
+    } else if (patId === 'avb2_m2') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V1', 'V5']);
+      p.pPeriod = isCanon ? 0.80 : rngRange(rng, 0.70, 0.92);
+      p.groupLen = isCanon ? 4 : rngPick(rng, [3, 4, 5]);
+      p.dropIdx = isCanon ? 2 : Math.floor(rngRange(rng, 1, p.groupLen));
+      p.pr = isCanon ? 0.16 : rngRange(rng, 0.14, 0.19);
+    } else if (patId === 'avb3') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V1', 'aVF']);
+      p.pPeriod = isCanon ? 0.70 : rngRange(rng, 0.58, 0.84);
+      p.qPeriod = isCanon ? 1.66 : rngRange(rng, 1.38, 2.05);
+      p.qOffset = isCanon ? 0 : rngRange(rng, 0, p.qPeriod * 0.8);
+      p.wideEscape = isCanon ? true : rng() > 0.30;
+    } else if (patId === 'stemi') {
+      p.lead = isCanon ? 'V3' : rngPick(rng, ['V2', 'V3', 'V4', 'DII', 'DIII', 'aVF']);
+      p.rr = isCanon ? 0.74 : rngRange(rng, 0.58, 0.94);
+      p.stShift = isCanon ? 0.34 : rngRange(rng, 0.22, 0.52);
+      p.tAmp = isCanon ? 0.38 : rngRange(rng, 0.30, 0.56);
+      p.qAmp = isCanon ? -0.18 : rngRange(rng, -0.34, -0.10);
+    } else if (patId === 'nstemi') {
+      p.lead = isCanon ? 'V5' : rngPick(rng, ['V4', 'V5', 'V6', 'DII', 'V3']);
+      p.rr = isCanon ? 0.68 : rngRange(rng, 0.56, 0.90);
+      p.stShift = isCanon ? -0.24 : rngRange(rng, -0.35, -0.14);
+      p.tAmp = isCanon ? -0.14 : rngRange(rng, -0.32, 0.04);
+    } else if (patId === 'hyperk') {
+      p.lead = isCanon ? 'V3' : rngPick(rng, ['V2', 'V3', 'V4', 'DII']);
+      p.rr = isCanon ? 0.90 : rngRange(rng, 0.68, 1.12);
+      p.pAmp = isCanon ? 0.05 : rngRange(rng, 0.015, 0.085);
+      p.pr = isCanon ? 0.21 : rngRange(rng, 0.19, 0.27);
+      p.tAmp = isCanon ? 0.78 : rngRange(rng, 0.56, 1.05);
+      p.tSigma = isCanon ? 0.021 : rngRange(rng, 0.017, 0.025);
+      p.mildWide = isCanon ? false : rng() > 0.55;
+    } else if (patId === 'pvc') {
+      p.lead = isCanon ? 'DII' : rngPick(rng, ['DII', 'DII', 'V5', 'V1']);
+      const kind = isCanon ? 'single' : rngPick(rng, ['single', 'single', 'couplet', 'bigeminy', 'trigeminy']);
+      const baseRr = isCanon ? 0.80 : rngRange(rng, 0.70, 0.90);
+      p.pvcSign = isCanon ? 1 : rngPick(rng, [1, 1, -1]);
+      p.beats = [];
+      if (isCanon) {
+        p.beats = [
+          { t0: 0.05, wide: false },
+          { t0: 0.85, wide: false },
+          { t0: 1.38, wide: true },
+          { t0: 2.45, wide: false },
+          { t0: 3.25, wide: false }
+        ];
+      } else if (kind === 'bigeminy') {
+        let t = 0.08;
+        while (t < 4.5) {
+          p.beats.push({ t0: t, wide: false });
+          p.beats.push({ t0: t + baseRr * 0.58, wide: true });
+          t += baseRr * 1.95;
+        }
+      } else if (kind === 'trigeminy') {
+        let t = 0.06;
+        while (t < 4.5) {
+          p.beats.push({ t0: t, wide: false });
+          p.beats.push({ t0: t + baseRr, wide: false });
+          p.beats.push({ t0: t + baseRr * 1.56, wide: true });
+          t += baseRr * 2.95;
+        }
+      } else if (kind === 'couplet') {
+        let t = 0.08;
+        const pos = rngPick(rng, [1, 2]);
+        for (let i = 0; i < 6; i++) {
+          if (i === pos) {
+            p.beats.push({ t0: t - baseRr * 0.42, wide: true });
+            p.beats.push({ t0: t - baseRr * 0.04, wide: true });
+            t += baseRr * 1.25;
+          } else {
+            p.beats.push({ t0: t, wide: false });
+            t += baseRr;
+          }
+        }
+      } else {
+        let t = 0.06;
+        const pos = Math.floor(rngRange(rng, 1, 4));
+        for (let i = 0; i < 6; i++) {
+          if (i === pos) {
+            p.beats.push({ t0: t - baseRr * 0.36, wide: true });
+            t += baseRr * 1.15;
+          } else {
+            p.beats.push({ t0: t, wide: false });
+            t += baseRr;
+          }
+        }
+      }
+    }
+    return p;
+  }
+
+  function sampleEcg(patId, tSec, prof) {
+    if (!prof) prof = buildEcgProfile(patId, 0);
+    const g = prof.gain || 1;
+    const baseOpts = {
+      pr: prof.pr,
+      pAmp: prof.pAmp,
+      tAmp: prof.tAmp,
+      tSigma: prof.tSigma
+    };
+    let v = 0;
+
+    if (patId === 'sinus_normal') {
+      const rr = prof.rr + (prof.respMod ? prof.respMod * Math.sin(tSec * 1.5) : 0);
+      v = beatShape(tSec % rr, baseOpts);
+    } else if (patId === 'sinus_brady') {
+      v = beatShape(tSec % prof.rr, baseOpts);
+    } else if (patId === 'sinus_tachy') {
+      v = beatShape(tSec % prof.rr, baseOpts);
+    } else if (patId === 'afib') {
+      const rr = prof.rrList;
+      let acc = 0, idx = 0;
+      while (acc + rr[idx % rr.length] <= tSec) {
+        acc += rr[idx % rr.length];
+        idx++;
+      }
+      const local = tSec - acc;
+      const fibr = prof.fibAmp * Math.sin(tSec * prof.fibF1 + prof.fibPhase)
+                 + prof.fibAmp * 0.65 * Math.sin(tSec * prof.fibF2 + 1.2);
+      v = fibr + beatShape(local, { noP: true, pr: 0.05, tAmp: prof.tAmp * 0.9, tSigma: prof.tSigma });
+    } else if (patId === 'aflutter') {
+      const fPhase = (tSec % prof.fPeriod) / prof.fPeriod;
+      const saw = -prof.sawAmp * (1 - fPhase) + prof.sawAmp * 0.34;
+      const qPeriod = prof.fPeriod * prof.ratio;
+      const qLocal = tSec % qPeriod;
+      v = saw + beatShape(qLocal, { noP: true, pr: 0.08, tAmp: prof.tAmp });
+    } else if (patId === 'svt') {
+      v = beatShape(tSec % prof.rr, { noP: true, pr: 0.04, stShift: prof.stShift || 0, tAmp: prof.tAmp * 0.85, tSigma: 0.030 });
+    } else if (patId === 'vtach') {
+      const sign = prof.vtSign || 1;
+      v = sign * beatShape(tSec % prof.rr, { noP: true, pr: 0.04, wideQrs: true, tAmp: -0.36 });
+    } else if (patId === 'vfib') {
+      v = prof.vfA1 * Math.sin(tSec * prof.vfF1 + prof.vfP1)
+        + prof.vfA2 * Math.sin(tSec * prof.vfF2 + prof.vfP2)
+        + prof.vfA3 * Math.cos(tSec * prof.vfF3);
+    } else if (patId === 'avb1') {
+      v = beatShape(tSec % prof.rr, { pr: prof.pr, pAmp: prof.pAmp, tAmp: prof.tAmp });
+    } else if (patId === 'avb2_m1') {
+      const beatIdx = Math.floor(tSec / prof.pPeriod);
+      const local = tSec % prof.pPeriod;
+      const step = beatIdx % prof.groupLen;
+      if (step === prof.groupLen - 1) v = beatShape(local, { noQrs: true, pAmp: prof.pAmp });
+      else v = beatShape(local, { pr: prof.prBase + step * prof.prStep, pAmp: prof.pAmp, tAmp: prof.tAmp });
+    } else if (patId === 'avb2_m2') {
+      const beatIdx = Math.floor(tSec / prof.pPeriod);
+      const local = tSec % prof.pPeriod;
+      if (beatIdx % prof.groupLen === prof.dropIdx) v = beatShape(local, { noQrs: true, pAmp: prof.pAmp });
+      else v = beatShape(local, { pr: prof.pr, pAmp: prof.pAmp, tAmp: prof.tAmp });
+    } else if (patId === 'avb3') {
+      const pVal = beatShape(tSec % prof.pPeriod, { noQrs: true, pAmp: prof.pAmp });
+      const qLocal = (tSec + (prof.qOffset || 0)) % prof.qPeriod;
+      const qVal = beatShape(qLocal, { noP: true, pr: 0.08, wideQrs: prof.wideEscape, tAmp: prof.wideEscape ? -0.28 : 0.24 });
+      v = pVal + qVal;
+    } else if (patId === 'stemi') {
+      v = beatShape(tSec % prof.rr, { pr: prof.pr, pAmp: prof.pAmp, stShift: prof.stShift, tAmp: prof.tAmp, tSigma: 0.040 });
+    } else if (patId === 'nstemi') {
+      v = beatShape(tSec % prof.rr, { pr: prof.pr, pAmp: prof.pAmp, stShift: prof.stShift, tAmp: prof.tAmp, tSigma: 0.036 });
+    } else if (patId === 'hyperk') {
+      v = beatShape(tSec % prof.rr, { pAmp: prof.pAmp, pr: prof.pr, wideQrs: prof.mildWide, tSigma: prof.tSigma, tAmp: prof.tAmp });
+    } else if (patId === 'pvc') {
+      const sign = prof.pvcSign || 1;
+      for (const b of prof.beats) {
+        const dt = tSec - b.t0;
+        if (dt >= 0 && dt < 0.65) {
+          v += b.wide
+            ? sign * beatShape(dt, { noP: true, pr: 0.04, wideQrs: true, tAmp: -0.40 })
+            : beatShape(dt, baseOpts);
+        }
+      }
+    }
+
+    // Drift respiratório sutil e ruído mínimo de linha de base
+    const drift = prof.driftAmp ? prof.driftAmp * Math.sin(tSec * prof.driftFreq * Math.PI * 2 + prof.driftPhase) : 0;
+    const noise = prof.noiseAmp ? prof.noiseAmp * (Math.sin(tSec * 113 + prof.noisePhase) * 0.6 + Math.cos(tSec * 211 + prof.noisePhase) * 0.4) : 0;
+    return v * g + drift + noise;
+  }
+
+  function drawEcgStrip(canvas, patId, { monitor = false, showCalipers = false, variant = 0 } = {}) {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(600, canvas.clientWidth || 720);
+    const h = canvas.clientHeight || 210;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    // Fundo
+    ctx.fillStyle = monitor ? '#04110b' : '#fff5f5';
+    ctx.fillRect(0, 0, w, h);
+
+    // 4.0 segundos visíveis -> 20 quadradões de 0.20s -> 100 quadradinhos de 0.04s
+    const totalSec = 4.0;
+    const smallPx = w / 100;
+    const bigPx = smallPx * 5;
+
+    // Grade fina (1 mm)
+    ctx.strokeStyle = monitor ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.16)';
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += smallPx) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let y = 0; y <= h; y += smallPx) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+    ctx.stroke();
+
+    // Grade grossa (5 mm = 200 ms)
+    ctx.strokeStyle = monitor ? 'rgba(16,185,129,0.28)' : 'rgba(220,38,38,0.34)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += bigPx) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let y = 0; y <= h; y += bigPx) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+    ctx.stroke();
+
+    // Perfil único para este caso
+    const prof = buildEcgProfile(patId, variant);
+
+    // Linha de calibração 1 mV (10 mm = 2 quadradões) no início
+    const baseY = h * 0.60;
+    const mvPx = bigPx * 2;
+    ctx.strokeStyle = monitor ? '#34d399' : '#111827';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(6, baseY);
+    ctx.lineTo(12, baseY);
+    ctx.lineTo(12, baseY - mvPx);
+    ctx.lineTo(22, baseY - mvPx);
+    ctx.lineTo(22, baseY);
+    ctx.lineTo(28, baseY);
+    ctx.stroke();
+
+    // Traçado ECG
+    ctx.strokeStyle = monitor ? '#34d399' : '#0f172a';
+    ctx.lineWidth = 2.05;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    const startX = 32;
+    const plotW = w - startX;
+    for (let px = 0; px <= plotW; px += 1) {
+      const t = (px / plotW) * totalSec + prof.phase;
+      const mv = sampleEcg(patId, t, prof);
+      const y = baseY - mv * mvPx;
+      if (px === 0) ctx.moveTo(startX + px, y);
+      else ctx.lineTo(startX + px, y);
+    }
+    ctx.stroke();
+
+    // Identificação da derivação
+    ctx.fillStyle = monitor ? 'rgba(52,211,153,0.92)' : 'rgba(15,23,42,0.88)';
+    ctx.font = '800 12px sans-serif';
+    ctx.fillText(prof.lead, 38, 28);
+
+    // Guia visual de quadradões se showCalipers estiver ativo
+    if (showCalipers) {
+      ctx.fillStyle = monitor ? 'rgba(103,232,249,0.88)' : 'rgba(15,23,42,0.82)';
+      ctx.font = '700 10.5px sans-serif';
+      for (let i = 1; i <= 18; i++) {
+        const x = startX + i * bigPx;
+        if (x < w - 18) ctx.fillText(`${i}`, x - 3, 13);
+      }
+      ctx.fillText('25 mm/s · 10 mm/mV (1 quadradão = 200 ms)', 36, h - 8);
+    }
+  }
+
+  // ===== STATE =====
+  const STORAGE_KEY = 'vsr1_ecg_basico_v1';
+  let state = {
+    mode: 'quiz',
+    pts: 0,
+    streak: 0,
+    mastered: [],
+    caseIdx: 0,
+    catFilter: 'Todos',
+    doneCases: [],
+    answered: false,
+    picked: -1,
+    monitor: false,
+    calipers: true,
+    calcBoxes: 4,
+    libId: 'sinus_normal'
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (typeof saved.pts === 'number') state.pts = saved.pts;
+    if (typeof saved.streak === 'number') state.streak = saved.streak;
+    if (Array.isArray(saved.mastered)) state.mastered = saved.mastered;
+    if (Array.isArray(saved.doneCases)) state.doneCases = saved.doneCases;
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        pts: state.pts,
+        streak: state.streak,
+        mastered: state.mastered,
+        doneCases: state.doneCases
+      }));
+    } catch (e) {}
+  }
+
+  function updateHud() {
+    document.getElementById('hudPts').textContent = state.pts;
+    document.getElementById('hudStreak').textContent = state.streak;
+    document.getElementById('hudMastered').textContent = `${state.mastered.length}/${PATTERNS.length}`;
+  }
+
+  function getFilteredCases() {
+    if (state.catFilter === 'Todos') return CASES.map((c, idx) => ({ ...c, origIdx: idx }));
+    return CASES.map((c, idx) => ({ ...c, origIdx: idx })).filter(c => c.cat === state.catFilter);
+  }
+
+  function renderQuiz() {
+    const el = document.getElementById('view-quiz');
+    const cats = ['Todos', 'Normais e Sinusais', 'Taquiarritmias', 'Bloqueios AV', 'Emergências / Isquemia'];
+    const list = getFilteredCases();
+    const filterHtml = `
+      <div class="quiz-filters">
+        ${cats.map(cat => {
+          const n = cat === 'Todos' ? CASES.length : CASES.filter(x => x.cat === cat).length;
+          return `<button type="button" class="qf-pill ${state.catFilter === cat ? 'on' : ''}" data-cat="${cat}">${cat} (${n})</button>`;
+        }).join('')}
+      </div>
+    `;
+
+    const finished = state.caseIdx >= list.length;
+    if (finished) {
+      el.innerHTML = filterHtml + `
+        <article class="card" style="text-align:center">
+          <h2 style="margin:0 0 8px">Sequência Concluída!</h2>
+          <p style="color:var(--muted);margin:0 0 18px">Você completou os ${list.length} casos de <strong>${state.catFilter}</strong>. Total respondidos no banco: <strong style="color:var(--cyan)">${state.doneCases.length}/${CASES.length}</strong>.</p>
+          <button type="button" class="btn primary" id="btnRestartQuiz">Reiniciar sequência</button>
+        </article>
+      `;
+      el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+        state.catFilter = b.dataset.cat;
+        state.caseIdx = 0;
+        state.answered = false;
+        state.picked = -1;
+        renderQuiz();
+      });
+      document.getElementById('btnRestartQuiz').onclick = () => {
+        state.caseIdx = 0;
+        state.answered = false;
+        state.picked = -1;
+        renderQuiz();
+      };
+      postHeight();
+      return;
+    }
+
+    const c = list[state.caseIdx];
+    const p = PAT_MAP[c.pat];
+    const letters = ['A', 'B', 'C', 'D'];
+    const isOk = state.answered && state.picked === c.ans;
+
+    el.innerHTML = filterHtml + `
+      <article class="card">
+        <div class="case-head">
+          <span class="badge-pill ${c.tag.includes('Vermelha') || c.tag.includes('Emergência') || c.cat === 'Emergências / Isquemia' ? 'urg' : ''}">${c.tag}</span>
+          <span style="font-size:12.5px;font-weight:800;color:var(--muted)">Caso ${state.caseIdx + 1} de ${list.length} · Feitos: ${state.doneCases.length}/${CASES.length}</span>
+        </div>
+        <p class="vignette">${c.vignette}</p>
+
+        <div class="ecg-shell ${state.monitor ? 'monitor' : ''}">
+          <div class="ecg-toolbar">
+            <div class="ecg-meta">
+              <span>Derivação <strong>DII longo</strong></span>
+              <span>· 25 mm/s · 10 mm/mV</span>
+              <span class="ecg-swipe-hint">⇄ Deslize a tira</span>
+            </div>
+            <div class="ecg-tools">
+              <button type="button" class="btn ${state.calipers ? 'on' : ''}" id="btnCalipers">📏 Grade numerada</button>
+              <button type="button" class="btn ${state.monitor ? 'on' : ''}" id="btnMonitor">${state.monitor ? '📄 Papel ECG' : '🖥️ Modo Monitor'}</button>
+            </div>
+          </div>
+          <div class="ecg-canvas-wrap">
+            <canvas id="quizEcgCanvas" class="ecg-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="opts-grid">
+          ${c.opts.map((opt, idx) => {
+            let cls = '';
+            if (state.answered) {
+              if (idx === c.ans) cls = 'ok';
+              else if (idx === state.picked) cls = 'bad';
+            }
+            return `
+              <button type="button" class="opt-btn ${cls}" data-opt="${idx}" ${state.answered ? 'disabled' : ''}>
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${state.answered ? `
+          <div class="fb-box ${isOk ? 'ok' : 'warn'}" id="quizFb">
+            <div class="fb-title">
+              ${isOk
+                ? `✅ Laudo correto: ${p.name}! (+${!state.mastered.includes(c.pat) ? 2 : 1} pt${!state.mastered.includes(c.pat) ? 's' : ''} · +1 plantão no VSR1)`
+                : `⚠️ Gabarito: ${p.name} (-1 plantão no VSR1)`}
+            </div>
+            <div class="fb-grid">
+              <div class="fb-cell"><strong>1. Ritmo</strong>${p.rhythm}</div>
+              <div class="fb-cell"><strong>2. Frequência</strong>${p.hr}</div>
+              <div class="fb-cell"><strong>3. Onda P &amp; PR</strong>${p.pWave} · PR: ${p.pr}</div>
+              <div class="fb-cell"><strong>4. QRS &amp; ST/T</strong>QRS: ${p.qrs} · ST/T: ${p.stt}</div>
+            </div>
+            <p class="fb-pearl"><strong>💡 Comentário do plantão:</strong> ${p.summary}</p>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn primary" id="btnNextCase">${state.caseIdx < list.length - 1 ? 'Próximo ECG ›' : 'Ver resumo final ›'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </article>
+    `;
+
+    const canvas = document.getElementById('quizEcgCanvas');
+    requestAnimationFrame(() => drawEcgStrip(canvas, c.pat, { monitor: state.monitor, showCalipers: state.calipers, variant: c.v }));
+
+    el.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+      state.catFilter = b.dataset.cat;
+      state.caseIdx = 0;
+      state.answered = false;
+      state.picked = -1;
+      renderQuiz();
+    });
+
+    document.getElementById('btnCalipers').onclick = () => { state.calipers = !state.calipers; renderQuiz(); };
+    document.getElementById('btnMonitor').onclick = () => { state.monitor = !state.monitor; renderQuiz(); };
+
+    el.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => {
+      if (state.answered) return;
+      const pick = Number(b.dataset.opt);
+      state.answered = true;
+      state.picked = pick;
+      if (!state.doneCases.includes(c.origIdx)) state.doneCases.push(c.origIdx);
+      if (pick === c.ans) {
+        const firstPattern = !state.mastered.includes(c.pat);
+        state.pts += firstPattern ? 2 : 1;
+        state.streak += 1;
+        if (firstPattern) state.mastered.push(c.pat);
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: 1, game: 'ecg' }, '*'); } catch {}
+        }
+      } else {
+        state.streak = 0;
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'vsr1-game-plantao', delta: -1, game: 'ecg' }, '*'); } catch {}
+        }
+      }
+      save();
+      updateHud();
+      renderQuiz();
+      setTimeout(() => scrollToEl(document.getElementById('quizFb')), 60);
+    });
+
+    const nextBtn = document.getElementById('btnNextCase');
+    if (nextBtn) nextBtn.onclick = () => {
+      state.caseIdx += 1;
+      state.answered = false;
+      state.picked = -1;
+      renderQuiz();
+    };
+    postHeight();
+  }
+
+  function renderSteps() {
+    const el = document.getElementById('view-steps');
+    const fc = Math.round(300 / state.calcBoxes);
+    const fcClass = fc < 50 ? 'Bradicardia (< 50 bpm)' : fc > 100 ? 'Taquicardia (> 100 bpm)' : 'Frequência Normal (50 a 100 bpm)';
+
+    el.innerHTML = `
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h4>Ritmo (Regular vs Irregular)</h4>
+          <p>Compare a distância entre os picos R (intervalo R-R). Se variar a cada batimento e não houver onda P, pense logo em Fibrilação Atrial.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h4>Frequência Cardíaca (Regra do 300)</h4>
+          <p>Em ritmo regular, conte quantos quadradões (5 mm) existem entre dois R consecutivos e divida: <strong>300 / nº de quadradões</strong>. Normal: 50 a 100 bpm.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h4>Onda P e Intervalo PR</h4>
+          <p>Toda P gera um QRS? PR normal mede <strong>3 a 5 quadradinhos (120 a 200 ms)</strong>. Se PR > 200 ms: pense em BAV (1º, 2º ou 3º grau).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">4</div>
+          <h4>Complexo QRS</h4>
+          <p>Normal é estreito (<strong>&lt; 3 quadradinhos / &lt; 120 ms</strong>). Taquicardia com QRS largo é Taquicardia Ventricular até prova em contrário.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">5</div>
+          <h4>Segmento ST e Onda T</h4>
+          <p>Compare o ponto J com a linha de base: supra de ST sugere IAMCSST; infra sugere isquemia subendocárdica; T apiculada em tenda sugere hipercalemia.</p>
+        </article>
+      </div>
+
+      <article class="fc-calc">
+        <div style="font-size:14.5px;font-weight:900;margin-bottom:4px">🧮 Treino Rápido: Regra dos Quadradões (300 / R-R)</div>
+        <div style="font-size:12.5px;color:var(--muted)">Toque no número de quadradões entre dois picos R consecutivos:</div>
+        <div class="fc-pills">
+          ${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `
+            <button type="button" class="fc-pill ${state.calcBoxes === n ? 'on' : ''}" data-box="${n}">${n} ${n === 1 ? 'quadradão' : 'quadradões'}</button>
+          `).join('')}
+        </div>
+        <div style="font-size:15px;font-weight:800;color:var(--cyan)">
+          300 ÷ ${state.calcBoxes} = ${fc} bpm · <span style="color:var(--text)">${fcClass}</span>
+        </div>
+      </article>
+    `;
+
+    el.querySelectorAll('[data-box]').forEach(b => b.onclick = () => {
+      state.calcBoxes = Number(b.dataset.box);
+      renderSteps();
+    });
+    postHeight();
+  }
+
+  function renderLibrary() {
+    const el = document.getElementById('view-library');
+    const p = PAT_MAP[state.libId] || PATTERNS[0];
+
+    el.innerHTML = `
+      <article class="card">
+        <div class="case-head">
+          <span class="badge-pill">${p.cat}</span>
+          <strong style="font-size:16px">${p.name}</strong>
+        </div>
+        <div class="ecg-shell ${state.monitor ? 'monitor' : ''}">
+          <div class="ecg-toolbar">
+            <div class="ecg-meta"><span>FC: <strong>${p.hr}</strong></span> · <span>Ritmo: ${p.rhythm}</span></div>
+            <div class="ecg-tools">
+              <button type="button" class="btn ${state.monitor ? 'on' : ''}" id="btnLibMonitor">${state.monitor ? '📄 Papel ECG' : '🖥️ Modo Monitor'}</button>
+            </div>
+          </div>
+          <div class="ecg-canvas-wrap">
+            <canvas id="libEcgCanvas" class="ecg-canvas"></canvas>
+          </div>
+        </div>
+        <div class="fb-grid">
+          <div class="fb-cell"><strong>Onda P</strong>${p.pWave}</div>
+          <div class="fb-cell"><strong>Intervalo PR</strong>${p.pr}</div>
+          <div class="fb-cell"><strong>QRS</strong>${p.qrs}</div>
+          <div class="fb-cell"><strong>ST / Onda T</strong>${p.stt}</div>
+        </div>
+        <p class="fb-pearl">${p.summary}</p>
+      </article>
+
+      <div class="lib-grid">
+        ${PATTERNS.map(item => `
+          <button type="button" class="lib-card ${item.id === p.id ? 'on' : ''}" data-lib="${item.id}">
+            <div class="lib-title">${item.name}</div>
+            <div class="lib-sub">${item.cat} · ${item.hr}</div>
+          </button>
+        `).join('')}
+      </div>
+    `;
+
+    const canvas = document.getElementById('libEcgCanvas');
+    requestAnimationFrame(() => drawEcgStrip(canvas, p.id, { monitor: state.monitor, showCalipers: true }));
+    document.getElementById('btnLibMonitor').onclick = () => { state.monitor = !state.monitor; renderLibrary(); };
+    el.querySelectorAll('[data-lib]').forEach(b => b.onclick = () => {
+      state.libId = b.dataset.lib;
+      renderLibrary();
+      scrollToEl(el);
+    });
+    postHeight();
+  }
+
+  function switchMode(mode) {
+    state.mode = mode;
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('on', t.dataset.mode === mode));
+    document.getElementById('view-quiz').classList.toggle('hidden', mode !== 'quiz');
+    document.getElementById('view-steps').classList.toggle('hidden', mode !== 'steps');
+    document.getElementById('view-library').classList.toggle('hidden', mode !== 'library');
+    if (mode === 'quiz') renderQuiz();
+    else if (mode === 'steps') renderSteps();
+    else renderLibrary();
+  }
+
+  document.querySelectorAll('.mode-tab').forEach(t => t.onclick = () => switchMode(t.dataset.mode));
+
+  const backVsr1 = document.getElementById('btnBackVsr1');
+  if (backVsr1) {
+    backVsr1.onclick = () => {
+      if (window.opener && !window.opener.closed) { window.close(); }
+      setTimeout(() => { window.location.href = 'index.html#estude-jogando-ecg'; }, 120);
+    };
+  }
+
+  updateHud();
+  renderQuiz();
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(postHeight).observe(document.body);
+  }
+  window.addEventListener('resize', () => {
+    if (state.mode === 'quiz') {
+      const c = document.getElementById('quizEcgCanvas');
+      const list = getFilteredCases();
+      if (c && list[state.caseIdx]) drawEcgStrip(c, list[state.caseIdx].pat, { monitor: state.monitor, showCalipers: state.calipers, variant: list[state.caseIdx].v });
+    } else if (state.mode === 'library') {
+      const c = document.getElementById('libEcgCanvas');
+      if (c) drawEcgStrip(c, state.libId, { monitor: state.monitor, showCalipers: true });
+    }
+    postHeight();
+  });
+})();
+</script>
+</body>
+</html>
