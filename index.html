@@ -2077,9 +2077,8 @@ window.addEventListener('hashchange', function() {
     .qa-ico.c-vio { background: rgba(139, 108, 255, 0.18); border: 1px solid rgba(139, 108, 255, 0.30); }
     .qa-ico.c-green { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.28); }
     .qa-ico.c-amber { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.28); }
-    .goal-dots { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; vertical-align: middle; }
-    .goal-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22); display: inline-block; }
-    .goal-dot.on { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .goal-bar { display: inline-block; width: 96px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.20); overflow: hidden; margin-left: 8px; vertical-align: middle; }
+    .goal-bar-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, #67e8f9); transition: width 0.25s ease; }
     .enamed-banner.custom { padding: 13px 16px; }
     .enamed-banner.custom .enamed-banner-l p { margin-top: 2px; font-size: 0.81rem; }
     .support-strip {
@@ -7197,7 +7196,7 @@ function dash() {
         </div>
         ${bar(xpPct)}
       </div>
-      <p class="hero-status"><span class="dot-pulse"></span><span>${none ? 'Crie suas especialidades para começar a ganhar pontos.' : td.length ? `Meta de hoje: ${wd} de ${td.length} matérias concluídas.${td.length <= 8 ? `<span class="goal-dots" aria-hidden="true">${td.map(x => `<span class="goal-dot ${mk(x).c ? 'on' : ''}"></span>`).join('')}</span>` : ''}` : 'Nada planejado para hoje. Organize sua semana e ganhe pontos!'}</span></p>
+      <p class="hero-status"><span class="dot-pulse"></span><span>${none ? 'Crie suas especialidades para começar a ganhar pontos.' : td.length ? `Meta de hoje: ${wd} de ${td.length} matérias concluídas.<span class="goal-bar" aria-hidden="true"><span class="goal-bar-fill" style="width:${pc(wd, td.length)}%"></span></span>` : 'Nada planejado para hoje. Organize sua semana e ganhe pontos!'}</span></p>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
       <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
