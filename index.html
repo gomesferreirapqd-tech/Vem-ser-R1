@@ -2103,6 +2103,35 @@ window.addEventListener('hashchange', function() {
       .support-strip { padding: 11px 13px; }
       .support-strip-l small { display: none; }
     }
+    .shop-rarity {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .shop-rarity.comum { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
+    .shop-rarity.raro { background: rgba(59,155,255,0.16); color: #60a5fa; border: 1px solid rgba(59,155,255,0.34); }
+    .shop-rarity.epico { background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid rgba(168,85,247,0.36); }
+    .shop-rarity.lendario { background: rgba(245,182,66,0.18); color: #fcd34d; border: 1px solid rgba(245,182,66,0.42); }
+    .shop-card.r-epico:not(.equipped) { border-color: rgba(168,85,247,0.32); }
+    .shop-card.r-lendario:not(.equipped) { border-color: rgba(245,182,66,0.38); }
+    .shop-card.previewing { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+    .shop-btn-row { display: flex; gap: 6px; width: 100%; }
+    .shop-btn-row .shop-btn { flex: 1 1 auto; }
+    .shop-btn.try { background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.34); flex: 0 0 auto; padding: 8px 10px; font-size: 0.78rem; }
+    .shop-btn.try:hover { background: rgba(56,189,248,0.22); }
+    .shop-btn.try.on { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .shop-btn.sell { background: rgba(240,96,93,0.11); color: #f87171; border: 1px solid rgba(240,96,93,0.32); font-size: 0.77rem; padding: 8px 10px; }
+    .shop-btn.sell:hover { background: rgba(240,96,93,0.22); }
+    .shop-btn.sell.confirm { background: #dc2626; color: #fff; border-color: #ef4444; }
+    .shop-prog-bar { height: 6px; width: 100%; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 5px; }
+    .shop-prog-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b9bff, #a855f7); transition: width 0.25s ease; }
+    .shop-prog-fill.done { background: linear-gradient(90deg, #22c55e, #34d399); }
+    .shop-preview-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.22); border: 1px solid rgba(56,189,248,0.45); color: #e0f2fe; font-size: 0.75rem; font-weight: 700; margin-top: 6px; }
+    .shop-preview-tag button { border: 0; background: transparent; color: #fff; font-weight: 900; cursor: pointer; padding: 0 2px; }
+    .shop-slot-pill { display: flex; flex-wrap: wrap; gap: 6px; }
+    @media (max-width: 680px) {
+      .shop-hero { grid-template-columns: 96px 1fr !important; padding: 14px !important; gap: 12px !important; }
+      .shop-av-box { width: 92px !important; }
+    }
     @media (max-width: 780px) {
       .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .qa-card { padding: 11px; }
@@ -6750,13 +6779,17 @@ const toast = m => {
 };
 
 /* ================= LOJINHA DE ACESSÓRIOS DO AVATAR ================= */
-let SHOP = { owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 };
+let SHOP = { owned: {}, equipped: { hand: '', head: '', coat: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 };
+let SHOP_PREVIEW = { hand: '', head: '', coat: '' };
+let SHOP_SELL_CONFIRM = '';
+let SHOP_SLOT = 'all';
 try {
   const _sh = JSON.parse(localStorage.getItem('vemserr1_shop_v1'));
   if (_sh && typeof _sh === 'object') {
-    SHOP = Object.assign({ owned: {}, equipped: { hand: '', head: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 }, _sh);
+    SHOP = Object.assign({ owned: {}, equipped: { hand: '', head: '', coat: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 }, _sh);
     if (!SHOP.owned) SHOP.owned = {};
-    if (!SHOP.equipped) SHOP.equipped = { hand: '', head: '' };
+    if (!SHOP.equipped) SHOP.equipped = { hand: '', head: '', coat: '' };
+    if (SHOP.equipped.coat === undefined) SHOP.equipped.coat = '';
     if (!SHOP.missions) SHOP.missions = {};
     SHOP.gameDelta = Number(SHOP.gameDelta) || 0;
   }
@@ -6805,7 +6838,32 @@ const SHOP_ITEMS = [
   { id: 'uti_nora', name: 'Bomba de Noradrenalina de Bolso', spec: 'Medicina Intensiva', slot: 'hand', price: 2000, emoji: '🧪', desc: 'PAM de 64? Liga a nora, pede uma gaso e avisa o nefro que o rim já chorou.' },
   { id: 'orto_halter', name: 'Halter de 40kg no Plantão', spec: 'Ortopedia R3', slot: 'hand', price: 2400, emoji: '💪', desc: 'Antes de reduzir a luxação de ombro, tem que bater a meta de bíceps no conforto.' },
   { id: 'neuro_lupa', name: 'Lupa de Reflexo de Babinski', spec: 'Neurologia', slot: 'hand', price: 2900, emoji: '🔍', desc: 'Passou 40 minutos testando nervo craniano pra fechar uma doença sem tratamento.' },
-  { id: 'oftalmo_leque', name: 'Leque de Notas do Particular', spec: 'Oftalmologia', slot: 'hand', price: 3500, emoji: '💵', desc: 'Plantão de madrugada? Não escuta essa palavra desde o R1 de Oftalmo.' }
+  { id: 'oftalmo_leque', name: 'Leque de Notas do Particular', spec: 'Oftalmologia', slot: 'hand', price: 3500, emoji: '💵', desc: 'Plantão de madrugada? Não escuta essa palavra desde o R1 de Oftalmo.' },
+  // ===== NOVOS ITENS: MÃO =====
+  { id: 'emerg_dextro', name: 'Copo de Café + Soro Glicosado', spec: 'Emergência', slot: 'hand', price: 90, emoji: '🧋', desc: 'A bateria oficial das 4h da manhã quando o chefe manda "só mais uma ficha".' },
+  { id: 'infecto_carimbo_atb', name: 'Carimbo "Sem CCIH, Sem Mero"', spec: 'Infectologia', slot: 'hand', price: 300, emoji: '🛑', desc: 'Escreveu meropenem na prescrição sem justificar? A Infecto materializa na sua frente.' },
+  { id: 'uro_sonda_dupla', name: 'Sonda Foley Tamanho Industrial', spec: 'Urologia', slot: 'hand', price: 420, emoji: '🪢', desc: 'O paciente só de ver o carrinho já consegue urinar espontaneamente de medo.' },
+  { id: 'nefro_balde_diurese', name: 'Baldinho de Balanço Hídrico', spec: 'Nefrologia', slot: 'hand', price: 740, emoji: '🪣', desc: 'Desconfiou que o paciente reteve 12 mL de água? Já abriu 3 gráficos de creatinina.' },
+  { id: 'gastro_ibp_jumbo', name: 'Caixa de Omeprazol Família', spec: 'Gastroenterologia', slot: 'hand', price: 1080, emoji: '💊', desc: 'Dor no pé? Omeprazol em jejum. Tristeza? Omeprazol 40mg + endoscopia.' },
+  { id: 'hemato_lanca_plaq', name: 'Canhão de Plaquetas 50k', spec: 'Hematologia', slot: 'hand', price: 1850, emoji: '🩸', desc: 'Plaquetas em 49.000? O hemato já deu 12 voltas no corredor suando frio.' },
+  // ===== NOVOS ITENS: CABEÇA =====
+  { id: 'go_touca_floral', name: 'Touca de Florzinha da Sala de Parto', spec: 'Obstetrícia', slot: 'head', price: 140, emoji: '🌸', desc: 'Cheira a emoção, líquido amniótico e 3 cesáreas antes do meio-dia.' },
+  { id: 'oftalmo_lupa_binoc', name: 'Lupinha de Relojoeiro da Catarata', spec: 'Oftalmologia', slot: 'head', price: 290, emoji: '🧐', desc: 'Consegue enxergar até a alma do paciente, mas não enxerga plantão de domingo.' },
+  { id: 'radio_fones', name: 'Fone "Não Me Chama no Laudo"', spec: 'Radiologia', slot: 'head', price: 480, emoji: '🎧', desc: 'Cancelamento ativo de "doutor, dá uma olhadinha nesse raio-X rapidinho?".' },
+  { id: 'pneumo_n95_soldada', name: 'N95 Soldada no Rosto', spec: 'Pneumo / Infecto', slot: 'head', price: 650, emoji: '😷', desc: 'Usa até pra tomar banho desde 2020. Marca na testa já virou patrimônio histórico.' },
+  { id: 'emerg_sirene_cabeca', name: 'Giroflex "Código Vermelho"', spec: 'Emergência', slot: 'head', price: 980, emoji: '🚨', desc: 'Pisca automático sempre que alguém fala "tá tranquilo o plantão hoje".' },
+  { id: 'neuro_tiara_eeg', name: 'Eletrodos de EEG "Pensando Demais"', spec: 'Neurologia', slot: 'head', price: 1450, emoji: '🧠', desc: 'Capta cada neurônio tentando lembrar se o reflexo é C5, C6 ou C7.' },
+  // ===== NOVA CATEGORIA: JALECO =====
+  { id: 'med_jaleco_amassado', name: 'Jaleco Dormido no Carro', spec: 'Internato', slot: 'coat', price: 60, emoji: '🥼', desc: 'Passado a ferro em 2024. Cheiro oficial de estacionamento de hospital e pão de queijo.' },
+  { id: 'cir_scrub_manchado', name: 'Scrub "Não É Sangue, É Café"', spec: 'Cirurgia Geral', slot: 'coat', price: 160, emoji: '👕', desc: 'Lavado em 4 ciclos de água sanitária, mas a mancha do espresso sobreviveu.' },
+  { id: 'ped_avental_adesivo', name: 'Colete "Fui Corajoso!"', spec: 'Pediatria', slot: 'coat', price: 240, emoji: '⭐', desc: 'Sai da consulta com 17 adesivos da Patrulha Canina colados nas costas.' },
+  { id: 'orto_colete_obra', name: 'Colete Refletivo de Obra', spec: 'Ortopedia', slot: 'coat', price: 360, emoji: '🦺', desc: 'EPI obrigatório para entrar no centro cirúrgico com serra elétrica e martelo.' },
+  { id: 'clinica_jaleco_18bolsos', name: 'Jaleco Cargo com 18 Bolsos', spec: 'Clínica Médica', slot: 'coat', price: 540, emoji: '🧥', desc: 'Carrega Harrison de bolso, lanterna, oxímetro, 4 canetas e 2 barras de cereal vencidas.' },
+  { id: 'emerg_capa_heroi', name: 'Capa "Plantão de 36 Horas"', spec: 'Emergência', slot: 'coat', price: 850, emoji: '🦸', desc: 'O cortisol já substituiu completamente o sangue nas veias. Heroico e insalubre.' },
+  { id: 'dermato_jaleco_grife', name: 'Jaleco de Linho Francês', spec: 'Dermatologia', slot: 'coat', price: 1250, emoji: '✨', desc: 'Bordado com linha de ouro egípcio. Proibido encostar em qualquer maca do SUS.' },
+  { id: 'anest_moletom_frio', name: 'Jaqueta Polar do Bloco (14°C)', spec: 'Anestesiologia', slot: 'coat', price: 1600, emoji: '❄️', desc: 'Única defesa humana contra o ar-condicionado ártico que o cirurgião exige.' },
+  { id: 'cardio_jaleco_dourado', name: 'Jaleco Blindado à Troponina', spec: 'Cardiologia', slot: 'coat', price: 2200, emoji: '🛡️', desc: 'Repele automaticamente qualquer dor torácica atípica pedida às 3h da madrugada.' },
+  { id: 'residencia_manto_vip', name: 'Manto do R1 Que Dormiu 8h', spec: 'R1 Lendário', slot: 'coat', price: 3200, emoji: '👘', desc: 'Item mítico raríssimo: dizem que quem equipa acorda descansado na segunda-feira.' }
 ];
 
 const SHOP_SPECIALS = [
@@ -6816,44 +6874,61 @@ const SHOP_SPECIALS = [
   { id: 'spec_capacete_otorrino', name: 'Capacete de Mineiro do Otorrino', spec: 'Otorrino / Neuro', slot: 'head', emoji: '🔦', desc: 'Ilumina até os pensamentos secretos do paciente pelo conduto auditivo.', missionLabel: 'Concluir 50% das matérias do Edital', type: 'edital', target: 50 },
   { id: 'spec_littmann_ouro', name: 'Estetoscópio Littmann 24k', spec: 'Clínica / Cardio', slot: 'hand', emoji: '🩺', desc: 'Ouve B4 e sopro diastólico em paciente que ainda tá estacionando o carro.', missionLabel: 'Alcançar o Nível 6 (Plantonista Afiado)', type: 'level', target: 6 },
   { id: 'spec_diva_psiq', name: 'Divã Inflável de Emergência', spec: 'Psiquiatria', slot: 'hand', emoji: '🛋️', desc: 'Abre em 3 segundos no meio do corredor pra perguntar da sua ansiedade pré-prova.', missionLabel: 'Concluir 80 resumos no app', type: 'resumos', target: 80 },
-  { id: 'spec_coroa_r1', name: 'Coroa Suprema do R1 Aprovado', spec: 'Aprovado R1', slot: 'head', emoji: '👑', desc: 'Passou em 1º lugar e nunca mais vai ouvir "cadê o hemograma, interno?".', missionLabel: 'Resolver 2.500 questões ou zerar 100% do Edital', type: 'legend' }
+  { id: 'spec_coroa_r1', name: 'Coroa Suprema do R1 Aprovado', spec: 'Aprovado R1', slot: 'head', emoji: '👑', desc: 'Passou em 1º lugar e nunca mais vai ouvir "cadê o hemograma, interno?".', missionLabel: 'Resolver 2.500 questões ou zerar 100% do Edital', type: 'legend' },
+  { id: 'spec_ecg_compasso', name: 'Compasso de Ouro do ECG', spec: 'Cardio · Jogo ECG', slot: 'hand', emoji: '📐', desc: 'Mede intervalo PR e QRS no olho nu antes mesmo do papel sair da impressora.', missionLabel: 'Responder 20 casos no Treino de ECG Básico', type: 'ecg', target: 20 },
+  { id: 'spec_ped_medalha', name: 'Jaleco Campeão da Pediatria', spec: 'Pediatria · Marcos SBP', slot: 'coat', emoji: '🧸', desc: 'Reconhece marco motor de bebê atravessando a rua a 50 metros de distância.', missionLabel: 'Concluir 6 fases em Marcos do Desenvolvimento (SBP)', type: 'marcos', target: 6 },
+  { id: 'spec_vacina_cap', name: 'Quepe do Zé Gotinha R1', spec: 'SUS · Vacinas 2026', slot: 'head', emoji: '💉', desc: 'Sabe de cabeça todas as doses, reforços e intervalos do PNI/MS 2026.', missionLabel: 'Pontuar no jogo Caminhada da Vida Vacinal (SUS)', type: 'vacinas', target: 1 }
 ];
 
 const allShopCatalog = () => [...SHOP_SPECIALS, ...SHOP_ITEMS];
 const findShopItem = id => allShopCatalog().find(x => x.id === id) || null;
 const shopBalance = () => Math.max(0, totalPts() - (SHOP.spent || 0));
-const fmtPlantao = n => `${n} ${n === 1 ? 'plantão' : 'plantões'}`;
+const fmtPlantao = n => `${Number(n || 0).toLocaleString('pt-BR')} ${n === 1 ? 'plantão' : 'plantões'}`;
+const getShopRarity = price => price >= 1600 ? { cls: 'lendario', lbl: 'Lendário' } : price >= 700 ? { cls: 'epico', lbl: 'Épico' } : price >= 250 ? { cls: 'raro', lbl: 'Raro' } : { cls: 'comum', lbl: 'Comum' };
+const slotLabel = s => s === 'head' ? 'Cabeça' : s === 'coat' ? 'Jaleco' : 'Mão';
 const isShopItemOwned = id => !!(SHOP.owned[id] || SHOP.missions[id]);
 
 function getSpecialMissionStatus(sp) {
-  if (SHOP.missions[sp.id]) return { done: true, claimed: true, prog: 'Missão concluída!' };
+  if (SHOP.missions[sp.id]) return { done: true, claimed: true, pct: 100, prog: 'Missão concluída!' };
   if (sp.type === 'ig') {
-    return { done: !!SHOP.igClicked, claimed: false, prog: SHOP.igClicked ? 'Clique para confirmar e resgatar!' : 'Siga @israel.gferreira para liberar' };
+    return { done: !!SHOP.igClicked, claimed: false, pct: SHOP.igClicked ? 100 : 15, prog: SHOP.igClicked ? 'Clique para confirmar e resgatar!' : 'Siga @israel.gferreira para liberar' };
   }
   if (sp.type === 'questions') {
     const q = totalQuestionsAnswered();
-    return { done: q >= sp.target, claimed: false, prog: `${Math.min(q, sp.target)} / ${sp.target} questões` };
+    return { done: q >= sp.target, claimed: false, pct: Math.min(100, Math.round((q / sp.target) * 100)), prog: `${Math.min(q, sp.target)} / ${sp.target} questões` };
   }
   if (sp.type === 'resumos') {
     const r = Object.keys(RES_DONE || {}).filter(k => RES_DONE[k]).length;
-    return { done: r >= sp.target, claimed: false, prog: `${Math.min(r, sp.target)} / ${sp.target} resumos` };
+    return { done: r >= sp.target, claimed: false, pct: Math.min(100, Math.round((r / sp.target) * 100)), prog: `${Math.min(r, sp.target)} / ${sp.target} resumos` };
   }
   if (sp.type === 'edital') {
     const L = allT(), C = L.filter(t => mk(t.id).c).length;
     const p = L.length ? Math.round((C / L.length) * 100) : 0;
-    return { done: p >= sp.target, claimed: false, prog: `${Math.min(p, sp.target)}% / ${sp.target}% do edital` };
+    return { done: p >= sp.target, claimed: false, pct: Math.min(100, Math.round((p / sp.target) * 100)), prog: `${Math.min(p, sp.target)}% / ${sp.target}% do edital` };
   }
   if (sp.type === 'level') {
     const lv = stage(totalPts()) + 1;
-    return { done: lv >= sp.target, claimed: false, prog: `Nível ${Math.min(lv, sp.target)} / ${sp.target}` };
+    return { done: lv >= sp.target, claimed: false, pct: Math.min(100, Math.round((lv / sp.target) * 100)), prog: `Nível ${Math.min(lv, sp.target)} / ${sp.target}` };
+  }
+  if (sp.type === 'ecg') {
+    let e = 0; try { const d = JSON.parse(localStorage.getItem('vsr1_ecg_basico_v1') || '{}'); e = (d.doneCases || d.done || []).length; } catch (err) {}
+    return { done: e >= sp.target, claimed: false, pct: Math.min(100, Math.round((e / sp.target) * 100)), prog: `${Math.min(e, sp.target)} / ${sp.target} casos de ECG` };
+  }
+  if (sp.type === 'marcos') {
+    let m = 0; try { const d = JSON.parse(localStorage.getItem('vsr1_marcos_sbp_v1') || '{}'); m = Array.isArray(d.doneIds) ? d.doneIds.length : 0; } catch (err) {}
+    return { done: m >= sp.target, claimed: false, pct: Math.min(100, Math.round((m / sp.target) * 100)), prog: `${Math.min(m, sp.target)} / ${sp.target} fases SBP` };
+  }
+  if (sp.type === 'vacinas') {
+    let v = 0; try { v = Number(localStorage.getItem('vsr1_caminhada_vacina_best_v1') || 0); } catch (err) {}
+    return { done: v >= sp.target, claimed: false, pct: v >= sp.target ? 100 : 0, prog: v > 0 ? `Recorde atual: ${v} pts` : 'Jogue 1 rodada de Vacinas SUS' };
   }
   if (sp.type === 'legend') {
     const q = totalQuestionsAnswered();
     const L = allT(), C = L.filter(t => mk(t.id).c).length;
     const p = L.length ? Math.round((C / L.length) * 100) : 0;
-    return { done: q >= 2500 || p >= 100, claimed: false, prog: `${q}/2.500 questões · ${p}% edital` };
+    return { done: q >= 2500 || p >= 100, claimed: false, pct: Math.min(100, Math.max(Math.round((q / 2500) * 100), p)), prog: `${q}/2.500 questões · ${p}% edital` };
   }
-  return { done: false, claimed: false, prog: '' };
+  return { done: false, claimed: false, pct: 0, prog: '' };
 }
 
 function renderShopAccessory(id, slot, p) {
@@ -6932,17 +7007,88 @@ function renderShopAccessory(id, slot, p) {
         return `<g><path d="M${X - r * 0.72} ${cy - r * 0.72} L${X - r * 0.56} ${cy - r * 1.32} L${X - r * 0.2} ${cy - r * 0.98} L${X} ${cy - r * 1.44} L${X + r * 0.2} ${cy - r * 0.98} L${X + r * 0.56} ${cy - r * 1.32} L${X + r * 0.72} ${cy - r * 0.72} Z" fill="#FBBF24" stroke="#92400E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${X}" cy="${cy - r * 0.95}" r="4.2" fill="#38BDF8" stroke="#fff" stroke-width="1.2"/></g>`;
     }
   }
+  if (slot === 'hand') {
+    switch (id) {
+      case 'emerg_dextro':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-9" y="-26" width="18" height="24" rx="4" fill="#92400E" stroke="${lin}" stroke-width="1.3"/><rect x="-10" y="-30" width="20" height="5" rx="2" fill="#F8FAFC" stroke="${lin}"/><text x="0" y="-11" font-size="6" font-weight="900" fill="#FEF08A" text-anchor="middle">CAFÉ</text></g>`;
+      case 'infecto_carimbo_atb':
+        return `<g transform="translate(${hx} ${hy}) rotate(-10)"><rect x="-12" y="-12" width="24" height="10" rx="2" fill="#DC2626" stroke="${lin}"/><rect x="-5" y="-32" width="10" height="20" rx="4" fill="#7F1D1D" stroke="${lin}"/><circle cx="0" cy="-35" r="7" fill="#EF4444" stroke="${lin}"/></g>`;
+      case 'uro_sonda_dupla':
+        return `<g transform="translate(${hx} ${hy})"><path d="M-4 4 Q-12 -18 4 -24 Q14 -28 10 -40" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/><rect x="-9" y="-4" width="12" height="7" rx="2" fill="#38BDF8" stroke="${lin}"/></g>`;
+      case 'nefro_balde_diurese':
+        return `<g transform="translate(${hx} ${hy})"><path d="M-11 -24 L11 -24 L8 -4 L-8 -4 Z" fill="#0EA5E9" stroke="${lin}" stroke-width="1.3"/><path d="M-10 -24 Q0 -38 10 -24" fill="none" stroke="#CBD5E1" stroke-width="2"/><text x="0" y="-11" font-size="6" font-weight="900" fill="#FFF" text-anchor="middle">mL</text></g>`;
+      case 'gastro_ibp_jumbo':
+        return `<g transform="translate(${hx} ${hy})"><rect x="-12" y="-26" width="25" height="22" rx="4" fill="#F43F5E" stroke="${lin}" stroke-width="1.3"/><rect x="-10" y="-20" width="21" height="8" rx="2" fill="#FFF"/><text x="0.5" y="-13.8" font-size="5.5" font-weight="900" fill="#BE123C" text-anchor="middle">IBP 40</text></g>`;
+      case 'hemato_lanca_plaq':
+        return `<g transform="translate(${hx} ${hy}) rotate(-18)"><rect x="-7" y="-36" width="14" height="32" rx="5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.4"/><text x="0" y="-17" font-size="5.5" font-weight="900" fill="#FEF08A" text-anchor="middle">PLQ</text></g>`;
+      case 'spec_ecg_compasso':
+        return `<g transform="translate(${hx} ${hy})"><path d="M0 -34 L-12 0 M0 -34 L12 0" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/><circle cx="0" cy="-34" r="5" fill="#FDE047" stroke="#92400E" stroke-width="1.4"/><path d="M-6 -14 L6 -14" stroke="#F59E0B" stroke-width="2"/></g>`;
+    }
+  } else if (slot === 'head') {
+    switch (id) {
+      case 'go_touca_floral':
+        return `<g><path d="M${X - r * 1.02} ${cy - r * 0.2} C${X - r} ${cy - r * 1.32} ${X + r} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 0.2} Z" fill="#F472B6" stroke="${lin}" stroke-width="1.4"/><circle cx="${X - 10}" cy="${cy - r * 0.78}" r="4.5" fill="#FEF08A"/><circle cx="${X + 10}" cy="${cy - r * 0.75}" r="4" fill="#FFF"/><circle cx="${X}" cy="${cy - r * 0.92}" r="4" fill="#FDE047"/></g>`;
+      case 'oftalmo_lupa_binoc':
+        return `<g><circle cx="${X - ex}" cy="${ey}" r="${r * 0.26}" fill="rgba(186,230,253,0.4)" stroke="#94A3B8" stroke-width="3"/><circle cx="${X + ex}" cy="${ey}" r="${r * 0.26}" fill="rgba(186,230,253,0.4)" stroke="#94A3B8" stroke-width="3"/><line x1="${X - ex + r * 0.26}" y1="${ey}" x2="${X + ex - r * 0.26}" y2="${ey}" stroke="#475569" stroke-width="2.5"/></g>`;
+      case 'radio_fones':
+        return `<g><path d="M${X - r * 1.02} ${cy} C${X - r * 1.05} ${cy - r * 1.3} ${X + r * 1.05} ${cy - r * 1.3} ${X + r * 1.02} ${cy}" fill="none" stroke="#1E293B" stroke-width="5.5"/><rect x="${X - r * 1.18}" y="${cy - 8}" width="12" height="22" rx="6" fill="#7C3AED" stroke="#DDD6FE" stroke-width="1.4"/><rect x="${X + r * 1.18 - 12}" y="${cy - 8}" width="12" height="22" rx="6" fill="#7C3AED" stroke="#DDD6FE" stroke-width="1.4"/></g>`;
+      case 'pneumo_n95_soldada':
+        return `<g><path d="M${X - r * 0.62} ${cy + r * 0.16} Q${X} ${cy + r * 0.02} ${X + r * 0.62} ${cy + r * 0.16} L${X + r * 0.48} ${cy + r * 0.72} Q${X} ${cy + r * 0.88} ${X - r * 0.48} ${cy + r * 0.72} Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/><circle cx="${X + 9}" cy="${cy + r * 0.45}" r="4.5" fill="#38BDF8" stroke="#0284C7"/></g>`;
+      case 'emerg_sirene_cabeca':
+        return `<g><rect x="${X - 11}" y="${cy - r * 1.08}" width="22" height="8" rx="3" fill="#1E293B"/><path d="M${X - 8} ${cy - r * 1.08} L${X - 6} ${cy - r * 1.48} Q${X} ${cy - r * 1.6} ${X + 6} ${cy - r * 1.48} L${X + 8} ${cy - r * 1.08} Z" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.4"/><path d="M${X - 18} ${cy - r * 1.38} l6 3 M${X + 18} ${cy - r * 1.38} l-6 3 M${X} ${cy - r * 1.78} v6" stroke="#FACC15" stroke-width="2.4" stroke-linecap="round"/></g>`;
+      case 'neuro_tiara_eeg':
+        return `<g><path d="M${X - r * 0.98} ${cy - r * 0.45} Q${X} ${cy - r * 1.15} ${X + r * 0.98} ${cy - r * 0.45}" fill="none" stroke="#38BDF8" stroke-width="2.6"/><circle cx="${X - 16}" cy="${cy - r * 0.78}" r="4" fill="#FACC15"/><circle cx="${X}" cy="${cy - r * 0.96}" r="4" fill="#22C55E"/><circle cx="${X + 16}" cy="${cy - r * 0.78}" r="4" fill="#F43F5E"/></g>`;
+      case 'spec_vacina_cap':
+        return `<g><path d="M${X - r * 1.02} ${cy - r * 0.42} C${X - r} ${cy - r * 1.36} ${X + r} ${cy - r * 1.36} ${X + r * 1.02} ${cy - r * 0.42} Z" fill="#0EA5E9" stroke="#E0F2FE" stroke-width="1.6"/><rect x="${X - r * 0.95}" y="${cy - r * 0.48}" width="${r * 1.9}" height="7" rx="3" fill="#0369A1"/><text x="${X}" y="${cy - r * 0.78}" font-size="7.5" font-weight="900" fill="#FEF08A" text-anchor="middle">SUS</text></g>`;
+    }
+  } else if (slot === 'coat') {
+    const { L, R, X, top, th, tw } = p;
+    switch (id) {
+      case 'med_jaleco_amassado':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/><path d="M${L + 6} ${top + 12} l8 5 l-5 8 M${R - 8} ${top + 16} l-7 6 l6 8" stroke="#94A3B8" stroke-width="1.4" fill="none"/></g>`;
+      case 'cir_scrub_manchado':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#0F766E" stroke="#115E59" stroke-width="1.5"/><circle cx="${X - 8}" cy="${top + 22}" r="4.5" fill="#78350F" opacity=".65"/><circle cx="${X + 7}" cy="${top + 16}" r="3" fill="#78350F" opacity=".5"/></g>`;
+      case 'ped_avental_adesivo':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.5"/><circle cx="${X - 9}" cy="${top + 14}" r="4" fill="#FACC15"/><circle cx="${X + 8}" cy="${top + 20}" r="4.2" fill="#F472B6"/><circle cx="${X - 2}" cy="${top + 28}" r="3.6" fill="#4ADE80"/></g>`;
+      case 'orto_colete_obra':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="8" fill="#F97316" stroke="#9A3412" stroke-width="1.6"/><rect x="${L}" y="${top + 14}" width="${tw}" height="5" fill="#FDE047"/><rect x="${L}" y="${top + 26}" width="${tw}" height="5" fill="#FDE047"/></g>`;
+      case 'clinica_jaleco_18bolsos':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/><rect x="${L + 3}" y="${top + 9}" width="11" height="9" rx="2" fill="#CBD5E1"/><rect x="${R - 14}" y="${top + 9}" width="11" height="9" rx="2" fill="#CBD5E1"/><rect x="${L + 3}" y="${top + 22}" width="11" height="10" rx="2" fill="#CBD5E1"/><rect x="${R - 14}" y="${top + 22}" width="11" height="10" rx="2" fill="#CBD5E1"/></g>`;
+      case 'emerg_capa_heroi':
+        return `<g><path d="M${L - 10} ${top + 6} L${L - 16} ${top + th + 12} L${R + 16} ${top + th + 12} L${R + 10} ${top + 6} Z" fill="#DC2626" opacity=".92"/><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.6"/><text x="${X}" y="${top + 24}" font-size="7.5" font-weight="900" fill="#FEF08A" text-anchor="middle">36H</text></g>`;
+      case 'dermato_jaleco_grife':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/><path d="M${X - 8} ${top} L${X} ${top + 16} L${X + 8} ${top}" fill="none" stroke="#D97706" stroke-width="2"/><text x="${X}" y="${top + 29}" font-size="6.8" font-weight="900" fill="#B45309" text-anchor="middle">VIP</text></g>`;
+      case 'anest_moletom_frio':
+        return `<g><rect x="${L - 4}" y="${top}" width="${tw + 8}" height="${th}" rx="11" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.8"/><line x1="${L}" y1="${top + 13}" x2="${R}" y2="${top + 13}" stroke="#60A5FA" stroke-width="1.4"/><line x1="${L}" y1="${top + 24}" x2="${R}" y2="${top + 24}" stroke="#60A5FA" stroke-width="1.4"/><text x="${X}" y="${top + 21}" font-size="6.2" font-weight="900" fill="#E0F2FE" text-anchor="middle">14°C</text></g>`;
+      case 'cardio_jaleco_dourado':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#0F172A" stroke="#FBBF24" stroke-width="2.2"/><path d="M${L + 4} ${top + 21} h10 l3 -8 l4 16 l3 -8 h10" fill="none" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/></g>`;
+      case 'residencia_manto_vip':
+        return `<g><rect x="${L - 4}" y="${top}" width="${tw + 8}" height="${th + 3}" rx="10" fill="#4C1D95" stroke="#FBBF24" stroke-width="2.2"/><rect x="${X - 4}" y="${top}" width="8" height="${th + 2}" fill="#FBBF24"/><text x="${X}" y="${top + 23}" font-size="6.5" font-weight="900" fill="#4C1D95" text-anchor="middle">8H</text></g>`;
+      case 'spec_ped_medalha':
+        return `<g><rect x="${L - 2}" y="${top}" width="${tw + 4}" height="${th}" rx="9" fill="#0EA5E9" stroke="#FDE047" stroke-width="2"/><text x="${X}" y="${top + 24}" font-size="7.2" font-weight="900" fill="#FEF08A" text-anchor="middle">SBP</text></g>`;
+    }
+  }
   return '';
 }
 
 function lojinhaView() {
   const P = totalPts(), si = stage(P), bal = shopBalance();
+  const activeHandId = SHOP_PREVIEW.hand || SHOP.equipped.hand;
+  const activeHeadId = SHOP_PREVIEW.head || SHOP.equipped.head;
+  const activeCoatId = SHOP_PREVIEW.coat || SHOP.equipped.coat;
   const eqHand = findShopItem(SHOP.equipped.hand);
   const eqHead = findShopItem(SHOP.equipped.head);
+  const eqCoat = findShopItem(SHOP.equipped.coat);
+  const hasPreview = !!(SHOP_PREVIEW.hand || SHOP_PREVIEW.head || SHOP_PREVIEW.coat);
+  const totalCatalog = allShopCatalog().length;
+  const totalOwned = allShopCatalog().filter(x => isShopItemOwned(x.id)).length;
+
+  const slotMatch = item => SHOP_SLOT === 'all' || item.slot === SHOP_SLOT;
 
   const renderSpecialCard = sp => {
     const owned = isShopItemOwned(sp.id);
     const eq = SHOP.equipped[sp.slot] === sp.id;
+    const isPrev = SHOP_PREVIEW[sp.slot] === sp.id;
     const ms = getSpecialMissionStatus(sp);
     let actionHtml = '';
     if (owned) {
@@ -6952,18 +7098,21 @@ function lojinhaView() {
     } else if (sp.type === 'ig') {
       actionHtml = SHOP.igClicked
         ? `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">✅ Já segui! Resgatar 💉</button>`
-        : `<button type="button" class="shop-btn ig" data-a="shop-ig-go">📲 Seguir @israel.gferreira e liberar</button>`;
+        : `<button type="button" class="shop-btn ig" data-a="shop-ig-go">📲 Seguir @israel.gferreira</button>`;
     } else if (ms.done) {
-      actionHtml = `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">🎁 Resgatar acessório especial</button>`;
+      actionHtml = `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">🎁 Resgatar item especial</button>`;
     } else {
-      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Bloqueado · Complete a missão</button>`;
+      actionHtml = `<div class="shop-btn-row">
+        <button type="button" class="shop-btn cant" disabled>🔒 Complete a missão</button>
+        <button type="button" class="shop-btn try ${isPrev ? 'on' : ''}" data-a="shop-preview" data-id="${sp.id}">${isPrev ? '✕ Prévia' : '👁 Testar'}</button>
+      </div>`;
     }
-    return `<article class="shop-card special ${owned ? (eq ? 'equipped' : 'owned') : 'locked-sp'}">
+    return `<article class="shop-card special ${owned ? (eq ? 'equipped' : 'owned') : 'locked-sp'} ${isPrev ? 'previewing' : ''}">
       <div>
         <div class="shop-top">
           <div class="shop-ico">${sp.emoji}</div>
           <div class="shop-tags">
-            <span class="shop-spec-tag">${E(sp.spec)}</span>
+            <span class="shop-spec-tag">${E(sp.spec)} · ${slotLabel(sp.slot)}</span>
             <span class="shop-price sp">${owned ? '★ Desbloqueado' : '🔒 Especial'}</span>
           </div>
         </div>
@@ -6971,7 +7120,11 @@ function lojinhaView() {
         <p class="shop-desc">${E(sp.desc)}</p>
       </div>
       <div style="display:grid;gap:8px">
-        <div class="shop-mission">🎯 ${E(sp.missionLabel)}<div style="margin-top:2px;font-weight:600;opacity:.88">${E(ms.prog)}</div></div>
+        <div class="shop-mission">
+          🎯 ${E(sp.missionLabel)}
+          <div style="margin-top:2px;font-weight:600;opacity:.9">${E(ms.prog)}</div>
+          <div class="shop-prog-bar"><span class="shop-prog-fill ${ms.done ? 'done' : ''}" style="width:${ms.pct || 0}%"></span></div>
+        </div>
         ${actionHtml}
       </div>
     </article>`;
@@ -6980,23 +7133,36 @@ function lojinhaView() {
   const renderPaidCard = it => {
     const owned = isShopItemOwned(it.id);
     const eq = SHOP.equipped[it.slot] === it.id;
+    const isPrev = SHOP_PREVIEW[it.slot] === it.id;
+    const isSellConfirm = SHOP_SELL_CONFIRM === it.id;
     const canBuy = bal >= it.price;
+    const rar = getShopRarity(it.price);
     let actionHtml = '';
     if (owned) {
-      actionHtml = eq
-        ? `<button type="button" class="shop-btn on" data-a="shop-unequip" data-slot="${it.slot}">✓ Equipado (Remover)</button>`
-        : `<button type="button" class="shop-btn equip" data-a="shop-equip" data-id="${it.id}">Equipar no avatar</button>`;
+      actionHtml = `<div style="display:grid;gap:6px">
+        ${eq
+          ? `<button type="button" class="shop-btn on" data-a="shop-unequip" data-slot="${it.slot}">✓ Equipado (Remover)</button>`
+          : `<button type="button" class="shop-btn equip" data-a="shop-equip" data-id="${it.id}">Equipar no avatar</button>`}
+        <button type="button" class="shop-btn sell ${isSellConfirm ? 'confirm' : ''}" data-a="shop-sell" data-id="${it.id}">${isSellConfirm ? `Confirmar venda (+${fmtPlantao(it.price)})?` : `💸 Vender (+${fmtPlantao(it.price)})`}</button>
+      </div>`;
     } else if (canBuy) {
-      actionHtml = `<button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar por ${fmtPlantao(it.price)}</button>`;
+      actionHtml = `<div class="shop-btn-row">
+        <button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar (${fmtPlantao(it.price)})</button>
+        <button type="button" class="shop-btn try ${isPrev ? 'on' : ''}" data-a="shop-preview" data-id="${it.id}">${isPrev ? '✕ Prévia' : '👁 Testar'}</button>
+      </div>`;
     } else {
-      actionHtml = `<button type="button" class="shop-btn cant" disabled>🔒 Faltam ${fmtPlantao(it.price - bal)}</button>`;
+      actionHtml = `<div class="shop-btn-row">
+        <button type="button" class="shop-btn cant" disabled>🔒 Faltam ${fmtPlantao(it.price - bal)}</button>
+        <button type="button" class="shop-btn try ${isPrev ? 'on' : ''}" data-a="shop-preview" data-id="${it.id}">${isPrev ? '✕ Prévia' : '👁 Testar'}</button>
+      </div>`;
     }
-    return `<article class="shop-card ${owned ? (eq ? 'equipped' : 'owned') : ''}">
+    return `<article class="shop-card r-${rar.cls} ${owned ? (eq ? 'equipped' : 'owned') : ''} ${isPrev ? 'previewing' : ''}">
       <div>
         <div class="shop-top">
           <div class="shop-ico">${it.emoji}</div>
           <div class="shop-tags">
-            <span class="shop-spec-tag">${E(it.spec)} · ${it.slot === 'head' ? 'Cabeça' : 'Mão'}</span>
+            <span class="shop-spec-tag">${E(it.spec)} · ${slotLabel(it.slot)}</span>
+            <span class="shop-rarity ${rar.cls}">${rar.lbl}</span>
             <span class="shop-price">${owned ? '✓ Seu item' : '🏥 ' + fmtPlantao(it.price)}</span>
           </div>
         </div>
@@ -7009,44 +7175,50 @@ function lojinhaView() {
 
   const showSpecial = SHOP_TAB === 'all' || SHOP_TAB === 'special' || SHOP_TAB === 'owned';
   const showPaid = SHOP_TAB === 'all' || SHOP_TAB === 'shop' || SHOP_TAB === 'owned';
-  const spList = SHOP_TAB === 'owned' ? SHOP_SPECIALS.filter(x => isShopItemOwned(x.id)) : SHOP_SPECIALS;
-  const pdList = SHOP_TAB === 'owned' ? SHOP_ITEMS.filter(x => isShopItemOwned(x.id)) : SHOP_ITEMS;
+  const spList = (SHOP_TAB === 'owned' ? SHOP_SPECIALS.filter(x => isShopItemOwned(x.id)) : SHOP_SPECIALS).filter(slotMatch);
+  const pdList = (SHOP_TAB === 'owned' ? SHOP_ITEMS.filter(x => isShopItemOwned(x.id)) : SHOP_ITEMS).filter(slotMatch);
 
   return `<div class="bar2">
     <div class="nv"><a href="#painel">‹ Painel geral</a></div>
-    <div><h1>🛍️ Lojinha do R1</h1><small style="color:var(--mut)">Personalize seu avatar com acessórios das especialidades</small></div>
+    <div><h1>🛍️ Lojinha do R1</h1><small style="color:var(--mut)">${totalOwned}/${totalCatalog} desbloqueados · Mão, Cabeça e Jaleco</small></div>
   </div>
 
   <section class="shop-hero">
-    <div class="shop-av-box">${avatar(si)}</div>
+    <div class="shop-av-box">${avatar(si, { hand: activeHandId, head: activeHeadId, coat: activeCoatId })}</div>
     <div>
       <div class="lv-pill">${ICO.spark} Prévia ao vivo do seu avatar</div>
       <h2 style="margin:0;color:#fff;font-size:1.35rem;display:block">Vista seu futuro R1 com estilo</h2>
       <div class="shop-bal-row">
         <span class="shop-bal-pill">🏥 Saldo: ${fmtPlantao(bal)}</span>
-        <span style="font-size:.82rem;color:rgba(232,240,255,.85)">Cada <b>1 ponto</b> gera <b>1 plantão</b> · Seus <b>${P} pontos</b> e seu nível nunca diminuem!</span>
+        <span style="font-size:.82rem;color:rgba(232,240,255,.85)">Seus <b>${P.toLocaleString('pt-BR')} pontos</b> e nível nunca caem · Venda itens comprados quando quiser!</span>
       </div>
       <div class="shop-eq-pills">
-        ${eqHand ? `<span class="shop-eq-pill">${eqHand.emoji} Mão: ${E(eqHand.name)} <button type="button" data-a="shop-unequip" data-slot="hand" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">✋ Mão: item padrão do nível</span>`}
-        ${eqHead ? `<span class="shop-eq-pill">${eqHead.emoji} Cabeça: ${E(eqHead.name)} <button type="button" data-a="shop-unequip" data-slot="head" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">🧢 Cabeça: visual padrão</span>`}
+        ${eqHand ? `<span class="shop-eq-pill">${eqHand.emoji} Mão: ${E(eqHand.name)} <button type="button" data-a="shop-unequip" data-slot="hand" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">✋ Mão: padrão</span>`}
+        ${eqHead ? `<span class="shop-eq-pill">${eqHead.emoji} Cabeça: ${E(eqHead.name)} <button type="button" data-a="shop-unequip" data-slot="head" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">🧢 Cabeça: padrão</span>`}
+        ${eqCoat ? `<span class="shop-eq-pill">${eqCoat.emoji} Jaleco: ${E(eqCoat.name)} <button type="button" data-a="shop-unequip" data-slot="coat" title="Remover">✕</button></span>` : `<span class="shop-eq-pill" style="opacity:.7">🥼 Jaleco: padrão</span>`}
       </div>
+      ${hasPreview ? `<span class="shop-preview-tag">👁 Modo prévia ativo (sem descontar plantões) <button type="button" data-a="shop-preview-clear" title="Limpar prévia">✕</button></span>` : ''}
     </div>
   </section>
 
-  <div class="flt" style="margin-bottom:14px">
+  <div class="flt" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
     <div class="seg">
       ${[['all', 'Todos'], ['special', '✨ Especiais'], ['shop', '🏥 Com plantões'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
     </div>
+    <div class="seg shop-slot-pill">
+      ${[['all', 'Todas as partes'], ['hand', '✋ Mão'], ['head', '🧢 Cabeça'], ['coat', '🥼 Jaleco']].map(([k, lbl]) => `<button type="button" class="${SHOP_SLOT === k ? 'on' : ''}" data-a="shop-slot" data-slot="${k}">${lbl}</button>`).join('')}
+    </div>
   </div>
 
-  ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>Sem preço, exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
+  ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>${spList.length} exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
 
-  ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>Troque seus plantões por itens cada vez mais raros</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
+  ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>${pdList.length} itens · reembolso de 100% na venda</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
 
-  ${SHOP_TAB === 'owned' && !spList.length && !pdList.length ? `<section class="card"><p class="empty">Você ainda não desbloqueou nenhum acessório. Siga @israel.gferreira para resgatar a <b>Caneta de Mounjaro</b> ou compre seu primeiro item com plantões!</p></section>` : ''}`;
+  ${!spList.length && !pdList.length ? `<section class="card"><p class="empty">${SHOP_TAB === 'owned' ? 'Você ainda não desbloqueou nenhum acessório nessa categoria. Use o botão <b>👁 Testar</b> para experimentar no avatar!' : 'Nenhum item encontrado para esse filtro.'}</p></section>` : ''}`;
 }
 
-function avatar(i) {
+function avatar(i, eqOverride) {
+  const _eq = eqOverride || (SHOP && SHOP.equipped) || {};
   const avStyle = (PROFILE && PROFILE.avatarStyle) || 'n';
   const g = Math.min(i, 9), X = 100, G = 224, ll = 12 + g * 3.2, hip = G - ll, th = 40 + g * 2.4, top = hip - th, r = 43 - g * 1.7, cy = top - r + 10, tw = 46 + g * 2.3, L = X - tw / 2, R = X + tw / 2, terror = i == 9, papa = i == 10, r1 = i == 11, sk = 'url(#sk)', hair = '#3B2616', lin = 'rgba(10,20,40,.38)';
   const C = ['#8EC5FF', '#FFD166', '#4CC38A', '#2B3A67', '#19A7A0', '#1F3A68', '#F2F7FF', '#F7FBFF', '#6D4AE0', '#0F172A', '#FFFFFF', '#F8FAFC'][i], P = ['#fff', '#E85D75', '#3A6EA5', '#B79B6B', '#19A7A0', '#1F3A68', '#2A4E8F', '#2A4E8F', '#4E32B0', '#065F46', '#B91C1C', '#1D4ED8'][i];
@@ -7072,6 +7244,7 @@ function avatar(i) {
   if (i == 5) ch += `<path d="M${L - 3} ${top + 5} L${L + tw * 0.32} ${top + 5} L${L + tw * 0.22} ${hip + 10} L${L - 3} ${hip + 10}Z" fill="#F4F8FF" stroke="${lin}"/><path d="M${R + 3} ${top + 5} L${R - tw * 0.32} ${top + 5} L${R - tw * 0.22} ${hip + 10} L${R + 3} ${hip + 10}Z" fill="#F4F8FF" stroke="${lin}"/>`;
   if (i == 6 || i == 7) ch += `<path d="M${X - 13} ${top + 1} L${X} ${top + 30} L${X + 13} ${top + 1}Z" fill="#3B9BFF"/><path d="M${X - 13} ${top + 1} L${X - 2} ${top + 34} M${X + 13} ${top + 1} L${X + 2} ${top + 34}" stroke="#AFC4E3" stroke-width="3" fill="none"/>`;
   if (i == 7) ch += `<circle cx="${X}" cy="${top + 42}" r="2.6" fill="#F5B642"/><circle cx="${X}" cy="${top + 52}" r="2.6" fill="#F5B642"/>`;
+  if (_eq.coat) ch += renderShopAccessory(_eq.coat, 'coat', { L, R, X, top, th, tw, lin });
   if (i >= 6 && i <= 7) ch += `<rect x="${R - 22}" y="${top + 14}" width="17" height="11" rx="2.5" fill="#1479F0"/><text x="${R - 13.5}" y="${top + 22.5}" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (i >= 4 && i <= 7) ch += `<path d="M${X - 13} ${top + 1} Q${X - 20} ${top + 30} ${X} ${top + 36} Q${X + 20} ${top + 30} ${X + 13} ${top + 1}" stroke="#5B6B85" stroke-width="3.5" fill="none"/><circle cx="${X}" cy="${top + 37}" r="5" fill="#C9D6EA" stroke="${lin}"/>`;
   if (i == 8) ch += `<rect x="${X - 5}" y="${top + 2}" width="10" height="${th + 2}" fill="#F2C14E"/>` + star(X, top + 30, '#fff');
@@ -7095,7 +7268,7 @@ function avatar(i) {
     `<line x1="${hx + 3}" y1="${hy + 22}" x2="${hx + 3}" y2="${hy - 46}" stroke="#F5B642" stroke-width="4" stroke-linecap="round"/><circle cx="${hx + 3}" cy="${hy - 50}" r="8.5" fill="#FEF08A" stroke="#B45309" stroke-width="2"/><path d="M${hx + 3} ${hy - 55} v10 M${hx - 2} ${hy - 50} h10" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(${hx + 12} ${hy - 26}) rotate(6)"><rect x="-9" y="-13" width="20" height="25" rx="3" fill="#FFFFFF" stroke="#F5B642" stroke-width="1.6"/><path d="M-5 -6 l2 2 l4 -4 M-5 1 l2 2 l4 -4 M-5 8 l2 2 l4 -4" stroke="#10B981" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 -6 h5 M3 1 h5 M3 8 h5" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/></g>`,
     `<g transform="translate(${hx + 4} ${hy - 24}) rotate(-8)"><rect x="-10" y="-16" width="24" height="30" rx="3.5" fill="#FFFFFF" stroke="#F5B642" stroke-width="2"/><rect x="-6" y="-11" width="16" height="7" rx="2" fill="#1D4ED8"/><text x="2" y="-5.5" font-size="6.2" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text><path d="M-5 2 h14 M-5 7 h10" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="10" r="4.5" fill="#F5B642" stroke="#B45309" stroke-width="1.2"/></g>`
   ][i];
-  const eqHandSvg = (SHOP && SHOP.equipped && SHOP.equipped.hand) ? renderShopAccessory(SHOP.equipped.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
+  const eqHandSvg = _eq.hand ? renderShopAccessory(_eq.hand, 'hand', { hx, hy, X, cy, r, ex, ey, lin }) : '';
   ch += `<circle cx="${hx}" cy="${hy}" r="7.5" fill="${sk}" stroke="${lin}"/>` + (eqHandSvg || prop);
   ch += `<circle cx="${X - r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X + r * 0.98}" cy="${cy + 4}" r="${r * 0.16}" fill="${sk}" stroke="${lin}"/><circle cx="${X}" cy="${cy}" r="${r}" fill="${sk}" stroke="${lin}" stroke-width="1.5"/>`;
   if (i == 0) {
@@ -7128,7 +7301,7 @@ function avatar(i) {
   if (terror) ch += `<rect x="${X - ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="4" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/><rect x="${X + ex - r * 0.28}" y="${ey - r * 0.2}" width="${r * 0.56}" height="${r * 0.36}" rx="4" fill="rgba(16,185,129,0.28)" stroke="#34D399" stroke-width="2.2"/><line x1="${X - ex + r * 0.28}" y1="${ey - 2}" x2="${X + ex - r * 0.28}" y2="${ey - 2}" stroke="#34D399" stroke-width="2.4"/><path d="M${X - r * 0.98} ${cy - r * 0.56} Q${X} ${cy - r * 0.88} ${X + r * 0.98} ${cy - r * 0.56}" stroke="#10B981" stroke-width="5.5" fill="none" stroke-linecap="round"/><circle cx="${X}" cy="${cy - r * 0.72}" r="5.5" fill="#38BDF8" stroke="#ECFDF5" stroke-width="1.6"/>`;
   if (r1) ch += `<path d="M${X - r * 1.02} ${cy - r * 0.22} C${X - r} ${cy - r * 1.32} ${X + r} ${cy - r * 1.32} ${X + r * 1.02} ${cy - r * 0.22} C${X + r * 0.58} ${cy - r * 0.58} ${X - r * 0.58} ${cy - r * 0.58} ${X - r * 1.02} ${cy - r * 0.22} Z" fill="#1D4ED8" stroke="#F5B642" stroke-width="2"/><text x="${X}" y="${cy - r * 0.72}" font-size="9.5" font-weight="900" fill="#FEF08A" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
   if (papa) ch += `<path d="M${X - r * 0.94} ${cy - r * 0.52} L${X - r * 0.78} ${cy - r * 1.56} Q${X} ${cy - r * 2.15} ${X + r * 0.78} ${cy - r * 1.56} L${X + r * 0.94} ${cy - r * 0.52} Q${X} ${cy - r * 0.34} ${X - r * 0.94} ${cy - r * 0.52} Z" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/><path d="M${X - r * 0.92} ${cy - r * 0.56} Q${X} ${cy - r * 0.38} ${X + r * 0.92} ${cy - r * 0.56}" stroke="#F5B642" stroke-width="5.5" fill="none"/><path d="M${X} ${cy - r * 1.88} v${r * 1.3}" stroke="#F5B642" stroke-width="3.2"/><path d="M${X - r * 0.36} ${cy - r * 1.36} h${r * 0.72}" stroke="#F5B642" stroke-width="3.2" stroke-linecap="round"/><circle cx="${X}" cy="${cy - r * 1.36}" r="4.5" fill="#B91C1C" stroke="#FEF08A" stroke-width="1.4"/><text x="${X}" y="${cy - r * 0.8}" font-size="8.5" font-weight="900" fill="#1D4ED8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">R1</text>`;
-  if (SHOP && SHOP.equipped && SHOP.equipped.head) ch += renderShopAccessory(SHOP.equipped.head, 'head', { hx, hy, X, cy, r, ex, ey, lin });
+  if (_eq.head) ch += renderShopAccessory(_eq.head, 'head', { hx, hy, X, cy, r, ex, ey, lin });
   if (i >= 7) d += star(30, 60, terror ? '#34D399' : (r1 || papa) ? '#F5B642' : '#9BD1FF') + star(172, 48, terror ? '#38BDF8' : (r1 || papa) ? '#fff' : '#C4B2FF') + star(168, 150, terror ? '#34D399' : (r1 || papa) ? '#F5B642' : '#9BD1FF') + (i >= 8 ? star(26, 150, '#fff') : '') + (papa ? star(100, 38, '#FEF08A') : r1 ? star(100, 40, '#93C5FD') : terror ? star(100, 42, '#6EE7B7') : '');
   const ac = papa ? '#FBBF24' : r1 ? '#3B9BFF' : terror ? '#10B981' : i == 8 ? '#8B6CFF' : '#3B9BFF', s = 0.8 + g * 0.022;
   return `<svg viewBox="0 28 200 212" width="100%" role="img" aria-label="Seu avatar: ${ST[i][1]}"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0C2"/><stop offset="1" stop-color="#F2B98C"/></linearGradient><radialGradient id="au"><stop offset="35%" stop-color="${ac}" stop-opacity=".5"/><stop offset="100%" stop-color="${ac}" stop-opacity="0"/></radialGradient><radialGradient id="orb"><stop offset="0" stop-color="#fff"/><stop offset="45%" stop-color="#F7D774"/><stop offset="100%" stop-color="#F5B642" stop-opacity=".2"/></radialGradient></defs>${d}<g transform="translate(100 ${G}) scale(${s}) translate(-100 ${-G})">${ch}</g></svg>`;
@@ -8730,7 +8903,7 @@ function diagnosticoView() {
   }
 
   let ecgDone = 0;
-  try { ecgDone = (JSON.parse(localStorage.getItem('vsr1_ecg_basico_v1') || '{}').done || []).length; } catch (e) {}
+  try { const _e = JSON.parse(localStorage.getItem('vsr1_ecg_basico_v1') || '{}'); ecgDone = (_e.doneCases || _e.done || []).length; } catch (e) {}
   if (marcosDone < 11 || vacBest === 0 || ecgDone < 100) {
     recs.push({
       prio: 'Estude Jogando',
@@ -12866,6 +13039,38 @@ document.addEventListener('click', e => {
     return;
   } else if (a == 'shop-tab') {
     SHOP_TAB = d.tab || 'all';
+    SHOP_SELL_CONFIRM = '';
+    render();
+    return;
+  } else if (a == 'shop-slot') {
+    SHOP_SLOT = d.slot || 'all';
+    SHOP_SELL_CONFIRM = '';
+    render();
+    return;
+  } else if (a == 'shop-preview') {
+    const it = findShopItem(d.id);
+    if (!it) return;
+    SHOP_PREVIEW[it.slot] = (SHOP_PREVIEW[it.slot] === it.id) ? '' : it.id;
+    render();
+    return;
+  } else if (a == 'shop-preview-clear') {
+    SHOP_PREVIEW = { hand: '', head: '', coat: '' };
+    render();
+    return;
+  } else if (a == 'shop-sell') {
+    const it = SHOP_ITEMS.find(x => x.id === d.id);
+    if (!it || !SHOP.owned[it.id]) return;
+    if (SHOP_SELL_CONFIRM !== it.id) {
+      SHOP_SELL_CONFIRM = it.id;
+      render();
+      return;
+    }
+    delete SHOP.owned[it.id];
+    SHOP.spent = Math.max(0, (SHOP.spent || 0) - it.price);
+    if (SHOP.equipped[it.slot] === it.id) SHOP.equipped[it.slot] = '';
+    SHOP_SELL_CONFIRM = '';
+    saveShop();
+    toast(`💸 ${it.name} vendido! +${fmtPlantao(it.price)} de volta no seu saldo.`);
     render();
     return;
   } else if (a == 'shop-buy') {
@@ -12877,6 +13082,7 @@ document.addEventListener('click', e => {
     SHOP.owned[it.id] = true;
     SHOP.spent = (SHOP.spent || 0) + it.price;
     SHOP.equipped[it.slot] = it.id;
+    SHOP_PREVIEW[it.slot] = '';
     saveShop();
     toast(`${it.emoji} ${it.name} comprado por ${fmtPlantao(it.price)} e equipado no seu avatar!`);
     render();
