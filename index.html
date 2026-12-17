@@ -2103,35 +2103,7 @@ window.addEventListener('hashchange', function() {
       .support-strip { padding: 11px 13px; }
       .support-strip-l small { display: none; }
     }
-    .shop-rarity {
-      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
-    }
-    .shop-rarity.comum { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
-    .shop-rarity.raro { background: rgba(59,155,255,0.16); color: #60a5fa; border: 1px solid rgba(59,155,255,0.34); }
-    .shop-rarity.epico { background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid rgba(168,85,247,0.36); }
-    .shop-rarity.lendario { background: rgba(245,182,66,0.18); color: #fcd34d; border: 1px solid rgba(245,182,66,0.42); }
-    .shop-card.r-epico:not(.equipped) { border-color: rgba(168,85,247,0.32); }
-    .shop-card.r-lendario:not(.equipped) { border-color: rgba(245,182,66,0.38); }
-    .shop-card.previewing { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
-    .shop-btn-row { display: flex; gap: 6px; width: 100%; }
-    .shop-btn-row .shop-btn { flex: 1 1 auto; }
-    .shop-btn.try { background: rgba(56,189,248,0.12); color: #38bdf8; border: 1px solid rgba(56,189,248,0.34); flex: 0 0 auto; padding: 8px 10px; font-size: 0.78rem; }
-    .shop-btn.try:hover { background: rgba(56,189,248,0.22); }
-    .shop-btn.try.on { background: #0284c7; color: #fff; border-color: #38bdf8; }
-    .shop-btn.sell { background: rgba(240,96,93,0.11); color: #f87171; border: 1px solid rgba(240,96,93,0.32); font-size: 0.77rem; padding: 8px 10px; }
-    .shop-btn.sell:hover { background: rgba(240,96,93,0.22); }
-    .shop-btn.sell.confirm { background: #dc2626; color: #fff; border-color: #ef4444; }
-    .shop-prog-bar { height: 6px; width: 100%; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 5px; }
-    .shop-prog-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b9bff, #a855f7); transition: width 0.25s ease; }
-    .shop-prog-fill.done { background: linear-gradient(90deg, #22c55e, #34d399); }
-    .shop-preview-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.22); border: 1px solid rgba(56,189,248,0.45); color: #e0f2fe; font-size: 0.75rem; font-weight: 700; margin-top: 6px; }
-    .shop-preview-tag button { border: 0; background: transparent; color: #fff; font-weight: 900; cursor: pointer; padding: 0 2px; }
-    .shop-slot-pill { display: flex; flex-wrap: wrap; gap: 6px; }
-    @media (max-width: 680px) {
-      .shop-hero { grid-template-columns: 96px 1fr !important; padding: 14px !important; gap: 12px !important; }
-      .shop-av-box { width: 92px !important; }
-    }
+
     @media (max-width: 780px) {
       .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .qa-card { padding: 11px; }
@@ -3559,6 +3531,78 @@ window.addEventListener('hashchange', function() {
       .shop-av-box { margin: 0 auto; width: 135px; }
       .shop-bal-row, .shop-eq-pills { justify-content: center; }
       .shop-grid { grid-template-columns: 1fr; gap: 10px; }
+    }
+    /* Lojinha v2: overrides seguros e responsivos (desktop, tablet e celular) */
+    .shop-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .shop-card { min-width: 0; overflow: hidden; box-sizing: border-box; }
+    .shop-card h3 { line-height: 1.25; }
+    .shop-tags { flex-shrink: 0; max-width: 66%; align-items: flex-end; }
+    .shop-spec-tag { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .shop-rarity {
+      display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .shop-rarity.comum { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.28); }
+    .shop-rarity.raro { background: rgba(59,155,255,0.16); color: #60a5fa; border: 1px solid rgba(59,155,255,0.34); }
+    .shop-rarity.epico { background: rgba(168,85,247,0.18); color: #c084fc; border: 1px solid rgba(168,85,247,0.36); }
+    .shop-rarity.lendario { background: rgba(245,182,66,0.18); color: #fcd34d; border: 1px solid rgba(245,182,66,0.42); }
+    .shop-card.r-epico:not(.equipped) { border-color: rgba(168,85,247,0.32); }
+    .shop-card.r-lendario:not(.equipped) { border-color: rgba(245,182,66,0.38); }
+    .shop-card.previewing { border-color: #38bdf8 !important; box-shadow: 0 0 0 2px rgba(56,189,248,0.25); }
+    .shop-btn-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      width: 100%;
+      align-items: stretch;
+    }
+    .shop-btn-row .shop-btn {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 10px;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      white-space: normal;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+    .shop-btn-row .shop-btn.try {
+      width: auto;
+      white-space: nowrap;
+      padding: 9px 11px;
+      background: rgba(56,189,248,0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56,189,248,0.36);
+      font-size: 0.77rem;
+    }
+    .shop-btn-row .shop-btn.try:hover { background: rgba(56,189,248,0.22); }
+    .shop-btn-row .shop-btn.try.on { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .shop-btn.sell { background: rgba(240,96,93,0.11); color: #f87171; border: 1px solid rgba(240,96,93,0.32); font-size: 0.77rem; padding: 8px 10px; }
+    .shop-btn.sell:hover { background: rgba(240,96,93,0.22); }
+    .shop-btn.sell.confirm { background: #dc2626; color: #fff; border-color: #ef4444; }
+    .shop-prog-bar { height: 6px; width: 100%; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 5px; }
+    .shop-prog-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b9bff, #a855f7); transition: width 0.25s ease; }
+    .shop-prog-fill.done { background: linear-gradient(90deg, #22c55e, #34d399); }
+    .shop-preview-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.22); border: 1px solid rgba(56,189,248,0.45); color: #e0f2fe; font-size: 0.75rem; font-weight: 700; margin-top: 6px; }
+    .shop-preview-tag button { border: 0; background: transparent; color: #fff; font-weight: 900; cursor: pointer; padding: 0 2px; }
+    .flt .seg { display: flex; flex-wrap: wrap; max-width: 100%; }
+    .shop-slot-pill { display: flex; flex-wrap: wrap; gap: 4px; }
+    @media (max-width: 960px) {
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .shop-hero { grid-template-columns: 140px 1fr; gap: 16px; padding: 18px; }
+    }
+    @media (max-width: 600px) {
+      .shop-grid { grid-template-columns: 1fr; gap: 10px; }
+      .shop-hero { grid-template-columns: 1fr; text-align: center; padding: 16px 14px; gap: 12px; }
+      .shop-av-box { width: 124px; margin: 0 auto; }
+      .shop-bal-row, .shop-eq-pills { justify-content: center; }
+      .shop-btn-row { grid-template-columns: 1fr auto; }
+      .flt .seg { width: 100%; justify-content: flex-start; }
+      .flt .seg button { flex: 1 1 auto; padding: 8px 9px; font-size: 0.78rem; white-space: nowrap; }
     }
 
     /* Justificação global de textos (computador, tablet e celular) */
@@ -7103,7 +7147,7 @@ function lojinhaView() {
       actionHtml = `<button type="button" class="shop-btn claim" data-a="shop-claim" data-id="${sp.id}">🎁 Resgatar item especial</button>`;
     } else {
       actionHtml = `<div class="shop-btn-row">
-        <button type="button" class="shop-btn cant" disabled>🔒 Complete a missão</button>
+        <button type="button" class="shop-btn cant" disabled>🔒 Missão</button>
         <button type="button" class="shop-btn try ${isPrev ? 'on' : ''}" data-a="shop-preview" data-id="${sp.id}">${isPrev ? '✕ Prévia' : '👁 Testar'}</button>
       </div>`;
     }
@@ -7147,7 +7191,7 @@ function lojinhaView() {
       </div>`;
     } else if (canBuy) {
       actionHtml = `<div class="shop-btn-row">
-        <button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ Comprar (${fmtPlantao(it.price)})</button>
+        <button type="button" class="shop-btn buy" data-a="shop-buy" data-id="${it.id}">🛍️ ${fmtPlantao(it.price)}</button>
         <button type="button" class="shop-btn try ${isPrev ? 'on' : ''}" data-a="shop-preview" data-id="${it.id}">${isPrev ? '✕ Prévia' : '👁 Testar'}</button>
       </div>`;
     } else {
