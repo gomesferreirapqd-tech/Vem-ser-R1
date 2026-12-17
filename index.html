@@ -2073,6 +2073,37 @@ window.addEventListener('hashchange', function() {
     .qa-txt { min-width: 0; }
     .qa-txt b { display: block; font-size: 0.86rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .qa-txt small { display: block; font-size: 0.72rem; color: var(--mut); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qa-ico.c-blue { background: rgba(59, 155, 255, 0.16); border: 1px solid rgba(59, 155, 255, 0.28); }
+    .qa-ico.c-vio { background: rgba(139, 108, 255, 0.18); border: 1px solid rgba(139, 108, 255, 0.30); }
+    .qa-ico.c-green { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.28); }
+    .qa-ico.c-amber { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.28); }
+    .goal-dots { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; vertical-align: middle; }
+    .goal-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22); display: inline-block; }
+    .goal-dot.on { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.7); }
+    .enamed-banner.custom { padding: 13px 16px; }
+    .enamed-banner.custom .enamed-banner-l p { margin-top: 2px; font-size: 0.81rem; }
+    .support-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      margin: 12px 0 4px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .support-strip:hover { border-color: rgba(59, 155, 255, 0.42); transform: translateY(-1px); }
+    .support-strip-l { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .support-strip-l b { font-size: 0.88rem; color: var(--ink); }
+    .support-strip-l small { display: block; font-size: 0.74rem; color: var(--mut); }
+    .support-strip-cta { font-size: 0.8rem; font-weight: 700; color: var(--blue); white-space: nowrap; }
+    @media (max-width: 560px) {
+      .support-strip { padding: 11px 13px; }
+      .support-strip-l small { display: none; }
+    }
     @media (max-width: 780px) {
       .qa-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .qa-card { padding: 11px; }
@@ -7161,12 +7192,12 @@ function dash() {
       <p class="hero-desc">${sg[2]}</p>
       <div class="xp-box">
         <div class="xp-head">
-          <div class="pts"><b>${P}</b>pontos</div>
-          <div class="xp-next">${nx ? `Faltam ${nx[0] - P} pts para ${nx[1]}` : 'Nível máximo alcançado!'}</div>
+          <div class="pts"><b>${P.toLocaleString('pt-BR')}</b>pontos</div>
+          <div class="xp-next">${nx ? `Faltam ${(nx[0] - P).toLocaleString('pt-BR')} pts para ${nx[1]}` : 'Nível máximo alcançado!'}</div>
         </div>
         ${bar(xpPct)}
       </div>
-      <p class="hero-status"><span class="dot-pulse"></span><span>${none ? 'Crie suas especialidades para começar a ganhar pontos.' : td.length ? `Meta de hoje: ${wd} de ${td.length} matérias concluídas.` : 'Nada planejado para hoje. Organize sua semana e ganhe pontos!'}</span></p>
+      <p class="hero-status"><span class="dot-pulse"></span><span>${none ? 'Crie suas especialidades para começar a ganhar pontos.' : td.length ? `Meta de hoje: ${wd} de ${td.length} matérias concluídas.${td.length <= 8 ? `<span class="goal-dots" aria-hidden="true">${td.map(x => `<span class="goal-dot ${mk(x).c ? 'on' : ''}"></span>`).join('')}</span>` : ''}` : 'Nada planejado para hoje. Organize sua semana e ganhe pontos!'}</span></p>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
       <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
@@ -7179,13 +7210,10 @@ function dash() {
       <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${pc(C, L.length)}%</span></div>
       <div><b>${C}<small> / ${L.length}</small></b><small>matérias concluídas</small></div>
     </div>
-    <div class="card kpi b kpi-share" role="button" tabindex="0" data-a="open-share" style="cursor:pointer">
-      <div class="kpi-share-l">
-        <span class="kpi-ico">${ICO.spark}</span>
-        <div><b class="kpi-share-title">Apoie o VSR1</b><small>Card para Stories, WhatsApp e Instagram</small></div>
-      </div>
-      <span class="kpi-tag">Compartilhar ›</span>
-    </div>
+    <a class="card kpi b" href="#questoes">
+      <div class="kpi-top"><span class="kpi-ico">${ICO.layers}</span><span class="kpi-tag">Treinar ›</span></div>
+      <div><b>${Object.keys((typeof QS !== 'undefined' && QS && QS.answers) || {}).length.toLocaleString('pt-BR')}</b><small>questões respondidas</small></div>
+    </a>
     <a class="card kpi d" href="#revisar">
       <div class="kpi-top"><span class="kpi-ico">${ICO.repeat}</span><span class="kpi-tag">Ver lista ›</span></div>
       <div><b>${R}</b><small>para revisar</small></div>
@@ -7194,19 +7222,19 @@ function dash() {
 
   <section class="qa-grid" aria-label="Acesso rápido">
     <a class="qa-card" href="#questoes">
-      <span class="qa-ico" aria-hidden="true">📝</span>
+      <span class="qa-ico c-blue" aria-hidden="true">📝</span>
       <span class="qa-txt"><b>Banco de Questões</b><small>Provas e caderno de erros</small></span>
     </a>
     <a class="qa-card" href="#estude-jogando">
-      <span class="qa-ico" aria-hidden="true">🎮</span>
-      <span class="qa-txt"><b>Estude Jogando</b><small>5 jogos clínicos · +1 pt</small></span>
+      <span class="qa-ico c-vio" aria-hidden="true">🎮</span>
+      <span class="qa-txt"><b>Estude Jogando</b><small>ECG, Raio-X, Ausculta e mais</small></span>
     </a>
     <a class="qa-card" href="#guia-pratico">
-      <span class="qa-ico" aria-hidden="true">🩺</span>
+      <span class="qa-ico c-green" aria-hidden="true">🩺</span>
       <span class="qa-txt"><b>Guia Prático</b><small>EEM, psicofármacos e mais</small></span>
     </a>
     <a class="qa-card" href="#resumos">
-      <span class="qa-ico" aria-hidden="true">📚</span>
+      <span class="qa-ico c-amber" aria-hidden="true">📚</span>
       <span class="qa-txt"><b>Resumos</b><small>Revisão direta pré-prova</small></span>
     </a>
   </section>
@@ -7246,14 +7274,22 @@ function dash() {
         <div class="enamed-ico">🗓️</div>
         <div>
           <strong>Cronograma personalizado ativo</strong>
-          <p>Você optou por montar seu próprio cronograma. Se preferir, pode ativar o cronograma pré-definido do ENAMED (20, 40 ou 90 semanas) a qualquer momento.</p>
+          <p>Quer um plano pronto? Ative o cronograma ENAMED (20, 40 ou 90 semanas).</p>
         </div>
       </div>
       <div class="enamed-banner-actions">
-        <button type="button" class="btn p" style="padding:9px 15px;font-size:.84rem" data-a="open-enamed-modal">Usar cronograma ENAMED</button>
+        <button type="button" class="btn g" style="padding:8px 14px;font-size:.82rem" data-a="open-enamed-modal">Usar cronograma ENAMED</button>
       </div>
     </section>`;
   })()}
+
+  <section class="support-strip" role="button" tabindex="0" data-a="open-share">
+    <div class="support-strip-l">
+      <span class="kpi-ico" style="width:32px;height:32px;background:var(--blue-soft);color:var(--blue)">${ICO.spark}</span>
+      <div><b>Apoie o VSR1</b><small>Gere seu card pronto para Stories, WhatsApp e Instagram</small></div>
+    </div>
+    <span class="support-strip-cta">Compartilhar ›</span>
+  </section>
 
 
 
