@@ -37,6 +37,15 @@ window.addEventListener('hashchange', function() {
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
   <link rel="icon" type="image/png" href="app-icon-192.png?v=3">
   <title>Vem ser R1 · Planejamento de Residência</title>
+<meta name="description" content="Plataforma gratuita para residência médica com cronograma ENAMED, banco de questões reais, jogos clínicos, resumos e guia prático.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vem ser R1 · Planejamento de Residência">
+<meta property="og:description" content="Menos achismo. Mais aprovação. Cronograma ENAMED, +18 mil questões reais, jogos clínicos, resumos e guia prático 100% gratuito.">
+<meta property="og:image" content="app-icon-512.png?v=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vem ser R1 · Planejamento de Residência">
+<meta name="twitter:description" content="Cronograma ENAMED, +18 mil questões reais, jogos clínicos e guia prático para residência médica.">
+<meta name="twitter:image" content="app-icon-512.png?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
@@ -5648,7 +5657,7 @@ function qErrorIds() {
 const SABE_BANK = window.SABE_BANK || [];
 const SABE_KEY = 'vemserr1_sabe_v1';
 let SABE_PROG = (() => { try { return JSON.parse(localStorage.getItem(SABE_KEY) || '{}') || {}; } catch { return {}; } })();
-const saveSabe = () => { try { localStorage.setItem(SABE_KEY, JSON.stringify(SABE_PROG)); } catch {} };
+const saveSabe = () => { try { localStorage.setItem(SABE_KEY, JSON.stringify(SABE_PROG)); } catch {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 let SABE_STATE = { slug: '', q: '', filter: 'pending', cardId: '', revealed: false };
 
 let QS = null;
@@ -5980,7 +5989,8 @@ const vsrHash = s => {
   }
   return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
 };
-const MONITORIA_PASS_HASH = '43c2c0d8a1e52b87';
+const MONITORIA_PASS_HASH = 'b65b112752873053';
+const ACCESS_CODE_HASHES = ['b65b112752873053'];
 let MONITORIA_LOCK_MODAL = false;
 let MONITORIA_LOCK_TARGET = 'monitoria';
 let MONITORIA_PENDING_IDX = null;
@@ -6001,10 +6011,12 @@ const isVipEmailUnlocked = (email) => {
 };
 const isPassFlagOk = k => { try { const v = localStorage.getItem(k); return v === 'ok' || vsrHash(v) === MONITORIA_PASS_HASH; } catch (e) { return false; } };
 const isAllUnlocked = () => isVipEmailUnlocked() || isPassFlagOk('vemserr1_all_pass_v1');
-const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', 'ok'); localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
+const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', 'ok'); localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 const isMonitoriaUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_monitoria_pass_v1');
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); } catch (e) {} };
-const isAtbUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_atb_pass_v1');
+const isAtbUnlocked = () => true;
+const isGameUnlocked = (sub) => !sub || sub === 'vacinas' || isAllUnlocked();
+const isGpModUnlocked = (mod) => !mod || mod === 'atb' || isAllUnlocked();
 const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
 
 const FREE_QBANK_PER_SPEC = 3;
@@ -6046,7 +6058,7 @@ const RESUMO_MILESTONES = [
 ];
 let ACH_SEEN = {};
 try { ACH_SEEN = JSON.parse(localStorage.getItem('vemserr1_ach_seen_v1')) || {}; } catch (e) { ACH_SEEN = {}; }
-const saveAchSeen = () => { try { localStorage.setItem('vemserr1_ach_seen_v1', JSON.stringify(ACH_SEEN)); } catch (e) {} };
+const saveAchSeen = () => { try { localStorage.setItem('vemserr1_ach_seen_v1', JSON.stringify(ACH_SEEN)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 function openAchievementStory(ach, markKey) {
   if (markKey) {
     if (ACH_SEEN[markKey]) return false;
@@ -10380,6 +10392,19 @@ function estudeJogandoView(sub) {
   };
   const g = games[sub];
   if (g) {
+    if (!isGameUnlocked(sub)) {
+      return `<section class="gp-wrap">
+        <article class="gp-intro-card" style="text-align:center;max-width:560px;margin:24px auto">
+          <span class="gp-intro-badge">🔒 Conteúdo bloqueado</span>
+          <h1 style="margin-top:8px">${g.title}</h1>
+          <p>Este jogo faz parte do acesso completo do VSR1. O <strong>Jogo da Vacina (SUS 2026)</strong> continua liberado gratuitamente para todos.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+            <button type="button" class="btn p" data-a="open-proto">🔓 Inserir código de acesso</button>
+            <a href="#estude-jogando" class="btn g">← Voltar aos jogos</a>
+          </div>
+        </article>
+      </section>`;
+    }
     return `<section class="gp-wrap">
       <div class="ej-stage-bar">
         <a href="#estude-jogando" class="gp-back-btn">← Voltar</a>
@@ -10422,7 +10447,7 @@ function estudeJogandoView(sub) {
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
       </a>
-      <a href="#estude-jogando-marcos" class="gp-hub-card">
+      ${isGameUnlocked('marcos') ? `<a href="#estude-jogando-marcos" class="gp-hub-card">
         <div class="gp-hub-l">
           <div class="gp-hub-ico" aria-hidden="true">👶</div>
           <div class="gp-hub-body">
@@ -10434,8 +10459,20 @@ function estudeJogandoView(sub) {
           </div>
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
-      </a>
-      <a href="#estude-jogando-raiox" class="gp-hub-card">
+      </a>` : `<div class="gp-hub-card is-locked" role="button" tabindex="0" data-a="open-proto" style="opacity:.86;cursor:pointer">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">👶</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Marcos do Desenvolvimento Infantil (SBP)</span>
+              <span class="gp-hub-count">Pediatria · SBP · 11 faixas etárias + Residência</span>
+            </div>
+            <p class="gp-hub-desc">Domine os marcos motores, de linguagem e pessoal-sociais do RN aos 5 anos, reflexos primitivos e sinais de alerta mais cobrados nas provas de residência. Inclui Linha do Tempo, Modo Residência e Guia Rápido.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">🔒 Liberar com código ›</span>
+      </div>`}
+      ${isGameUnlocked('raiox') ? `<a href="#estude-jogando-raiox" class="gp-hub-card">
         <div class="gp-hub-l">
           <div class="gp-hub-ico" aria-hidden="true">🩻</div>
           <div class="gp-hub-body">
@@ -10447,8 +10484,20 @@ function estudeJogandoView(sub) {
           </div>
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
-      </a>
-      <a href="#estude-jogando-ausculta" class="gp-hub-card">
+      </a>` : `<div class="gp-hub-card is-locked" role="button" tabindex="0" data-a="open-proto" style="opacity:.86;cursor:pointer">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">🩻</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Treino de Raio-X (Tórax e Abdome)</span>
+              <span class="gp-hub-count">Radiologia · 56 casos reais · RIPE + 3-6-9</span>
+            </div>
+            <p class="gp-hub-desc">Pratique leitura segura de radiografias reais no plantão: pneumonias, tuberculose, pneumotórax, obstrução intestinal, volvo e exames normais com checklist e Modo Plantão.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">🔒 Liberar com código ›</span>
+      </div>`}
+      ${isGameUnlocked('ausculta') ? `<a href="#estude-jogando-ausculta" class="gp-hub-card">
         <div class="gp-hub-l">
           <div class="gp-hub-ico" aria-hidden="true">🎧</div>
           <div class="gp-hub-body">
@@ -10460,8 +10509,20 @@ function estudeJogandoView(sub) {
           </div>
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
-      </a>
-      <a href="#estude-jogando-ecg" class="gp-hub-card">
+      </a>` : `<div class="gp-hub-card is-locked" role="button" tabindex="0" data-a="open-proto" style="opacity:.86;cursor:pointer">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">🎧</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Desafio de Ausculta Cardíaca e Pulmonar</span>
+              <span class="gp-hub-count">Semiologia · 19 áudios reais (Littmann)</span>
+            </div>
+            <p class="gp-hub-desc">Treine o ouvido clínico às cegas com B1, B3, B4, sopros mitrais e aórticos, DSA, DSV, sibilos, crepitações e estridor, além da biblioteca completa para revisão rápida.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">🔒 Liberar com código ›</span>
+      </div>`}
+      ${isGameUnlocked('ecg') ? `<a href="#estude-jogando-ecg" class="gp-hub-card">
         <div class="gp-hub-l">
           <div class="gp-hub-ico" aria-hidden="true">📈</div>
           <div class="gp-hub-body">
@@ -10473,17 +10534,31 @@ function estudeJogandoView(sub) {
           </div>
         </div>
         <span class="gp-hub-cta">Jogar agora ›</span>
-      </a>
+      </a>` : `<div class="gp-hub-card is-locked" role="button" tabindex="0" data-a="open-proto" style="opacity:.86;cursor:pointer">
+        <div class="gp-hub-l">
+          <div class="gp-hub-ico" aria-hidden="true">📈</div>
+          <div class="gp-hub-body">
+            <div class="gp-hub-top">
+              <span class="gp-hub-title">Treino de ECG Básico (Ritmos &amp; Emergências)</span>
+              <span class="gp-hub-count">Cardiologia · 100 casos + 5 passos</span>
+            </div>
+            <p class="gp-hub-desc">Domine o ECG básico do plantão: ritmo sinusal, FA, flutter, TSV, TV, FV, BAVs (1º, 2º e 3º grau), supra/infra de ST e hipercalemia com traçados em papel milimetrado.</p>
+          </div>
+        </div>
+        <span class="gp-hub-cta">🔒 Liberar com código ›</span>
+      </div>`}
     </div>
   </section>`;
 }
 
 function guiaPraticoView() {
-  if (GP_STATE.mod === 'eem') return eemView();
-  if (!GP_STATE.mod || !GP_DATA[GP_STATE.mod] || (GP_STATE.mod === 'atb' && !isAtbUnlocked())) {
+  if (GP_STATE.mod === 'eem' && isGpModUnlocked('eem')) return eemView();
+  if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
-    const atbUnlocked = isAtbUnlocked();
+    const atbUnlocked = isGpModUnlocked('atb');
+    const eemUnlocked = isGpModUnlocked('eem');
+    const psiqUnlocked = isGpModUnlocked('psiq');
     return `<section class="gp-wrap">
       <article class="gp-intro-card">
         <span class="gp-intro-badge">Consulta rápida · Prática Clínica</span>
@@ -10492,17 +10567,18 @@ function guiaPraticoView() {
         <div style="margin-top:12px"><button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Guia prático (Hub)">⚑ Sugerir melhoria ou relatar problema</button></div>
       </article>
       <div class="gp-hub-stack">
-        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="eem">
+        <button type="button" class="gp-hub-card ${eemUnlocked ? '' : 'is-locked'}" data-a="gp-mod" data-m="eem" ${eemUnlocked ? '' : 'style="opacity:.86"'}>
           <div class="gp-hub-l">
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Anamnese do Estado Mental</span>
                 <span class="gp-hub-count">15 domínios · Mapa + Quiz</span>
+                ${eemUnlocked ? '' : '<span class="anki-lock-pill">🔒 Código de acesso</span>'}
               </div>
               <p class="gp-hub-desc">Aprenda o Exame do Estado Mental (EEM) de forma fácil: Consciência até Crítica com pergunta-chave, termos explicados, macetes de prova, exemplo de prontuário e treino rápido.</p>
             </div>
           </div>
-          <span class="gp-hub-cta">Abrir guia ›</span>
+          <span class="gp-hub-cta">${eemUnlocked ? 'Abrir guia ›' : '🔒 Liberar com código ›'}</span>
         </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="atb">
           <div class="gp-hub-l">
@@ -10517,17 +10593,18 @@ function guiaPraticoView() {
           </div>
           <span class="gp-hub-cta">${atbUnlocked ? 'Abrir guia ›' : 'Liberação em breve ›'}</span>
         </button>
-        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="psiq">
+        <button type="button" class="gp-hub-card ${psiqUnlocked ? '' : 'is-locked'}" data-a="gp-mod" data-m="psiq" ${psiqUnlocked ? '' : 'style="opacity:.86"'}>
           <div class="gp-hub-l">
             <div class="gp-hub-body">
               <div class="gp-hub-top">
                 <span class="gp-hub-title">Psicofármacos</span>
                 <span class="gp-hub-count">${GP_DATA.psiq.classes.length} classes · ${psiqDrugs} fármacos</span>
+                ${psiqUnlocked ? '' : '<span class="anki-lock-pill">🔒 Código de acesso</span>'}
               </div>
               <p class="gp-hub-desc">Antidepressivos (ISRS, duais, novos e ADT), antipsicóticos (1ª, 2ª e 3ª ger.), estabilizadores do humor, ansiolíticos/hipnóticos, TDAH e dependência química.</p>
             </div>
           </div>
-          <span class="gp-hub-cta">Abrir guia ›</span>
+          <span class="gp-hub-cta">${psiqUnlocked ? 'Abrir guia ›' : '🔒 Liberar com código ›'}</span>
         </button>
       </div>
     </section>`;
@@ -12093,8 +12170,8 @@ function render() {
       <button type="button" class="modal-close" data-a="mon-close-lock" aria-label="Fechar">✕</button>
       <div class="lv-pill" style="background:var(--warn2);border-color:rgba(245,158,11,.35);color:var(--warn);margin-bottom:10px">⏳ Liberação em breve</div>
       <h2 id="monLockTitle" style="margin:0 0 6px;font-size:1.22rem">${MONITORIA_LOCK_TARGET === 'atb' ? 'Guia de Antibióticos' : MONITORIA_LOCK_TARGET === 'all' ? 'Acesso Completo (Testador)' : 'Vídeos do ANKI'}</h2>
-      <p style="margin:0 0 12px;color:var(--mut);font-size:0.86rem;line-height:1.48"><strong>Liberação em breve!</strong> Este recurso ainda está protegido por senha. Caso já possua a senha de acesso antecipado, digite abaixo:</p>
-      <input type="password" id="monPassInput" class="mon-pass-input" inputmode="numeric" autocomplete="off" placeholder="•••••" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
+      <p style="margin:0 0 12px;color:var(--mut);font-size:0.86rem;line-height:1.48"><strong>Acesso bloqueado!</strong> Para liberar todos os recursos do VSR1 (jogos, guias, todas as questões, resumos e aulas da Monitoria), digite seu código de acesso abaixo:</p>
+      <input type="text" id="monPassInput" class="mon-pass-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Digite o código de acesso" onkeydown="if(event.key==='Enter'){event.preventDefault();document.querySelector('[data-a=mon-unlock]')?.click();}">
       ${MONITORIA_ERR ? `<div class="mon-pass-err">${E(MONITORIA_ERR)}</div>` : ''}
       <div class="rep-actions" style="margin-top:14px">
         <button type="button" class="btn p" data-a="mon-unlock">Desbloquear</button>
@@ -13394,7 +13471,7 @@ document.addEventListener('click', e => {
   } else if (a == 'mon-unlock') {
     const inp = $('#monPassInput');
     const val = (inp && inp.value ? inp.value : '').trim();
-    if (vsrHash(val) === MONITORIA_PASS_HASH) {
+    if (ACCESS_CODE_HASHES.includes(vsrHash(val.toUpperCase())) || vsrHash(val) === MONITORIA_PASS_HASH) {
       const target = MONITORIA_LOCK_TARGET;
       MONITORIA_LOCK_MODAL = false;
       MONITORIA_ERR = '';
@@ -13417,7 +13494,7 @@ document.addEventListener('click', e => {
       render();
       window.scrollTo(0, 0);
     } else {
-      MONITORIA_ERR = 'Senha incorreta. Tente novamente.';
+      MONITORIA_ERR = 'Código de acesso inválido. Verifique e tente novamente.';
       render();
     }
     return;
@@ -14348,18 +14425,18 @@ document.addEventListener('click', e => {
       return;
     }
     auscStop();
+    if (!isGpModUnlocked(d.m)) {
+      MONITORIA_LOCK_TARGET = 'all';
+      MONITORIA_ERR = '';
+      MONITORIA_LOCK_MODAL = true;
+      render();
+      return;
+    }
     if (d.m === 'eem') {
       GP_STATE.mod = 'eem';
       GP_STATE.q = '';
       render();
       window.scrollTo(0, 0);
-      return;
-    }
-    if (d.m === 'atb' && !isAtbUnlocked()) {
-      MONITORIA_LOCK_TARGET = 'atb';
-      MONITORIA_ERR = '';
-      MONITORIA_LOCK_MODAL = true;
-      render();
       return;
     }
     GP_STATE.mod = d.m;
@@ -14661,6 +14738,8 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   let fb = null;
   let currentUser = null;
   let pushTimer = null;
+  let initialPullDone = false;
+  let hasPendingPush = false;
   let syncState = 'ok';
   let selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
   let selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
@@ -14779,11 +14858,62 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     sortAlpha();
   }
 
-  async function pushToCloud() {
+  function readGameProgress() {
+    const readJson = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return (v && typeof v === 'object') ? v : null; } catch (e) { return null; } };
+    const vacBest = Number(localStorage.getItem('vsr1_caminhada_vacina_best_v1') || 0) || 0;
+    return {
+      ecg: readJson('vsr1_ecg_basico_v1'),
+      marcos: readJson('vsr1_marcos_sbp_v1'),
+      vacinasBest: vacBest
+    };
+  }
+
+  function applyGameProgress(g) {
+    if (!g || typeof g !== 'object') return;
+    if (g.ecg && typeof g.ecg === 'object') {
+      try { localStorage.setItem('vsr1_ecg_basico_v1', JSON.stringify(g.ecg)); } catch (e) {}
+    }
+    if (g.marcos && typeof g.marcos === 'object') {
+      try { localStorage.setItem('vsr1_marcos_sbp_v1', JSON.stringify(g.marcos)); } catch (e) {}
+    }
+    const cloudVac = Number(g.vacinasBest) || 0;
+    const localVac = Number(localStorage.getItem('vsr1_caminhada_vacina_best_v1') || 0) || 0;
+    if (cloudVac > localVac) {
+      try { localStorage.setItem('vsr1_caminhada_vacina_best_v1', String(cloudVac)); } catch (e) {}
+    }
+  }
+
+  function normalizeShop(raw) {
+    const base = { owned: {}, equipped: { hand: '', head: '', coat: '' }, spent: 0, igClicked: false, missions: {}, gameDelta: 0 };
+    if (!raw || typeof raw !== 'object') return base;
+    const out = Object.assign({}, base, raw);
+    out.owned = (out.owned && typeof out.owned === 'object') ? Object.assign({}, out.owned) : {};
+    const eq = (out.equipped && typeof out.equipped === 'object') ? out.equipped : {};
+    out.equipped = {
+      hand: typeof eq.hand === 'string' ? eq.hand : '',
+      head: typeof eq.head === 'string' ? eq.head : '',
+      coat: typeof eq.coat === 'string' ? eq.coat : ''
+    };
+    out.missions = (out.missions && typeof out.missions === 'object') ? Object.assign({}, out.missions) : {};
+    out.spent = Number(out.spent) || 0;
+    out.gameDelta = Number(out.gameDelta) || 0;
+    out.igClicked = !!out.igClicked;
+    return out;
+  }
+
+  async function pushToCloud(force) {
     if (!fb || !currentUser) return;
+    if (!initialPullDone && !force) return;
+    clearTimeout(pushTimer);
+    pushTimer = null;
     setSyncState('saving');
     try {
       const ref = fb.doc(fb.db, 'users', currentUser.uid);
+      const games = readGameProgress();
+      let curTheme = 'dark';
+      try { curTheme = localStorage.getItem('vemserr1_theme') || 'dark'; } catch (e) {}
+      let onboardDone = false;
+      try { onboardDone = !!localStorage.getItem('vemserr1_onboard_v1'); } catch (e) {}
       await fb.setDoc(ref, {
         profile: {
           title: (PROFILE && PROFILE.title) || 'Dr(a).',
@@ -14796,13 +14926,21 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           photo: (PROFILE && PROFILE.photo) || '',
           email: currentUser.email || ''
         },
+        shop: normalizeShop(typeof SHOP !== 'undefined' ? SHOP : null),
         plan: S,
         questoes: QS,
         resumos: RES_DONE,
         plantao: PLANTAO,
+        sabe: (typeof SABE_PROG !== 'undefined' && SABE_PROG) ? SABE_PROG : {},
+        achSeen: (typeof ACH_SEEN !== 'undefined' && ACH_SEEN) ? ACH_SEEN : {},
         dismissedNotifs: DISMISSED_NOTIFS,
+        theme: curTheme,
+        onboardDone: onboardDone,
+        games: games,
+        allUnlocked: isPassFlagOk('vemserr1_all_pass_v1'),
         updatedAt: Date.now()
       }, { merge: true });
+      hasPendingPush = false;
       setSyncState('ok');
     } catch (e) {
       setSyncState('err');
@@ -14815,6 +14953,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     try {
       const ref = fb.doc(fb.db, 'users', u.uid);
       const snap = await fb.getDoc(ref);
+      initialPullDone = true;
       if (snap.exists()) {
         const d = snap.data() || {};
         if (d.profile && typeof d.profile === 'object') {
@@ -14830,6 +14969,10 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           };
           try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {}
           updateUserUI(u);
+        }
+        if (d.shop && typeof d.shop === 'object' && typeof SHOP !== 'undefined') {
+          SHOP = normalizeShop(d.shop);
+          try { localStorage.setItem('vemserr1_shop_v1', JSON.stringify(SHOP)); } catch (e) {}
         }
         if (d.plan && Array.isArray(d.plan.areas)) {
           S = d.plan;
@@ -14850,15 +14993,45 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           if (!Array.isArray(PLANTAO.rooms)) PLANTAO.rooms = [];
           try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
         }
+        if (d.sabe && typeof d.sabe === 'object' && typeof SABE_PROG !== 'undefined') {
+          SABE_PROG = Object.assign({}, SABE_PROG, d.sabe);
+          try { localStorage.setItem('vemserr1_sabe_v1', JSON.stringify(SABE_PROG)); } catch (e) {}
+        }
+        if (d.achSeen && typeof d.achSeen === 'object' && typeof ACH_SEEN !== 'undefined') {
+          ACH_SEEN = Object.assign({}, ACH_SEEN, d.achSeen);
+          try { localStorage.setItem('vemserr1_ach_seen_v1', JSON.stringify(ACH_SEEN)); } catch (e) {}
+        }
         if (d.dismissedNotifs && typeof d.dismissedNotifs === 'object') {
           DISMISSED_NOTIFS = Object.assign({}, DISMISSED_NOTIFS, d.dismissedNotifs);
           try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {}
           updateNotifBtn();
         }
+        if (d.theme === 'light' || d.theme === 'dark') {
+          try { localStorage.setItem('vemserr1_theme', d.theme); } catch (e) {}
+          if (typeof applyTheme === 'function') applyTheme(d.theme);
+        }
+        if (d.onboardDone) {
+          try { localStorage.setItem('vemserr1_onboard_v1', '1'); } catch (e) {}
+        }
+        if (d.games && typeof d.games === 'object') {
+          applyGameProgress(d.games);
+        }
+        if (d.allUnlocked) {
+          try {
+            localStorage.setItem('vemserr1_all_pass_v1', 'ok');
+            localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok');
+            localStorage.setItem('vemserr1_atb_pass_v1', 'ok');
+          } catch (e) {}
+        }
+        updateUserUI(u);
         render();
         setSyncState('ok');
+        // Backfill missing fields (e.g. legacy accounts created before shop/games sync)
+        if (!d.shop || !d.games) {
+          pushToCloud(true);
+        }
       } else {
-        await pushToCloud();
+        await pushToCloud(true);
         toast('Progresso migrado para sua conta na nuvem!');
       }
     } catch (e) {
@@ -15026,12 +15199,19 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   if (accClose) accClose.addEventListener('click', () => { if (accModal) accModal.style.display = 'none'; });
   if (accModal) accModal.addEventListener('click', e => { if (e.target === accModal) accModal.style.display = 'none'; });
   if (accSyncNow) accSyncNow.addEventListener('click', async () => {
-    await pushToCloud();
+    if (!fb || !currentUser) return;
+    if (hasPendingPush) {
+      await pushToCloud(true);
+    } else {
+      await pullFromCloud(currentUser);
+    }
     toast('Dados sincronizados na nuvem!');
   });
   if (accSignOut) accSignOut.addEventListener('click', async () => {
     if (!fb) return;
-    await pushToCloud();
+    if (hasPendingPush) await pushToCloud(true);
+    initialPullDone = false;
+    hasPendingPush = false;
     try { localStorage.removeItem('vemserr1_offline_user_v1'); } catch (e) {}
     await fb.signOut(fb.auth);
     toast('Você saiu da sua conta.');
@@ -15177,7 +15357,8 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
       } catch (e) {}
     } else if (currentUser) {
       setSyncState('saving', 'Reconectado · sincronizando...');
-      pushToCloud();
+      if (hasPendingPush) pushToCloud(true);
+      else pullFromCloud(currentUser);
       if (typeof plantaoSyncPresence === 'function') plantaoSyncPresence();
       if (typeof plantaoFetchRooms === 'function') plantaoFetchRooms(true);
       toast('Conexão restabelecida! Sincronizando seus estudos...');
@@ -15234,13 +15415,26 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     getFallbackName: getFallbackName,
     getFirebase: function () { return { fb: fb, user: currentUser }; },
     schedulePush: function () {
+      hasPendingPush = true;
       if (!navigator.onLine) { setSyncState('err', 'Modo offline (salvo localmente)'); return; }
       if (!fb || !currentUser) return;
       setSyncState('saving');
       clearTimeout(pushTimer);
-      pushTimer = setTimeout(pushToCloud, 700);
+      pushTimer = setTimeout(() => pushToCloud(false), 700);
     }
   };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden' && hasPendingPush && navigator.onLine && fb && currentUser) {
+      pushToCloud(false);
+    } else if (document.visibilityState === 'visible' && !hasPendingPush && navigator.onLine && fb && currentUser && initialPullDone) {
+      pullFromCloud(currentUser);
+    }
+  });
+  window.addEventListener('pagehide', () => {
+    if (hasPendingPush && navigator.onLine && fb && currentUser) {
+      pushToCloud(false);
+    }
+  });
   applyOfflineMode();
 })();
 
