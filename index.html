@@ -14740,6 +14740,64 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   let pushTimer = null;
   let initialPullDone = false;
   let hasPendingPush = false;
+  try { hasPendingPush = localStorage.getItem('vemserr1_pending_push_v1') === '1'; } catch (e) {}
+  function setPendingPush(v) {
+    hasPendingPush = !!v;
+    try {
+      if (hasPendingPush) localStorage.setItem('vemserr1_pending_push_v1', '1');
+      else localStorage.removeItem('vemserr1_pending_push_v1');
+    } catch (e) {}
+  }
+  function mergePlantaoDays(localDays, cloudDays) {
+    const out = {};
+    const l = (localDays && typeof localDays === 'object') ? localDays : {};
+    const c = (cloudDays && typeof cloudDays === 'object') ? cloudDays : {};
+    const keys = new Set([...Object.keys(l), ...Object.keys(c)]);
+    keys.forEach(k => {
+      const ld = (l[k] && typeof l[k] === 'object') ? l[k] : { totalSec: 0, bySubj: {}, sessions: [] };
+      const cd = (c[k] && typeof c[k] === 'object') ? c[k] : { totalSec: 0, bySubj: {}, sessions: [] };
+      const seen = new Set();
+      const sessions = [];
+      const addSess = (s) => {
+        if (!s || typeof s !== 'object') return;
+        const sec = Number(s.sec) || 0;
+        if (sec <= 0) return;
+        const subj = String(s.subj || 'Estudo').trim() || 'Estudo';
+        const key = `${Number(s.start) || 0}_${Number(s.end) || 0}_${sec}_${subj}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        sessions.push({ ...s, subj, sec });
+      };
+      (Array.isArray(ld.sessions) ? ld.sessions : []).forEach(addSess);
+      (Array.isArray(cd.sessions) ? cd.sessions : []).forEach(addSess);
+      sessions.sort((a, b) => (Number(b.end) || Number(b.start) || 0) - (Number(a.end) || Number(a.start) || 0));
+      const sessSubj = {};
+      let sessTotal = 0;
+      sessions.forEach(s => {
+        sessSubj[s.subj] = (sessSubj[s.subj] || 0) + s.sec;
+        sessTotal += s.sec;
+      });
+      const bySubj = {};
+      const lSubj = (ld.bySubj && typeof ld.bySubj === 'object') ? ld.bySubj : {};
+      const cSubj = (cd.bySubj && typeof cd.bySubj === 'object') ? cd.bySubj : {};
+      const sKeys = new Set([...Object.keys(lSubj), ...Object.keys(cSubj), ...Object.keys(sessSubj)]);
+      let subjTotal = 0;
+      sKeys.forEach(sk => {
+        const val = Math.max(Number(lSubj[sk]) || 0, Number(cSubj[sk]) || 0, sessSubj[sk] || 0);
+        if (val > 0) {
+          bySubj[sk] = val;
+          subjTotal += val;
+        }
+      });
+      const totalSec = Math.max(Number(ld.totalSec) || 0, Number(cd.totalSec) || 0, sessTotal, subjTotal);
+      out[k] = {
+        totalSec,
+        bySubj,
+        sessions: sessions.slice(0, 30)
+      };
+    });
+    return out;
+  }
   let syncState = 'ok';
   let selectedTitle = (PROFILE && PROFILE.title) || 'Dr(a).';
   let selectedAvatar = (PROFILE && PROFILE.avatarStyle) || 'n';
@@ -14940,7 +14998,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
         allUnlocked: isPassFlagOk('vemserr1_all_pass_v1'),
         updatedAt: Date.now()
       }, { merge: true });
-      hasPendingPush = false;
+      setPendingPush(false);
       setSyncState('ok');
     } catch (e) {
       setSyncState('err');
@@ -14956,7 +15014,8 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
       initialPullDone = true;
       if (snap.exists()) {
         const d = snap.data() || {};
-        if (d.profile && typeof d.profile === 'object') {
+        const keepLocal = hasPendingPush;
+        if (!keepLocal && d.profile && typeof d.profile === 'object') {
           PROFILE = {
             title: d.profile.title || PROFILE.title || 'Dr(a).',
             name: d.profile.name || PROFILE.name || '',
@@ -14970,38 +15029,50 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           try { localStorage.setItem('vemserr1_profile_v1', JSON.stringify(PROFILE)); } catch (e) {}
           updateUserUI(u);
         }
-        if (d.shop && typeof d.shop === 'object' && typeof SHOP !== 'undefined') {
+        if (!keepLocal && d.shop && typeof d.shop === 'object' && typeof SHOP !== 'undefined') {
           SHOP = normalizeShop(d.shop);
           try { localStorage.setItem('vemserr1_shop_v1', JSON.stringify(SHOP)); } catch (e) {}
         }
-        if (d.plan && Array.isArray(d.plan.areas)) {
+        if (!keepLocal && d.plan && Array.isArray(d.plan.areas)) {
           S = d.plan;
           ensureResumosTopics();
           try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {}
         }
-        if (d.questoes && d.questoes.answers) {
+        if (!keepLocal && d.questoes && d.questoes.answers) {
           QS = d.questoes;
           try { localStorage.setItem('vemserr1_questoes_v1', JSON.stringify(QS)); } catch (e) {}
         }
-        if (d.resumos && typeof d.resumos === 'object') {
+        if (!keepLocal && d.resumos && typeof d.resumos === 'object') {
           RES_DONE = d.resumos;
           try { localStorage.setItem('vemserr1_resumos_v1', JSON.stringify(RES_DONE)); } catch (e) {}
         }
         if (d.plantao && typeof d.plantao === 'object') {
-          PLANTAO = Object.assign(PLANTAO, d.plantao);
+          const mergedDays = mergePlantaoDays(PLANTAO.days, d.plantao.days);
+          const localActive = keepLocal ? {
+            running: PLANTAO.running,
+            paused: PLANTAO.paused,
+            sessionAccum: PLANTAO.sessionAccum,
+            sessionStart: PLANTAO.sessionStart,
+            sessionStartedAt: PLANTAO.sessionStartedAt,
+            subject: PLANTAO.subject,
+            mode: PLANTAO.mode,
+            goalMin: PLANTAO.goalMin
+          } : null;
+          PLANTAO = Object.assign({}, d.plantao, PLANTAO, { days: mergedDays });
+          if (localActive) Object.assign(PLANTAO, localActive);
           if (!PLANTAO.days || typeof PLANTAO.days !== 'object') PLANTAO.days = {};
           if (!Array.isArray(PLANTAO.rooms)) PLANTAO.rooms = [];
           try { localStorage.setItem('vemserr1_plantao_v1', JSON.stringify(PLANTAO)); } catch (e) {}
         }
-        if (d.sabe && typeof d.sabe === 'object' && typeof SABE_PROG !== 'undefined') {
+        if (!keepLocal && d.sabe && typeof d.sabe === 'object' && typeof SABE_PROG !== 'undefined') {
           SABE_PROG = Object.assign({}, SABE_PROG, d.sabe);
           try { localStorage.setItem('vemserr1_sabe_v1', JSON.stringify(SABE_PROG)); } catch (e) {}
         }
-        if (d.achSeen && typeof d.achSeen === 'object' && typeof ACH_SEEN !== 'undefined') {
+        if (!keepLocal && d.achSeen && typeof d.achSeen === 'object' && typeof ACH_SEEN !== 'undefined') {
           ACH_SEEN = Object.assign({}, ACH_SEEN, d.achSeen);
           try { localStorage.setItem('vemserr1_ach_seen_v1', JSON.stringify(ACH_SEEN)); } catch (e) {}
         }
-        if (d.dismissedNotifs && typeof d.dismissedNotifs === 'object') {
+        if (!keepLocal && d.dismissedNotifs && typeof d.dismissedNotifs === 'object') {
           DISMISSED_NOTIFS = Object.assign({}, DISMISSED_NOTIFS, d.dismissedNotifs);
           try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {}
           updateNotifBtn();
@@ -15013,7 +15084,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
         if (d.onboardDone) {
           try { localStorage.setItem('vemserr1_onboard_v1', '1'); } catch (e) {}
         }
-        if (d.games && typeof d.games === 'object') {
+        if (!keepLocal && d.games && typeof d.games === 'object') {
           applyGameProgress(d.games);
         }
         if (d.allUnlocked) {
@@ -15211,7 +15282,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     if (!fb) return;
     if (hasPendingPush) await pushToCloud(true);
     initialPullDone = false;
-    hasPendingPush = false;
+    setPendingPush(false);
     try { localStorage.removeItem('vemserr1_offline_user_v1'); } catch (e) {}
     await fb.signOut(fb.auth);
     toast('Você saiu da sua conta.');
@@ -15357,8 +15428,11 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
       } catch (e) {}
     } else if (currentUser) {
       setSyncState('saving', 'Reconectado · sincronizando...');
-      if (hasPendingPush) pushToCloud(true);
-      else pullFromCloud(currentUser);
+      if (hasPendingPush) {
+        pullFromCloud(currentUser).then(() => pushToCloud(true));
+      } else {
+        pullFromCloud(currentUser);
+      }
       if (typeof plantaoSyncPresence === 'function') plantaoSyncPresence();
       if (typeof plantaoFetchRooms === 'function') plantaoFetchRooms(true);
       toast('Conexão restabelecida! Sincronizando seus estudos...');
@@ -15390,7 +15464,10 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           } catch (e) {}
           updateUserUI(currentUser);
           render();
-          if (navigator.onLine) await pullFromCloud(currentUser);
+          if (navigator.onLine) {
+            await pullFromCloud(currentUser);
+            if (hasPendingPush) await pushToCloud(true);
+          }
           else applyOfflineMode();
           if (typeof plantaoEnsureOwnerImport === 'function') plantaoEnsureOwnerImport(currentUser);
           if (typeof maybeOpenOnboarding === 'function') maybeOpenOnboarding(currentUser);
@@ -15415,7 +15492,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     getFallbackName: getFallbackName,
     getFirebase: function () { return { fb: fb, user: currentUser }; },
     schedulePush: function () {
-      hasPendingPush = true;
+      setPendingPush(true);
       if (!navigator.onLine) { setSyncState('err', 'Modo offline (salvo localmente)'); return; }
       if (!fb || !currentUser) return;
       setSyncState('saving');
@@ -15426,8 +15503,12 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden' && hasPendingPush && navigator.onLine && fb && currentUser) {
       pushToCloud(false);
-    } else if (document.visibilityState === 'visible' && !hasPendingPush && navigator.onLine && fb && currentUser && initialPullDone) {
-      pullFromCloud(currentUser);
+    } else if (document.visibilityState === 'visible' && navigator.onLine && fb && currentUser) {
+      if (hasPendingPush) {
+        pullFromCloud(currentUser).then(() => pushToCloud(true));
+      } else if (initialPullDone) {
+        pullFromCloud(currentUser);
+      }
     }
   });
   window.addEventListener('pagehide', () => {
