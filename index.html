@@ -5716,8 +5716,9 @@ async function ensureResumos() {
       if (window.RESUMOS && window.RESUMOS.length) {
         RESUMOS.splice(0, RESUMOS.length, ...window.RESUMOS);
         RESUMOS_LOADED = true;
-        if (typeof syncResumosToAreas === 'function') syncResumosToAreas();
+        const _didSync = (typeof syncResumosToAreas === 'function') ? syncResumosToAreas() : false;
         if (typeof sortAlpha === 'function') sortAlpha();
+        if (_didSync) { try { localStorage.setItem('vemserr1v4', JSON.stringify(S)); } catch (e) {} }
       }
       return true;
     }).catch(() => { _RESUMOS_PROMISE = null; return false; });
@@ -6516,20 +6517,86 @@ if (_hepArea && !_hepArea.topics.some(t => _normQ(t.n).includes('complicacoes da
   _hepArea.topics.push({ id: 't216', n: 'Complicações da cirrose' });
 }
 function syncResumosToAreas() {
+  if (!RESUMOS || !RESUMOS.length) return false;
+  let changed = false;
+  if (!RESUMOS_LOADED) {
+    // Fallback mínimo antes do carregamento de resumos-data.js
+    RESUMOS.forEach(r => {
+      const label = r.title || r.topic;
+      const nA = _normQ(r.area);
+      let area = S.areas.find(a => _normQ(a.name) === nA);
+      if (!area) {
+        area = { id: 'ar_' + nA.replace(/\s+/g, '_'), name: r.area, topics: [] };
+        S.areas.push(area);
+        changed = true;
+      }
+      const nLabel = _normQ(label);
+      const nT = _normQ(r.topic);
+      const existing = area.topics.find(t => t.id === 'res_' + r.slug || _normQ(t.n) === nLabel || _normQ(t.n) === nT);
+      if (!existing) {
+        area.topics.push({ id: 'res_' + r.slug, n: label });
+        changed = true;
+      } else if (existing.n !== label) {
+        existing.n = label;
+        changed = true;
+      }
+    });
+    return changed;
+  }
+  // Quando resumos-data.js está carregado: espelha EXATAMENTE as especialidades e matérias (r.title) dos Resumos
+  const byArea = new Map();
   RESUMOS.forEach(r => {
     const nA = _normQ(r.area);
-    let area = S.areas.find(a => _normQ(a.name) === nA || _normQ(a.name).includes(nA) || nA.includes(_normQ(a.name)));
-    if (!area) {
-      area = { id: 'ar_' + nA.replace(/\s+/g, '_'), name: r.area, topics: [] };
-      S.areas.push(area);
-    }
-    const nT = _normQ(r.topic);
-    const exists = area.topics.some(t => {
-      const nt = _normQ(t.n);
-      return nt === nT || t.id === 'res_' + r.slug;
-    });
-    if (!exists) area.topics.push({ id: 'res_' + r.slug, n: r.topic });
+    if (!byArea.has(nA)) byArea.set(nA, { name: r.area, items: [] });
+    byArea.get(nA).items.push(r);
   });
+  byArea.forEach(({ name, items }, nA) => {
+    let area = S.areas.find(a => _normQ(a.name) === nA);
+    if (!area) {
+      area = { id: 'ar_' + nA.replace(/\s+/g, '_'), name, topics: [] };
+      S.areas.push(area);
+      changed = true;
+    } else if (area.name !== name) {
+      area.name = name;
+      changed = true;
+    }
+    const oldTopics = Array.isArray(area.topics) ? area.topics : [];
+    const usedIds = new Set();
+    const nextTopics = [];
+    const sorted = items.slice().sort((a, b) => cmpPt(a.title || a.topic, b.title || b.topic));
+    sorted.forEach(r => {
+      const label = r.title || r.topic;
+      const nLabel = _normQ(label);
+      const nT = _normQ(r.topic);
+      const slugId = 'res_' + r.slug;
+      let match = oldTopics.find(t => !usedIds.has(t.id) && t.id === slugId);
+      if (!match) match = oldTopics.find(t => !usedIds.has(t.id) && _normQ(t.n) === nLabel);
+      if (!match) match = oldTopics.find(t => !usedIds.has(t.id) && _normQ(t.n) === nT);
+      if (match) {
+        usedIds.add(match.id);
+        if (match.n !== label) {
+          nextTopics.push({ ...match, n: label });
+          changed = true;
+        } else {
+          nextTopics.push(match);
+        }
+      } else {
+        nextTopics.push({ id: slugId, n: label });
+        changed = true;
+      }
+    });
+    // Mantém matérias adicionadas manualmente pelo usuário depois desta atualização
+    oldTopics.forEach(t => {
+      if (t && t.custom && !usedIds.has(t.id)) {
+        nextTopics.push(t);
+      }
+    });
+    if (nextTopics.length !== oldTopics.length || nextTopics.some((t, i) => !oldTopics[i] || oldTopics[i].id !== t.id || oldTopics[i].n !== t.n)) {
+      area.topics = nextTopics;
+      changed = true;
+    }
+  });
+  return changed;
 }
 syncResumosToAreas();
 sortAlpha();
@@ -9323,6 +9390,9 @@ function week(n) {
 }
 
 function esp(aid) {
+  if (!RESUMOS_LOADED) {
+    ensureResumos().then(() => render());
+  }
   const al = S.areas.find(a => a.id == aid);
   if (!al) {
     return `<div class="bar2"><h1>Especialidades</h1><small style="color:var(--mut)">${S.areas.length} especialidades cadastradas</small></div>
@@ -14951,7 +15021,7 @@ document.addEventListener('click', e => {
   } else if (a == 'addt') {
     const i = $('#nt-' + d.id), v = i.value.trim();
     if (!v) return;
-    S.areas.find(x => x.id == d.id).topics.unshift({ id: 'u' + (S.nid++) + 'x', n: v });
+    S.areas.find(x => x.id == d.id).topics.unshift({ id: 'u' + (S.nid++) + 'x', n: v, custom: true });
   } else if (a == 'delt' || a == 'dela' || a == 'reset') {
     const key = a == 'delt' ? d.id : a == 'dela' ? 'A' + d.id : 'R';
     if (cf != key) { cf = key; render(); return; }
