@@ -4859,7 +4859,114 @@ window.addEventListener('hashchange', function() {
       .ej-fs-exit { padding: 8px 11px; font-size: 0.8rem; }
     }
 
-  </style>
+  
+  /* ===== Cálculos Médicos ===== */
+  .calc-wrap { max-width: 960px; margin: 0 auto; padding-bottom: 40px; }
+  .calc-head { margin-bottom: 18px; }
+  .calc-head h1 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -.02em; margin: 0 0 4px; color: var(--ink); }
+  .calc-head p { margin: 0; color: var(--mut); font-size: 14px; }
+  .calc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .calc-tab {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--card); color: var(--mut);
+    font-weight: 700; font-size: 13.5px; cursor: pointer;
+    text-decoration: none; transition: all .18s ease;
+  }
+  .calc-tab:hover { background: var(--card-hover); color: var(--ink); }
+  .calc-tab.on {
+    background: linear-gradient(135deg, var(--blue), var(--vio));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 20px rgba(59, 155, 255, .28);
+  }
+  .calc-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 20px; margin-bottom: 16px;
+  }
+  .calc-card h2 { margin: 0 0 4px; font-size: 19px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .calc-sub { margin: 0 0 18px; color: var(--mut); font-size: 13px; line-height: 1.45; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .calc-field { display: flex; flex-direction: column; gap: 6px; }
+  .calc-field label { font-size: 12px; font-weight: 700; color: var(--mut); letter-spacing: .02em; }
+  .calc-field input, .calc-field select {
+    width: 100%; padding: 11px 13px; border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--card2); color: var(--ink);
+    font-size: 15px; font-weight: 600; outline: none;
+    transition: border-color .15s;
+  }
+  .calc-field input:focus, .calc-field select:focus { border-color: var(--blue); }
+  .calc-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card2); border: 1px solid var(--line); width: 100%; }
+  .calc-seg button {
+    flex: 1; padding: 8px 10px; border-radius: 9px; border: 0;
+    background: transparent; color: var(--mut); font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: all .15s;
+  }
+  .calc-seg button.on { background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 0 0 1px rgba(59,155,255,.35); }
+  .calc-result {
+    background: var(--card2); border: 1px solid var(--line-strong);
+    border-radius: 16px; padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .calc-res-top { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .calc-res-val { font-size: clamp(28px, 6vw, 40px); font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1; }
+  .calc-res-unit { font-size: 14px; font-weight: 700; color: var(--mut); margin-left: 4px; }
+  .calc-badge {
+    display: inline-flex; align-items: center; padding: 6px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .calc-badge.ok { background: rgba(16,185,129,.15); color: #34d399; border-color: rgba(16,185,129,.4); }
+  .calc-badge.warn { background: rgba(245,158,11,.15); color: #fbbf24; border-color: rgba(245,158,11,.4); }
+  .calc-badge.bad { background: rgba(239,68,68,.15); color: #f87171; border-color: rgba(239,68,68,.4); }
+  .calc-badge.info { background: var(--blue-soft); color: var(--blue); border-color: rgba(59,155,255,.35); }
+  .calc-bar {
+    position: relative; height: 10px; border-radius: 999px; overflow: hidden;
+    background: linear-gradient(90deg, #38bdf8 0%, #10b981 24%, #10b981 42%, #f59e0b 60%, #f97316 78%, #ef4444 100%);
+  }
+  .calc-bar-pin {
+    position: absolute; top: -3px; width: 4px; height: 16px; border-radius: 2px;
+    background: #fff; box-shadow: 0 0 8px rgba(0,0,0,.85);
+    transform: translateX(-50%); transition: left .25s ease;
+  }
+  .calc-meta { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--mut); }
+  .calc-meta b { color: var(--ink); }
+  .calc-note {
+    margin-top: 12px; padding: 11px 13px; border-radius: 12px;
+    background: rgba(59,155,255,.08); border: 1px solid rgba(59,155,255,.22);
+    font-size: 12.5px; color: var(--mut); line-height: 1.48;
+  }
+  .calc-sm-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .calc-sm-item {
+    display: grid; grid-template-columns: auto 1fr minmax(120px, 160px);
+    align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 14px;
+    background: var(--card2); border: 1px solid var(--line);
+    transition: border-color .15s, background .15s;
+  }
+  .calc-sm-item.on { border-color: rgba(245,158,11,.55); background: rgba(245,158,11,.08); }
+  .calc-sm-chk {
+    width: 24px; height: 24px; border-radius: 8px;
+    border: 2px solid var(--line-strong); background: transparent;
+    color: #fff; display: grid; place-items: center; cursor: pointer;
+    font-size: 14px; font-weight: 900; padding: 0;
+  }
+  .calc-sm-item.on .calc-sm-chk { background: #f59e0b; border-color: #f59e0b; color: #1a1002; }
+  .calc-sm-info b { display: block; font-size: 13.5px; color: var(--ink); }
+  .calc-sm-info small { font-size: 12px; color: var(--mut); }
+  .calc-sm-in {
+    width: 100%; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
+    font-size: 13.5px; font-weight: 600; outline: none;
+  }
+  .calc-sm-in:focus { border-color: var(--blue); }
+  @media (max-width: 600px) {
+    .calc-card { padding: 16px; }
+    .calc-sm-item { grid-template-columns: auto 1fr; }
+    .calc-sm-in { grid-column: 1 / -1; }
+  }
+</style>
 </head>
 <body>
 <div id="introSplash" role="dialog" aria-modal="true" aria-label="Abertura Vem ser R1">
@@ -5522,6 +5629,7 @@ const ICO = {
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
   bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   bellOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg>',
+  calc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="8" x2="8" y1="10" y2="10.01"/><line x1="12" x2="12" y1="10" y2="10.01"/><line x1="16" x2="16" y1="10" y2="10.01"/><line x1="8" x2="8" y1="14" y2="14.01"/><line x1="12" x2="12" y1="14" y2="14.01"/><line x1="16" x2="16" y1="14" y2="14.01"/><line x1="8" x2="8" y1="18" y2="18.01"/><line x1="12" x2="16" y1="18" y2="18"/></svg>',
   book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
   menu: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
   trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
@@ -10551,6 +10659,298 @@ function estudeJogandoView(sub) {
   </section>`;
 }
 
+
+const CALC_STATE = {
+  tab: 'imc',
+  imc: { peso: '', altura: '' },
+  tfg: { idade: '', sexo: 'M', cr: '', peso: '' },
+  sm: {
+    sexo: 'M',
+    ca: '', tg: '', hdl: '', pas: '', pad: '', glic: '',
+    checks: { ca: false, tg: false, hdl: false, pa: false, glic: false }
+  }
+};
+
+function calcParseNum(v) {
+  if (v === null || v === undefined) return NaN;
+  const s = String(v).trim().replace(',', '.');
+  if (!s) return NaN;
+  const n = parseFloat(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function calcIMCResult() {
+  const peso = calcParseNum(CALC_STATE.imc.peso);
+  let alt = calcParseNum(CALC_STATE.imc.altura);
+  if (!(peso > 0) || !(alt > 0)) return null;
+  if (alt > 3) alt = alt / 100; // aceita cm (ex: 175) ou m (ex: 1,75)
+  const imc = peso / (alt * alt);
+  let cls = '', tone = 'ok';
+  if (imc < 18.5) { cls = 'Baixo peso'; tone = 'info'; }
+  else if (imc < 25) { cls = 'Peso normal (Eutrofia)'; tone = 'ok'; }
+  else if (imc < 30) { cls = 'Sobrepeso'; tone = 'warn'; }
+  else if (imc < 35) { cls = 'Obesidade grau I'; tone = 'warn'; }
+  else if (imc < 40) { cls = 'Obesidade grau II'; tone = 'bad'; }
+  else { cls = 'Obesidade grau III'; tone = 'bad'; }
+  const minIdeal = 18.5 * alt * alt;
+  const maxIdeal = 24.9 * alt * alt;
+  const pinPct = Math.max(2, Math.min(98, ((imc - 15) / 30) * 100));
+  return { imc, cls, tone, alt, minIdeal, maxIdeal, pinPct };
+}
+
+function calcTFGResult() {
+  const idade = calcParseNum(CALC_STATE.tfg.idade);
+  const cr = calcParseNum(CALC_STATE.tfg.cr);
+  const sexo = CALC_STATE.tfg.sexo === 'F' ? 'F' : 'M';
+  const peso = calcParseNum(CALC_STATE.tfg.peso);
+  if (!(idade > 0) || !(cr > 0)) return null;
+  // CKD-EPI 2021 (race-free)
+  const kappa = sexo === 'F' ? 0.7 : 0.9;
+  const alpha = sexo === 'F' ? -0.241 : -0.302;
+  const factor = sexo === 'F' ? 1.012 : 1.0;
+  const ratio = cr / kappa;
+  const egfr = 142 * Math.pow(Math.min(ratio, 1), alpha) * Math.pow(Math.max(ratio, 1), -1.200) * Math.pow(0.9938, idade) * factor;
+  let stage = '', desc = '', tone = 'ok';
+  if (egfr >= 90) { stage = 'G1'; desc = 'Normal ou alta'; tone = 'ok'; }
+  else if (egfr >= 60) { stage = 'G2'; desc = 'Levemente reduzida'; tone = 'ok'; }
+  else if (egfr >= 45) { stage = 'G3a'; desc = 'Leve a moderadamente reduzida'; tone = 'warn'; }
+  else if (egfr >= 30) { stage = 'G3b'; desc = 'Moderada a gravemente reduzida'; tone = 'warn'; }
+  else if (egfr >= 15) { stage = 'G4'; desc = 'Gravemente reduzida'; tone = 'bad'; }
+  else { stage = 'G5'; desc = 'Falência renal'; tone = 'bad'; }
+  // Cockcroft-Gault opcional se informar peso
+  let cg = null;
+  if (peso > 0 && idade < 140) {
+    cg = ((140 - idade) * peso) / (72 * cr) * (sexo === 'F' ? 0.85 : 1);
+  }
+  return { egfr, stage, desc, tone, cg };
+}
+
+function calcSMAutoCheck() {
+  const sm = CALC_STATE.sm;
+  const isF = sm.sexo === 'F';
+  const ca = calcParseNum(sm.ca);
+  if (Number.isFinite(ca) && ca > 0) sm.checks.ca = isF ? ca > 88 : ca > 102;
+  const tg = calcParseNum(sm.tg);
+  if (Number.isFinite(tg) && tg > 0) sm.checks.tg = tg >= 150;
+  const hdl = calcParseNum(sm.hdl);
+  if (Number.isFinite(hdl) && hdl > 0) sm.checks.hdl = isF ? hdl < 50 : hdl < 40;
+  const pas = calcParseNum(sm.pas);
+  const pad = calcParseNum(sm.pad);
+  if ((Number.isFinite(pas) && pas > 0) || (Number.isFinite(pad) && pad > 0)) {
+    sm.checks.pa = (Number.isFinite(pas) && pas >= 130) || (Number.isFinite(pad) && pad >= 85);
+  }
+  const glic = calcParseNum(sm.glic);
+  if (Number.isFinite(glic) && glic > 0) sm.checks.glic = glic >= 100;
+}
+
+function calcRenderImcBox() {
+  const r = calcIMCResult();
+  if (!r) return `<div class="calc-result"><div class="calc-meta">Informe peso (kg) e altura (cm ou m) para calcular o IMC instantaneamente.</div></div>`;
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${r.imc.toFixed(1).replace('.', ',')}</span><span class="calc-res-unit">kg/m²</span></div>
+        <span class="calc-badge ${r.tone}">${r.cls}</span>
+      </div>
+      <div class="calc-bar"><span class="calc-bar-pin" style="left:${r.pinPct.toFixed(1)}%"></span></div>
+      <div class="calc-meta">
+        <span>Altura usada: <b>${r.alt.toFixed(2).replace('.', ',')} m</b></span>
+        <span>Faixa de peso normal (18,5 a 24,9): <b>${r.minIdeal.toFixed(1).replace('.', ',')} a ${r.maxIdeal.toFixed(1).replace('.', ',')} kg</b></span>
+      </div>
+    </div>`;
+}
+
+function calcRenderTfgBox() {
+  const r = calcTFGResult();
+  if (!r) return `<div class="calc-result"><div class="calc-meta">Informe idade (anos) e creatinina sérica (mg/dL) para estimar a TFG pela fórmula CKD-EPI 2021.</div></div>`;
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${r.egfr.toFixed(1).replace('.', ',')}</span><span class="calc-res-unit">mL/min/1,73 m²</span></div>
+        <span class="calc-badge ${r.tone}">KDIGO ${r.stage} · ${r.desc}</span>
+      </div>
+      <div class="calc-meta">
+        <span>Fórmula: <b>CKD-EPI 2021 (sem ajuste por raça)</b></span>
+        ${r.cg !== null ? `<span>Cockcroft-Gault (ClCr): <b>${r.cg.toFixed(1).replace('.', ',')} mL/min</b></span>` : '<span>Dica: informe o peso para calcular também Cockcroft-Gault.</span>'}
+      </div>
+    </div>`;
+}
+
+function calcRenderSmBox() {
+  const count = Object.values(CALC_STATE.sm.checks).filter(Boolean).length;
+  const hit = count >= 3;
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${count} / 5</span><span class="calc-res-unit">critérios NCEP-ATP III</span></div>
+        <span class="calc-badge ${hit ? 'bad' : 'ok'}">${hit ? 'Critério preenchido (≥ 3)' : 'Não preenche critério (< 3)'}</span>
+      </div>
+      <div class="calc-meta">
+        <span>${hit ? 'Paciente preenche diagnóstico de <b>Síndrome Metabólica</b> pelos critérios NCEP-ATP III.' : 'Menos de 3 critérios presentes. Avaliar e controlar fatores de risco isolados.'}</span>
+      </div>
+    </div>`;
+}
+
+function calcUpdateLive() {
+  const imcEl = document.getElementById('calcImcOut');
+  if (imcEl) imcEl.innerHTML = calcRenderImcBox();
+  const tfgEl = document.getElementById('calcTfgOut');
+  if (tfgEl) tfgEl.innerHTML = calcRenderTfgBox();
+  const smEl = document.getElementById('calcSmOut');
+  if (smEl) smEl.innerHTML = calcRenderSmBox();
+  document.querySelectorAll('[data-calc-sm-row]').forEach(row => {
+    const key = row.getAttribute('data-calc-sm-row');
+    const on = !!CALC_STATE.sm.checks[key];
+    row.classList.toggle('on', on);
+    const btn = row.querySelector('.calc-sm-chk');
+    if (btn) btn.textContent = on ? '✓' : '';
+  });
+}
+
+function calculosView(sub) {
+  if (sub === 'imc' || sub === 'tfg' || sub === 'sm') CALC_STATE.tab = sub;
+  const t = CALC_STATE.tab || 'imc';
+  const sm = CALC_STATE.sm;
+  const isF = sm.sexo === 'F';
+
+  const bodyImc = `
+    <div class="calc-card">
+      <h2>IMC · Índice de Massa Corporal</h2>
+      <p class="calc-sub">Classificação nutricional para adultos segundo a OMS. Aceita altura em centímetros (ex.: 175) ou metros (ex.: 1,75).</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="calcImcPeso">Peso (kg)</label>
+          <input id="calcImcPeso" type="text" inputmode="decimal" placeholder="Ex.: 72,5" value="${E(CALC_STATE.imc.peso)}" data-calc-in="imc.peso">
+        </div>
+        <div class="calc-field">
+          <label for="calcImcAlt">Altura (cm ou m)</label>
+          <input id="calcImcAlt" type="text" inputmode="decimal" placeholder="Ex.: 175 ou 1,75" value="${E(CALC_STATE.imc.altura)}" data-calc-in="imc.altura">
+        </div>
+      </div>
+      <div id="calcImcOut">${calcRenderImcBox()}</div>
+      <div class="calc-note">Para idosos (≥ 60 anos), utilize os pontos de corte específicos de Lipschitz (&lt; 22 baixo peso, 22 a 27 eutrofia, &gt; 27 excesso de peso).</div>
+    </div>`;
+
+  const bodyTfg = `
+    <div class="calc-card">
+      <h2>TFG · Taxa de Filtração Glomerular</h2>
+      <p class="calc-sub">Estimativa pela equação CKD-EPI 2021 (sem ajuste por raça) com estadiamento KDIGO (G1 a G5). Informe o peso se quiser também o clearance por Cockcroft-Gault.</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Sexo biológico</label>
+          <div class="calc-seg">
+            <button type="button" class="${CALC_STATE.tfg.sexo === 'M' ? 'on' : ''}" data-calc-set="tfg.sexo" data-val="M">Masculino</button>
+            <button type="button" class="${CALC_STATE.tfg.sexo === 'F' ? 'on' : ''}" data-calc-set="tfg.sexo" data-val="F">Feminino</button>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label for="calcTfgIdade">Idade (anos)</label>
+          <input id="calcTfgIdade" type="text" inputmode="numeric" placeholder="Ex.: 54" value="${E(CALC_STATE.tfg.idade)}" data-calc-in="tfg.idade">
+        </div>
+        <div class="calc-field">
+          <label for="calcTfgCr">Creatinina sérica (mg/dL)</label>
+          <input id="calcTfgCr" type="text" inputmode="decimal" placeholder="Ex.: 1,2" value="${E(CALC_STATE.tfg.cr)}" data-calc-in="tfg.cr">
+        </div>
+        <div class="calc-field">
+          <label for="calcTfgPeso">Peso (kg, opcional p/ C-G)</label>
+          <input id="calcTfgPeso" type="text" inputmode="decimal" placeholder="Ex.: 70" value="${E(CALC_STATE.tfg.peso)}" data-calc-in="tfg.peso">
+        </div>
+      </div>
+      <div id="calcTfgOut">${calcRenderTfgBox()}</div>
+      <div class="calc-note">Para diagnóstico de doença renal crônica, considere alterações persistentes por ≥ 3 meses associadas à albuminúria (A1 &lt; 30, A2 30 a 300, A3 &gt; 300 mg/g) ou lesão estrutural.</div>
+    </div>`;
+
+  const smRows = [
+    { k: 'ca', title: 'Circunferência abdominal', sub: isF ? 'Critério: > 88 cm (NCEP-ATP III)' : 'Critério: > 102 cm (NCEP-ATP III)', ph: 'cm', field: 'ca', val: sm.ca },
+    { k: 'tg', title: 'Triglicerídeos elevados', sub: '≥ 150 mg/dL ou em tratamento específico', ph: 'mg/dL', field: 'tg', val: sm.tg },
+    { k: 'hdl', title: 'HDL-colesterol reduzido', sub: isF ? '< 50 mg/dL ou em tratamento' : '< 40 mg/dL ou em tratamento', ph: 'mg/dL', field: 'hdl', val: sm.hdl },
+    { k: 'glic', title: 'Glicemia de jejum alterada', sub: '≥ 100 mg/dL ou DM2 / tratamento', ph: 'mg/dL', field: 'glic', val: sm.glic }
+  ];
+
+  const bodySm = `
+    <div class="calc-card">
+      <h2>Síndrome Metabólica · NCEP-ATP III</h2>
+      <p class="calc-sub">Digite os valores medidos para marcação automática ou marque manualmente cada critério (útil quando o paciente já trata a condição). Diagnóstico: 3 ou mais de 5 critérios.</p>
+      <div class="calc-grid" style="max-width:280px">
+        <div class="calc-field">
+          <label>Sexo biológico (define cortes de CA e HDL)</label>
+          <div class="calc-seg">
+            <button type="button" class="${sm.sexo === 'M' ? 'on' : ''}" data-calc-set="sm.sexo" data-val="M">Masculino</button>
+            <button type="button" class="${sm.sexo === 'F' ? 'on' : ''}" data-calc-set="sm.sexo" data-val="F">Feminino</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-sm-list">
+        ${smRows.map(rw => `
+          <div class="calc-sm-item ${sm.checks[rw.k] ? 'on' : ''}" data-calc-sm-row="${rw.k}">
+            <button type="button" class="calc-sm-chk" data-calc-sm-toggle="${rw.k}" aria-label="Marcar ${rw.title}">${sm.checks[rw.k] ? '✓' : ''}</button>
+            <div class="calc-sm-info"><b>${rw.title}</b><small>${rw.sub}</small></div>
+            <input class="calc-sm-in" type="text" inputmode="decimal" placeholder="${rw.ph}" value="${E(rw.val)}" data-calc-in="sm.${rw.field}">
+          </div>`).join('')}
+        <div class="calc-sm-item ${sm.checks.pa ? 'on' : ''}" data-calc-sm-row="pa">
+          <button type="button" class="calc-sm-chk" data-calc-sm-toggle="pa" aria-label="Marcar Pressão arterial elevada">${sm.checks.pa ? '✓' : ''}</button>
+          <div class="calc-sm-info"><b>Pressão arterial elevada</b><small>≥ 130/85 mmHg ou em uso de anti-hipertensivo</small></div>
+          <div style="display:flex;gap:6px">
+            <input class="calc-sm-in" type="text" inputmode="numeric" placeholder="PAS" value="${E(sm.pas)}" data-calc-in="sm.pas" aria-label="Pressão arterial sistólica">
+            <input class="calc-sm-in" type="text" inputmode="numeric" placeholder="PAD" value="${E(sm.pad)}" data-calc-in="sm.pad" aria-label="Pressão arterial diastólica">
+          </div>
+        </div>
+      </div>
+      <div id="calcSmOut">${calcRenderSmBox()}</div>
+      <div class="calc-note">Referência IDF para população sul-americana (caso queira comparar): CA ≥ 90 cm (H) ou ≥ 80 cm (M) como critério obrigatório + 2 outros.</div>
+    </div>`;
+
+  return `
+    <div class="calc-wrap">
+      <div class="calc-head">
+        <h1>Cálculos</h1>
+        <p>Ferramentas rápidas para estudo e plantão, com cálculo automático e classificação clínica.</p>
+      </div>
+      <div class="calc-tabs" role="tablist" aria-label="Calculadoras clínicas">
+        <a href="#calculos-imc" class="calc-tab ${t === 'imc' ? 'on' : ''}" data-calc-tab="imc">IMC</a>
+        <a href="#calculos-tfg" class="calc-tab ${t === 'tfg' ? 'on' : ''}" data-calc-tab="tfg">TFG (CKD-EPI)</a>
+        <a href="#calculos-sm" class="calc-tab ${t === 'sm' ? 'on' : ''}" data-calc-tab="sm">Síndrome Metabólica</a>
+      </div>
+      ${t === 'imc' ? bodyImc : t === 'tfg' ? bodyTfg : bodySm}
+    </div>`;
+}
+
+document.addEventListener('input', e => {
+  const inp = e.target.closest('[data-calc-in]');
+  if (!inp) return;
+  const path = inp.getAttribute('data-calc-in').split('.');
+  if (path.length === 2 && CALC_STATE[path[0]]) {
+    CALC_STATE[path[0]][path[1]] = inp.value;
+    if (path[0] === 'sm') calcSMAutoCheck();
+    calcUpdateLive();
+  }
+});
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-calc-tab]');
+  if (tab) {
+    CALC_STATE.tab = tab.getAttribute('data-calc-tab');
+    return;
+  }
+  const setBtn = e.target.closest('[data-calc-set]');
+  if (setBtn) {
+    const path = setBtn.getAttribute('data-calc-set').split('.');
+    const val = setBtn.getAttribute('data-val');
+    if (path.length === 2 && CALC_STATE[path[0]]) {
+      CALC_STATE[path[0]][path[1]] = val;
+      if (path[0] === 'sm') calcSMAutoCheck();
+      if (typeof render === 'function') render();
+    }
+    return;
+  }
+  const tog = e.target.closest('[data-calc-sm-toggle]');
+  if (tog) {
+    const k = tog.getAttribute('data-calc-sm-toggle');
+    CALC_STATE.sm.checks[k] = !CALC_STATE.sm.checks[k];
+    calcUpdateLive();
+  }
+});
+
 function guiaPraticoView() {
   if (GP_STATE.mod === 'eem' && isGpModUnlocked('eem')) return eemView();
   if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
@@ -11934,6 +12334,7 @@ function render() {
   else if (h == 'resumos') { k = 'resumos'; html = resumosListView(); }
   else if (h.startsWith('resumo-')) { k = 'resumos'; html = resumoDetailView(h.slice(7)); }
   else if (h == 'guia-pratico') { k = 'guia-pratico'; html = guiaPraticoView(); }
+  else if (h == 'calculos' || h.startsWith('calculos-')) { k = 'calculos'; html = calculosView(h.startsWith('calculos-') ? h.slice(9) : ''); }
   else if (h == 'estude-jogando') { k = 'estude-jogando'; html = estudeJogandoView(''); }
   else if (h.startsWith('estude-jogando-')) { k = 'estude-jogando'; html = estudeJogandoView(h.slice(15)); }
   else if (h == 'revisar') { k = 'revisar'; html = rev(); }
@@ -11957,7 +12358,7 @@ function render() {
   else html = dash();
 
   const revCount = allT().filter(t => mk(t.id).r).length;
-  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico', 'estude-jogando', 'monitoria'];
+  const menuRoutes = ['especialidades', 'questoes', 'revisar', 'resumos', 'guia-pratico', 'calculos', 'estude-jogando', 'monitoria'];
   const menuActive = MENU_OPEN || menuRoutes.includes(k);
   const menuBtn = `<button type="button" class="nav-btn ${menuActive ? 'on' : ''}" data-a="toggle-menu" aria-expanded="${MENU_OPEN}">${ICO.menu}Menu</button>`;
   const plLiveDot = (PLANTAO.running && !PLANTAO.paused) ? '<span class="pl-nav-dot" id="plNavDot"></span>' : '';
@@ -12077,6 +12478,7 @@ function render() {
         <a href="#revisar" class="side-item ${k == 'revisar' ? 'on' : ''}"><span class="side-item-l">${ICO.repeat}<span>Matérias para revisar</span></span>${revCount ? `<span class="nav-badge">${revCount}</span>` : '<span>›</span>'}</a>
         <a href="#resumos" class="side-item ${k == 'resumos' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Resumos</span></span><span>›</span></a>
         <a href="#guia-pratico" class="side-item ${k == 'guia-pratico' ? 'on' : ''}"><span class="side-item-l">${ICO.book}<span>Guia prático</span></span><span>›</span></a>
+        <a href="#calculos" class="side-item ${k == 'calculos' ? 'on' : ''}"><span class="side-item-l">${ICO.calc}<span>Cálculos</span></span><span>›</span></a>
         <a href="#estude-jogando" class="side-item ${k == 'estude-jogando' ? 'on' : ''}"><span class="side-item-l">${ICO.game}<span>Estude jogando</span></span><span>›</span></a>
         <a href="#monitoria" class="side-item ${k == 'monitoria' ? 'on' : ''}"><span class="side-item-l">${ICO.cards}<span>Monitoria</span></span><span>›</span></a>
         <a href="#plantao" class="side-item ${k == 'plantao' ? 'on' : ''}"><span class="side-item-l">${ICO.clock}<span>Assumir o Plantão</span></span><span>›</span></a>
