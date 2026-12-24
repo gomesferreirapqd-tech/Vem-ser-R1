@@ -4518,6 +4518,140 @@ window.addEventListener('hashchange', function() {
       color: #fff;
       box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
     }
+    /* Seção Lendários da Lojinha */
+    .shop-legend-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 191, 79, 0.42);
+      background: linear-gradient(145deg, #0b1024 0%, #141a33 55%, #1c1512 100%);
+      color: #f8fafc;
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 191, 79, 0.14) inset;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .shop-legend-media {
+      position: relative;
+      min-height: 240px;
+      background: #070b18;
+      overflow: hidden;
+    }
+    .shop-legend-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.08);
+      transition: transform 0.6s ease;
+    }
+    .shop-legend-card:hover .shop-legend-media img {
+      transform: scale(1.03);
+    }
+    .shop-legend-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 16, 36, 0.08) 0%, rgba(11, 16, 36, 0.35) 75%, rgba(11, 16, 36, 0.92) 100%),
+                  linear-gradient(180deg, rgba(11, 16, 36, 0.12) 0%, rgba(11, 16, 36, 0.55) 100%);
+      pointer-events: none;
+    }
+    .shop-legend-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(11, 16, 36, 0.78);
+      border: 1px solid rgba(245, 191, 79, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .shop-legend-body {
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+    .shop-legend-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fbbf24;
+    }
+    .shop-legend-body h3 {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(251, 191, 36, 0.28);
+    }
+    .shop-legend-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: rgba(226, 232, 240, 0.88);
+    }
+    .shop-legend-prophecy {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .shop-legend-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .shop-legend-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .shop-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+      animation: shopLegendPulse 2s ease-in-out infinite;
+    }
+    @keyframes shopLegendPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+    @media (max-width: 720px) {
+      .shop-legend-card { grid-template-columns: 1fr; }
+      .shop-legend-media { min-height: 190px; }
+      .shop-legend-media::after {
+        background: linear-gradient(180deg, rgba(11, 16, 36, 0.06) 0%, rgba(11, 16, 36, 0.35) 60%, rgba(11, 16, 36, 0.96) 100%);
+      }
+      .shop-legend-body { padding: 18px 18px 20px; }
+    }
     .accel-card-locked {
       opacity: 0.65;
       filter: grayscale(0.8);
@@ -7419,6 +7553,7 @@ function lojinhaView() {
     </article>`;
   };
 
+  const showLegendary = SHOP_TAB === 'all' || SHOP_TAB === 'legendary';
   const showSpecial = SHOP_TAB === 'all' || SHOP_TAB === 'special' || SHOP_TAB === 'owned';
   const showPaid = SHOP_TAB === 'all' || SHOP_TAB === 'shop' || SHOP_TAB === 'owned';
   const spList = (SHOP_TAB === 'owned' ? SHOP_SPECIALS.filter(x => isShopItemOwned(x.id)) : SHOP_SPECIALS).filter(slotMatch);
@@ -7449,18 +7584,36 @@ function lojinhaView() {
 
   <div class="flt" style="margin-bottom:10px;flex-wrap:wrap;gap:8px">
     <div class="seg">
-      ${[['all', 'Todos'], ['special', '✨ Especiais'], ['shop', '🏥 Com plantões'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
+      ${[['all', 'Todos'], ['legendary', '👑 Lendários'], ['special', '✨ Especiais'], ['shop', '🏥 Com plantões'], ['owned', '✓ Meus itens']].map(([k, lbl]) => `<button type="button" class="${SHOP_TAB === k ? 'on' : ''}" data-a="shop-tab" data-tab="${k}">${lbl}</button>`).join('')}
     </div>
     <div class="seg shop-slot-pill">
       ${[['all', 'Todas as partes'], ['hand', '✋ Mão'], ['head', '🧢 Cabeça'], ['coat', '🥼 Jaleco']].map(([k, lbl]) => `<button type="button" class="${SHOP_SLOT === k ? 'on' : ''}" data-a="shop-slot" data-slot="${k}">${lbl}</button>`).join('')}
     </div>
   </div>
 
+  ${showLegendary ? `<h2><span class="h2-l">👑 Itens Lendários</span><small>aparição rara · tempo limitado</small></h2>
+  <section class="shop-legend-card" aria-label="Itens Lendários">
+    <div class="shop-legend-media">
+      <span class="shop-legend-badge">✦ Raridade Lendária</span>
+      <img src="./lendario-misterio.jpg" alt="Arte misteriosa dos itens lendários" loading="lazy">
+    </div>
+    <div class="shop-legend-body">
+      <span class="shop-legend-kicker">Arquivo secreto do R1</span>
+      <h3>Ninguém sabe o que são…</h3>
+      <p>De tão raros e especiais, pouquíssimos estudantes tiveram o privilégio de possuir um item Lendário. Eles aparecem de tempos em tempos sem aviso prévio e desaparecem logo depois.</p>
+      <div class="shop-legend-prophecy">✨ Diz a lenda que muito em breve um deles vai aparecer por aqui. Prepare seus plantões e fique atento.</div>
+      <div class="shop-legend-foot">
+        <span class="shop-legend-status"><span class="shop-legend-dot" aria-hidden="true"></span>Aguardando aparição</span>
+        <span style="font-size:.78rem;color:rgba(226,232,240,.65)">Item desconhecido · ???</span>
+      </div>
+    </div>
+  </section>` : ''}
+
   ${showSpecial && spList.length ? `<h2><span class="h2-l">${ICO.spark} Acessórios Especiais</span><small>${spList.length} exclusivos por missão</small></h2><section class="shop-grid">${spList.map(renderSpecialCard).join('')}</section>` : ''}
 
   ${showPaid && pdList.length ? `<h2><span class="h2-l">${ICO.trophy} Acessórios das Especialidades</span><small>${pdList.length} itens · reembolso de 100% na venda</small></h2><section class="shop-grid">${pdList.map(renderPaidCard).join('')}</section>` : ''}
 
-  ${!spList.length && !pdList.length ? `<section class="card"><p class="empty">${SHOP_TAB === 'owned' ? 'Você ainda não desbloqueou nenhum acessório nessa categoria. Use o botão <b>👁 Testar</b> para experimentar no avatar!' : 'Nenhum item encontrado para esse filtro.'}</p></section>` : ''}`;
+  ${!showLegendary && !spList.length && !pdList.length ? `<section class="card"><p class="empty">${SHOP_TAB === 'owned' ? 'Você ainda não desbloqueou nenhum acessório nessa categoria. Use o botão <b>👁 Testar</b> para experimentar no avatar!' : 'Nenhum item encontrado para esse filtro.'}</p></section>` : ''}`;
 }
 
 function avatar(i, eqOverride) {
