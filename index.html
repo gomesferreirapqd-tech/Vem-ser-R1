@@ -10746,7 +10746,29 @@ const CALC_STATE = {
   },
   pals: {
     peso: '', idade: '', idadeUnid: 'anos'
+  },
+  dva: {
+    preset: 'nora',
+    modo: 'dose_to_mlh',
+    peso: '70',
+    doseTotal: '16',
+    vol: '250',
+    unid: 'mcg_kg_min',
+    doseIn: '0,1',
+    mlhIn: '10'
   }
+};
+
+const CALC_DVA_PRESETS = {
+  nora:    { nome: 'Noradrenalina (padrão)', doseTotal: '16', vol: '250', unid: 'mcg_kg_min', doseIn: '0,1', min: 0.05, max: 2.0, dil: '4 amp (4 mg/4 mL = 16 mg) + 234 mL SG 5% → 64 mcg/mL', obs: 'Vasopressor de 1ª escolha no choque séptico. Meta inicial de PAM ≥ 65 mmHg. Infundir preferencialmente em acesso venoso central.' },
+  nora2:   { nome: 'Noradrenalina (dobrada)', doseTotal: '32', vol: '250', unid: 'mcg_kg_min', doseIn: '0,2', min: 0.05, max: 2.0, dil: '8 amp (32 mg) + 218 mL SG 5% → 128 mcg/mL', obs: 'Concentração dobrada para pacientes com necessidade de altas doses ou restrição volêmica.' },
+  adri:    { nome: 'Adrenalina', doseTotal: '16', vol: '250', unid: 'mcg_kg_min', doseIn: '0,05', min: 0.01, max: 0.5, dil: '16 amp (1 mg/1 mL = 16 mg) + 234 mL SG 5% → 64 mcg/mL', obs: '2ª linha no choque séptico ou 1ª escolha no choque anafilático refratário/cardiogênico selecionado.' },
+  dobuta:  { nome: 'Dobutamina', doseTotal: '250', vol: '250', unid: 'mcg_kg_min', doseIn: '5', min: 2.5, max: 20, dil: '1 amp (250 mg/20 mL) + 230 mL SG 5% ou SF 0,9% → 1.000 mcg/mL', obs: 'Inotrópico beta-1. Pode causar vasodilatação periférica e hipotensão se paciente hipovolêmico.' },
+  dopa:    { nome: 'Dopamina', doseTotal: '250', vol: '250', unid: 'mcg_kg_min', doseIn: '5', min: 2, max: 20, dil: '5 amp (50 mg/10 mL = 250 mg) + 200 mL SG 5% → 1.000 mcg/mL', obs: 'Maior risco de taquiarritmias comparada à noradrenalina. Opção em bradicardia sintomática refratária à atropina.' },
+  vaso:    { nome: 'Vasopressina', doseTotal: '20', vol: '100', unid: 'ui_min', doseIn: '0,03', min: 0.01, max: 0.04, dil: '1 amp (20 UI/1 mL) + 99 mL SG 5% ou SF 0,9% → 0,2 UI/mL', obs: 'Dose fixa habitual no choque séptico refratário: 0,03 UI/min (9 mL/h nessa diluição), sem ajuste por peso.' },
+  ntg:     { nome: 'Nitroglicerina', doseTotal: '50', vol: '250', unid: 'mcg_min', doseIn: '20', min: 5, max: 200, dil: '1 amp (50 mg/10 mL) + 240 mL SG 5% → 200 mcg/mL', obs: 'Vasodilatador predominantemente venoso (SCA, EAP hipertensivo). Contraindicada se uso recente de inibidores da PDE-5 ou IAM de VD.' },
+  nip:     { nome: 'Nitroprussiato', doseTotal: '50', vol: '250', unid: 'mcg_kg_min', doseIn: '0,5', min: 0.25, max: 10, dil: '1 amp (50 mg/2 mL) + 248 mL SG 5% → 200 mcg/mL', obs: 'Fotossensível (usar equipo âmbar). Risco de intoxicação por cianeto/tiocianato em doses altas (> 2 a 4 mcg/kg/min) ou uso prolongado.' },
+  custom:  { nome: 'Personalizada', doseTotal: '', vol: '', unid: 'mcg_kg_min', doseIn: '', min: null, max: null, dil: 'Informe a massa/UI total diluída e o volume final da solução.', obs: 'Use para qualquer droga em bomba de infusão contínua (ex.: fentanil, midazolam, cetamina, amiodarona).' }
 };
 
 function calcParseNum(v) {
@@ -11016,6 +11038,112 @@ function calcRenderPalsBox() {
     </div>`;
 }
 
+function calcDvaUnidLbl(u) {
+  return u === 'mcg_kg_min' ? 'mcg/kg/min' : u === 'mcg_min' ? 'mcg/min' : u === 'ui_min' ? 'UI/min' : 'mg/h';
+}
+
+function calcDvaCompute() {
+  const d = CALC_STATE.dva;
+  const total = calcParseNum(d.doseTotal);
+  const vol = calcParseNum(d.vol);
+  const peso = calcParseNum(d.peso);
+  const needsPeso = d.unid === 'mcg_kg_min';
+  if (!(total > 0) || !(vol > 0)) return { err: 'Informe a quantidade total da droga e o volume final (mL) da solução.' };
+  if (needsPeso && !(peso > 0)) return { err: 'Informe o peso do paciente (kg) para calcular em mcg/kg/min.' };
+
+  const concMain = total / vol; // mg/mL ou UI/mL
+  const concMcgMl = concMain * 1000;
+  let dose = NaN, mlh = NaN;
+
+  const doseToMlh = (dv) => {
+    if (d.unid === 'mcg_kg_min') return (dv * peso * 60) / concMcgMl;
+    if (d.unid === 'mcg_min') return (dv * 60) / concMcgMl;
+    if (d.unid === 'ui_min') return (dv * 60) / concMain;
+    return dv / concMain; // mg/h
+  };
+  const mlhToDose = (mv) => {
+    if (d.unid === 'mcg_kg_min') return (mv * concMcgMl) / (peso * 60);
+    if (d.unid === 'mcg_min') return (mv * concMcgMl) / 60;
+    if (d.unid === 'ui_min') return (mv * concMain) / 60;
+    return mv * concMain; // mg/h
+  };
+
+  if (d.modo === 'dose_to_mlh') {
+    dose = calcParseNum(d.doseIn);
+    if (!(dose > 0)) return { err: 'Informe a dose desejada para calcular a vazão em mL/h.', concMain, concMcgMl };
+    mlh = doseToMlh(dose);
+  } else {
+    mlh = calcParseNum(d.mlhIn);
+    if (!(mlh > 0)) return { err: 'Informe a vazão atual da bomba (mL/h) para descobrir a dose.', concMain, concMcgMl };
+    dose = mlhToDose(mlh);
+  }
+  return { err: null, concMain, concMcgMl, dose, mlh, doseToMlh, mlhToDose };
+}
+
+function calcRenderDvaBox() {
+  const d = CALC_STATE.dva;
+  const p = CALC_DVA_PRESETS[d.preset] || CALC_DVA_PRESETS.custom;
+  const res = calcDvaCompute();
+  const uLbl = calcDvaUnidLbl(d.unid);
+  const fmt = (v, dec = 2) => v.toFixed(dec).replace('.', ',');
+
+  if (res.err) {
+    return `<div class="calc-result"><div class="calc-meta">${res.err}</div></div>`;
+  }
+  const concTxt = d.unid === 'ui_min'
+    ? `${fmt(res.concMain, 2)} UI/mL`
+    : (res.concMcgMl >= 100 ? `${Math.round(res.concMcgMl).toLocaleString('pt-BR')} mcg/mL` : `${fmt(res.concMcgMl, 1)} mcg/mL`);
+
+  let tone = 'info', badge = p.nome;
+  if (p.min !== null && p.max !== null) {
+    if (res.dose < p.min) { tone = 'warn'; badge = 'Abaixo da faixa usual'; }
+    else if (res.dose > p.max) { tone = 'bad'; badge = 'Acima da faixa usual'; }
+    else { tone = 'ok'; badge = 'Dentro da faixa usual'; }
+  }
+
+  const mainVal = d.modo === 'dose_to_mlh' ? fmt(res.mlh, 1) : fmt(res.dose, res.dose < 1 ? 3 : 2);
+  const mainUnit = d.modo === 'dose_to_mlh' ? 'mL/h na bomba' : uLbl;
+  const secTxt = d.modo === 'dose_to_mlh'
+    ? `Dose alvo: <b>${fmt(res.dose, res.dose < 1 ? 3 : 2)} ${uLbl}</b>`
+    : `Vazão na bomba: <b>${fmt(res.mlh, 1)} mL/h</b>`;
+
+  let refRows = '';
+  if (p.min !== null && p.max !== null) {
+    const steps = d.preset === 'nora' || d.preset === 'nora2'
+      ? [0.05, 0.1, 0.2, 0.5, 1.0]
+      : d.preset === 'adri'
+      ? [0.02, 0.05, 0.1, 0.2, 0.5]
+      : d.preset === 'dobuta'
+      ? [2.5, 5, 7.5, 10, 15]
+      : d.preset === 'dopa'
+      ? [2, 5, 10, 15, 20]
+      : d.preset === 'vaso'
+      ? [0.01, 0.02, 0.03, 0.04]
+      : d.preset === 'ntg'
+      ? [5, 10, 20, 50, 100]
+      : [0.25, 0.5, 1, 2, 4];
+    refRows = `
+      <div style="margin-top:8px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mut)">
+        <span style="width:100%;font-weight:700;color:var(--ink)">Tabela rápida (${concTxt}):</span>
+        ${steps.map(s => `<span>${String(s).replace('.', ',')} ${uLbl} → <b>${fmt(res.doseToMlh(s), 1)} mL/h</b></span>`).join('')}
+      </div>`;
+  }
+
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${mainVal}</span><span class="calc-res-unit">${mainUnit}</span></div>
+        <span class="calc-badge ${tone}">${badge}</span>
+      </div>
+      <div class="calc-meta">
+        <span>${secTxt}</span>
+        <span>Concentração: <b>${concTxt}</b></span>
+        ${p.min !== null ? `<span>Faixa usual: <b>${String(p.min).replace('.', ',')} a ${String(p.max).replace('.', ',')} ${uLbl}</b></span>` : ''}
+      </div>
+      ${refRows}
+    </div>`;
+}
+
 function calcUpdateLive() {
   const imcEl = document.getElementById('calcImcOut');
   if (imcEl) imcEl.innerHTML = calcRenderImcBox();
@@ -11031,6 +11159,8 @@ function calcUpdateLive() {
   if (gcsEl) gcsEl.innerHTML = calcRenderAtlsGcsBox();
   const palsEl = document.getElementById('calcPalsOut');
   if (palsEl) palsEl.innerHTML = calcRenderPalsBox();
+  const dvaEl = document.getElementById('calcDvaOut');
+  if (dvaEl) dvaEl.innerHTML = calcRenderDvaBox();
   document.querySelectorAll('[data-calc-sm-row]').forEach(row => {
     const key = row.getAttribute('data-calc-sm-row');
     const on = !!CALC_STATE.sm.checks[key];
@@ -11041,7 +11171,7 @@ function calcUpdateLive() {
 }
 
 function calculosView(sub) {
-  if (sub === 'imc' || sub === 'tfg' || sub === 'sm' || sub === 'atls' || sub === 'pals') CALC_STATE.tab = sub;
+  if (sub === 'imc' || sub === 'tfg' || sub === 'sm' || sub === 'atls' || sub === 'pals' || sub === 'dva') CALC_STATE.tab = sub;
   const t = CALC_STATE.tab || 'imc';
   const sm = CALC_STATE.sm;
   const isF = sm.sexo === 'F';
@@ -11241,6 +11371,62 @@ function calculosView(sub) {
       <div class="calc-note">Peso estimado (se não informado): &lt; 1 ano = (meses + 9)/2 · 1 a 5 anos = (idade × 2) + 8 · 6 a 12 anos = (idade × 3) + 7. Sempre confirme o peso real ou use fita de Broselow no atendimento.</div>
     </div>`;
 
+  const dva = CALC_STATE.dva;
+  const dvaPreset = CALC_DVA_PRESETS[dva.preset] || CALC_DVA_PRESETS.custom;
+  const dvaIsUi = dva.unid === 'ui_min';
+  const dvaNeedsPeso = dva.unid === 'mcg_kg_min';
+  const bodyDva = `
+    <div class="calc-card">
+      <h2>Drogas Vasoativas · Infusão Contínua</h2>
+      <p class="calc-sub">Conversão bidirecional entre dose e vazão na bomba de infusão (mL/h), com diluições padrão brasileiras e tabela rápida de referência.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        ${Object.entries(CALC_DVA_PRESETS).map(([k, v]) => `
+          <button type="button" class="calc-tab ${dva.preset === k ? 'on' : ''}" style="padding:7px 12px;font-size:12px" data-calc-dva-preset="${k}">${v.nome}</button>
+        `).join('')}
+      </div>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label>Sentido do cálculo</label>
+          <div class="calc-seg">
+            <button type="button" class="${dva.modo === 'dose_to_mlh' ? 'on' : ''}" data-calc-set="dva.modo" data-val="dose_to_mlh">Dose → mL/h</button>
+            <button type="button" class="${dva.modo === 'mlh_to_dose' ? 'on' : ''}" data-calc-set="dva.modo" data-val="mlh_to_dose">mL/h → Dose</button>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label for="calcDvaUnid">Unidade da dose</label>
+          <select id="calcDvaUnid" data-calc-in="dva.unid">
+            <option value="mcg_kg_min" ${dva.unid === 'mcg_kg_min' ? 'selected' : ''}>mcg/kg/min</option>
+            <option value="mcg_min" ${dva.unid === 'mcg_min' ? 'selected' : ''}>mcg/min</option>
+            <option value="ui_min" ${dva.unid === 'ui_min' ? 'selected' : ''}>UI/min</option>
+            <option value="mg_h" ${dva.unid === 'mg_h' ? 'selected' : ''}>mg/h</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="calcDvaPeso">Peso (kg${dvaNeedsPeso ? '' : ', opcional'})</label>
+          <input id="calcDvaPeso" type="text" inputmode="decimal" placeholder="Ex.: 70" value="${E(dva.peso)}" data-calc-in="dva.peso">
+        </div>
+        <div class="calc-field">
+          <label for="calcDvaTotal">Total na solução (${dvaIsUi ? 'UI' : 'mg'})</label>
+          <input id="calcDvaTotal" type="text" inputmode="decimal" placeholder="${dvaIsUi ? 'Ex.: 20' : 'Ex.: 16'}" value="${E(dva.doseTotal)}" data-calc-in="dva.doseTotal">
+        </div>
+        <div class="calc-field">
+          <label for="calcDvaVol">Volume final (mL)</label>
+          <input id="calcDvaVol" type="text" inputmode="decimal" placeholder="Ex.: 250" value="${E(dva.vol)}" data-calc-in="dva.vol">
+        </div>
+        ${dva.modo === 'dose_to_mlh' ? `
+        <div class="calc-field">
+          <label for="calcDvaDoseIn">Dose desejada (${calcDvaUnidLbl(dva.unid)})</label>
+          <input id="calcDvaDoseIn" type="text" inputmode="decimal" placeholder="Ex.: 0,1" value="${E(dva.doseIn)}" data-calc-in="dva.doseIn">
+        </div>` : `
+        <div class="calc-field">
+          <label for="calcDvaMlhIn">Vazão na bomba (mL/h)</label>
+          <input id="calcDvaMlhIn" type="text" inputmode="decimal" placeholder="Ex.: 10" value="${E(dva.mlhIn)}" data-calc-in="dva.mlhIn">
+        </div>`}
+      </div>
+      <div id="calcDvaOut">${calcRenderDvaBox()}</div>
+      <div class="calc-note"><b>Diluição padrão:</b> ${dvaPreset.dil}<br><b>Atenção clínica:</b> ${dvaPreset.obs}</div>
+    </div>`;
+
   return `
     <div class="calc-wrap">
       <div class="calc-head">
@@ -11253,8 +11439,9 @@ function calculosView(sub) {
         <a href="#calculos-sm" class="calc-tab ${t === 'sm' ? 'on' : ''}" data-calc-tab="sm">Síndrome Metabólica</a>
         <a href="#calculos-atls" class="calc-tab ${t === 'atls' ? 'on' : ''}" data-calc-tab="atls">ATLS</a>
         <a href="#calculos-pals" class="calc-tab ${t === 'pals' ? 'on' : ''}" data-calc-tab="pals">PALS</a>
+        <a href="#calculos-dva" class="calc-tab ${t === 'dva' ? 'on' : ''}" data-calc-tab="dva">Drogas Vasoativas</a>
       </div>
-      ${t === 'imc' ? bodyImc : t === 'tfg' ? bodyTfg : t === 'sm' ? bodySm : t === 'atls' ? bodyAtls : bodyPals}
+      ${t === 'imc' ? bodyImc : t === 'tfg' ? bodyTfg : t === 'sm' ? bodySm : t === 'atls' ? bodyAtls : t === 'pals' ? bodyPals : bodyDva}
     </div>`;
 }
 
@@ -11265,6 +11452,7 @@ document.addEventListener('input', e => {
   if (path.length === 2 && CALC_STATE[path[0]]) {
     CALC_STATE[path[0]][path[1]] = inp.value;
     if (path[0] === 'sm') calcSMAutoCheck();
+    if (inp.id === 'calcDvaUnid') { if (typeof render === 'function') render(); return; }
     calcUpdateLive();
   }
 });
@@ -11273,6 +11461,22 @@ document.addEventListener('click', e => {
   const tab = e.target.closest('[data-calc-tab]');
   if (tab) {
     CALC_STATE.tab = tab.getAttribute('data-calc-tab');
+    return;
+  }
+  const dvaPre = e.target.closest('[data-calc-dva-preset]');
+  if (dvaPre) {
+    const k = dvaPre.getAttribute('data-calc-dva-preset');
+    const p = CALC_DVA_PRESETS[k];
+    if (p) {
+      CALC_STATE.dva.preset = k;
+      if (k !== 'custom') {
+        CALC_STATE.dva.doseTotal = p.doseTotal;
+        CALC_STATE.dva.vol = p.vol;
+        CALC_STATE.dva.unid = p.unid;
+        CALC_STATE.dva.doseIn = p.doseIn;
+      }
+      if (typeof render === 'function') render();
+    }
     return;
   }
   const setBtn = e.target.closest('[data-calc-set]');
