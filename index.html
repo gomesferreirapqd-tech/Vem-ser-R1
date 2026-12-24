@@ -6987,7 +6987,7 @@ const ST = [
   [9000, 'R1', 'Nome na lista! Aprovado na residência, o sonho virou realidade.']
 ];
 const stage = P => { let i = 0; ST.forEach((s, k) => { if (P >= s[0]) i = k; }); return i; };
-const nC = () => allT().filter(t => mk(t.id).c).length;
+const nC = () => Object.keys((S && S.mk) || {}).filter(k => S.mk[k] && S.mk[k].c).length;
 const Q_ANS_MAP = (() => {
   const m = Object.assign({}, window.QBANK_ANS || {});
   QBANK.forEach(s => (s.materias || []).forEach(mat => (mat.questions || []).forEach(q => { m[q.id] = q.answer; })));
