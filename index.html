@@ -4518,6 +4518,20 @@ window.addEventListener('hashchange', function() {
       color: #fff;
       box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
     }
+    .accel-card-locked {
+      opacity: 0.65;
+      filter: grayscale(0.8);
+      background: var(--s2, rgba(148, 163, 184, 0.08));
+      border-style: dashed;
+    }
+    .accel-card-locked .anki-logo-box.accel {
+      background: #94a3b8;
+      box-shadow: none;
+    }
+    .accel-card-locked .accel-pill {
+      background: rgba(148, 163, 184, 0.22);
+      color: var(--mut);
+    }
     .accel-pill {
       display: inline-flex;
       align-items: center;
@@ -6270,9 +6284,10 @@ const ANKI_LESSONS = [
   { num: 3, title: 'ANKI - Criando flashcard 2 (Aula 3)', id: 'xJ3aZ4hNsVk', dur: '11:09' },
   { num: 4, title: 'ANKI - Criando flashcard 3 (Aula 4)', id: 'rUraWgMcNGA', dur: '5:28' },
   { num: 5, title: 'ANKI - Criando flashcard 4 (Aula 5)', id: 'lIqUWztiUgo', dur: '10:33' },
-  { num: 6, title: 'ANKI - Mudando cartões de baralho (Aula 6)', id: '', dur: '5:05' },
+  { num: 6, title: 'ANKI - Mudando cartões de baralho (Aula 6)', id: '9DzRj4fiU6E', dur: '5:05' },
   { num: 7, title: 'ANKI - Estudo personalizado (Aula 7)', id: 'GVTJNg0-yrQ', dur: '8:59' },
-  { num: 8, title: 'ANKI - Adds ons (Aula 8)', id: '0tkgz64Hn04', dur: '9:00' }
+  { num: 8, title: 'ANKI - Adds ons (Aula 8)', id: '5CUHip5HKyw', dur: '9:09' },
+  { num: 9, title: 'Marcando Cartões do ANKI (aula 9)', id: '1B4n9VHADvU', dur: '3:11' }
 ];
 
 const RESUMOS = (window.RESUMOS && window.RESUMOS.length) ? window.RESUMOS : [
@@ -7604,7 +7619,6 @@ function dash() {
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;align-items:stretch">
       <a class="btn" href="${none ? '#especialidades' : '#semana-' + (CUR + 1)}">${none ? 'Criar especialidades' : 'Planejar semana'} ${ICO.arrow}</a>
-      <a class="btn" href="#diagnostico" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.28);justify-content:center">Diagnóstico</a>
     </div>
   </section>
 
@@ -7612,6 +7626,7 @@ function dash() {
     <div class="card kpi a">
       <div class="kpi-top"><span class="kpi-ico">${ICO.check}</span><span class="kpi-tag">${pc(C, L.length)}%</span></div>
       <div><b>${C}<small> / ${L.length}</small></b><small>matérias concluídas</small></div>
+      <a class="btn g" href="#diagnostico" style="margin-top:10px;padding:6px 12px;font-size:0.8rem;align-self:flex-start">Diagnóstico ›</a>
     </div>
     <a class="card kpi b" href="#questoes">
       <div class="kpi-top"><span class="kpi-ico">${ICO.layers}</span><span class="kpi-tag">Treinar ›</span></div>
@@ -9477,16 +9492,16 @@ function ankiView() {
         </div>
         <a class="btn spotify-btn" style="padding:8px 14px;font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px" href="${spLink}" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
       </article>
-      <article class="card">
+      <article class="card accel-card-locked" aria-disabled="true">
         <div class="anki-card-head">
           <div class="anki-logo-box accel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
             <h3 style="font-size:1.02rem;margin:0">Acelerador de Leitura</h3>
-            <span class="accel-pill">Leitura Dinâmica</span>
+            <span class="accel-pill">🔒 Em breve</span>
           </div>
         </div>
-        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM).</p>
-        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="accel-open">${ICO.play} Abrir acelerador</button>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM). Em breve com vídeo explicativo.</p>
+        <button type="button" class="btn g" style="padding:8px 14px;font-size:0.84rem;cursor:not-allowed" disabled>🔒 Em breve</button>
       </article>
     </section>`;
   }
@@ -14308,12 +14323,7 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
     return;
   } else if (a == 'accel-open') {
-    ACCEL_SHOW = true;
-    render();
-    window.scrollTo(0, 0);
-    if (typeof ensureResumos === 'function' && !RESUMOS_LOADED) {
-      ensureResumos().then(() => { if (ACCEL_SHOW) render(); });
-    }
+    toast('Acelerador de Leitura disponível em breve!');
     return;
   } else if (a == 'accel-back') {
     accelStop();
