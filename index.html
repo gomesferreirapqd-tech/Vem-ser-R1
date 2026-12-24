@@ -10738,6 +10738,14 @@ const CALC_STATE = {
     sexo: 'M',
     ca: '', tg: '', hdl: '', pas: '', pad: '', glic: '',
     checks: { ca: false, tg: false, hdl: false, pa: false, glic: false }
+  },
+  atls: {
+    peso: '', scq: '', queimTipo: 'adulto',
+    choqueCls: '2',
+    ao: '4', rv: '5', rm: '6', pup: '0'
+  },
+  pals: {
+    peso: '', idade: '', idadeUnid: 'anos'
   }
 };
 
@@ -10861,6 +10869,153 @@ function calcRenderSmBox() {
     </div>`;
 }
 
+function calcRenderAtlsParklandBox() {
+  const a = CALC_STATE.atls;
+  const peso = calcParseNum(a.peso);
+  const scq = calcParseNum(a.scq);
+  if (!(peso > 0) || !(scq > 0)) {
+    return `<div class="calc-result"><div class="calc-meta">Informe peso (kg) e % SCQ para calcular a reposição volêmica pela fórmula de Parkland (ATLS 10ª ed.).</div></div>`;
+  }
+  const scqClamped = Math.min(100, scq);
+  const mult = a.queimTipo === 'eletrica' ? 4 : (a.queimTipo === 'ped' ? 3 : 2);
+  const total24 = mult * peso * scqClamped;
+  const half = total24 / 2;
+  const mlh8 = half / 8;
+  const mlh16 = half / 16;
+  const diuTxt = a.queimTipo === 'eletrica' ? '1,0 a 1,5 mL/kg/h' : (a.queimTipo === 'ped' || peso < 30 ? '1,0 mL/kg/h' : '0,5 mL/kg/h');
+  const diuVal = a.queimTipo === 'eletrica' ? `${peso.toFixed(0)} a ${(peso * 1.5).toFixed(0)} mL/h` : (a.queimTipo === 'ped' || peso < 30 ? `${peso.toFixed(0)} mL/h` : `${(peso * 0.5).toFixed(0)} mL/h`);
+  const tipoLbl = a.queimTipo === 'eletrica' ? 'Elétrica (4 mL/kg/%SCQ)' : (a.queimTipo === 'ped' ? 'Pediátrico térmico (3 mL/kg/%SCQ)' : 'Adulto térmico (2 mL/kg/%SCQ)');
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${Math.round(total24).toLocaleString('pt-BR')}</span><span class="calc-res-unit">mL em 24h</span></div>
+        <span class="calc-badge warn">${tipoLbl}</span>
+      </div>
+      <div class="calc-meta">
+        <span>Primeiras 8h (da queimadura): <b>${Math.round(half).toLocaleString('pt-BR')} mL (${Math.round(mlh8)} mL/h)</b></span>
+        <span>Próximas 16h: <b>${Math.round(half).toLocaleString('pt-BR')} mL (${Math.round(mlh16)} mL/h)</b></span>
+        <span>Meta de diurese (${diuTxt}): <b>${diuVal}</b></span>
+      </div>
+    </div>`;
+}
+
+function calcRenderAtlsChoqueBox() {
+  const a = CALC_STATE.atls;
+  const peso = calcParseNum(a.peso);
+  const cls = String(a.choqueCls || '2');
+  const vol = peso > 0 ? peso * 70 : null;
+  const info = {
+    '1': { lbl: 'Classe I · Leve', pct: '< 15%', lo: 0, hi: 0.15, tone: 'ok', fc: '< 100', pa: 'Normal', pulso: 'Normal', fr: '14 a 20', diu: '> 30 mL/h', snc: 'Levemente ansioso', cond: 'Cristaloide' },
+    '2': { lbl: 'Classe II · Moderado', pct: '15 a 30%', lo: 0.15, hi: 0.30, tone: 'warn', fc: '100 a 120', pa: 'Normal', pulso: 'Diminuída', fr: '20 a 30', diu: '20 a 30 mL/h', snc: 'Ansioso', cond: 'Cristaloide' },
+    '3': { lbl: 'Classe III · Grave', pct: '31 a 40%', lo: 0.31, hi: 0.40, tone: 'bad', fc: '120 a 140', pa: 'Reduzida', pulso: 'Diminuída', fr: '30 a 40', diu: '5 a 15 mL/h', snc: 'Confuso', cond: 'Cristaloide + Sangue' },
+    '4': { lbl: 'Classe IV · Muito grave', pct: '> 40%', lo: 0.40, hi: 0.60, tone: 'bad', fc: '> 140', pa: 'Muito reduzida', pulso: 'Diminuída', fr: '> 35', diu: 'Desprezível', snc: 'Letárgico', cond: 'PTM imediato (1:1:1)' }
+  }[cls];
+  const perdaTxt = vol ? (cls === '1' ? `até ${Math.round(vol * 0.15)} mL` : cls === '4' ? `> ${Math.round(vol * 0.40)} mL` : `${Math.round(vol * info.lo)} a ${Math.round(vol * info.hi)} mL`) : info.pct;
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${perdaTxt}</span><span class="calc-res-unit">${vol ? `perda (${info.pct})` : 'da volemia'}</span></div>
+        <span class="calc-badge ${info.tone}">${info.lbl}</span>
+      </div>
+      <div class="calc-meta">
+        ${vol ? `<span>Volemia est. (70 mL/kg): <b>${Math.round(vol).toLocaleString('pt-BR')} mL</b></span>` : ''}
+        <span>FC: <b>${info.fc} bpm</b> · PA: <b>${info.pa}</b> · Pressão de pulso: <b>${info.pulso}</b></span>
+        <span>FR: <b>${info.fr} irpm</b> · Diurese: <b>${info.diu}</b> · SNC: <b>${info.snc}</b></span>
+        <span>Conduta inicial: <b>${info.cond}</b></span>
+      </div>
+    </div>`;
+}
+
+function calcRenderAtlsGcsBox() {
+  const a = CALC_STATE.atls;
+  const ao = parseInt(a.ao, 10) || 4;
+  const rv = parseInt(a.rv, 10) || 5;
+  const rm = parseInt(a.rm, 10) || 6;
+  const pup = parseInt(a.pup, 10) || 0;
+  const base = ao + rv + rm;
+  const ecgp = Math.max(1, base - pup);
+  let tone = 'ok', cls = 'TCE Leve (13 a 15)', cond = 'Observação / avaliar critérios de TC';
+  if (ecgp <= 8) { tone = 'bad'; cls = 'TCE Grave (≤ 8)'; cond = 'Via aérea definitiva (IOT) imediata'; }
+  else if (ecgp <= 12) { tone = 'warn'; cls = 'TCE Moderado (9 a 12)'; cond = 'TC de crânio + monitorização intensiva'; }
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${ecgp}</span><span class="calc-res-unit">ECG-P (base ${base} - ${pup} pupila)</span></div>
+        <span class="calc-badge ${tone}">${cls}</span>
+      </div>
+      <div class="calc-meta">
+        <span>Conduta: <b>${cond}</b></span>
+      </div>
+    </div>`;
+}
+
+function calcPalsGetPeso() {
+  const p = CALC_STATE.pals;
+  const pesoIn = calcParseNum(p.peso);
+  if (pesoIn > 0) return { peso: pesoIn, estimado: false };
+  const id = calcParseNum(p.idade);
+  if (!(id >= 0) || p.idade === '') return null;
+  const meses = p.idadeUnid === 'meses' ? id : id * 12;
+  const anos = meses / 12;
+  let est = 0;
+  if (meses < 12) est = (meses + 9) / 2;
+  else if (anos <= 5) est = (anos * 2) + 8;
+  else est = (anos * 3) + 7;
+  return { peso: Math.max(2, est), estimado: true };
+}
+
+function calcRenderPalsBox() {
+  const p = CALC_STATE.pals;
+  const resPeso = calcPalsGetPeso();
+  const idNum = calcParseNum(p.idade);
+  const temIdade = p.idade !== '' && idNum >= 0;
+  const anos = temIdade ? (p.idadeUnid === 'meses' ? idNum / 12 : idNum) : null;
+  if (!resPeso) {
+    return `<div class="calc-result"><div class="calc-meta">Informe o <b>peso (kg)</b> ou a <b>idade</b> para calcular drogas de emergência, desfibrilação, bolus, tubo orotraqueal e manutenção Holliday-Segar (PALS).</div></div>`;
+  }
+  const w = resPeso.peso;
+  const hsDia = w <= 10 ? w * 100 : (w <= 20 ? 1000 + (w - 10) * 50 : 1500 + (w - 20) * 20);
+  const hsHora = hsDia / 24;
+  const adrMg = Math.min(1, w * 0.01);
+  const adrMl = Math.min(10, w * 0.1);
+  const amioMg = Math.min(300, w * 5);
+  const desf1 = Math.min(200, w * 2);
+  const desf2 = Math.min(200, w * 4);
+  const cv1 = Math.min(100, w * 0.5);
+  const cv2 = Math.min(100, w * 1);
+  const bolus = w * 20;
+  const atroMg = Math.min(0.5, w * 0.02);
+  const adeno1 = Math.min(6, w * 0.1);
+  const adeno2 = Math.min(12, w * 0.2);
+  let totHtml = '';
+  if (anos !== null && anos >= 1) {
+    const cuff = Math.round(((anos / 4) + 3.5) * 2) / 2;
+    const sCuff = Math.round(((anos / 4) + 4.0) * 2) / 2;
+    const depth = cuff * 3;
+    totHtml = `<span>TOT c/ cuff: <b>${cuff.toFixed(1).replace('.', ',')} mm</b> (s/ cuff ${sCuff.toFixed(1).replace('.', ',')} mm) · Rima: <b>${depth.toFixed(1).replace('.', ',')} cm</b></span>`;
+  }
+  const fmt1 = v => v.toFixed(1).replace('.', ',');
+  const fmt2 = v => v.toFixed(2).replace('.', ',');
+  return `
+    <div class="calc-result">
+      <div class="calc-res-top">
+        <div><span class="calc-res-val">${fmt1(w)}</span><span class="calc-res-unit">kg ${resPeso.estimado ? '(peso estimado)' : '(informado)'}</span></div>
+        <span class="calc-badge info">PALS · Emergência Pediátrica</span>
+      </div>
+      <div class="calc-meta" style="flex-direction:column;gap:7px">
+        <span>Adrenalina IV/IO (PCR · 1:10.000): <b>${fmt2(adrMg)} mg (${fmt1(adrMl)} mL)</b> <small style="color:var(--mut)">[máx. 1 mg]</small></span>
+        <span>Amiodarona IV/IO (5 mg/kg): <b>${Math.round(amioMg)} mg</b> <small style="color:var(--mut)">[máx. 300 mg]</small></span>
+        <span>Desfibrilação (FV/TVSP): 1º choque <b>${Math.round(desf1)} J</b> · 2º choque <b>${Math.round(desf2)} J</b></span>
+        <span>Cardioversão sinc. (0,5 a 1 J/kg): <b>${fmt1(cv1)} a ${fmt1(cv2)} J</b></span>
+        <span>Bolus cristaloide (20 mL/kg): <b>${Math.round(bolus)} mL</b> de SF 0,9% ou RL</span>
+        <span>Atropina (0,02 mg/kg): <b>${fmt2(atroMg)} mg</b> <small style="color:var(--mut)">[máx. 0,5 mg]</small></span>
+        <span>Adenosina (TSV): 1ª <b>${fmt2(adeno1)} mg</b> · 2ª <b>${fmt2(adeno2)} mg</b> <small style="color:var(--mut)">[máx. 6 / 12 mg]</small></span>
+        ${totHtml}
+        <span>Manutenção Holliday-Segar (4-2-1): <b>${Math.round(hsDia).toLocaleString('pt-BR')} mL/dia (${fmt1(hsHora)} mL/h)</b></span>
+      </div>
+    </div>`;
+}
+
 function calcUpdateLive() {
   const imcEl = document.getElementById('calcImcOut');
   if (imcEl) imcEl.innerHTML = calcRenderImcBox();
@@ -10868,6 +11023,14 @@ function calcUpdateLive() {
   if (tfgEl) tfgEl.innerHTML = calcRenderTfgBox();
   const smEl = document.getElementById('calcSmOut');
   if (smEl) smEl.innerHTML = calcRenderSmBox();
+  const parkEl = document.getElementById('calcAtlsParkOut');
+  if (parkEl) parkEl.innerHTML = calcRenderAtlsParklandBox();
+  const chqEl = document.getElementById('calcAtlsChqOut');
+  if (chqEl) chqEl.innerHTML = calcRenderAtlsChoqueBox();
+  const gcsEl = document.getElementById('calcAtlsGcsOut');
+  if (gcsEl) gcsEl.innerHTML = calcRenderAtlsGcsBox();
+  const palsEl = document.getElementById('calcPalsOut');
+  if (palsEl) palsEl.innerHTML = calcRenderPalsBox();
   document.querySelectorAll('[data-calc-sm-row]').forEach(row => {
     const key = row.getAttribute('data-calc-sm-row');
     const on = !!CALC_STATE.sm.checks[key];
@@ -10878,7 +11041,7 @@ function calcUpdateLive() {
 }
 
 function calculosView(sub) {
-  if (sub === 'imc' || sub === 'tfg' || sub === 'sm') CALC_STATE.tab = sub;
+  if (sub === 'imc' || sub === 'tfg' || sub === 'sm' || sub === 'atls' || sub === 'pals') CALC_STATE.tab = sub;
   const t = CALC_STATE.tab || 'imc';
   const sm = CALC_STATE.sm;
   const isF = sm.sexo === 'F';
@@ -10970,6 +11133,114 @@ function calculosView(sub) {
       <div class="calc-note">Referência IDF para população sul-americana (caso queira comparar): CA ≥ 90 cm (H) ou ≥ 80 cm (M) como critério obrigatório + 2 outros.</div>
     </div>`;
 
+  const a = CALC_STATE.atls;
+  const bodyAtls = `
+    <div class="calc-card">
+      <h2>ATLS · Trauma (10ª edição)</h2>
+      <p class="calc-sub">Reposição volêmica em queimaduras (Parkland), estimativa de perda no choque hemorrágico e Escala de Coma de Glasgow com pupila (ECG-P).</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="calcAtlsPeso">Peso do paciente (kg)</label>
+          <input id="calcAtlsPeso" type="text" inputmode="decimal" placeholder="Ex.: 70" value="${E(a.peso)}" data-calc-in="atls.peso">
+        </div>
+        <div class="calc-field">
+          <label for="calcAtlsScq">Superfície queimada (% SCQ)</label>
+          <input id="calcAtlsScq" type="text" inputmode="decimal" placeholder="Ex.: 30" value="${E(a.scq)}" data-calc-in="atls.scq">
+        </div>
+        <div class="calc-field">
+          <label>Tipo de queimadura</label>
+          <div class="calc-seg">
+            <button type="button" class="${a.queimTipo === 'adulto' ? 'on' : ''}" data-calc-set="atls.queimTipo" data-val="adulto">Adulto</button>
+            <button type="button" class="${a.queimTipo === 'ped' ? 'on' : ''}" data-calc-set="atls.queimTipo" data-val="ped">Ped.</button>
+            <button type="button" class="${a.queimTipo === 'eletrica' ? 'on' : ''}" data-calc-set="atls.queimTipo" data-val="eletrica">Elétrica</button>
+          </div>
+        </div>
+      </div>
+      <div id="calcAtlsParkOut">${calcRenderAtlsParklandBox()}</div>
+      <div style="margin-top:16px">
+        <div class="calc-field" style="max-width:340px;margin-bottom:10px">
+          <label>Classe de Choque Hemorrágico</label>
+          <div class="calc-seg">
+            <button type="button" class="${a.choqueCls === '1' ? 'on' : ''}" data-calc-set="atls.choqueCls" data-val="1">I</button>
+            <button type="button" class="${a.choqueCls === '2' ? 'on' : ''}" data-calc-set="atls.choqueCls" data-val="2">II</button>
+            <button type="button" class="${a.choqueCls === '3' ? 'on' : ''}" data-calc-set="atls.choqueCls" data-val="3">III</button>
+            <button type="button" class="${a.choqueCls === '4' ? 'on' : ''}" data-calc-set="atls.choqueCls" data-val="4">IV</button>
+          </div>
+        </div>
+        <div id="calcAtlsChqOut">${calcRenderAtlsChoqueBox()}</div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="calcAtlsAo">Abertura Ocular (AO)</label>
+            <select id="calcAtlsAo" data-calc-in="atls.ao">
+              <option value="4" ${a.ao === '4' ? 'selected' : ''}>4 · Espontânea</option>
+              <option value="3" ${a.ao === '3' ? 'selected' : ''}>3 · Ao estímulo verbal</option>
+              <option value="2" ${a.ao === '2' ? 'selected' : ''}>2 · À pressão/dor</option>
+              <option value="1" ${a.ao === '1' ? 'selected' : ''}>1 · Ausente</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcAtlsRv">Resposta Verbal (RV)</label>
+            <select id="calcAtlsRv" data-calc-in="atls.rv">
+              <option value="5" ${a.rv === '5' ? 'selected' : ''}>5 · Orientado</option>
+              <option value="4" ${a.rv === '4' ? 'selected' : ''}>4 · Confuso</option>
+              <option value="3" ${a.rv === '3' ? 'selected' : ''}>3 · Palavras</option>
+              <option value="2" ${a.rv === '2' ? 'selected' : ''}>2 · Sons</option>
+              <option value="1" ${a.rv === '1' ? 'selected' : ''}>1 · Ausente</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcAtlsRm">Resposta Motora (RM)</label>
+            <select id="calcAtlsRm" data-calc-in="atls.rm">
+              <option value="6" ${a.rm === '6' ? 'selected' : ''}>6 · Obedece comandos</option>
+              <option value="5" ${a.rm === '5' ? 'selected' : ''}>5 · Localiza</option>
+              <option value="4" ${a.rm === '4' ? 'selected' : ''}>4 · Flexão normal</option>
+              <option value="3" ${a.rm === '3' ? 'selected' : ''}>3 · Flexão anormal</option>
+              <option value="2" ${a.rm === '2' ? 'selected' : ''}>2 · Extensão</option>
+              <option value="1" ${a.rm === '1' ? 'selected' : ''}>1 · Ausente</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calcAtlsPup">Pupilas (ECG-P)</label>
+            <select id="calcAtlsPup" data-calc-in="atls.pup">
+              <option value="0" ${a.pup === '0' ? 'selected' : ''}>0 · Ambas fotorreagentes</option>
+              <option value="1" ${a.pup === '1' ? 'selected' : ''}>-1 · Apenas 1 reage</option>
+              <option value="2" ${a.pup === '2' ? 'selected' : ''}>-2 · Nenhuma reage</option>
+            </select>
+          </div>
+        </div>
+        <div id="calcAtlsGcsOut">${calcRenderAtlsGcsBox()}</div>
+      </div>
+      <div class="calc-note">ATLS 10ª ed.: a fórmula clássica de 4 mL/kg/%SCQ para adulto térmico foi reduzida para <b>2 mL/kg/%SCQ</b> (metade nas primeiras 8h contadas a partir da hora do trauma). Reajuste sempre pela diurese.</div>
+    </div>`;
+
+  const p = CALC_STATE.pals;
+  const bodyPals = `
+    <div class="calc-card">
+      <h2>PALS · Ressuscitação Pediátrica</h2>
+      <p class="calc-sub">Cálculo rápido de doses de emergência, desfibrilação, cardioversão, bolus, tubo orotraqueal (TOT) e hidratação de manutenção Holliday-Segar (4-2-1).</p>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="calcPalsPeso">Peso (kg, opcional se informar idade)</label>
+          <input id="calcPalsPeso" type="text" inputmode="decimal" placeholder="Ex.: 14" value="${E(p.peso)}" data-calc-in="pals.peso">
+        </div>
+        <div class="calc-field">
+          <label for="calcPalsIdade">Idade</label>
+          <input id="calcPalsIdade" type="text" inputmode="decimal" placeholder="Ex.: 3" value="${E(p.idade)}" data-calc-in="pals.idade">
+        </div>
+        <div class="calc-field">
+          <label>Unidade da idade</label>
+          <div class="calc-seg">
+            <button type="button" class="${p.idadeUnid === 'anos' ? 'on' : ''}" data-calc-set="pals.idadeUnid" data-val="anos">Anos</button>
+            <button type="button" class="${p.idadeUnid === 'meses' ? 'on' : ''}" data-calc-set="pals.idadeUnid" data-val="meses">Meses</button>
+          </div>
+        </div>
+      </div>
+      <div id="calcPalsOut">${calcRenderPalsBox()}</div>
+      <div class="calc-note">Peso estimado (se não informado): &lt; 1 ano = (meses + 9)/2 · 1 a 5 anos = (idade × 2) + 8 · 6 a 12 anos = (idade × 3) + 7. Sempre confirme o peso real ou use fita de Broselow no atendimento.</div>
+    </div>`;
+
   return `
     <div class="calc-wrap">
       <div class="calc-head">
@@ -10980,8 +11251,10 @@ function calculosView(sub) {
         <a href="#calculos-imc" class="calc-tab ${t === 'imc' ? 'on' : ''}" data-calc-tab="imc">IMC</a>
         <a href="#calculos-tfg" class="calc-tab ${t === 'tfg' ? 'on' : ''}" data-calc-tab="tfg">TFG (CKD-EPI)</a>
         <a href="#calculos-sm" class="calc-tab ${t === 'sm' ? 'on' : ''}" data-calc-tab="sm">Síndrome Metabólica</a>
+        <a href="#calculos-atls" class="calc-tab ${t === 'atls' ? 'on' : ''}" data-calc-tab="atls">ATLS</a>
+        <a href="#calculos-pals" class="calc-tab ${t === 'pals' ? 'on' : ''}" data-calc-tab="pals">PALS</a>
       </div>
-      ${t === 'imc' ? bodyImc : t === 'tfg' ? bodyTfg : bodySm}
+      ${t === 'imc' ? bodyImc : t === 'tfg' ? bodyTfg : t === 'sm' ? bodySm : t === 'atls' ? bodyAtls : bodyPals}
     </div>`;
 }
 
