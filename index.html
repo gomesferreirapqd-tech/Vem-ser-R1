@@ -6298,6 +6298,10 @@ const isVipEmailUnlocked = (email) => {
   const e = String(email !== undefined ? email : getSignedInEmail()).trim().toLowerCase();
   return !!e && VIP_UNLOCK_HASHES.includes(vsrHash(e));
 };
+const isAccelOwnerUnlocked = () => {
+  const e = String(getSignedInEmail() || '').trim().toLowerCase();
+  return !!e && vsrHash(e) === PLANTAO_OWNER_HASH;
+};
 const isPassFlagOk = k => { try { const v = localStorage.getItem(k); return v === 'ok' || vsrHash(v) === MONITORIA_PASS_HASH; } catch (e) { return false; } };
 const isAllUnlocked = () => isVipEmailUnlocked() || isPassFlagOk('vemserr1_all_pass_v1');
 const unlockAllAccess = () => { try { localStorage.setItem('vemserr1_all_pass_v1', 'ok'); localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
@@ -9677,7 +9681,17 @@ function ankiView() {
         </div>
         <a class="btn spotify-btn" style="padding:8px 14px;font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px" href="${spLink}" target="_blank" rel="noopener noreferrer">Abrir no Spotify ↗</a>
       </article>
-      <article class="card accel-card-locked" aria-disabled="true">
+      ${isAccelOwnerUnlocked() ? `<article class="card">
+        <div class="anki-card-head">
+          <div class="anki-logo-box accel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+            <h3 style="font-size:1.02rem;margin:0">Acelerador de Leitura</h3>
+            <span class="accel-pill">Leitura Dinâmica</span>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM).</p>
+        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="accel-open">${ICO.play} Abrir acelerador</button>
+      </article>` : `<article class="card accel-card-locked" aria-disabled="true">
         <div class="anki-card-head">
           <div class="anki-logo-box accel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
@@ -9687,7 +9701,7 @@ function ankiView() {
         </div>
         <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM). Em breve com vídeo explicativo.</p>
         <button type="button" class="btn g" style="padding:8px 14px;font-size:0.84rem;cursor:not-allowed" disabled>🔒 Em breve</button>
-      </article>
+      </article>`}
     </section>`;
   }
   const idx = Math.max(0, Math.min(ANKI_IDX, ANKI_LESSONS.length - 1));
@@ -14529,7 +14543,16 @@ document.addEventListener('click', e => {
     window.scrollTo(0, 0);
     return;
   } else if (a == 'accel-open') {
-    toast('Acelerador de Leitura disponível em breve!');
+    if (!isAccelOwnerUnlocked()) {
+      toast('Acelerador de Leitura disponível em breve!');
+      return;
+    }
+    ACCEL_SHOW = true;
+    render();
+    window.scrollTo(0, 0);
+    if (typeof ensureResumos === 'function' && !RESUMOS_LOADED) {
+      ensureResumos().then(() => { if (ACCEL_SHOW) render(); });
+    }
     return;
   } else if (a == 'accel-back') {
     accelStop();
