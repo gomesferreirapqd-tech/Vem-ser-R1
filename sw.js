@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsr1-offline-v44';
+const CACHE_NAME = 'vsr1-offline-v46';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const CORE_ASSETS = [
   './apple-touch-icon.png?v=3',
   './Gemini_Generated_Image_e63c9b56.png',
   './lendario-misterio.jpg',
+  './vsr1_como_instalar_9x16.html',
   './qbank-index.js',
   './qbank-exp.js',
   './sabe-data.js'
