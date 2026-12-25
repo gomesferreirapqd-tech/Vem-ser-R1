@@ -4700,6 +4700,113 @@ window.addEventListener('hashchange', function() {
       flex-direction: column;
       gap: 16px;
     }
+    /* Card de Tutorial (YouTube) e responsividade Mobile / Tablet / PC */
+    .accel-tutorial-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.06) 0%, var(--card) 100%);
+    }
+    .accel-tut-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .accel-tut-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .accel-tut-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .accel-tut-frame-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #050814;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+    }
+    .accel-tut-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .accel-tut-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--mut);
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .accel-tut-link {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .accel-tut-link:hover { text-decoration: underline; }
+    .accel-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    @media (min-width: 601px) and (max-width: 1024px) {
+      .accel-stage-card { padding: 22px 20px; }
+      .accel-viewer { width: 100% !important; max-width: 680px; }
+      .accel-tut-frame-wrap { max-width: 720px; }
+    }
+    @media (max-width: 600px) {
+      .accel-stage-card { padding: 14px 12px; gap: 12px; }
+      .accel-viewer {
+        width: 100% !important;
+        min-height: 132px !important;
+        padding: 14px 12px;
+        border-radius: 12px;
+      }
+      .accel-word { font-size: clamp(22px, 7.2vw, 36px) !important; }
+      .accel-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .accel-controls .btn {
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.82rem;
+        width: 100%;
+      }
+      #accelToggleBtn { grid-column: 1 / -1; }
+      .accel-shortcuts { display: none; }
+      .accel-tutorial-card { padding: 12px; gap: 10px; }
+      .accel-tut-frame-wrap { border-radius: 10px; }
+    }
     .accel-stage-card {
       display: flex;
       flex-direction: column;
@@ -5968,6 +6075,8 @@ let ANKI_SHOW_COURSE = false;
 
 let ACCEL_SHOW = false;
 let ACCEL_SETTINGS_OPEN = false;
+let ACCEL_TUTORIAL_OPEN = false;
+const ACCEL_TUTORIAL_ID = '7kBZQmuLArQ';
 const ACCEL_KEY = 'vemserr1_accel_v1';
 const ACCEL_DEFAULT_CFG = {
   wpm: 300,
@@ -6165,6 +6274,8 @@ function accelView() {
   const mm = Math.floor(sec / 60), ss = sec % 60;
   const unlockedRes = (typeof RESUMOS !== 'undefined' && RESUMOS.length) ? RESUMOS.filter(r => typeof isResumoLocked !== 'function' || !isResumoLocked(r)) : [];
   const resOpts = unlockedRes.map(r => `<option value="${E(r.slug)}">${E(r.area)} · ${E(r.title)}</option>`).join('');
+  const tutEmbed = ['https://', 'www.youtube.com/embed/'].join('') + ACCEL_TUTORIAL_ID + '?rel=0&modestbranding=1&playsinline=1';
+  const tutWatch = ['https://', 'youtu.be/'].join('') + ACCEL_TUTORIAL_ID;
 
   return `<div class="bar2">
     <div class="nv"><button type="button" class="btn g" data-a="accel-back">‹ Voltar para Monitoria</button></div>
@@ -6193,6 +6304,7 @@ function accelView() {
         <button type="button" class="btn g" data-a="accel-slower">-25 PPM</button>
         <button type="button" class="btn g" data-a="accel-faster">+25 PPM</button>
         <button type="button" class="btn ${ACCEL_SETTINGS_OPEN ? 'p' : 'g'}" data-a="accel-settings-toggle">⚙ Configurações</button>
+        <button type="button" class="btn ${ACCEL_TUTORIAL_OPEN ? 'p' : 'g'}" data-a="accel-tutorial-toggle">▶ Tutorial</button>
       </div>
       <div class="accel-shortcuts">
         <span><kbd>Espaço</kbd> Ler/Pausar</span>
@@ -6203,6 +6315,26 @@ function accelView() {
         <span><kbd>N</kbd> Novo texto</span>
       </div>
     </section>
+
+    ${ACCEL_TUTORIAL_OPEN ? `<section class="card accel-tutorial-card" aria-label="Tutorial do Acelerador de Leitura">
+      <div class="accel-tut-head">
+        <div class="accel-tut-title">
+          <div class="accel-tut-ico" aria-hidden="true">▶</div>
+          <div>
+            <h3 style="margin:0;font-size:1rem">Como utilizar o Acelerador de Leitura</h3>
+            <small style="color:var(--mut)">Assista ao tutorial rápido e aproveite melhor seus estudos</small>
+          </div>
+        </div>
+        <button type="button" class="btn g" style="padding:6px 12px;font-size:0.8rem" data-a="accel-tutorial-toggle">✕ Fechar</button>
+      </div>
+      <div class="accel-tut-frame-wrap">
+        <iframe src="${tutEmbed}" title="Como utilizar o Acelerador de Leitura" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="accel-tut-foot">
+        <span>Dica: gire o celular na horizontal ou use tela cheia para ver os detalhes.</span>
+        <a class="accel-tut-link" href="${tutWatch}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+      </div>
+    </section>` : ''}
 
     ${ACCEL_SETTINGS_OPEN ? `<section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -14589,6 +14721,11 @@ document.addEventListener('click', e => {
     saveAccelCfg();
     const wEl = document.getElementById('cfgWpm'); if (wEl) wEl.value = ACCEL_CFG.wpm;
     accelUpdateDisplay();
+    return;
+  } else if (a == 'accel-tutorial-toggle') {
+    ACCEL_TUTORIAL_OPEN = !ACCEL_TUTORIAL_OPEN;
+    if (ACCEL_TUTORIAL_OPEN && ACCEL_PLAYING) accelStop();
+    render();
     return;
   } else if (a == 'accel-settings-toggle') {
     if (ACCEL_SETTINGS_OPEN) accelReadFromDOMCfg();
