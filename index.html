@@ -2347,13 +2347,14 @@ window.addEventListener('hashchange', function() {
     .anki-hero-text { flex: 1 1 360px; min-width: 0; position: relative; z-index: 1; }
     .anki-hero-photo {
       flex: 0 0 auto;
-      width: clamp(190px, 24vw, 270px);
+      align-self: flex-end;
+      width: clamp(240px, 30vw, 340px);
       display: flex;
       justify-content: center;
       align-items: flex-end;
       position: relative;
       z-index: 1;
-      margin: 0 auto -30px;
+      margin: -18px auto -30px;
     }
     .anki-hero-photo::before {
       content: "";
@@ -2368,13 +2369,13 @@ window.addEventListener('hashchange', function() {
     .anki-hero-photo img {
       width: auto;
       max-width: 100%;
-      max-height: 295px;
+      max-height: 365px;
       height: auto;
       display: block;
       object-fit: contain;
+      object-position: bottom center;
       filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
-      animation: ankiFloat 4.2s ease-in-out infinite;
-      will-change: transform;
+      transform: translateY(2px);
     }
     @keyframes ankiFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
@@ -2386,8 +2387,12 @@ window.addEventListener('hashchange', function() {
     }
     @media (max-width: 720px) {
       .anki-hero-photo {
-        width: clamp(170px, 52vw, 220px);
-        margin: 6px auto -22px;
+        align-self: center;
+        width: clamp(210px, 64vw, 280px);
+        margin: 8px auto -22px;
+      }
+      .anki-hero-photo img {
+        max-height: 310px;
       }
     }
 
