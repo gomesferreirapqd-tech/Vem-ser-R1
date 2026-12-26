@@ -4525,25 +4525,48 @@ window.addEventListener('hashchange', function() {
       color: #fff;
       box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.55);
     }
+    .anki-logo-box.univ {
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+    .univ-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    body.dark .univ-pill {
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.2);
+    }
     /* Seção Lendários da Lojinha (compacto para celular, tablet e PC) */
     .shop-legend-card {
       position: relative;
       overflow: hidden;
-      border-radius: 16px;
+      border-radius: 18px;
       border: 1px solid rgba(245, 191, 79, 0.42);
-      background: linear-gradient(145deg, #0b1024 0%, #141a33 55%, #1c1512 100%);
+      background: linear-gradient(135deg, #0b1024 0%, #11182f 52%, #1a1514 100%);
       color: #f8fafc;
-      box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 191, 79, 0.14) inset;
-      margin-bottom: 14px;
+      box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 191, 79, 0.14) inset;
+      margin-bottom: 18px;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      max-height: 186px;
+      grid-template-columns: minmax(290px, 34%) minmax(0, 1fr);
+      align-items: stretch;
       gap: 0;
     }
     .shop-legend-media {
       position: relative;
+      width: 100%;
       height: 100%;
-      min-height: 146px;
+      min-height: 245px;
       background: #070b18;
       overflow: hidden;
     }
@@ -4551,47 +4574,48 @@ window.addEventListener('hashchange', function() {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
       display: block;
       filter: contrast(1.06) saturate(1.08);
       transition: transform 0.6s ease;
     }
-    .shop-legend-card:hover .shop-legend-media img { transform: scale(1.03); }
+    .shop-legend-card:hover .shop-legend-media img { transform: scale(1.04); }
     .shop-legend-media::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(11, 16, 36, 0.06) 0%, rgba(11, 16, 36, 0.35) 75%, rgba(11, 16, 36, 0.94) 100%);
+      background: linear-gradient(90deg, rgba(11, 16, 36, 0.04) 0%, rgba(11, 16, 36, 0.16) 58%, rgba(11, 16, 36, 0.96) 100%);
       pointer-events: none;
     }
     .shop-legend-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px;
+      left: 12px;
       z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: #fde68a;
-      background: rgba(11, 16, 36, 0.8);
+      background: rgba(11, 16, 36, 0.82);
       border: 1px solid rgba(245, 191, 79, 0.55);
       backdrop-filter: blur(8px);
     }
     .shop-legend-body {
-      padding: 14px 18px;
+      padding: 22px 26px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
+      gap: 10px;
       min-width: 0;
     }
     .shop-legend-kicker {
-      font-size: 0.64rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -4599,45 +4623,46 @@ window.addEventListener('hashchange', function() {
     }
     .shop-legend-body h3 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.28rem;
       line-height: 1.2;
       color: #fff;
       text-shadow: 0 2px 12px rgba(251, 191, 36, 0.25);
     }
     .shop-legend-body p {
       margin: 0;
-      font-size: 0.8rem;
-      line-height: 1.4;
+      font-size: 0.87rem;
+      line-height: 1.5;
       color: rgba(226, 232, 240, 0.88);
     }
     .shop-legend-prophecy {
-      padding: 7px 11px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
       background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      border: 1px solid rgba(251, 191, 36, 0.32);
       color: #fde68a;
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.42;
     }
     .shop-legend-foot {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       margin-top: 2px;
     }
     .shop-legend-status {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.7rem;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #f8fafc;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
     }
     .shop-legend-dot {
       width: 7px;
@@ -4654,28 +4679,33 @@ window.addEventListener('hashchange', function() {
     /* Tablet */
     @media (max-width: 1024px) {
       .shop-legend-card {
-        grid-template-columns: 190px minmax(0, 1fr);
-        max-height: none;
+        grid-template-columns: minmax(220px, 38%) minmax(0, 1fr);
       }
-      .shop-legend-media { min-height: 140px; }
-      .shop-legend-body { padding: 12px 15px; gap: 5px; }
-      .shop-legend-body h3 { font-size: 1.02rem; }
-      .shop-legend-body p { font-size: 0.78rem; }
+      .shop-legend-media { min-height: 220px; }
+      .shop-legend-body { padding: 18px 20px; gap: 8px; }
+      .shop-legend-body h3 { font-size: 1.14rem; }
+      .shop-legend-body p { font-size: 0.83rem; }
+      .shop-legend-prophecy { font-size: 0.79rem; padding: 9px 12px; }
     }
     /* Celular */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .shop-legend-card {
         grid-template-columns: 1fr;
-        max-height: none;
+        border-radius: 16px;
       }
-      .shop-legend-media { height: 128px; min-height: 128px; }
+      .shop-legend-media {
+        height: auto;
+        min-height: 190px;
+        aspect-ratio: 16 / 10;
+      }
       .shop-legend-media::after {
-        background: linear-gradient(180deg, rgba(11, 16, 36, 0.06) 0%, rgba(11, 16, 36, 0.3) 60%, rgba(11, 16, 36, 0.96) 100%);
+        background: linear-gradient(180deg, rgba(11, 16, 36, 0.04) 0%, rgba(11, 16, 36, 0.22) 55%, rgba(11, 16, 36, 0.98) 100%);
       }
-      .shop-legend-body { padding: 12px 13px 13px; gap: 6px; }
-      .shop-legend-body h3 { font-size: 0.98rem; }
-      .shop-legend-body p { font-size: 0.77rem; }
-      .shop-legend-prophecy { font-size: 0.74rem; padding: 6px 10px; }
+      .shop-legend-body { padding: 14px 16px 18px; gap: 8px; }
+      .shop-legend-body h3 { font-size: 1.06rem; }
+      .shop-legend-body p { font-size: 0.82rem; line-height: 1.45; }
+      .shop-legend-prophecy { font-size: 0.78rem; padding: 8px 11px; }
+      .shop-legend-foot { gap: 8px; }
     }
     .accel-card-locked {
       opacity: 0.65;
@@ -6021,6 +6051,20 @@ window.addEventListener('hashchange', function() {
       <button type="button" class="btn ok" id="pwaNativeInstallBtn" style="width:100%;display:none">📲 Instalar agora no dispositivo</button>
       <button type="button" class="btn p" id="pwaModalOk" style="width:100%">Entendi</button>
     </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="appsUnivModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="appsUnivModalTitle">
+  <div class="modal-card" style="max-width:430px;max-height:92vh;overflow-y:auto">
+    <button type="button" class="modal-close" id="appsUnivModalClose" aria-label="Fechar">✕</button>
+    <div style="margin-bottom:8px;padding-right:28px">
+      <h2 id="appsUnivModalTitle" style="margin:0;font-size:1.12rem">Apps gratuitos ou com desconto</h2>
+      <p style="margin:3px 0 0;color:var(--mut);font-size:0.82rem">Vantagens liberadas só por ser universitário. Assista ao vídeo!</p>
+    </div>
+    <div style="width:100%;max-width:340px;aspect-ratio:9/16;margin:10px auto 12px;border-radius:18px;overflow:hidden;background:#050811;box-shadow:0 14px 32px rgba(0,0,0,0.4);border:1px solid rgba(56,189,248,0.28)">
+      <iframe id="appsUnivVideoFrame" title="Vídeo: Apps gratuitos ou com desconto" src="" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen"></iframe>
+    </div>
+    <button type="button" class="btn p" id="appsUnivModalOk" style="width:100%">Fechar vídeo</button>
   </div>
 </div>
 
@@ -10000,6 +10044,17 @@ function ankiView() {
         <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Leia textos, casos clínicos ou resumos do VSR1 em alta velocidade com controle de palavras por minuto (PPM). Em breve com vídeo explicativo.</p>
         <button type="button" class="btn g" style="padding:8px 14px;font-size:0.84rem;cursor:not-allowed" disabled>🔒 Em breve</button>
       </article>`}
+      <article class="card">
+        <div class="anki-card-head">
+          <div class="anki-logo-box univ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+            <h3 style="font-size:1.02rem;margin:0">Apps gratuitos ou com desconto</h3>
+            <span class="univ-pill">🎓 Só por ser universitário</span>
+          </div>
+        </div>
+        <p style="margin:0 0 12px;color:var(--mut);font-size:0.88rem">Benefícios exclusivos liberados só por ser universitário. Assista ao vídeo para descobrir quais são!</p>
+        <button type="button" class="btn p" style="padding:8px 14px;font-size:0.84rem" data-a="apps-univ-open">${ICO.play} Assistir vídeo</button>
+      </article>
     </section>`;
   }
   const idx = Math.max(0, Math.min(ANKI_IDX, ANKI_LESSONS.length - 1));
@@ -14849,6 +14904,12 @@ document.addEventListener('click', e => {
     render();
     window.scrollTo(0, 0);
     return;
+  } else if (a == 'apps-univ-open') {
+    const m = $('#appsUnivModal');
+    const f = $('#appsUnivVideoFrame');
+    if (f) f.setAttribute('src', './apps_universitario_vsr1.html');
+    if (m) m.style.display = 'flex';
+    return;
   } else if (a == 'accel-open') {
     if (!isAccelOwnerUnlocked()) {
       toast('Acelerador de Leitura disponível em breve!');
@@ -17253,6 +17314,20 @@ if ('serviceWorker' in navigator) {
   if (pwaClose) pwaClose.addEventListener('click', closePwaGuide);
   if (pwaOk) pwaOk.addEventListener('click', closePwaGuide);
   if (pwaModal) pwaModal.addEventListener('click', (e) => { if (e.target === pwaModal) closePwaGuide(); });
+  const appsUnivModal = $('#appsUnivModal');
+  const appsUnivFrame = $('#appsUnivVideoFrame');
+  const closeAppsUnivModal = () => {
+    if (appsUnivModal) appsUnivModal.style.display = 'none';
+    if (appsUnivFrame) appsUnivFrame.setAttribute('src', '');
+  };
+  const appsUnivClose = $('#appsUnivModalClose');
+  const appsUnivOk = $('#appsUnivModalOk');
+  if (appsUnivClose) appsUnivClose.addEventListener('click', closeAppsUnivModal);
+  if (appsUnivOk) appsUnivOk.addEventListener('click', closeAppsUnivModal);
+  if (appsUnivModal) appsUnivModal.addEventListener('click', (e) => { if (e.target === appsUnivModal) closeAppsUnivModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && appsUnivModal && appsUnivModal.style.display !== 'none') closeAppsUnivModal();
+  });
 })();
 </script>
 <!-- FIREBASE_CONFIG_AQUI -->
