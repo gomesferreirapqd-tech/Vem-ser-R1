@@ -4695,6 +4695,139 @@ window.addEventListener('hashchange', function() {
       background: var(--blue-soft);
       color: var(--blue);
     }
+    /* Card único: Banco de Questões Estratégia MED gratuito */
+    .emed-free-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 22px 22px 20px;
+      margin-bottom: 16px;
+      color: #f8fafc;
+      border: 1px solid rgba(0, 196, 204, 0.42);
+      background:
+        repeating-linear-gradient(-45deg, rgba(0, 196, 204, 0.04) 0px, rgba(0, 196, 204, 0.04) 2px, transparent 2px, transparent 14px),
+        linear-gradient(135deg, #06181a 0%, #092124 60%, #041012 100%);
+      box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 196, 204, 0.14) inset;
+    }
+    .emed-free-card .emed-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.35);
+      color: #e2e8f0;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .emed-free-card .emed-close:hover {
+      border-color: rgba(0, 196, 204, 0.65);
+      color: #fff;
+    }
+    .emed-free-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #00d4dc;
+      background: rgba(0, 196, 204, 0.14);
+      border: 1px solid rgba(0, 196, 204, 0.38);
+      margin-bottom: 10px;
+    }
+    .emed-free-card h3 {
+      margin: 0 28px 8px 0;
+      font-size: 1.28rem;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #fff;
+    }
+    .emed-free-card h3 span {
+      color: #00c4cc;
+    }
+    .emed-free-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(226, 232, 240, 0.9);
+      max-width: 640px;
+    }
+    .emed-free-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .emed-free-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: #041517;
+      background: linear-gradient(135deg, #00d4dc 0%, #00aab3 100%);
+      box-shadow: 0 10px 24px -8px rgba(0, 196, 204, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .emed-free-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .notif-cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #041517;
+      background: linear-gradient(135deg, #00d4dc 0%, #00aab3 100%);
+    }
+    .btn-yt-tutorial {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 20px;
+      border: 1px solid rgba(255, 0, 0, 0.35);
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff0000 0%, #c80000 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(220, 0, 0, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-yt-tutorial:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -8px rgba(220, 0, 0, 0.65);
+      filter: brightness(1.05);
+    }
+    .btn-yt-tutorial:active { transform: translateY(0); }
+    .btn-yt-tutorial.open {
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      border-color: rgba(255, 0, 0, 0.45);
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.5);
+    }
+    .btn-yt-tutorial svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
     .accel-wrap {
       display: flex;
       flex-direction: column;
@@ -6106,6 +6239,7 @@ let ACCEL_CHUNKS = [];
 let ACCEL_IDX = 0;
 let ACCEL_PLAYING = false;
 let ACCEL_TIMER = null;
+let ACCEL_RUN_ID = 0;
 let ACCEL_RES_LIST_READY = false;
 
 function saveAccelCfg() {
@@ -6114,6 +6248,7 @@ function saveAccelCfg() {
 
 function accelStop() {
   ACCEL_PLAYING = false;
+  ACCEL_RUN_ID++;
   if (ACCEL_TIMER) { clearTimeout(ACCEL_TIMER); ACCEL_TIMER = null; }
 }
 
@@ -6198,14 +6333,17 @@ function accelStepDelay(chunk) {
 function accelTick() {
   if (!ACCEL_PLAYING) return;
   if (!ACCEL_CHUNKS.length || ACCEL_IDX >= ACCEL_CHUNKS.length - 1) {
-    ACCEL_PLAYING = false;
+    accelStop();
     accelUpdateDisplay();
     return;
   }
+  if (ACCEL_TIMER) { clearTimeout(ACCEL_TIMER); ACCEL_TIMER = null; }
+  const runId = ACCEL_RUN_ID;
   const cur = ACCEL_CHUNKS[ACCEL_IDX];
   const delay = accelStepDelay(cur);
   ACCEL_TIMER = setTimeout(() => {
-    if (!ACCEL_PLAYING) return;
+    if (!ACCEL_PLAYING || runId !== ACCEL_RUN_ID) return;
+    ACCEL_TIMER = null;
     ACCEL_IDX++;
     accelUpdateDisplay();
     accelTick();
@@ -6285,37 +6423,7 @@ function accelView() {
     </div>
   </div>
   <div class="accel-wrap">
-    <section class="card accel-stage-card">
-      <div class="accel-viewer" style="${viewerStyle}">
-        <div id="accelWord" class="accel-word" style="${wordStyle}">${cur ? accelFormatWord(cur.text) : 'Cole um texto abaixo para iniciar'}</div>
-      </div>
-      <div class="accel-progress-wrap">
-        <div class="accel-progress-bar"><div id="accelFill" class="accel-progress-fill" style="width:${pct}%"></div></div>
-        <div class="accel-progress-meta">
-          <span id="accelCount">${total ? `Bloco ${Math.min(ACCEL_IDX + 1, total)} de ${total} (${pct}%)` : '0 blocos'}</span>
-          <span id="accelEta">Restante: ${mm}m ${ss < 10 ? '0' : ''}${ss}s</span>
-        </div>
-      </div>
-      <div class="accel-controls">
-        <button type="button" id="accelToggleBtn" class="btn p" data-a="accel-toggle">${ACCEL_PLAYING ? '⏸ Pausar' : '▶ Ler'}</button>
-        <button type="button" class="btn g" data-a="accel-restart">↺ Reiniciar</button>
-        <button type="button" class="btn g" data-a="accel-prev">◂ Voltar</button>
-        <button type="button" class="btn g" data-a="accel-next">Avançar ▸</button>
-        <button type="button" class="btn g" data-a="accel-slower">-25 PPM</button>
-        <button type="button" class="btn g" data-a="accel-faster">+25 PPM</button>
-        <button type="button" class="btn ${ACCEL_SETTINGS_OPEN ? 'p' : 'g'}" data-a="accel-settings-toggle">⚙ Configurações</button>
-        <button type="button" class="btn ${ACCEL_TUTORIAL_OPEN ? 'p' : 'g'}" data-a="accel-tutorial-toggle">▶ Tutorial</button>
-      </div>
-      <div class="accel-shortcuts">
-        <span><kbd>Espaço</kbd> Ler/Pausar</span>
-        <span><kbd>R</kbd> Reiniciar</span>
-        <span><kbd>←</kbd> <kbd>→</kbd> Voltar/Avançar</span>
-        <span><kbd>↑</kbd> <kbd>↓</kbd> ±25 PPM</span>
-        <span><kbd>S</kbd> Configurações</span>
-        <span><kbd>N</kbd> Novo texto</span>
-      </div>
-    </section>
-
+    <button type="button" class="btn-yt-tutorial ${ACCEL_TUTORIAL_OPEN ? 'open' : ''}" data-a="accel-tutorial-toggle"><svg viewBox="0 0 28 20" fill="none" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#fff"/><path d="M11.5 6.1L18.2 10L11.5 13.9V6.1Z" fill="#FF0000"/></svg><span>${ACCEL_TUTORIAL_OPEN ? 'Fechar tutorial' : 'Assista o tutorial'}</span></button>
     ${ACCEL_TUTORIAL_OPEN ? `<section class="card accel-tutorial-card" aria-label="Tutorial do Acelerador de Leitura">
       <div class="accel-tut-head">
         <div class="accel-tut-title">
@@ -6335,6 +6443,23 @@ function accelView() {
         <a class="accel-tut-link" href="${tutWatch}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
       </div>
     </section>` : ''}
+    <section class="card accel-stage-card">
+      <div class="accel-viewer" style="${viewerStyle}">
+        <div id="accelWord" class="accel-word" style="${wordStyle}">${cur ? accelFormatWord(cur.text) : 'Cole um texto abaixo para iniciar'}</div>
+      </div>
+      <div class="accel-progress-wrap">
+        <div class="accel-progress-bar"><div id="accelFill" class="accel-progress-fill" style="width:${pct}%"></div></div>
+        <div class="accel-progress-meta">
+          <span id="accelCount">${total ? `Bloco ${Math.min(ACCEL_IDX + 1, total)} de ${total} (${pct}%)` : '0 blocos'}</span>
+          <span id="accelEta">Restante: ${mm}m ${ss < 10 ? '0' : ''}${ss}s</span>
+        </div>
+      </div>
+      <div class="accel-controls">
+        <button type="button" id="accelToggleBtn" class="btn p" data-a="accel-toggle">${ACCEL_PLAYING ? '⏸ Pausar' : '▶ Ler'}</button>
+        <button type="button" class="btn g" data-a="accel-restart">↺ Reiniciar</button>
+        <button type="button" class="btn ${ACCEL_SETTINGS_OPEN ? 'p' : 'g'}" data-a="accel-settings-toggle">⚙ Configurações</button>
+      </div>
+    </section>
 
     ${ACCEL_SETTINGS_OPEN ? `<section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -6534,7 +6659,32 @@ let DISMISSED_NOTIFS = {};
 try { DISMISSED_NOTIFS = JSON.parse(localStorage.getItem('vemserr1_notif_dismissed_v1')) || {}; } catch (e) { DISMISSED_NOTIFS = {}; }
 const saveDismissedNotifs = () => { try { localStorage.setItem('vemserr1_notif_dismissed_v1', JSON.stringify(DISMISSED_NOTIFS)); } catch (e) {} if (window.VSR_CLOUD) window.VSR_CLOUD.schedulePush(); };
 
+const EMED_BQ_START = '2026-12-26';
+const EMED_BQ_URL = 'https://mkt.estrategia.com/med/banco-de-questoes-gratis/?utm_source=instagram.com&utm_medium=bio&utm_campaign=emed-x-ld-igo-geral-bqaberto26-7122026-x&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafCVxEfaNXrL2_RWGNOrEwdbmf52L9s5HAfYPfmpn2J_OXBh2_gB3vuVwnW2Q_aem_DOqcv9iceFKOgG-dStqraQ';
+const EMED_BQ_SEEN_KEY = 'vsr1_emed_bq_seen_v1';
+const localIsoToday = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+const isEmedBqActive = () => localIsoToday() >= EMED_BQ_START;
+const isEmedBqCardVisible = () => {
+  try { return isEmedBqActive() && !localStorage.getItem(EMED_BQ_SEEN_KEY); } catch (e) { return false; }
+};
+const markEmedBqSeen = () => {
+  try { localStorage.setItem(EMED_BQ_SEEN_KEY, '1'); } catch (e) {}
+};
+
 const SYS_NOTIFS = [
+  {
+    id: 'sys_emed_bq_gratis_2026',
+    minDate: EMED_BQ_START,
+    kind: 'Oportunidade',
+    date: 'Até 31/12',
+    title: 'O Banco de Questões do Estratégia MED está liberado de graça até 31 de dezembro.',
+    body: 'Mais de 250 mil questões de Residência Médica e Revalida, com comentário de professor e resolução em vídeo. Liberado gratuitamente até 31 de dezembro. Comece 2027 na frente.',
+    url: EMED_BQ_URL,
+    ctaLabel: 'Acessar grátis ↗'
+  },
   {
     id: 'sys_estude_jogando_2026',
     kind: 'Novidade',
@@ -6578,7 +6728,7 @@ const SYS_NOTIFS = [
     body: 'Todas as questões agora contam com comentários clínicos sob demanda e o acervo de resumos diretos foi expandido.'
   }
 ];
-const activeSysNotifs = () => SYS_NOTIFS.filter(n => !DISMISSED_NOTIFS[n.id]);
+const activeSysNotifs = () => SYS_NOTIFS.filter(n => !DISMISSED_NOTIFS[n.id] && (!n.minDate || localIsoToday() >= n.minDate));
 
 const ANKI_LESSONS = [
   { num: 1, title: 'ANKI - Comece por aqui!', id: 'LGTaa3Qs2Gk', dur: '8:04' },
@@ -7917,7 +8067,16 @@ function dash() {
     </div>
     <button type="button" class="greet-edit" data-a="open-account">Editar perfil</button>
   </section>`;
-  return `${greetHtml}<section class="card hero grid">
+  return `${greetHtml}${isEmedBqCardVisible() ? `<section class="emed-free-card" role="region" aria-label="Banco de Questões gratuito Estratégia MED">
+    <button type="button" class="emed-close" data-a="dismiss-emed-bq" aria-label="Fechar aviso">✕</button>
+    <span class="emed-free-badge">✦ Acesso liberado até 31 de dezembro</span>
+    <h3>O Banco de Questões do Estratégia MED está <span>liberado de graça.</span></h3>
+    <p>Mais de 250 mil questões de Residência Médica e Revalida, com comentário de professor e resolução em vídeo. Liberado gratuitamente até 31 de dezembro. Comece 2027 na frente.</p>
+    <div class="emed-free-actions">
+      <a class="emed-free-btn" href="${EMED_BQ_URL}" target="_blank" rel="noopener noreferrer" data-a="open-emed-bq">Acessar grátis ↗</a>
+      <button type="button" class="btn g" style="padding:9px 14px;font-size:0.82rem;border-color:rgba(255,255,255,0.22);color:#e2e8f0" data-a="dismiss-emed-bq">Agora não</button>
+    </div>
+  </section>` : ''}<section class="card hero grid">
     <div class="av-col">
       <div class="av">${avatar(si)}</div>
       <div class="av-btns">
@@ -13495,6 +13654,7 @@ function render() {
             </div>
             <h4>${E(n.title)}</h4>
             <p>${E(n.body)}</p>
+            ${n.url ? `<a class="notif-cta-link" href="${E(n.url)}" target="_blank" rel="noopener noreferrer">${E(n.ctaLabel || 'Acessar')}</a>` : ''}
             <button type="button" class="notif-del-btn" data-a="dismiss-notif" data-id="${E(n.id)}">${ICO.trash} Excluir</button>
           </article>`).join('')}</div>`
         : `<div class="notif-empty">Nenhuma notificação nova por aqui. Você já leu todas as novidades!</div>`}
@@ -14651,6 +14811,14 @@ document.addEventListener('click', e => {
       navigator.share({ title: 'Vem ser R1', text: txt, url: appUrl }).catch(() => {});
     }
     toast('Link do app copiado! Cole no Instagram.');
+    return;
+  } else if (a == 'dismiss-emed-bq') {
+    markEmedBqSeen();
+    render();
+    return;
+  } else if (a == 'open-emed-bq') {
+    markEmedBqSeen();
+    setTimeout(() => render(), 200);
     return;
   } else if (a == 'dismiss-notif') {
     DISMISSED_NOTIFS[d.id] = 1;
@@ -15992,7 +16160,7 @@ document.addEventListener('keydown', e => {
   if (ACCEL_SHOW && location.hash.replace('#', '') === 'monitoria') {
     const tag = e.target && e.target.tagName;
     if (tag !== 'TEXTAREA' && tag !== 'INPUT' && tag !== 'SELECT') {
-      if (e.code === 'Space') { e.preventDefault(); accelStartPause(); return; }
+      if (e.code === 'Space') { if (e.repeat) return; const ae = document.activeElement; if (ae && ae.tagName === 'BUTTON') { e.preventDefault(); ae.blur(); } else { e.preventDefault(); } accelStartPause(); return; }
       if (e.key === 'r' || e.key === 'R') { e.preventDefault(); accelStop(); ACCEL_IDX = 0; accelUpdateDisplay(); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); accelStop(); ACCEL_IDX = Math.max(0, ACCEL_IDX - 1); accelUpdateDisplay(); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); accelStop(); ACCEL_IDX = Math.min(Math.max(0, ACCEL_CHUNKS.length - 1), ACCEL_IDX + 1); accelUpdateDisplay(); return; }
