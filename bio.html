@@ -464,11 +464,6 @@
                 class="w-full h-full border-0"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 allowfullscreen></iframe>
-              <button id="heroSoundBtn" type="button" aria-label="Ativar som do vídeo"
-                class="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900/95 text-sky-100 border border-sky-400/40 backdrop-blur-md text-[11px] font-bold shadow-lg transition active:scale-95">
-                <span id="heroSoundIcon">🔇</span>
-                <span id="heroSoundTxt">Ativar som</span>
-              </button>
             </div>
           </div>
 
@@ -739,15 +734,6 @@
 
     const HERO_YT_ID = 'E5LQpTETzW0';
     const heroYtFrame = document.getElementById('heroYtFrame');
-    const heroSoundBtn = document.getElementById('heroSoundBtn');
-    const heroSoundIcon = document.getElementById('heroSoundIcon');
-    const heroSoundTxt = document.getElementById('heroSoundTxt');
-    let heroYtMuted = true;
-
-    if (heroYtFrame) {
-      const ytBase = ['https://', 'www.youtube.com/embed/'].join('');
-      heroYtFrame.src = ytBase + HERO_YT_ID + '?autoplay=1&mute=1&playsinline=1&loop=1&playlist=' + HERO_YT_ID + '&rel=0&modestbranding=1&enablejsapi=1';
-    }
 
     function ytCmd(func, args) {
       if (!heroYtFrame || !heroYtFrame.contentWindow) return;
@@ -758,23 +744,28 @@
       }), '*');
     }
 
-    if (heroSoundBtn) {
-      heroSoundBtn.addEventListener('click', () => {
-        heroYtMuted = !heroYtMuted;
-        if (heroYtMuted) {
-          ytCmd('mute');
-          heroSoundIcon.textContent = '🔇';
-          heroSoundTxt.textContent = 'Ativar som';
-          heroSoundBtn.setAttribute('aria-label', 'Ativar som do vídeo');
-        } else {
-          ytCmd('unMute');
-          ytCmd('setVolume', [100]);
-          ytCmd('playVideo');
-          heroSoundIcon.textContent = '🔊';
-          heroSoundTxt.textContent = 'Silenciar';
-          heroSoundBtn.setAttribute('aria-label', 'Silenciar vídeo');
-        }
+    function forceHeroUnmute() {
+      ytCmd('unMute');
+      ytCmd('setVolume', [100]);
+      ytCmd('playVideo');
+    }
+
+    if (heroYtFrame) {
+      const ytBase = ['https://', 'www.youtube.com/embed/'].join('');
+      heroYtFrame.src = ytBase + HERO_YT_ID + '?autoplay=1&mute=0&playsinline=1&loop=1&playlist=' + HERO_YT_ID + '&rel=0&modestbranding=1&enablejsapi=1';
+      heroYtFrame.addEventListener('load', () => {
+        forceHeroUnmute();
+        setTimeout(forceHeroUnmute, 600);
       });
+      const unlockAudioOnce = () => {
+        forceHeroUnmute();
+        window.removeEventListener('pointerdown', unlockAudioOnce);
+        window.removeEventListener('touchstart', unlockAudioOnce);
+        window.removeEventListener('keydown', unlockAudioOnce);
+      };
+      window.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+      window.addEventListener('touchstart', unlockAudioOnce, { passive: true });
+      window.addEventListener('keydown', unlockAudioOnce, { passive: true });
     }
 
     function showHeroVideo() {
