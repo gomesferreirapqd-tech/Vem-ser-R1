@@ -4831,6 +4831,47 @@ window.addEventListener('hashchange', function() {
       color: #041517;
       background: linear-gradient(135deg, #00d4dc 0%, #00aab3 100%);
     }
+    /* Modal Apps Universitários responsivo (celular, tablet e PC) */
+    .apps-univ-modal-card {
+      width: min(94vw, 560px);
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      border-radius: 20px;
+    }
+    .apps-univ-frame-wrap {
+      width: 100%;
+      height: min(64vh, 520px);
+      margin: 10px auto 12px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050811;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    @media (max-width: 639px) {
+      .apps-univ-modal-card {
+        width: calc(100vw - 20px);
+        max-width: none;
+        padding: 14px;
+        border-radius: 18px;
+      }
+      .apps-univ-frame-wrap {
+        height: min(66vh, 490px);
+        border-radius: 14px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .apps-univ-modal-card {
+        width: 620px;
+        max-width: 620px;
+        padding: 22px;
+      }
+      .apps-univ-frame-wrap {
+        height: min(66vh, 540px);
+      }
+    }
     .btn-yt-tutorial {
       display: inline-flex;
       align-items: center;
@@ -6055,16 +6096,16 @@ window.addEventListener('hashchange', function() {
 </div>
 
 <div class="modal-backdrop" id="appsUnivModal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="appsUnivModalTitle">
-  <div class="modal-card" style="max-width:430px;max-height:92vh;overflow-y:auto">
+  <div class="modal-card apps-univ-modal-card">
     <button type="button" class="modal-close" id="appsUnivModalClose" aria-label="Fechar">✕</button>
-    <div style="margin-bottom:8px;padding-right:28px">
+    <div style="margin-bottom:8px;padding-right:34px">
       <h2 id="appsUnivModalTitle" style="margin:0;font-size:1.12rem">Apps gratuitos ou com desconto</h2>
-      <p style="margin:3px 0 0;color:var(--mut);font-size:0.82rem">Vantagens liberadas só por ser universitário. Assista ao vídeo!</p>
+      <p style="margin:3px 0 0;color:var(--mut);font-size:0.82rem">Vantagens liberadas só por ser universitário.</p>
     </div>
-    <div style="width:100%;max-width:340px;aspect-ratio:9/16;margin:10px auto 12px;border-radius:18px;overflow:hidden;background:#050811;box-shadow:0 14px 32px rgba(0,0,0,0.4);border:1px solid rgba(56,189,248,0.28)">
-      <iframe id="appsUnivVideoFrame" title="Vídeo: Apps gratuitos ou com desconto" src="" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen"></iframe>
+    <div class="apps-univ-frame-wrap">
+      <iframe id="appsUnivVideoFrame" title="Apps gratuitos ou com desconto" src="" style="width:100%;height:100%;border:0;display:block" allow="autoplay; fullscreen"></iframe>
     </div>
-    <button type="button" class="btn p" id="appsUnivModalOk" style="width:100%">Fechar vídeo</button>
+    <button type="button" class="btn p" id="appsUnivModalOk" style="width:100%">Fechar</button>
   </div>
 </div>
 

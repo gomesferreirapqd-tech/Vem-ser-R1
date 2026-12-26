@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Apps gratuitos ou com desconto — VSR1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 10%, #10254a 0%, #070d1d 55%, #040711 100%);
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    overflow: hidden;
+  }
+
+  .wrap {
+    width: 100%;
+    height: 100%;
+    padding: clamp(14px, 3vw, 24px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(10px, 2vw, 16px);
+  }
+
+  .progress-row {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+  }
+  .seg {
+    flex: 1;
+    height: 3.5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  .seg > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 0.25s linear;
+  }
+  .seg.done > i { width: 100%; }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: clamp(10px, 2.5vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .counter {
+    font-size: clamp(11px, 2.6vw, 13px);
+    color: rgba(226, 232, 240, 0.72);
+    font-weight: 600;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slide {
+    width: 100%;
+    max-width: 560px;
+    padding: clamp(18px, 4vw, 28px);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.9), rgba(9, 14, 28, 0.92));
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 2.2vw, 14px);
+    text-align: center;
+    animation: fadeIn 0.35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .ico {
+    width: clamp(50px, 12vw, 66px);
+    height: clamp(50px, 12vw, 66px);
+    margin: 0 auto;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: clamp(26px, 6vw, 34px);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.22));
+    border: 1px solid rgba(125, 211, 252, 0.35);
+  }
+  .kicker {
+    font-size: clamp(11px, 2.6vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #38bdf8;
+  }
+  .title {
+    font-size: clamp(19px, 5vw, 26px);
+    line-height: 1.18;
+    font-weight: 800;
+    color: #fff;
+  }
+  .desc {
+    font-size: clamp(13px, 3.3vw, 15px);
+    line-height: 1.5;
+    color: rgba(226, 232, 240, 0.88);
+  }
+  .tip {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    font-size: clamp(11.5px, 2.8vw, 13px);
+    color: #e0f2fe;
+    line-height: 1.4;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .cbtn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: clamp(12px, 3vw, 13.5px);
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .cbtn:hover { border-color: rgba(56, 189, 248, 0.65); }
+  .cbtn:active { transform: scale(0.97); }
+  .cbtn.primary {
+    flex: 1;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    border-color: rgba(125, 211, 252, 0.4);
+  }
+  .note {
+    text-align: center;
+    font-size: clamp(10px, 2.3vw, 11.5px);
+    color: rgba(148, 163, 184, 0.85);
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <div class="progress-row" id="prog"></div>
+      <div class="top-bar" style="margin-top:10px">
+        <span class="badge">🎓 Benefícios Universitários</span>
+        <span class="counter" id="counter">1 / 6</span>
+      </div>
+    </div>
+
+    <div class="stage" id="stage"></div>
+
+    <div>
+      <div class="controls">
+        <button type="button" class="cbtn" id="prevBtn" aria-label="Anterior">‹</button>
+        <button type="button" class="cbtn primary" id="playBtn">Pausar</button>
+        <button type="button" class="cbtn" id="nextBtn" aria-label="Próximo">›</button>
+      </div>
+      <p class="note" style="margin-top:8px">As condições e a comprovação de matrícula variam conforme cada plataforma.</p>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const SLIDES = [
+    {
+      ico: '🎓',
+      kicker: 'Comece pelo básico',
+      title: 'Seu e-mail institucional vale ouro',
+      desc: 'Com o e-mail da faculdade (ou comprovante de matrícula atualizado), você desbloqueia planos gratuitos e descontos pesados em apps de estudo, IA e tecnologia.',
+      tip: 'Dica: deixe um PDF do seu comprovante de matrícula salvo no celular para validar rápido.'
+    },
+    {
+      ico: '📝',
+      kicker: 'Organização & Notas',
+      title: 'Notion Plus gratuito para estudantes',
+      desc: 'Use o Notion para montar cronogramas, banco de erros, checklists do internato e resumos organizados sem pagar pelo plano Plus.',
+      tip: 'Ative usando seu e-mail universitário nas configurações de cobrança da conta.'
+    },
+    {
+      ico: '💻',
+      kicker: 'Pacote Completo',
+      title: 'GitHub Student Developer Pack',
+      desc: 'Mesmo quem não programa aproveita: inclui ferramentas de produtividade, hospedagem gratuita (útil para projetos e sites) e recursos de IA.',
+      tip: 'Aprovação rápida enviando e-mail da faculdade ou foto do comprovante.'
+    },
+    {
+      ico: '🎧',
+      kicker: 'Foco & Descanso',
+      title: 'Spotify e YouTube Premium Universitário',
+      desc: 'Desconto mensal de estudante para ouvir músicas, podcasts e assistir aulas no YouTube sem anúncios durante os estudos.',
+      tip: 'Ambos pedem renovação anual simples do vínculo universitário.'
+    },
+    {
+      ico: '📄',
+      kicker: 'Slides & Produtividade',
+      title: 'Microsoft 365 e ferramentas de design',
+      desc: 'Muitas faculdades liberam Word, PowerPoint, Excel e OneDrive gratuitamente pelo e-mail institucional, ótimos para seminários e TCC.',
+      tip: 'Consulte o portal de TI da sua universidade para saber quais licenças já estão inclusas.'
+    },
+    {
+      ico: '📱',
+      kicker: 'Equipamentos',
+      title: 'Descontos em tablets e notebooks',
+      desc: 'Programas educacionais de lojas como Apple Education e Samsung Estudantes oferecem preços reduzidos para montar seu setup de estudos.',
+      tip: 'Compare sempre o valor educacional com promoções sazonais antes de fechar.'
+    }
+  ];
+
+  const SLIDE_MS = 6500;
+  let idx = 0;
+  let playing = true;
+  let timer = null;
+
+  const prog = document.getElementById('prog');
+  const stage = document.getElementById('stage');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playBtn = document.getElementById('playBtn');
+
+  prog.innerHTML = SLIDES.map((_, i) => `<div class="seg" id="seg-${i}"><i></i></div>`).join('');
+
+  function render() {
+    const s = SLIDES[idx];
+    counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+    stage.innerHTML = `
+      <article class="slide">
+        <div class="ico">${s.ico}</div>
+        <div class="kicker">${s.kicker}</div>
+        <h1 class="title">${s.title}</h1>
+        <p class="desc">${s.desc}</p>
+        <div class="tip">${s.tip}</div>
+      </article>
+    `;
+    SLIDES.forEach((_, i) => {
+      const seg = document.getElementById(`seg-${i}`);
+      const bar = seg.querySelector('i');
+      seg.classList.toggle('done', i < idx);
+      bar.style.transition = 'none';
+      bar.style.width = i < idx ? '100%' : '0%';
+    });
+    if (playing) {
+      requestAnimationFrame(() => {
+        const curBar = document.getElementById(`seg-${idx}`).querySelector('i');
+        curBar.style.transition = `width ${SLIDE_MS}ms linear`;
+        curBar.style.width = '100%';
+      });
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing) return;
+    timer = setTimeout(() => {
+      idx = (idx + 1) % SLIDES.length;
+      render();
+      schedule();
+    }, SLIDE_MS);
+  }
+
+  prevBtn.addEventListener('click', () => {
+    idx = (idx - 1 + SLIDES.length) % SLIDES.length;
+    render();
+    schedule();
+  });
+  nextBtn.addEventListener('click', () => {
+    idx = (idx + 1) % SLIDES.length;
+    render();
+    schedule();
+  });
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? 'Pausar' : 'Continuar';
+    if (playing) { render(); schedule(); }
+    else clearTimeout(timer);
+  });
+
+  render();
+  schedule();
+})();
+</script>
+</body>
+</html>
