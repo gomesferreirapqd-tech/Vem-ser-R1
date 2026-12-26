@@ -453,13 +453,23 @@
         <div class="absolute -bottom-24 -right-16 w-56 h-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none"></div>
 
         <!-- Mobile: foto à esquerda + texto à direita | Desktop: texto em cima + foto grande embaixo -->
-        <div id="heroInnerGrid" class="relative z-10 grid grid-cols-[132px_1fr] sm:grid-cols-[152px_1fr] lg:grid-cols-1 items-end px-4 pt-4 lg:px-7 lg:pt-7 gap-3 lg:gap-4">
+        <div id="heroInnerGrid" class="relative z-10 grid grid-cols-1 items-center px-4 pt-5 pb-4 sm:px-5 lg:px-6 lg:pt-6 lg:pb-5 gap-4">
 
-          <!-- Foto lateral (hero-vsr1.png) -->
-          <div id="heroPhotoWrap" class="hero-photo-wrap lg:order-2 lg:mt-2 -mb-1">
+          <!-- Vídeo YouTube em autoplay (substitui a foto no Hero) -->
+          <div id="heroPhotoWrap" class="hero-photo-wrap order-2 w-full">
             <div class="hero-photo-aura"></div>
-            <img id="heroPhotoImg" src="hero-vsr1.png" alt="Israel Ferreira"
-              class="hero-photo relative z-10 w-[138px] sm:w-[156px] lg:w-[270px] max-w-none object-contain select-none">
+            <div class="relative z-10 w-full max-w-[560px] mx-auto aspect-video rounded-[18px] sm:rounded-[20px] overflow-hidden border border-sky-400/35 shadow-2xl shadow-sky-950/60 bg-[#060b19]">
+              <iframe id="heroYtFrame"
+                title="Vídeo de apresentação — Israel Ferreira"
+                class="w-full h-full border-0"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen></iframe>
+              <button id="heroSoundBtn" type="button" aria-label="Ativar som do vídeo"
+                class="absolute bottom-2.5 right-2.5 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-950/80 hover:bg-slate-900/95 text-sky-100 border border-sky-400/40 backdrop-blur-md text-[11px] font-bold shadow-lg transition active:scale-95">
+                <span id="heroSoundIcon">🔇</span>
+                <span id="heroSoundTxt">Ativar som</span>
+              </button>
+            </div>
           </div>
 
           <!-- Vídeo "Como instalar" (exibido no lugar da foto ao abrir Vem ser R1) -->
@@ -471,13 +481,13 @@
           </div>
 
           <!-- Headline estilo VSR1 -->
-          <div class="pb-4 lg:pb-0 lg:order-1 flex flex-col justify-center self-center lg:text-left">
+          <div class="order-1 flex flex-col justify-center text-center lg:text-left">
             <h1 class="font-display text-[22px] sm:text-[26px] lg:text-[38px] font-bold uppercase tracking-tight leading-[1.04]">
               <span class="block text-white">MENOS ACHISMO.</span>
               <span class="block glow-blue-text">MAIS APROVAÇÃO.</span>
             </h1>
 
-            <div class="mt-2.5 flex items-center gap-2">
+            <div class="mt-2.5 flex items-center justify-center lg:justify-start gap-2">
               <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-sky-500 text-white shrink-0 shadow shadow-sky-500/40">
                 <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"/>
@@ -727,14 +737,51 @@
     const heroInstallFrame = document.getElementById('heroInstallFrame');
     const INSTALL_VIDEO_SRC = './vsr1_como_instalar_9x16.html?embed=1';
 
+    const HERO_YT_ID = 'E5LQpTETzW0';
+    const heroYtFrame = document.getElementById('heroYtFrame');
+    const heroSoundBtn = document.getElementById('heroSoundBtn');
+    const heroSoundIcon = document.getElementById('heroSoundIcon');
+    const heroSoundTxt = document.getElementById('heroSoundTxt');
+    let heroYtMuted = true;
+
+    if (heroYtFrame) {
+      const ytBase = ['https://', 'www.youtube.com/embed/'].join('');
+      heroYtFrame.src = ytBase + HERO_YT_ID + '?autoplay=1&mute=1&playsinline=1&loop=1&playlist=' + HERO_YT_ID + '&rel=0&modestbranding=1&enablejsapi=1';
+    }
+
+    function ytCmd(func, args) {
+      if (!heroYtFrame || !heroYtFrame.contentWindow) return;
+      heroYtFrame.contentWindow.postMessage(JSON.stringify({
+        event: 'command',
+        func: func,
+        args: args || []
+      }), '*');
+    }
+
+    if (heroSoundBtn) {
+      heroSoundBtn.addEventListener('click', () => {
+        heroYtMuted = !heroYtMuted;
+        if (heroYtMuted) {
+          ytCmd('mute');
+          heroSoundIcon.textContent = '🔇';
+          heroSoundTxt.textContent = 'Ativar som';
+          heroSoundBtn.setAttribute('aria-label', 'Ativar som do vídeo');
+        } else {
+          ytCmd('unMute');
+          ytCmd('setVolume', [100]);
+          ytCmd('playVideo');
+          heroSoundIcon.textContent = '🔊';
+          heroSoundTxt.textContent = 'Silenciar';
+          heroSoundBtn.setAttribute('aria-label', 'Silenciar vídeo');
+        }
+      });
+    }
+
     function showHeroVideo() {
       if (!heroVideoWrap || !heroPhotoWrap || !heroInstallFrame) return;
+      ytCmd('pauseVideo');
       heroPhotoWrap.classList.add('hidden');
       heroVideoWrap.classList.remove('hidden');
-      if (heroInnerGrid) {
-        heroInnerGrid.classList.remove('grid-cols-[132px_1fr]', 'sm:grid-cols-[152px_1fr]', 'items-end');
-        heroInnerGrid.classList.add('grid-cols-1', 'items-center');
-      }
       if (heroInstallFrame.getAttribute('src') !== INSTALL_VIDEO_SRC) {
         heroInstallFrame.setAttribute('src', INSTALL_VIDEO_SRC);
       }
@@ -747,14 +794,11 @@
       }
       heroVideoWrap.classList.add('hidden');
       heroPhotoWrap.classList.remove('hidden');
-      if (heroInnerGrid) {
-        heroInnerGrid.classList.remove('grid-cols-1', 'items-center');
-        heroInnerGrid.classList.add('grid-cols-[132px_1fr]', 'sm:grid-cols-[152px_1fr]', 'items-end');
-      }
+      ytCmd('playVideo');
     }
 
     (function initBio() {
-      document.getElementById('heroPhotoImg').src = BIO_CONFIG.heroPhotoUrl;
+      const _hImg = document.getElementById('heroPhotoImg'); if (_hImg && BIO_CONFIG.heroPhotoUrl) _hImg.src = BIO_CONFIG.heroPhotoUrl;
       document.getElementById('socIg').href = BIO_CONFIG.socials.instagram;
       document.getElementById('socTt').href = BIO_CONFIG.socials.tiktok;
       document.getElementById('socYt').href = BIO_CONFIG.socials.youtube;
