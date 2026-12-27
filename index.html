@@ -3396,6 +3396,62 @@ window.addEventListener('hashchange', function() {
     .ausc-card.playing .ausc-tag { background: var(--blue); border-color: transparent; color: #fff; }
     @media (max-width: 720px) { .ausc-grid { grid-template-columns: 1fr; gap: 8px; } .ausc-card { padding: 12px 13px; } }
 
+    /* Sorologias HBV (Guia Prático) */
+    .soro-grid { display: grid; gap: 10px; }
+    .soro-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line);
+    }
+    .soro-row-l { display: flex; flex-direction: column; gap: 2px; min-width: 150px; flex: 1; }
+    .soro-row-l b { font-size: .95rem; color: var(--tx); }
+    .soro-row-l small { font-size: .78rem; color: var(--mut); line-height: 1.3; }
+    .soro-seg { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .soro-btn {
+      appearance: none; border: 1.5px solid var(--line); background: var(--s2, rgba(148,163,184,.08));
+      color: var(--mut); font-weight: 700; font-size: .8rem; padding: 7px 12px; border-radius: 10px;
+      cursor: pointer; transition: all .15s ease; min-width: 58px; text-align: center;
+    }
+    .soro-btn:hover { border-color: var(--blue); color: var(--tx); }
+    .soro-btn.on-neg { background: rgba(100,116,139,.18); border-color: #64748b; color: var(--tx); }
+    .soro-btn.on-pos { background: rgba(239,68,68,.16); border-color: #ef4444; color: #dc2626; }
+    .soro-btn.on-pos.good { background: rgba(16,185,129,.16); border-color: #10b981; color: #059669; }
+    .soro-btn.on-unk { background: rgba(59,130,246,.14); border-color: var(--blue); color: var(--blue); }
+    .soro-result {
+      border-radius: 16px; padding: 16px 18px; border: 1.5px solid var(--line);
+      background: var(--card); display: grid; gap: 8px;
+    }
+    .soro-result.ok { border-color: #10b981; background: rgba(16,185,129,.08); }
+    .soro-result.warn { border-color: #f59e0b; background: rgba(245,158,11,.08); }
+    .soro-result.danger { border-color: #ef4444; background: rgba(239,68,68,.08); }
+    .soro-result.info { border-color: var(--blue); background: rgba(59,130,246,.08); }
+    .soro-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: .74rem; font-weight: 800; width: fit-content;
+      letter-spacing: .02em; text-transform: uppercase;
+    }
+    .soro-result.ok .soro-badge { background: rgba(16,185,129,.18); color: #059669; }
+    .soro-result.warn .soro-badge { background: rgba(245,158,11,.2); color: #b45309; }
+    .soro-result.danger .soro-badge { background: rgba(239,68,68,.18); color: #dc2626; }
+    .soro-result.info .soro-badge { background: rgba(59,130,246,.18); color: var(--blue); }
+    .soro-result h3 { margin: 0; font-size: 1.12rem; color: var(--tx); }
+    .soro-result p { margin: 0; font-size: .88rem; line-height: 1.48; color: var(--tx); }
+    .soro-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .soro-preset {
+      appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--tx);
+      font-size: .76rem; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .soro-preset:hover { border-color: var(--blue); color: var(--blue); }
+    .soro-table-wrap { overflow-x: auto; }
+    .soro-tbl { width: 100%; border-collapse: collapse; font-size: .8rem; }
+    .soro-tbl th, .soro-tbl td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    .soro-tbl th { color: var(--mut); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+    .soro-tbl td:first-child { font-weight: 700; color: var(--tx); }
+    @media (max-width: 560px) {
+      .soro-row { flex-direction: column; align-items: stretch; }
+      .soro-seg { justify-content: space-between; }
+      .soro-btn { flex: 1; }
+    }
+
     /* Anamnese do Estado Mental (Guia Prático) */
     .gp-hub-ico.eem { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.38); }
     .eem-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -6658,7 +6714,7 @@ const isMonitoriaUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_moni
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); } catch (e) {} };
 const isAtbUnlocked = () => true;
 const isGameUnlocked = (sub) => !sub || sub === 'vacinas' || isAllUnlocked();
-const isGpModUnlocked = (mod) => !mod || mod === 'atb' || isAllUnlocked();
+const isGpModUnlocked = (mod) => !mod || mod === 'atb' || mod === 'soro' || isAllUnlocked();
 const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
 
 const FREE_QBANK_PER_SPEC = 3;
@@ -12106,9 +12162,243 @@ document.addEventListener('click', e => {
   }
 });
 
+const SORO_STATE = {
+  hbsag: 'unk',
+  hbcTotal: 'unk',
+  hbcIgm: 'unk',
+  antiHbs: 'unk',
+  hbeag: 'unk',
+  antiHbe: 'unk'
+};
+
+function interpretHBV(s) {
+  const { hbsag, hbcTotal, hbcIgm, antiHbs, hbeag, antiHbe } = s;
+  const filledMain = [hbsag, hbcTotal, hbcIgm, antiHbs].filter(v => v !== 'unk').length;
+
+  let repNote = '';
+  if (hbsag === 'pos') {
+    if (hbeag === 'pos' && antiHbe === 'neg') {
+      repNote = 'Perfil de <b>alta replicação viral</b> (HBeAg reagente).';
+    } else if (hbeag === 'neg' && antiHbe === 'pos') {
+      repNote = '<b>Baixa replicação viral</b> ou possível cepa mutante pré-core (checar HBV-DNA).';
+    } else if (hbeag === 'pos') {
+      repNote = '<b>HBeAg reagente</b>: sugere maior replicação viral.';
+    } else if (antiHbe === 'pos') {
+      repNote = '<b>Anti-HBe reagente</b>: geralmente associado a menor replicação (confirmar com HBV-DNA).';
+    }
+  }
+
+  if (filledMain === 0) {
+    return {
+      tone: 'info',
+      badge: 'Preencha os marcadores',
+      title: 'Toque em Negativo ou Positivo acima',
+      desc: 'Selecione pelo menos HBsAg, Anti-HBc total e Anti-HBs para ver a interpretação clínica imediata da sorologia da Hepatite B (HBV).',
+      extra: ''
+    };
+  }
+
+  // Perfil incomum: HBsAg + e Anti-HBs +
+  if (hbsag === 'pos' && antiHbs === 'pos') {
+    return {
+      tone: 'warn',
+      badge: 'Perfil atípico',
+      title: 'HBsAg (+) e Anti-HBs (+) simultâneos',
+      desc: 'Achado incomum. Pode ocorrer em infecção por subtipos diferentes, mutação de escape do S, fase de transição ou falso-positivo. Confirmar com carga viral (HBV-DNA) e avaliar com infectologia/hepatologia.',
+      extra: repNote
+    };
+  }
+
+  // HBsAg positivo (infecção ativa)
+  if (hbsag === 'pos') {
+    if (hbcIgm === 'pos') {
+      return {
+        tone: 'danger',
+        badge: 'Infecção ativa · Aguda',
+        title: 'Hepatite B Aguda',
+        desc: 'Presença de HBsAg (+) com Anti-HBc IgM (+) indica infecção aguda pelo HBV. Realizar notificação compulsória, acompanhamento clínico/laboratorial (TGO, TGP, bilirrubinas, RNI) e orientar sobre transmissão.',
+        extra: repNote
+      };
+    }
+    if (hbcTotal === 'pos' && hbcIgm === 'neg') {
+      return {
+        tone: 'danger',
+        badge: 'Infecção ativa · Crônica',
+        title: 'Hepatite B Crônica (ou aguda tardia)',
+        desc: 'HBsAg (+) com Anti-HBc total (+) e IgM (-) é o padrão clássico da hepatite B crônica (confirmada se HBsAg persistir ≥ 6 meses). Avaliar HBV-DNA, HBeAg/Anti-HBe, função hepática e estadiamento de fibrose.',
+        extra: repNote
+      };
+    }
+    if (hbcTotal === 'neg' && hbcIgm === 'neg') {
+      return {
+        tone: 'warn',
+        badge: 'Infecção ativa · Precoce',
+        title: 'Fase inicial da infecção aguda (ou falso-positivo)',
+        desc: 'HBsAg (+) isolado pode surgir bem no início da infecção antes da soroconversão do Anti-HBc, em imunossuprimidos ou por reação cruzada pós-vacinal transitória (< 14 dias). Repetir sorologia em 2 a 4 semanas e considerar HBV-DNA.',
+        extra: repNote
+      };
+    }
+    return {
+      tone: 'danger',
+      badge: 'Infecção ativa',
+      title: 'Infecção ativa pelo HBV (aguda vs. crônica)',
+      desc: 'Com HBsAg (+), há infecção ativa. Informe o Anti-HBc IgM e o Anti-HBc total para diferenciar hepatite B aguda de crônica.',
+      extra: repNote
+    };
+  }
+
+  // HBsAg negativo
+  if (hbsag === 'neg') {
+    if (hbcTotal === 'neg' && antiHbs === 'neg' && hbcIgm !== 'pos') {
+      return {
+        tone: 'warn',
+        badge: 'Não imune',
+        title: 'Suscetível ao HBV',
+        desc: 'Sem evidência de infecção prévia nem de imunidade. Indicar vacinação completa contra Hepatite B (esquema padrão 0, 1 e 6 meses).',
+        extra: ''
+      };
+    }
+    if (hbcTotal === 'neg' && antiHbs === 'pos' && hbcIgm !== 'pos') {
+      return {
+        tone: 'ok',
+        badge: 'Protegido',
+        title: 'Imune por vacinação prévia',
+        desc: 'Anti-HBs (+) isolado com Anti-HBc total (-) indica imunidade induzida pela vacina. Paciente protegido (lembrete: em profissionais de saúde/grupos especiais, confere-se se ≥ 10 mUI/mL).',
+        extra: ''
+      };
+    }
+    if (hbcTotal === 'pos' && antiHbs === 'pos') {
+      return {
+        tone: 'ok',
+        badge: 'Protegido · Contato prévio',
+        title: 'Imune por infecção passada (cura)',
+        desc: 'Contato prévio com o vírus seguido de resolução/clareamento. Está imune contra nova infecção, mas guarde atenção se o paciente for submetido a imunossupressão forte ou quimioterapia (risco de reativação).',
+        extra: ''
+      };
+    }
+    if (hbcIgm === 'pos' && antiHbs === 'neg') {
+      return {
+        tone: 'warn',
+        badge: 'Janela imunológica',
+        title: 'Provável janela imunológica (infecção aguda recente)',
+        desc: 'HBsAg (-) com Anti-HBc IgM (+) e Anti-HBs (-) ocorre no intervalo entre o sumiço do HBsAg e o aparecimento do Anti-HBs. Repetir sorologia em algumas semanas para confirmar cura.',
+        extra: ''
+      };
+    }
+    if (hbcTotal === 'pos' && hbcIgm !== 'pos' && antiHbs === 'neg') {
+      return {
+        tone: 'warn',
+        badge: 'Interpretação cautelosa',
+        title: 'Anti-HBc total (+) isolado',
+        desc: 'Quatro possibilidades principais: 1) infecção passada com queda do título de Anti-HBs; 2) resultado falso-positivo; 3) janela imunológica em resolução; 4) hepatite B oculta. Avaliar história clínica, repetir sorologia ou solicitar HBV-DNA.',
+        extra: ''
+      };
+    }
+  }
+
+  return {
+    tone: 'info',
+    badge: 'Perfil incompleto',
+    title: 'Continue preenchendo os marcadores',
+    desc: 'Informe HBsAg, Anti-HBc total, Anti-HBc IgM e Anti-HBs para fechar a interpretação completa do perfil sorológico.',
+    extra: repNote
+  };
+}
+
+function sorologiasView() {
+  const res = interpretHBV(SORO_STATE);
+  const mkRow = (key, label, sub, goodPos) => {
+    const val = SORO_STATE[key];
+    return `<div class="soro-row">
+      <div class="soro-row-l">
+        <b>${label}</b>
+        <small>${sub}</small>
+      </div>
+      <div class="soro-seg" role="group" aria-label="${label}">
+        <button type="button" class="soro-btn ${val === 'neg' ? 'on-neg' : ''}" data-a="soro-set" data-k="${key}" data-v="neg">− Neg</button>
+        <button type="button" class="soro-btn ${val === 'pos' ? (goodPos ? 'on-pos good' : 'on-pos') : ''}" data-a="soro-set" data-k="${key}" data-v="pos">+ Pos</button>
+        <button type="button" class="soro-btn ${val === 'unk' ? 'on-unk' : ''}" data-a="soro-set" data-k="${key}" data-v="unk">?</button>
+      </div>
+    </div>`;
+  };
+
+  const presets = [
+    ['susc', 'Suscetível'],
+    ['vacina', 'Imune (vacina)'],
+    ['cura', 'Imune (cura)'],
+    ['aguda', 'Aguda'],
+    ['cronica', 'Crônica'],
+    ['janela', 'Janela'],
+    ['isolado', 'HBc isolado'],
+    ['limpar', 'Limpar']
+  ];
+
+  return `<section class="gp-wrap">
+    <div class="gp-hero">
+      <div class="gp-back-row">
+        <button type="button" class="gp-back-btn" data-a="gp-home">‹ Voltar ao Guia prático</button>
+        <span class="gp-hub-count">🧪 Hepatite B · HBV</span>
+      </div>
+      <div class="gp-head-row">
+        <div>
+          <h1>🧪 Sorologias (HBV)</h1>
+          <p>Marque positivo (+), negativo (−) ou desconhecido (?) em cada marcador e veja na hora se o paciente é imune, suscetível ou tem infecção ativa.</p>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <small style="display:block;color:var(--mut);font-weight:700;margin-bottom:6px">Testar perfis clássicos:</small>
+        <div class="soro-presets">
+          ${presets.map(([id, lbl]) => `<button type="button" class="soro-preset" data-a="soro-preset" data-p="${id}">${lbl}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="soro-result ${res.tone}" role="status" aria-live="polite">
+      <span class="soro-badge">${res.badge}</span>
+      <h3>${res.title}</h3>
+      <p>${res.desc}</p>
+      ${res.extra ? `<p style="font-size:.84rem;opacity:.92">${res.extra}</p>` : ''}
+    </div>
+
+    <div class="soro-grid">
+      ${mkRow('hbsag', 'HBsAg', 'Antígeno de superfície · indica infecção ativa (aguda ou crônica)', false)}
+      ${mkRow('hbcTotal', 'Anti-HBc total', 'IgG + IgM · indica contato prévio ou atual com o vírus', false)}
+      ${mkRow('hbcIgm', 'Anti-HBc IgM', 'Marcador de infecção aguda recente', false)}
+      ${mkRow('antiHbs', 'Anti-HBs', 'Anticorpo protetor · indica imunidade (vacina ou cura)', true)}
+    </div>
+
+    <details class="card" style="padding:14px 16px" ${SORO_STATE.hbsag === 'pos' ? 'open' : ''}>
+      <summary style="cursor:pointer;font-weight:700;font-size:.9rem;color:var(--tx)">Opcional: HBeAg e Anti-HBe (replicação viral)</summary>
+      <div class="soro-grid" style="margin-top:10px">
+        ${mkRow('hbeag', 'HBeAg', 'Sugere alta replicação viral e maior infectividade', false)}
+        ${mkRow('antiHbe', 'Anti-HBe', 'Sugere queda da replicação (ou mutante pré-core se DNA alto)', true)}
+      </div>
+    </details>
+
+    <article class="card" style="padding:16px">
+      <h3 style="margin:0 0 10px;font-size:.98rem">Cola rápida de bolso (HBV)</h3>
+      <div class="soro-table-wrap">
+        <table class="soro-tbl">
+          <thead><tr><th>Cenário</th><th>HBsAg</th><th>HBc Total</th><th>HBc IgM</th><th>Anti-HBs</th></tr></thead>
+          <tbody>
+            <tr><td>Suscetível</td><td>−</td><td>−</td><td>−</td><td>−</td></tr>
+            <tr><td>Imune (vacina)</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+            <tr><td>Imune (cura)</td><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+            <tr><td>Hepatite B aguda</td><td>+</td><td>+</td><td>+</td><td>−</td></tr>
+            <tr><td>Hepatite B crônica</td><td>+</td><td>+</td><td>−</td><td>−</td></tr>
+            <tr><td>Janela imunológica</td><td>−</td><td>+</td><td>+</td><td>−</td></tr>
+            <tr><td>Anti-HBc isolado</td><td>−</td><td>+</td><td>−</td><td>−</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>`;
+}
+
 function guiaPraticoView() {
+  if (GP_STATE.mod === 'soro') return sorologiasView();
   if (GP_STATE.mod === 'eem' && isGpModUnlocked('eem')) return eemView();
-  if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
+  if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && GP_STATE.mod !== 'soro' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const atbUnlocked = isGpModUnlocked('atb');
@@ -12122,6 +12412,18 @@ function guiaPraticoView() {
         <div style="margin-top:12px"><button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Guia prático (Hub)">⚑ Sugerir melhoria ou relatar problema</button></div>
       </article>
       <div class="gp-hub-stack">
+        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="soro">
+          <div class="gp-hub-l">
+            <div class="gp-hub-body">
+              <div class="gp-hub-top">
+                <span class="gp-hub-title">🧪 Sorologias (HBV)</span>
+                <span class="gp-hub-count">Interativo · Resultado na hora</span>
+              </div>
+              <p class="gp-hub-desc">Preencha HBsAg, Anti-HBc total, Anti-HBc IgM e Anti-HBs (+ HBeAg/Anti-HBe opcionais) para descobrir na hora se é imune, suscetível, janela ou infecção ativa.</p>
+            </div>
+          </div>
+          <span class="gp-hub-cta">Abrir guia ›</span>
+        </button>
         <button type="button" class="gp-hub-card ${eemUnlocked ? '' : 'is-locked'}" data-a="gp-mod" data-m="eem" ${eemUnlocked ? '' : 'style="opacity:.86"'}>
           <div class="gp-hub-l">
             <div class="gp-hub-body">
@@ -16012,6 +16314,28 @@ document.addEventListener('click', e => {
     PLAN_VIEW = 'week';
     go('semana-' + (+d.w || (CUR + 1)));
     return;
+  } else if (a == 'soro-set') {
+    if (d.k && d.k in SORO_STATE) {
+      SORO_STATE[d.k] = d.v || 'unk';
+      render();
+    }
+    return;
+  } else if (a == 'soro-preset') {
+    const map = {
+      susc:    { hbsag: 'neg', hbcTotal: 'neg', hbcIgm: 'neg', antiHbs: 'neg', hbeag: 'unk', antiHbe: 'unk' },
+      vacina:  { hbsag: 'neg', hbcTotal: 'neg', hbcIgm: 'neg', antiHbs: 'pos', hbeag: 'unk', antiHbe: 'unk' },
+      cura:    { hbsag: 'neg', hbcTotal: 'pos', hbcIgm: 'neg', antiHbs: 'pos', hbeag: 'unk', antiHbe: 'unk' },
+      aguda:   { hbsag: 'pos', hbcTotal: 'pos', hbcIgm: 'pos', antiHbs: 'neg', hbeag: 'pos', antiHbe: 'neg' },
+      cronica: { hbsag: 'pos', hbcTotal: 'pos', hbcIgm: 'neg', antiHbs: 'neg', hbeag: 'neg', antiHbe: 'pos' },
+      janela:  { hbsag: 'neg', hbcTotal: 'pos', hbcIgm: 'pos', antiHbs: 'neg', hbeag: 'unk', antiHbe: 'unk' },
+      isolado: { hbsag: 'neg', hbcTotal: 'pos', hbcIgm: 'neg', antiHbs: 'neg', hbeag: 'unk', antiHbe: 'unk' },
+      limpar:  { hbsag: 'unk', hbcTotal: 'unk', hbcIgm: 'unk', antiHbs: 'unk', hbeag: 'unk', antiHbe: 'unk' }
+    };
+    if (map[d.p]) {
+      Object.assign(SORO_STATE, map[d.p]);
+      render();
+    }
+    return;
   } else if (a == 'gp-home') {
     GP_STATE.mod = null;
     GP_STATE.q = '';
@@ -16032,6 +16356,13 @@ document.addEventListener('click', e => {
       MONITORIA_ERR = '';
       MONITORIA_LOCK_MODAL = true;
       render();
+      return;
+    }
+    if (d.m === 'soro') {
+      GP_STATE.mod = 'soro';
+      GP_STATE.q = '';
+      render();
+      window.scrollTo(0, 0);
       return;
     }
     if (d.m === 'eem') {
