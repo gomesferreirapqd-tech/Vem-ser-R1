@@ -11416,19 +11416,6 @@ function estudeJogandoView(sub) {
         </div>
         <span class="gp-hub-cta">🔒 Liberar com código ›</span>
       </div>`}
-      <a href="./atlas_anatomia_vsr1.html" class="gp-hub-card">
-        <div class="gp-hub-l">
-          <div class="gp-hub-ico" aria-hidden="true">🧬</div>
-          <div class="gp-hub-body">
-            <div class="gp-hub-top">
-              <span class="gp-hub-title">Atlas Híbrido de Anatomia (2D + 3D)</span>
-              <span class="gp-hub-count">Residência · 4 sistemas + Quiz</span>
-            </div>
-            <p class="gp-hub-desc">Mapas 2D interativos rápidos e modelos 3D giráveis para Coração, Crânio/Willis, Abdome/Marcos Cirúrgicos e Plexos, com correlação clínica de prova.</p>
-          </div>
-        </div>
-        <span class="gp-hub-cta">Abrir atlas ›</span>
-      </a>
     </div>
   </section>`;
 }
@@ -18119,7 +18106,8 @@ function maybeOpenOnboarding(user) {
 
 render();
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').then(reg => {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    if (typeof reg.update === 'function') reg.update().catch(() => {});
     const showUpdate = (worker) => {
       const bar = $('#updateBar');
       const btn = $('#updateNowBtn');

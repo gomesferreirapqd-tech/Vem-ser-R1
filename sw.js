@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vsr1-offline-v65';
+const CACHE_NAME = 'vsr1-offline-v67';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,6 @@ const CORE_ASSETS = [
   './jogo_raiox_vsr1.html',
   './jogo_ausculta_vsr1.html',
   './jogo_ecg_vsr1.html',
-  './atlas_anatomia_vsr1.html',
   './manifest.json?v=3',
   './icon-192.png?v=2',
   './icon-512.png?v=2',
@@ -24,6 +23,7 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', event => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
       Promise.allSettled(
