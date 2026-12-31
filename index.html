@@ -2957,6 +2957,72 @@ window.addEventListener('hashchange', function() {
       transition: all .14s;
     }
     .gp-back-btn:hover { border-color: var(--blue); color: var(--blue); }
+.gp-sbc-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.gp-sbc-tab {
+  appearance: none; border: 1px solid var(--line); background: var(--card2); color: var(--mut);
+  font: inherit; font-size: .8rem; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+  cursor: pointer; transition: all .15s ease;
+}
+.gp-sbc-tab:hover { border-color: var(--blue); color: var(--ink); }
+.gp-sbc-tab.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.gp-sbc-cta-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 12px; }
+.gp-sbc-calc-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; text-decoration: none;
+  font-size: .82rem; font-weight: 800; border: 0; transition: filter .15s ease;
+}
+.gp-sbc-calc-btn:hover { filter: brightness(1.08); }
+.gp-sbc-section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.gp-sbc-sec-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.gp-sbc-sec-hd h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+.gp-sbc-sec-tag {
+  font-size: .72rem; font-weight: 700; color: var(--blue); background: rgba(56,189,248,.12);
+  border: 1px solid rgba(56,189,248,.28); padding: 3px 9px; border-radius: 999px;
+}
+.gp-sbc-tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid var(--line); }
+.gp-sbc-tbl { width: 100%; border-collapse: collapse; font-size: .83rem; min-width: 520px; }
+.gp-sbc-tbl th {
+  text-align: left; padding: 10px 12px; background: var(--card2); color: var(--mut);
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--line);
+}
+.gp-sbc-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: top; line-height: 1.45; }
+.gp-sbc-tbl tr:last-child td { border-bottom: 0; }
+.gp-sbc-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .73rem; font-weight: 800;
+  white-space: nowrap;
+}
+.gp-sbc-badge.low { background: rgba(16,185,129,.15); color: #34d399; border: 1px solid rgba(16,185,129,.35); }
+.gp-sbc-badge.int { background: rgba(56,189,248,.15); color: #38bdf8; border: 1px solid rgba(56,189,248,.35); }
+.gp-sbc-badge.high { background: rgba(245,158,11,.16); color: #fbbf24; border: 1px solid rgba(245,158,11,.35); }
+.gp-sbc-badge.vhigh { background: rgba(249,115,22,.16); color: #fb923c; border: 1px solid rgba(249,115,22,.35); }
+.gp-sbc-badge.ext { background: rgba(239,68,68,.18); color: #f87171; border: 1px solid rgba(239,68,68,.4); }
+.gp-sbc-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
+.gp-sbc-kpi { background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+.gp-sbc-kpi small { display: block; font-size: .7rem; font-weight: 800; color: var(--mut); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+.gp-sbc-kpi strong { display: block; font-size: .96rem; color: var(--ink); }
+.gp-sbc-kpi span { display: block; font-size: .74rem; color: var(--mut); margin-top: 2px; line-height: 1.35; }
+.gp-sbc-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: .84rem; line-height: 1.48; color: var(--ink); }
+.gp-sbc-step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.gp-sbc-step { background: var(--card2); border: 1px solid var(--line); border-radius: 13px; padding: 12px 13px; }
+.gp-sbc-step h3 { margin: 0 0 5px; font-size: .82rem; font-weight: 800; color: var(--blue); }
+.gp-sbc-step p { margin: 0; font-size: .82rem; line-height: 1.46; color: var(--ink); }
+.gp-sbc-note { font-size: .81rem; line-height: 1.5; color: var(--mut); }
+.gp-sbc-note a { color: var(--blue); text-decoration: none; font-weight: 700; }
+.gp-sbc-note a:hover { text-decoration: underline; }
+.gp-sbc-warn {
+  background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3); border-radius: 12px;
+  padding: 11px 13px; font-size: .82rem; line-height: 1.48; color: var(--ink);
+}
+.gp-sbc-warn strong { color: #f87171; }
+@media (max-width: 720px) {
+  .gp-sbc-section { padding: 13px; border-radius: 15px; }
+  .gp-sbc-tbl { font-size: .79rem; min-width: 470px; }
+  .gp-sbc-tbl th, .gp-sbc-tbl td { padding: 8px 9px; }
+}
 
     @media (max-width: 860px) {
       .gp-wrap { gap: 12px; }
@@ -6741,7 +6807,7 @@ const isMonitoriaUnlocked = () => isAllUnlocked() || isPassFlagOk('vemserr1_moni
 const unlockMonitoria = () => { try { localStorage.setItem('vemserr1_monitoria_pass_v1', 'ok'); } catch (e) {} };
 const isAtbUnlocked = () => true;
 const isGameUnlocked = (sub) => !sub || sub === 'vacinas' || isAllUnlocked();
-const isGpModUnlocked = (mod) => !mod || mod === 'atb' || mod === 'soro' || isAllUnlocked();
+const isGpModUnlocked = (mod) => !mod || mod === 'atb' || mod === 'soro' || mod === 'sbc' || isAllUnlocked();
 const unlockAtb = () => { try { localStorage.setItem('vemserr1_atb_pass_v1', 'ok'); } catch (e) {} };
 
 const FREE_QBANK_PER_SPEC = 3;
@@ -13014,10 +13080,227 @@ function sorologiasView() {
   </section>`;
 }
 
+const SBC_STATE = { tab: 'all' };
+
+function gpSbcView() {
+  const t = SBC_STATE.tab || 'all';
+  const tabs = [
+    ['all', 'Tudo'],
+    ['estrat', 'Estratificação'],
+    ['metas', 'Metas'],
+    ['trat', 'Tratamento'],
+    ['tg', 'TG & Especiais']
+  ];
+  const show = (k) => t === 'all' || t === k;
+
+  return `<section class="gp-wrap">
+    <div class="gp-hero">
+      <div class="gp-back-row">
+        <button type="button" class="gp-back-btn" data-a="gp-home">‹ Voltar ao Guia prático</button>
+        <span class="gp-hub-count">❤️ SBC 2025 · Dislipidemias &amp; Prevenção</span>
+      </div>
+      <div class="gp-head-row">
+        <div>
+          <h1>❤️ Risco Cardiovascular &amp; Dislipidemia (SBC 2025)</h1>
+          <p>Consulta direta da Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose (2025): estratificação em 5 categorias, metas lipídicas, terapêutica escalonada, hipertrigliceridemia e populações especiais.</p>
+        </div>
+      </div>
+      <div class="gp-sbc-cta-row">
+        <a href="#calculos-prevent" class="gp-sbc-calc-btn">🧮 Abrir calculadora Dislipidemia &amp; PREVENT ›</a>
+        <button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Guia prático (SBC 2025)">⚑ Sugerir ajuste</button>
+      </div>
+      <div class="gp-sbc-tabs">
+        ${tabs.map(([id, lbl]) => `<button type="button" class="gp-sbc-tab ${t === id ? 'on' : ''}" data-a="sbc-tab" data-t="${id}">${lbl}</button>`).join('')}
+      </div>
+    </div>
+
+    ${show('estrat') ? `<article class="gp-sbc-section">
+      <div class="gp-sbc-sec-hd">
+        <h2>1. Estratificação de risco cardiovascular (5 categorias)</h2>
+        <span class="gp-sbc-sec-tag">SBC 2025</span>
+      </div>
+      <div class="gp-sbc-tbl-wrap">
+        <table class="gp-sbc-tbl">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Critérios principais de classificação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="gp-sbc-badge low">Baixo</span></td>
+              <td>Escore &lt; 5% em 10 anos, sem agravantes de risco e sem DM2.</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge int">Intermediário</span></td>
+              <td>Risco 5% a &lt; 20% sem agravantes; risco &lt; 5% com agravante; DM2 (H &lt; 50 anos / M &lt; 56 anos) sem EAR/EMAR; ou LDL-c 160 a 189 mg/dL.</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge high">Alto</span></td>
+              <td>Risco ≥ 20% em 10 anos; intermediário com agravante; aterosclerose subclínica (placa carotídea ou coronária &lt; 50%, CAC &gt; 100 UA ou ≥ p75, AAA); LDL-c ≥ 190 mg/dL; DM2 (H ≥ 50 / M ≥ 56) com 1 a 2 EAR sem EMAR; ou Lp(a) &gt; 180 mg/dL (&gt; 390 nmol/L).</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge vhigh">Muito Alto</span></td>
+              <td>Doença aterosclerótica significativa (≥ 50%) ou evento prévio manifesto (SCA, IAM, AVCi/AIT, revascularização, DAP, amputação); CAC &gt; 300 UA; ou DM2 com EMAR ou ≥ 3 EAR.</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge ext">Extremo</span></td>
+              <td>Múltiplos eventos cardiovasculares ateroscleróticos maiores, ou 1 evento maior associado a ≥ 2 condições de alto risco.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gp-sbc-step-grid">
+        <div class="gp-sbc-step">
+          <h3>Fatores agravantes (reclassificação)</h3>
+          <p>Lp(a) ≥ 50 mg/dL (≥ 125 nmol/L), PCR-us ≥ 2,0 mg/L, história familiar prematura de DAC, síndrome metabólica, além de marcadores subclínicos como placa &lt; 50% ou CAC &gt; 100 UA.</p>
+        </div>
+        <div class="gp-sbc-step">
+          <h3>DM2: exemplos de EAR</h3>
+          <p>DM &gt; 10 anos, HF prematura, síndrome metabólica, HAS, tabagismo ativo, neuropatia autonômica incipiente, retinopatia não proliferativa leve e doença renal de alto risco.</p>
+        </div>
+        <div class="gp-sbc-step">
+          <h3>Lipoproteína(a) - Lp(a)</h3>
+          <p>Dosar ao menos 1 vez na vida. Agravante: ≥ 50 mg/dL (≥ 125 nmol/L). Alto risco isolado: &gt; 180 mg/dL (&gt; 390 nmol/L). Valor desejável: &lt; 75 nmol/L (&lt; 30 mg/dL).</p>
+        </div>
+      </div>
+    </article>` : ''}
+
+    ${show('metas') ? `<article class="gp-sbc-section">
+      <div class="gp-sbc-sec-hd">
+        <h2>2. Metas lipídicas por categoria de risco</h2>
+        <span class="gp-sbc-sec-tag">LDL-c · Não-HDL-c · ApoB</span>
+      </div>
+      <div class="gp-sbc-tbl-wrap">
+        <table class="gp-sbc-tbl">
+          <thead>
+            <tr>
+              <th>Risco</th>
+              <th>LDL-c</th>
+              <th>Não-HDL-c</th>
+              <th>ApoB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="gp-sbc-badge low">Baixo</span></td>
+              <td><strong>&lt; 115 mg/dL</strong></td>
+              <td>&lt; 145 mg/dL</td>
+              <td>&lt; 100 mg/dL</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge int">Intermediário</span></td>
+              <td><strong>&lt; 100 mg/dL</strong></td>
+              <td>&lt; 130 mg/dL</td>
+              <td>&lt; 90 mg/dL</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge high">Alto</span></td>
+              <td><strong>&lt; 70 mg/dL</strong></td>
+              <td>&lt; 100 mg/dL</td>
+              <td>&lt; 70 mg/dL</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge vhigh">Muito Alto</span></td>
+              <td><strong>&lt; 50 mg/dL</strong></td>
+              <td>&lt; 80 mg/dL</td>
+              <td>&lt; 55 mg/dL</td>
+            </tr>
+            <tr>
+              <td><span class="gp-sbc-badge ext">Extremo</span></td>
+              <td><strong>&lt; 40 mg/dL</strong><br><small style="color:var(--mut)">(e redução ≥ 50%)</small></td>
+              <td>&lt; 70 mg/dL</td>
+              <td>&lt; 45 mg/dL</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gp-sbc-kpi-grid">
+        <div class="gp-sbc-kpi"><small>Colesterol Total</small><strong>&lt; 190 mg/dL</strong><span>Referência desejável em adultos</span></div>
+        <div class="gp-sbc-kpi"><small>Triglicerídeos (jejum)</small><strong>&lt; 150 mg/dL</strong><span>Coleta em jejum</span></div>
+        <div class="gp-sbc-kpi"><small>Triglicerídeos (sem jejum)</small><strong>&lt; 175 mg/dL</strong><span>Coleta sem jejum</span></div>
+        <div class="gp-sbc-kpi"><small>HDL-c</small><strong>40 mg/dL</strong><span>Valor de referência</span></div>
+        <div class="gp-sbc-kpi"><small>Lp(a) meta</small><strong>&lt; 75 nmol/L</strong><span>&lt; 30 mg/dL (dosar 1x na vida)</span></div>
+        <div class="gp-sbc-kpi"><small>PCR-us agravante</small><strong>≥ 2,0 mg/L</strong><span>Auxilia na reclassificação</span></div>
+      </div>
+    </article>` : ''}
+
+    ${show('trat') ? `<article class="gp-sbc-section">
+      <div class="gp-sbc-sec-hd">
+        <h2>3. Tratamento: MEV, estatinas e escalonamento</h2>
+        <span class="gp-sbc-sec-tag">LDL-c &amp; intolerância</span>
+      </div>
+      <div class="gp-sbc-step-grid">
+        <div class="gp-sbc-step">
+          <h3>Base para todos: MEV</h3>
+          <p>Padrão alimentar cardioprotetor (menos saturadas/trans, mais fibras solúveis), atividade física regular, controle do peso e cessação do tabagismo em todas as categorias de risco.</p>
+        </div>
+        <div class="gp-sbc-step">
+          <h3>Escalonamento para LDL-c</h3>
+          <p>1º Estatina (moderada/alta potência) · 2º Ezetimibe 10 mg/dia · 3º Ácido bempedoico (útil em intolerantes ou associado) · 4º Anti-PCSK9 (evolocumabe/alirocumabe) ou inclisirana.</p>
+        </div>
+      </div>
+      <div class="gp-sbc-tbl-wrap">
+        <table class="gp-sbc-tbl">
+          <thead>
+            <tr>
+              <th>Potência da estatina</th>
+              <th>Redução típica de LDL-c</th>
+              <th>Fármacos e doses diárias</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Baixa potência</strong></td>
+              <td>&lt; 30%</td>
+              <td>Sinvastatina 10 mg · Pravastatina 10 a 20 mg · Fluvastatina 20 a 40 mg</td>
+            </tr>
+            <tr>
+              <td><strong>Moderada potência</strong></td>
+              <td>30% a 49%</td>
+              <td>Atorvastatina 10 a 20 mg · Rosuvastatina 5 a 10 mg · Sinvastatina 20 a 40 mg · Pravastatina 40 a 80 mg · Pitavastatina 1 a 4 mg</td>
+            </tr>
+            <tr>
+              <td><strong>Alta potência</strong></td>
+              <td>≥ 50%</td>
+              <td>Atorvastatina 40 a 80 mg · Rosuvastatina 20 a 40 mg</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gp-pearl">
+        <strong>Intolerância a estatinas:</strong> afaste causas secundárias (ex.: hipotireoidismo, interações), tente redução de dose, troca de estatina ou esquema em dias alternados. Quando o LDL-c permanece fora da meta, associe <strong>ezetimibe 10 mg/dia</strong> e, se necessário, <strong>ácido bempedoico</strong> ou <strong>anti-PCSK9</strong>.
+      </div>
+    </article>` : ''}
+
+    ${show('tg') ? `<article class="gp-sbc-section">
+      <div class="gp-sbc-sec-hd">
+        <h2>4. Hipertrigliceridemia &amp; populações especiais</h2>
+        <span class="gp-sbc-sec-tag">TG · Gestação · Brasil</span>
+      </div>
+      <ul class="gp-sbc-list">
+        <li><strong>TG ≥ 500 mg/dL persistente apesar de MEV:</strong> indicar <strong>fibrato</strong> para prevenção de pancreatite aguda (além de revisar causas secundárias como DM descompensado, álcool e fármacos).</li>
+        <li><strong>Icosapenta etila (4 g/dia):</strong> recomendação condicional da SBC 2025 para redução de risco cardiovascular em pacientes com TG elevados em uso de estatina. <em>Ressalva prática no Brasil:</em> sem registro na ANVISA / indisponível comercialmente no país (apenas importação).</li>
+        <li><strong>Ômega-3 comum (EPA + DHA):</strong> recomendação forte <strong>contra</strong> para prevenção de eventos cardiovasculares.</li>
+        <li><strong>Acesso no SUS / RENAME:</strong> estatinas e fibratos constam nas linhas de cuidado públicas; terapias de maior custo (ezetimibe, ácido bempedoico, anti-PCSK9, inclisirana) seguem critérios específicos ou rede suplementar.</li>
+      </ul>
+      <div class="gp-sbc-warn">
+        <strong>Gestação e contraindicações:</strong> ezetimibe, anti-PCSK9 (incluindo inclisirana), ácido bempedoico e lomitapida são <strong>contraindicados na gestação</strong>.
+      </div>
+      <p class="gp-sbc-note">
+        <strong>Referência oficial:</strong> Rached FH, Miname MH, Rocha VZ, Zimerman A, Cesena FHY, Sposito AC, et al. <em>Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose – 2025</em>. <em>Arq Bras Cardiol</em>. 2025;122(9):e20250640. PMID: 41379178.
+        <a href="https://www.scielo.br/j/abc/a/tRJrwGzKX6C4GvMqdJpZcGk/?lang=pt" target="_blank" rel="noopener noreferrer">Acessar no SciELO ↗</a>
+      </p>
+    </article>` : ''}
+  </section>`;
+}
+
 function guiaPraticoView() {
   if (GP_STATE.mod === 'soro') return sorologiasView();
+  if (GP_STATE.mod === 'sbc') return gpSbcView();
   if (GP_STATE.mod === 'eem' && isGpModUnlocked('eem')) return eemView();
-  if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && GP_STATE.mod !== 'soro' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
+  if (!GP_STATE.mod || (GP_STATE.mod !== 'eem' && GP_STATE.mod !== 'soro' && GP_STATE.mod !== 'sbc' && !GP_DATA[GP_STATE.mod]) || !isGpModUnlocked(GP_STATE.mod)) {
     const atbDrugs = GP_DATA.atb.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const psiqDrugs = GP_DATA.psiq.classes.reduce((acc, c) => acc + c.drugs.length, 0);
     const atbUnlocked = isGpModUnlocked('atb');
@@ -13031,6 +13314,18 @@ function guiaPraticoView() {
         <div style="margin-top:12px"><button type="button" class="rep-btn" data-a="open-report" data-kind="sugestao" data-ctx="Guia prático (Hub)">⚑ Sugerir melhoria ou relatar problema</button></div>
       </article>
       <div class="gp-hub-stack">
+        <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="sbc">
+          <div class="gp-hub-l">
+            <div class="gp-hub-body">
+              <div class="gp-hub-top">
+                <span class="gp-hub-title">❤️ Risco Cardiovascular &amp; Dislipidemia (SBC 2025)</span>
+                <span class="gp-hub-count">5 categorias · Metas + Tratamento</span>
+              </div>
+              <p class="gp-hub-desc">Guia atualizado pela Diretriz Brasileira de Dislipidemias 2025: estratificação (Baixo a Extremo), metas de LDL-c/Não-HDL-c/ApoB, estatinas por potência, escalonamento, hipertrigliceridemia e gestação.</p>
+            </div>
+          </div>
+          <span class="gp-hub-cta">Abrir guia ›</span>
+        </button>
         <button type="button" class="gp-hub-card" data-a="gp-mod" data-m="soro">
           <div class="gp-hub-l">
             <div class="gp-hub-body">
@@ -16984,6 +17279,13 @@ document.addEventListener('click', e => {
       window.scrollTo(0, 0);
       return;
     }
+    if (d.m === 'sbc') {
+      GP_STATE.mod = 'sbc';
+      GP_STATE.q = '';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
     if (d.m === 'eem') {
       GP_STATE.mod = 'eem';
       GP_STATE.q = '';
@@ -16997,6 +17299,10 @@ document.addEventListener('click', e => {
     GP_STATE.q = '';
     render();
     window.scrollTo(0, 0);
+    return;
+  } else if (a == 'sbc-tab') {
+    SBC_STATE.tab = d.t || 'all';
+    render();
     return;
   } else if (a == 'eem-tab') {
     EEM_STATE.tab = d.t || 'learn';
