@@ -3018,6 +3018,46 @@ window.addEventListener('hashchange', function() {
   padding: 11px 13px; font-size: .82rem; line-height: 1.48; color: var(--ink);
 }
 .gp-sbc-warn strong { color: #f87171; }
+.owner-usage-card {
+  margin-top: 14px; padding: 13px; border-radius: 14px;
+  background: var(--card2); border: 1px solid rgba(56,189,248,.32);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.owner-usage-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.owner-usage-title { font-size: .84rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.owner-usage-pill {
+  font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  color: #38bdf8; background: rgba(56,189,248,.14); border: 1px solid rgba(56,189,248,.32);
+  padding: 2px 7px; border-radius: 999px;
+}
+.owner-usage-ref {
+  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--mut);
+  font: inherit; font-size: .72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+  cursor: pointer; transition: all .15s ease;
+}
+.owner-usage-ref:hover { border-color: var(--blue); color: var(--ink); }
+.owner-usage-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.owner-usage-kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 9px; text-align: center;
+}
+.owner-usage-kpi small { display: block; font-size: .65rem; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .03em; }
+.owner-usage-kpi strong { display: block; font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+.owner-usage-bars {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px;
+  align-items: end; height: 78px; padding: 6px 2px 0;
+}
+.owner-usage-col { display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+.owner-usage-num { font-size: .66rem; font-weight: 800; color: var(--ink); line-height: 1; }
+.owner-usage-bar-track { width: 100%; height: 46px; display: flex; align-items: flex-end; justify-content: center; }
+.owner-usage-bar {
+  width: 100%; max-width: 24px; min-height: 4px; border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8, #2563eb); transition: height .25s ease;
+}
+.owner-usage-col.today .owner-usage-bar { background: linear-gradient(180deg, #fbbf24, #f59e0b); }
+.owner-usage-lbl { font-size: .62rem; font-weight: 700; color: var(--mut); line-height: 1; white-space: nowrap; }
+.owner-usage-msg { font-size: .74rem; color: var(--mut); text-align: center; line-height: 1.4; }
+.owner-usage-msg.err { color: #f87171; }
 @media (max-width: 720px) {
   .gp-sbc-section { padding: 13px; border-radius: 15px; }
   .gp-sbc-tbl { font-size: .79rem; min-width: 470px; }
@@ -6216,6 +6256,13 @@ window.addEventListener('hashchange', function() {
       </div>
       <button type="submit" class="btn p" id="accSaveProfile" style="width:100%">Salvar perfil</button>
     </form>
+    <div id="ownerUsagePanel" class="owner-usage-card" style="display:none">
+      <div class="owner-usage-hd">
+        <div class="owner-usage-title">📊 Uso diário do VSR1 <span class="owner-usage-pill">Só você</span></div>
+        <button type="button" class="owner-usage-ref" id="ownerUsageRefresh">Atualizar</button>
+      </div>
+      <div id="ownerUsageBody"><div class="owner-usage-msg">Carregando dados...</div></div>
+    </div>
     <div class="acc-actions-row">
       <button type="button" class="btn g" id="accSyncNow">Sincronizar agora</button>
       <button type="button" class="btn g" id="accSignOut" style="color:var(--bad);border-color:rgba(240,96,93,0.35)">Sair da conta</button>
@@ -17731,9 +17778,104 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
     renderPhotoPreview();
   }
 
+  function vsrLocalDayKey(d) {
+    const dt = d || new Date();
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  async function recordDailyUsagePing(u) {
+    if (!u || !u.uid || !fb || !fb.db || !fb.doc || !fb.setDoc || !navigator.onLine) return;
+    const dayKey = vsrLocalDayKey();
+    const lsKey = 'vsr_usage_ping_' + u.uid;
+    try {
+      if (localStorage.getItem(lsKey) === dayKey) return;
+    } catch (e) {}
+    try {
+      await fb.setDoc(fb.doc(fb.db, 'vsr_daily_usage', dayKey, 'users', u.uid), {
+        ts: Date.now()
+      }, { merge: true });
+      try { localStorage.setItem(lsKey, dayKey); } catch (e) {}
+    } catch (e) {}
+  }
+
+  async function loadOwnerUsagePanel(forceRefresh) {
+    const panel = document.getElementById('ownerUsagePanel');
+    const body = document.getElementById('ownerUsageBody');
+    if (!panel || !body) return;
+    const isOwner = (typeof isAccelOwnerUnlocked === 'function') && isAccelOwnerUnlocked();
+    if (!isOwner) {
+      panel.style.display = 'none';
+      return;
+    }
+    panel.style.display = 'flex';
+    if (!fb || !fb.db || !fb.collection || !fb.getDocs || !navigator.onLine) {
+      body.innerHTML = '<div class="owner-usage-msg">Conecte-se à internet para consultar os acessos.</div>';
+      return;
+    }
+    if (forceRefresh) {
+      body.innerHTML = '<div class="owner-usage-msg">Atualizando...</div>';
+    } else if (!body.dataset.loaded) {
+      body.innerHTML = '<div class="owner-usage-msg">Carregando últimos 7 dias...</div>';
+    }
+    try {
+      const days = [];
+      const now = new Date();
+      for (let i = 6; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const key = vsrLocalDayKey(dt);
+        const lbl = `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        days.push({ key, lbl, isToday: i === 0, count: 0 });
+      }
+      await Promise.all(days.map(async d => {
+        const snap = await fb.getDocs(fb.collection(fb.db, 'vsr_daily_usage', d.key, 'users'));
+        d.count = snap ? snap.size : 0;
+      }));
+      const todayCnt = days[days.length - 1].count;
+      const total7 = days.reduce((a, d) => a + d.count, 0);
+      const maxDay = Math.max(1, ...days.map(d => d.count));
+      const peakObj = days.reduce((best, d) => (d.count >= best.count ? d : best), days[0]);
+      const avg7 = (total7 / 7).toFixed(1).replace('.', ',');
+      body.dataset.loaded = '1';
+      body.innerHTML = `
+        <div class="owner-usage-kpis">
+          <div class="owner-usage-kpi"><small>Hoje</small><strong>${todayCnt}</strong></div>
+          <div class="owner-usage-kpi"><small>Média 7d</small><strong>${avg7}</strong></div>
+          <div class="owner-usage-kpi"><small>Pico (${peakObj.lbl})</small><strong>${peakObj.count}</strong></div>
+        </div>
+        <div class="owner-usage-bars" aria-label="Usuários únicos nos últimos 7 dias">
+          ${days.map(d => {
+            const pct = d.count > 0 ? Math.max(10, Math.round((d.count / maxDay) * 100)) : 4;
+            return `<div class="owner-usage-col ${d.isToday ? 'today' : ''}" title="${d.lbl}: ${d.count} usuário(s)">
+              <span class="owner-usage-num">${d.count}</span>
+              <div class="owner-usage-bar-track"><div class="owner-usage-bar" style="height:${pct}%"></div></div>
+              <span class="owner-usage-lbl">${d.isToday ? 'Hoje' : d.lbl}</span>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="owner-usage-msg">Usuários únicos autenticados por dia (recarregar a página não duplica).</div>
+      `;
+    } catch (err) {
+      const code = (err && err.code) || '';
+      if (code.includes('permission-denied')) {
+        body.innerHTML = '<div class="owner-usage-msg err">Sem permissão no Firestore. Cole as regras da coleção <code>vsr_daily_usage</code> no Firebase Console.</div>';
+      } else {
+        body.innerHTML = '<div class="owner-usage-msg err">Não foi possível carregar os acessos agora. Tente novamente.</div>';
+      }
+    }
+  }
+
+  const ownerUsageRefreshBtn = document.getElementById('ownerUsageRefresh');
+  if (ownerUsageRefreshBtn) {
+    ownerUsageRefreshBtn.addEventListener('click', () => loadOwnerUsagePanel(true));
+  }
+
   function openAccountModal() {
     populateProfileForm();
     if (accModal) accModal.style.display = 'grid';
+    loadOwnerUsagePanel(false);
   }
 
   function updateUserUI(u) {
@@ -18336,6 +18478,7 @@ window.VSR_COMMENT_API = window.VSR_COMMENT_API || "https://vemserr1comentarios.
           updateUserUI(currentUser);
           render();
           if (navigator.onLine) {
+            recordDailyUsagePing(currentUser);
             await pullFromCloud(currentUser);
             if (hasPendingPush) await pushToCloud(true);
           }
